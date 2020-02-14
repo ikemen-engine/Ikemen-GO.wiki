@@ -62,7 +62,8 @@ reload = 1, 1
 ````
 Reset the round and resume. (Same effect as F4 of debug key)  
 
-If Reload is set to 1, the file is reloaded and the round is restarted from the beginning. (Same effect as Shift + F4 debug key)
+If Reload is set to 1, the file is reloaded and the round is restarted from the beginning.  
+(Same effect as Shift + F4 debug key)
 
 Reload 1 item specifies whether to reload P1 and 2 item whether P2 is reloaded.  
 If all are 0, the round is reset without reloading.
@@ -81,9 +82,11 @@ trigger1 = time = 10
 savedata = var
 path = "kfm.gob"
 ```
-Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format.
+Put specified data together and save it as binary.  
+It uses gob, which is a serialized format for Go language, as the storage format.
 
-Specify the data saved by savedata as var, fvar, or map. All characters specified by the character or helper who executed the function are stored at that time.
+Specify the data saved by savedata as var, fvar, or map.  
+All characters specified by the character or helper who executed the function are stored at that time.
 
 Specify the save destination file path by path (execution character standard). Can use any extension (.gob is recomneded)
 
@@ -95,9 +98,11 @@ trigger1 = time = 10
 savedata = var
 path = "kfm.gob"
 ```
-Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
+Loads the specified data and overrides the data of the execution character.  
+Note that all the data before reading will disappear.
 
-Specify the data to be read by savedata from var, fvar, or map. An error occurs if you make a mistake in the path.
+Specify the data to be read by savedata from var, fvar, or map.  
+An error occurs if you make a mistake in the path.
 
 Specify the path of the file to be read in path (Relative to the character folder)
 
@@ -119,7 +124,7 @@ Returns the character's ratio level: from 1 to 4, if the level is set, otherwise
 ```ini
 trigger1 = Selfstatenoexist(3000)
 ```
-Returns 1 if there is a Statedef with the specified number. Otherwise it returns 0. Use the Statedef number you want to recognize in parentheses.
+Returns 1 if there is a Statedef with the specified number. Otherwise it returns 0.  Use the Statedef number you want to recognize in parentheses.
 
 ### Stagebackedge
 Returns the distance to the stage edge behind you.
@@ -135,20 +140,20 @@ Now Teammode can also return "Tag"
 trigger1 = TeamMode = Tag
 ```
 ### AiLevelF
-In Ikemen GO the AI level can be a float value.
-
-``AiLevel`` still returns an integer (For compatibility reasons)
-
+In Ikemen GO the AI level can be a float value.  
+``AiLevel`` still returns an integer (For compatibility reasons)  
 ``AiLevelF`` returns the full float32 number.
 
 # Details of additional parameters
 ## Additional parameters for the state controller
 
 ### Roundnotskip
-Parameter specified in the Assertspecial flag. During execution, you can no longer skip the intro and victory pose by pressing a button.
+Parameter specified in the Assertspecial flag.  
+During execution, you can no longer skip the intro and victory pose by pressing a button.
 
 ### Teamside
-Hitdef parameters. Hitdef be treated as an attack from the Teamside you specify (similar to the trigger of Teamside).
+Hitdef parameters.  
+Hitdef be treated as an attack from the Teamside you specify (similar to the trigger of Teamside).
 
 ### Extendsmap
 Helper parameters. When set to 1, the parent map is inherited by Helper.
@@ -157,13 +162,15 @@ Helper parameters. When set to 1, the parent map is inherited by Helper.
 Projectile parameters. Specifies the angle to rotate the Projectile animation.
 
 ### ReadplayerID
-Selftate parameters. Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
+Selftate parameters. Change to the state of the character with the specified Player ID.  
+If successful, it would take the character with the specified PlayerID to the selected state.
 
 ### RedirectID
-Can be used for all state controllers. An optional parameter that changes the executor of the statedef to a specified PlayerID character.
-It is possible to interfere with the target without taking the target.
-You can easily implement the behavior of a so-called persistent target.
-The main use is to reproduce poisons that reduce life without touching the opponent.
+Can be used for all state controllers.  
+An optional parameter that changes the executor of the statedef to a specified PlayerID character.  
+It is possible to interfere with the target without taking the target.  
+You can easily implement the behavior of a so-called persistent target.  
+Originally created to reproduce poisons that reduce life without touching the opponent.
 
 The following stacons do not operate for the convenience of processing that is effective only in the execution frame.
 * Posfreeze
@@ -173,21 +180,26 @@ The following stacons do not operate for the convenience of processing that is e
 ## Additional parameters for StageDef
 
 ### Attachedchar
-Write to Info in stage def. The character with the specified path appears as the character on the stage side.
-Teamside hits 3 and the attack hits both the 1P side and the 2P side.
+Write to Info in stage def. The character with the specified path appears as the character on the stage side.  
+Teamside hits 3 and the attack hits both the 1P side and the 2P side.  
 The main use is to allow characters to realize functions that cannot be implemented with stage def alone.
 
 ### Autoresizeparallax
-BG layer parameters. Specifies whether to automatically correct the parallax size by IKEMEN when zooming out. 1 if omitted.
+BG layer parameters. Specifies whether to automatically correct the parallax size by IKEMEN when zooming out.  
+1 if omitted. 
+
 By specifying Zoomdelta after setting this to 0, you can reproduce the same behavior as when parallax zoomed out with MUGEN 1.1.
 
 ### Zoomscaledelta
-BG layer parameters. Zoomdelta can be reverse-corrected. The main use is to reverse the correction of the image ratio when zooming out.
+BG layer parameters. Zoomdelta can be reverse-corrected.  
+The main use is to reverse the correction of the image ratio when zooming out.  
 It is also possible to read two values, x and y, and omit each and apply reverse correction to only one of them.
 
 ### Xbottomzoomdelta
-BG layer parameters. Specifies the X scale reduction ratio of the bottom of the image when zooming out. 1 if omitted.
-Does not work unless Autoresizeparallax is 1.
+BG layer parameters. Specifies the X scale reduction ratio of the bottom of the image when zooming out.  
+1 if omitted.
+
+Does not work unless Autoresizeparallax is 1.  
 Measures against the phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax.
 Since this phenomenon is a correct operation in the specification, a new parameter has been added to enable countermeasures by description.
 
@@ -203,10 +215,12 @@ Name of character to display on lifebar (DisplayName is used by default, if Life
 ## Additional parameters for lifebar def file
 
 ### Default sound for round start
-In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
+In Mugen `round.default.snd` assignment didn't work at all.  
+In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
 
 ### "Here Comes A New Challenger"
-`[Challenger]` section for visual/sound representation of what should happen when the current arcade match is interrupted by player 2 pressing start button. This new section supports following parameters:
+`[Challenger]` section for visual/sound representation of what should happen when the current arcade match is interrupted by player 2 pressing start button.  
+This new section supports following parameters:
 - `pos`
 - `bg.anim`
 - `bg.layerno`
@@ -221,7 +235,7 @@ In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will
 - `over.time` (ticks to wait before round ends)
 
 ### Ratio mode
-`[Ratio]` section controls the look of ratio level assigned to character (visible only when ratio team mode is selected). This new section supports following parameters:
+`[Ratio]` section controls the look of ratio level assigned to character (visible only when ratio team mode is selected).   This new section supports following parameters:
 - `pX.pos`
 - `pX.offset`
 - `pX.levelY.spr`
@@ -250,29 +264,29 @@ Lifebar creators can design unique looking lifebar layouts for different team mo
 `pX.front.spr` / `pX.front.anim` can store additional value in the name e.g. pX.front90.spr, which is used to swap the current front spr / animation to this one, if player's life matches the percentage value. There can be multiple frontX spr/anim assignments (no hard limits).
 
 ## Additional parameters for screenpacks
-There are MANY new screenpack parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these paramter may change without notice.
+There are MANY new screenpack parameters, but these won't be documented until the engine stabilize feature-wise.  
+Until then everything related to these paramter may change without notice.
 
 # Misc. Info
 
 ### About Zoomdelta on stage
-Two items of Zoomdelta are not read by MUGEN1.1, but here they are processed as Zoomdelta in the Y direction.
+Two items of Zoomdelta are not read by MUGEN1.1, but here they are processed as Zoomdelta in the Y direction.  
 If omitted, the same value as 1 item is entered and the same processing as MUGEN1.1 is performed.
 
 ### About BGctrl SinY and SinX
-MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.
-Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.
+MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.  
+Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.  
 This can be dealt with by combining the BGCtrlDef looptime and the SinY or SinX Value 2 items (cycle).
 
 ### About Explod Xangle and Yangle
-In MUGEN1.1, if this is used, the viewing angle works slightly, so the image is arbitrarily distorted depending on the position,
-but IKEMEN GO does not have this distortion because it is drawn in orthographic projection.
+In MUGEN1.1, if this is used, the viewing angle works slightly, so the image is arbitrarily distorted depending on the position, but IKEMEN GO does not have this distortion because it is drawn in orthographic projection.  
 At the moment, we can't confirm the character that makes the effect strange by eliminating this distortion,
 and I think that it is better to use this specification because I think it is easier for the producer to make it without distortion.
 
 ### Reasons for not handling boundhigh fluctuation processing by Zoomout
 In MUGEN 1.1, boundright and boundleft fluctuate depending on the value of Zoomout, so IkemenGO also has a corresponding process.
 
-Similarly, the boundhigh also changes depending on the zoomout value.
+Similarly, the boundhigh also changes depending on the zoomout value.  
 However, in the case of the boundhigh, the correction process is not performed because the value to be corrected is not constant depending on the stage.
 The reason why this value to be corrected is not constant is because the zoomdelta of the background layer that determines
 the boundbound high of the stage differs depending on the stage.
