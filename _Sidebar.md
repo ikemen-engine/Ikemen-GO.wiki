@@ -1,1 +1,0 @@
-* [Ikemen GO New Features](https://github.com/Windblade-GR01/Ikemen_GO/wiki/New-Features)
