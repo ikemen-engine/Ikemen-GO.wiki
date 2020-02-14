@@ -1,6 +1,8 @@
 ## About Map
 
-So-called associative array. A character string and an integer value can be linked and set for each character. In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
+So-called associative array.  
+A character string and an integer value can be linked and set for each character.  
+In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
 
 As an example, a map can be set by adding the following description to the character def file.
 ```ini
@@ -12,7 +14,8 @@ birthyear = 1964
 Japan = 1
 Ansatsuken = 1
 ```
-Set an integer value with = to the name of the key map (string). If you have this map, from top to bottom
+Set an integer value with = to the name of the key map (string).  
+If you have this map, from top to bottom
 
 * Is Ryu
 * Is from Street fighter
@@ -26,7 +29,9 @@ This map can be recognized by a trigger.
 ```ini
 trigger1 = map (birthyear)
 ```
-Use the name of the map you want to recognize in parentheses. For example, a character with the above map will return map (birthyear) as 1964. If nothing is set, 0 is returned.
+Use the name of the map you want to recognize in parentheses.  
+For example, a character with the above map will return map (birthyear) as 1964.  
+If nothing is set, 0 is returned.
 
 #### State controller that changes Map value
 ```ini
@@ -40,7 +45,8 @@ value = 1987
 map = "Key map name" (string)
 value = number to enter into the map (integer)
 ```
-A map can also be set in the state controller. It can be used to change a number that has already been set or to set a new map.
+A map can also be set in the state controller.  
+It can be used to change a number that has already been set or to set a new map.
 
 ## Additional state controllers
 
@@ -54,13 +60,15 @@ p2def = "kfm.def"
 Stagedef = "stage0.def"
 reload = 1, 1
 ````
-Reset the round and resume. (Same effect as F4 of debug key)
+Reset the round and resume. (Same effect as F4 of debug key)  
 
 If Reload is set to 1, the file is reloaded and the round is restarted from the beginning. (Same effect as Shift + F4 debug key)
 
-Reload 1 item specifies whether to reload P1 and 2 item whether P2 is reloaded. If all are 0, the round is reset without reloading.
+Reload 1 item specifies whether to reload P1 and 2 item whether P2 is reloaded.  
+If all are 0, the round is reset without reloading.
 
-If the path of the def file is specified with P1def, P2def, and Stagedef, the file is read when reloading. The path at that time is based on the execution folder character.
+If the path of the def file is specified with P1def, P2def, and Stagedef, the file is read when reloading.  
+The path at that time is based on the execution folder character.
 
 ### MapSet
 See above.
