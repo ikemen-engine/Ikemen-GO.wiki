@@ -1,7 +1,6 @@
 # About ZSS
 
-ZSS (Zantei State Script) added in IKEMEN GO is a state description format that can be used instead of CNS.   
-The basic structure is the same as CNS, but the grammar is significantly different.
+ZSS (Zantei State Script) added in IKEMEN GO is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the grammar is significantly different.
 
 Almost all CNS descriptions can be replaced with ZSS, and local variables and functions can be used as features that are not available in CNS. ZSS could be usefull for the people who:
 
@@ -10,16 +9,15 @@ Almost all CNS descriptions can be replaced with ZSS, and local variables and fu
 - Don't like to describe complicated processes many times.
 - Have programing experience.
 
-It comes with common1.cns.zss as a sample. Comparing it to the original common1.cns may help you understand.
+It comes with common1.cns.zss as a sample.  
+Comparing it to the original common1.cns may help you understand.
 
 Here is a brief manual for those who understand MUGEN CNS.
 
 # Loading ZSS
 
-Specify the ZSS file where you specify the CNS file of the character def.
-
-CNS and ZSS files can be read at the same time, so you can use them freely.
-
+Specify the ZSS file where you specify the CNS file of the character def.  
+CNS and ZSS files can be read at the same time, so you can use them freely.  
 The file extension describing ZSS is fixed with .zss.
 
 **Example: File name**
