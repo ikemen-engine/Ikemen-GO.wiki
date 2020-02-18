@@ -28,20 +28,17 @@ kfm.cns.zss
 ```ini
 st = kfm.cns
 ```
-As a note, write the file name without the extension (.zss) here.
-
+As a note, write the file name without the extension (.zss) here.  
 The reason why we need to do this is because if it tries to load the CNS file first, and if it fails, it reads the ZSS file.
 
-This is because the extension of the CNS file is not fixed and is free.
-
+This is because the extension of the CNS file is not fixed and is free.  
 The character code should be UTF-8.
 
 # How to write ZSS
 
 ## Statedef definition
 
-ZSS is composed of a collection of Statedefs much like CNS.
-
+ZSS is composed of a collection of Statedefs much like CNS.  
 Statedef definitions are written in `[]`, and all Statedef options are also written in this section.
 
 **Example: CNS**
@@ -69,8 +66,7 @@ Write code under the Statedef definition.
 
 ## State controller
 
-`State controller name {parameter name: value}`
-
+`State controller name {parameter name: value}`  
 It is written in a similar format to CNS, you can not writte triggers here.
 
 **Example: CNS**
@@ -117,8 +113,8 @@ Turn{}
 
 In the examples so far, nothing is written in the surrounding area, so that the Statedef is executed every frame.
 
-ZSS uses an if statement instead of CNS trigger. Usage is roughly the same as "if" sentences in a typical programming language.
-
+ZSS uses `if` statements instead of CNS triggers.  
+Usage is roughly the same as "if" sentences in a typical programming language.  
 `"if" conditional statement {code to be executed}`
 
 **Example: CNS**
@@ -136,10 +132,10 @@ if time = 0 {
 }
 ```
 
-Use the same conditional statement that is used in trigger after if. If code is enclosed in ``{}`` is added after the conditional statement, the code in {} is executed only while the condition is satisfied.
+Use the same conditional statement that is used in trigger after `if`.  
+If code is enclosed in ``{}`` is added after the conditional statement, the code in {} is executed only while the condition is satisfied.
 
-When you want to put more than one condition, you can write like this.
-
+When you want to put more than one condition, you can write like this:
 **Example: CNS**
 ```ini
 [State Sample]
@@ -150,7 +146,6 @@ trigger2 = stateType = C
 trigger3 = stateType = L
 x = 10
 ```
-
 **Example: ZSS**
 ```go
 if time = 0 {
@@ -160,9 +155,8 @@ if time = 0 {
 }
 ```
 
-You can put an if statement inside an if statement to write more complex conditions.
-
-Of course, else and elseif can be used if if is not satisfied
+You can put an `if` statement inside an `if` statement to write more complex conditions.  
+Of course, `else` and `elseif` can be used if the `if`` condition is not true.
 
 **Example: CNS**
 ```ini
@@ -200,9 +194,8 @@ if time = 0 {
 ```
 ## IgnoreHitPause and Persistent
 
-Ignoreignitpause for ignoring hit pauses.
-
-Use Persistent for specifying the interval between execution frames are enclosed in {}, as in the if statement, not in the Statedef.
+Use `IgnoreigHitPause` for ignoring hit pauses.  
+Use `Persistent` for specifying the interval between execution frames are enclosed in {}, use besides the `if` statement, not in the Statedef.
 
 **Example: CNS**
 ```ini
@@ -232,9 +225,8 @@ Persistent(5) {
     PosAdd{x: 10}
 }
 ```
-* However, ignorehitpause can be specified arbitrarily for Explod.
-
-Each can be specified at the same time. If you specify more than one, bring the if statement at the end.
+* However, `IgnoreHitPause` can be specified arbitrarily for Explod.  
+Each can be specified at the same time. If you specify more than one, bring the `if` statement at the end.
 
 Example: CNS
 ```ini
@@ -254,10 +246,8 @@ IgnoreHitPause Persistent(5) if time = 0 {
 
 ## About Var
 
-In ZSS, simple Var operations such as Varset are obsolete.
-
-Instead, manipulate Var with an `:=`
-
+In ZSS, simple Var operations such as Varset are obsolete.  
+Instead, manipulate Var with an `:=`  
 It looks like an assignment expression that can be written with CNS trigger.
 
 Example: CNS
@@ -284,7 +274,6 @@ Var(59) := Var(59) + 1;
 ```
 Add `;` at the end of the assignment expression.
 
-
 If you want to assign a Var to another character, specify a redirect to that character.
 Example: CNS
 ```ini
@@ -299,20 +288,18 @@ Parent, Var(59) := 1;
 ```
 
 ## Comments
-In ZSS,comment as `#` instead of `;`
+In ZSS, use `#` to comment lines of code instead of `;`
 
 ## Local variables
 
-A variable that can only be used within a defined state and does not affect other states. Up to 256 can be set.
-
+A variable that can only be used within a defined state and does not affect other states.  
+Up to 256 can be set.  
 Used primarily for passing disposable variables in the state or for passing functions numerically.
 
 ### Local variable declaration
 
-Write in the form of:
-
-`let < variable name > = value;`
-
+Write in the form of:  
+`let < variable name > = value;`  
 Put a `;` at the end.
 
 **Example**
@@ -321,14 +308,12 @@ Put a `;` at the end.
 let randomValue100 = Random%100;
 ```
 
-If you want to change this value later, write it in exactly the same way.
-
+If you want to change this value later, write it in exactly the same way.  
 Remember that all the descriptions for putting values into local variables are in this format.
 
 ### Referencing local variables
 
-Use:  `$ Variable name`
-
+Use:  `$ Variable name`  
 To refer to the variable declared in the above example.
 
 ```go
@@ -337,8 +322,7 @@ $randomValue100
 
 ## Functions
 
-A function is a group of processes.
-
+A function is a group of processes.  
 A function that allows you to call and execute the work that you have previously written in a separate location from Statedef, called from within the state.
 
 Instead of writing a process to be used many times, it is possible to abstract the process in the form of a function and only write the call statement.
@@ -363,3 +347,70 @@ You can also write arguments and return values, if you need them.
 `[Function FunctionName(argumentName) return valueName] `
 
 ### Calling a function
+
+Write in the format of: 
+`call FunctionName();`  
+Only the functions written above the calling state can be called, so pay attention to the order of calls.
+
+Example: Calling the PlayKOSound() function written above:  
+`call PlayKOSound ();`  
+You can also include argument by using:
+`call FunctionName(argument);`  
+See below for details.
+
+### Function arguments 
+A function can receive arguments and process it. This could be used to write processes that differ in input.
+Arguments are listed within the parentheses, and are separated by commas.
+
+**Example:** Play a sound in the volume specified in the argument.
+```csharp
+[Function PlayKOSound(VoiceVolume)]
+PlaySnd{
+    value: 11,0;
+    volumeScale: $VoiceVolume;
+}
+```
+* The received argument is treated as a local variable by the function.  
+To call it we use:
+`call PlayKOSound(200);` or `call PlayKOSound(50);`
+
+Multiple arguments could be used.
+**Example:** The function above but with the capacity of also setting the frequency.
+```csharp
+[Function PlayKOSound(VoiceVolume, Frequency)]
+PlaySnd{
+	value: 11,0;
+	volumeScale: $VoiceVolume;
+	freqMul: $Frequency;
+}
+```
+And to call it we use:
+`call PlayKOSound(200, 0.5);`
+
+### Function return value 
+Functions can reutn values to the caller. The return value can be specified by writing it after the function definition. The returned value can be assigned to a variable.
+
+A example of a Function with return argument:
+```js
+[Function IshelperID() ret]
+
+let ret = 0;
+
+if ishelper (1) {
+    let ret = 1;
+} else if ishelper (2) {
+    let ret = 2;
+} else if ishelper (3) {
+    let ret = 3;
+} else if ishelper (4) {
+    let ret = 4;
+} else if ishelper (5) {
+    let ret = 5;
+}
+```
+In this case the return value was specified as `ret` in `[Function IshelperID () ret]`
+To get the value
+```js
+let helperIdValue = call IshelperID();
+```
+could be used.
