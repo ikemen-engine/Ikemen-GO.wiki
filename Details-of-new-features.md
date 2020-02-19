@@ -166,16 +166,17 @@ Selftate parameters. Change to the state of the character with the specified Pla
 If successful, it would take the character with the specified PlayerID to the selected state.
 
 ### RedirectID
-Can be used for all state controllers.  
-An optional parameter that changes the executor of the statedef to a specified PlayerID character.  
-It is possible to interfere with the target without taking the target.  
-You can easily implement the behavior of a so-called persistent target.  
+Can be used for all state controllers.
+
+An optional parameter that changes the executor of the StateDef to a specified PlayerID character.  
+Making possible to interfere with the target without taking the target so a "persistent target" could implemented.
+
 Originally created to reproduce poisons that reduce life without touching the opponent.
 
-The following stacons do not operate for the convenience of processing that is effective only in the execution frame.
-* Posfreeze
+The following SCTLs does not work for redirectID because they are only active in the frame they are executed.
+* PosFreeze
 * Trans
-* Part of Assertspecial (Screenbound, Playerpush, Angledraw, Offset effect exits when executed after the target ID)
+* Part of AssertSpecial
 
 ## Additional parameters for StageDef
 
