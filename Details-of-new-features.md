@@ -270,13 +270,13 @@ Until then everything related to these paramter may change without notice.
 
 # Misc. Info
 
-### About Zoomdelta on stage
-Two items of Zoomdelta are not read by MUGEN1.1, but here they are processed as Zoomdelta in the Y direction.  
-If omitted, the same value as 1 item is entered and the same processing as MUGEN1.1 is performed.
+### About Zoomdelta on stage.
+Mugen 1.1 does not read Zoomdelta but here is procesed as Zoomdelta in the direction Y.  
+If omitted, is set to 1 and the same processing as MUGEN 1.1 is performed.
 
 ### About BGctrl SinY and SinX
-MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.  
-Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.  
+MUGEN1.1 has a bug that makes BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.  
+Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage compared to MUGEN 1.1 may be strange.  
 This can be dealt with by combining the BGCtrlDef looptime and the SinY or SinX Value 2 items (cycle).
 
 ### About Explod Xangle and Yangle
