@@ -18,7 +18,7 @@ https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/
 
 -----------------------------------------------------------------------------------------
 Step 4: Download openAL `openal-soft-1.19.1-bin.zip` is the version that needs too be used.  
-https://kcat.strangesoft.net/openal-releases/
+https://kcat.strangesoft.net/openal-binaries/
 
 From that file, inside include folder, extract AL folder to the  
 `<insert MSYS2 install folder here>/mingw64/include` directory.  
