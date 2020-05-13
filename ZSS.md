@@ -20,20 +20,6 @@ Specify the ZSS file where you specify the CNS file of the character def.
 CNS and ZSS files can be read at the same time, so you can use them freely.  
 The file extension describing ZSS is fixed with .zss.
 
-**Example: File name**
-```ini
-kfm.cns.zss
-```
-**Example: Description in def file.** (under `[Files]`)
-```ini
-st = kfm.cns
-```
-As a note, write the file name without the extension (.zss) here.  
-The reason why we need to do this is because if it tries to load the CNS file first, and if it fails, it reads the ZSS file.
-
-This is because the extension of the CNS file is not fixed and is free.  
-The character code should be UTF-8.
-
 # How to write ZSS
 
 ## Statedef definition
