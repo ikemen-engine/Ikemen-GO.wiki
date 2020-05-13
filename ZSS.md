@@ -20,6 +20,23 @@ Specify the ZSS file where you specify the CNS file of the character def.
 CNS and ZSS files can be read at the same time, so you can use them freely.  
 The file extension describing ZSS is fixed with .zss.
 
+**Example:**
+```ini
+st1 = kfm.zss
+```
+
+It's also possible to load zss file if referenced file is missing but the same file name with additional .zss extension is present.
+
+**Example: File name**
+```ini
+common1.cns.zss
+```
+
+**Example: Description in def file. (under [Files])**
+```ini
+stcommon = common1.cns
+```
+
 # How to write ZSS
 
 ## Statedef definition
