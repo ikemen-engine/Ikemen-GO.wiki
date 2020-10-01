@@ -105,7 +105,7 @@ y = -10
 PosAdd{x: 10; y: -10}
 ```
 ```c#
-PosAdd {
+PosAdd{
     x: 10;
     y: -10;
 }
@@ -420,8 +420,7 @@ if ishelper(1) {
 }
 ```
 In this case the return value was specified as `ret` in `[Function IshelperID () ret]`
-To get the value
+To retrieve this value you can store it for example like this:
 ```js
 let helperIdValue = call IshelperID();
 ```
-could be used.
