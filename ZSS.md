@@ -144,6 +144,7 @@ if time = 0 {
 If code is added after the conditional statement, and is enclosed in `{}`. The code within `{}` is executed only while the `if` condition is satisfied.
 
 When you want to put more than one condition, you can write like this:
+
 **Example: CNS**
 ```ini
 [State Sample]
