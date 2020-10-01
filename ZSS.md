@@ -15,7 +15,7 @@ Here is a brief manual for those who understand MUGEN CNS.
 
 # Loading ZSS
 
-Specify the ZSS file where you type the CNS filename in the character def file.
+Specify the ZSS file where you type the CNS filename in the character def file.  
 Characters can mix CNS and ZSS code, as long as they are in separate files.
 
 The file extension describing ZSS is fixed with .zss.
@@ -57,11 +57,11 @@ sprpriority = 0
 [Statedef 0; type: S; physics: S; sprpriority: 0;]
 ```
 
-To specify a value, write `:` instead of `=`.
-When writing multiple parameters, use `;` to separate them.
+To specify a value, write `:` instead of `=`.  
+When writing multiple parameters, use `;` to separate them.  
 Statedef parameters definition also ends with `;`
 
-Above example can also be written as follows (whitespace doesn't matter)
+Above example can be also written as follows (whitespace doesn't matter)
 ```c#
 [Statedef 0;
   type: S;
@@ -120,7 +120,7 @@ Turn{}
 
 In the examples so far, nothing is written in the surrounding area, so that the Statedef is executed every frame.
 
-ZSS uses `if` statements instead of CNS triggers.
+ZSS uses `if` statements instead of CNS triggers.  
 Usage is roughly the same as "if" sentences in a typical programming language.
 
 `"if" conditional statement {code to be executed}`
@@ -140,7 +140,7 @@ if time = 0 {
 }
 ```
 
-`if` uses the same conditional statement as CNS triggers
+`if` uses the same conditional statement as CNS triggers.  
 If code is added after the conditional statement, and is enclosed in `{}`. The code within `{}` is executed only while the `if` condition is satisfied.
 
 When you want to put more than one condition, you can write like this:
@@ -164,8 +164,8 @@ if time = 0 {
 }
 ```
 
-You can put an `if` statement inside an `if` statement to write more complex conditions.
-An `if` statement tests its condition and executes its `{`-part or its `else`-part accordingly. The else-part is optional.
+You can put an `if` statement inside an `if` statement to write more complex conditions.  
+An `if` statement tests its condition and executes its `{`-part or its `else`-part accordingly. The else-part is optional.  
 When you write nested ifs, you can also combine both `if` and `else` in the same line (so called `elseif` statement)
 
 **Example: CNS**
@@ -205,8 +205,9 @@ if time = 0 {
 ## IgnoreHitPause and Persistent
 
 Use `IgnoreigHitPause` for ignoring hit pauses.  
-Use `Persistent` for specifying the interval between execution frames
-Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {}. They can be used individually, or as part of `if` statement (typed before `if`)
+Use `Persistent` for specifying the interval between execution frames.  
+Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {}.  
+They can be used individually, or as part of `if` statement (typed before `if`)  
 Unlike CNS IgnoreHitPause is not a separate sctrl parameter (except Explod, which allows setting this parameter arbitrarily)
 
 **Example: CNS**
@@ -371,7 +372,7 @@ You can also include argument by using:
 See below for details.
 
 ### Function arguments 
-A function can receive arguments and process it. This could be used to write processes that differ in input.
+A function can receive arguments and process it. This could be used to write processes that differ in input.  
 Arguments are listed within the parentheses, and are separated by commas.
 
 **Example:** Play a sound in the volume specified in the argument.
@@ -420,8 +421,8 @@ if ishelper(1) {
     let ret = 5;
 }
 ```
-In this case the return value was specified as `ret` in `[Function IshelperID () ret]`
-To retrieve this value you can store it for example like this:
+In this case the return value was specified as `ret` in `[Function IshelperID () ret]`  
+You can retrieve the this value for example like this:
 ```js
 let helperIdValue = call IshelperID();
 ```
