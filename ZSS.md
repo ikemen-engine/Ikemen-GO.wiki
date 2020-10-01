@@ -42,7 +42,7 @@ stcommon = common1.cns
 ## Statedef definition
 
 ZSS is composed of a collection of Statedefs much like CNS.  
-Statedef definitions are written in `[]`, and all Statedef options are also written in this section.
+Statedef definition and all its options (parameters) are written within `[]` brackets.
 
 **Example: CNS**
 ```ini
@@ -59,7 +59,7 @@ sprpriority = 0
 
 To specify a value, write `:` instead of `=`.  
 When writing multiple parameters, use `;` to separate them.  
-Statedef parameters definition also ends with `;`
+Statedef parameters definition always ends with `;`
 
 Above example can be also written as follows (whitespace doesn't matter)
 ```c#
