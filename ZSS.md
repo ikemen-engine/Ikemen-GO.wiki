@@ -74,7 +74,7 @@ Write state code under the Statedef definition.
 ## State controller
 
 `State controller name {parameter name: value}`  
-It is written in a similar format to CNS, you can not write triggers here.
+State controllers in ZSS are written in a similar format to CNS, but triggers are not part of sctrl definition.
 
 **Example: CNS**
 ```ini
