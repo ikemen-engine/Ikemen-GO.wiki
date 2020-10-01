@@ -2,22 +2,22 @@
 
 ZSS (Zantei State Script) added in IKEMEN GO is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the grammar is significantly different.
 
-Almost all CNS descriptions can be replaced with ZSS, and local variables and functions can be used as features that are not available in CNS. ZSS could be usefull for the people who:
+Almost all CNS descriptions can be replaced with ZSS, and local variables and functions can be used as features that are not available in CNS. ZSS could be useful for the people who:
 
 - Feel that the CNS format is redundant.
 - Want to compress or reuse code.
 - Don't like to describe complicated processes many times.
 - Have programing experience.
 
-It comes with common1.cns.zss as a sample.  
-Comparing it to the original common1.cns may help you understand.
+common1.cns.zss can be used as a sample. Comparing it to the original common1.cns may help you understand how to use it properly.
 
 Here is a brief manual for those who understand MUGEN CNS.
 
 # Loading ZSS
 
-Specify the ZSS file where you specify the CNS file of the character def.  
-CNS and ZSS files can be read at the same time, so you can use them freely.  
+Specify the ZSS file where you type the CNS filename in the character def file.
+Characters can mix CNS and ZSS code, as long as they are in separate files.
+
 The file extension describing ZSS is fixed with .zss.
 
 **Example:**
@@ -57,7 +57,11 @@ sprpriority = 0
 [Statedef 0; type: S; physics: S; sprpriority: 0;]
 ```
 
-To specify a value, write `:` instead of `=`, and; Since it can be enclosed with `[]`, it can also be written as follows.
+To specify a value, write `:` instead of `=`.
+When writing multiple parameters, use `;` to separate them.
+Statedef parameters definition also ends with `;`
+
+Above example can also be written as follows (whitespace doesn't matter)
 ```c#
 [Statedef 0;
   type: S;
@@ -65,12 +69,12 @@ To specify a value, write `:` instead of `=`, and; Since it can be enclosed with
   sprpriority: 0;]
 ```
 
-Write code under the Statedef definition.
+Write state code under the Statedef definition.
 
 ## State controller
 
 `State controller name {parameter name: value}`  
-It is written in a similar format to CNS, you can not writte triggers here.
+It is written in a similar format to CNS, you can not write triggers here.
 
 **Example: CNS**
 ```ini
@@ -85,7 +89,7 @@ x = 10
 PosAdd{x: 10}
 ```
 
-When writing multiple parameters, use ``;`` to separate them.
+When writing multiple parameters, use `;` to separate them.
 
 **Example: CNS**
 ```ini
@@ -107,7 +111,7 @@ PosAdd {
 }
 ```
 
-On state controllers without parameters not write anything in the ``{}``
+On state controllers without parameters leave the `{}` empty
 ```
 Turn{}
 ```
@@ -116,8 +120,9 @@ Turn{}
 
 In the examples so far, nothing is written in the surrounding area, so that the Statedef is executed every frame.
 
-ZSS uses `if` statements instead of CNS triggers.  
-Usage is roughly the same as "if" sentences in a typical programming language.  
+ZSS uses `if` statements instead of CNS triggers.
+Usage is roughly the same as "if" sentences in a typical programming language.
+
 `"if" conditional statement {code to be executed}`
 
 **Example: CNS**
@@ -135,8 +140,8 @@ if time = 0 {
 }
 ```
 
-Use the same conditional statement that is used in trigger after `if`.  
-If code is enclosed in ``{}`` is added after the conditional statement, the code in {} is executed only while the condition is satisfied.
+`if` uses the same conditional statement as CNS triggers
+If code is added after the conditional statement, and is enclosed in `{}`. The code within `{}` is executed only while the `if` condition is satisfied.
 
 When you want to put more than one condition, you can write like this:
 **Example: CNS**
@@ -153,13 +158,14 @@ x = 10
 ```go
 if time = 0 {
     if stateType = S || stateType = C || stateType = L {
-	PosAdd{x: 10}
+        PosAdd{x: 10}
     }
 }
 ```
 
-You can put an `if` statement inside an `if` statement to write more complex conditions.  
-Of course, `else` and `elseif` can be used if the `if`` condition is not true.
+You can put an `if` statement inside an `if` statement to write more complex conditions.
+An `if` statement tests its condition and executes its `{`-part or its `else`-part accordingly. The else-part is optional.
+When you write nested ifs, you can also combine both `if` and `else` in the same line (so called `elseif` statement)
 
 **Example: CNS**
 ```ini
@@ -189,16 +195,18 @@ if time = 0 {
     if stateType = S {
         PosAdd{y: -50}
     } else if stateType = A {
-	VelAdd{y: 0.1}
+        VelAdd{y: 0.1}
     } else {
-	PosSet{y: -20}
+        PosSet{y: -20}
     }
 }
 ```
 ## IgnoreHitPause and Persistent
 
 Use `IgnoreigHitPause` for ignoring hit pauses.  
-Use `Persistent` for specifying the interval between execution frames are enclosed in {}, use besides the `if` statement, not in the Statedef.
+Use `Persistent` for specifying the interval between execution frames
+Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {}. They can be used individually, or as part of `if` statement (typed before `if`)
+Unlike CNS IgnoreHitPause is not a separate sctrl parameter (except Explod, which allows setting this parameter arbitrarily)
 
 **Example: CNS**
 ```ini
@@ -228,8 +236,8 @@ Persistent(5) {
     PosAdd{x: 10}
 }
 ```
-* However, `IgnoreHitPause` can be specified arbitrarily for Explod.  
-Each can be specified at the same time. If you specify more than one, bring the `if` statement at the end.
+
+Both IgnoreHitPause and Persistent can be specified at the same time. If you specify more than one, bring the `if` statement at the end.
 
 Example: CNS
 ```ini
@@ -316,7 +324,7 @@ Remember that all the descriptions for putting values into local variables are i
 
 ### Referencing local variables
 
-Use:  `$ Variable name`  
+Use: `$ Variable name`  
 To refer to the variable declared in the above example.
 
 ```go
@@ -382,9 +390,9 @@ Multiple arguments could be used.
 ```csharp
 [Function PlayKOSound(VoiceVolume, Frequency)]
 PlaySnd{
-	value: 11,0;
-	volumeScale: $VoiceVolume;
-	freqMul: $Frequency;
+    value: 11,0;
+    volumeScale: $VoiceVolume;
+    freqMul: $Frequency;
 }
 ```
 And to call it we use:
@@ -399,15 +407,15 @@ A example of a Function with return argument:
 
 let ret = 0;
 
-if ishelper (1) {
+if ishelper(1) {
     let ret = 1;
-} else if ishelper (2) {
+} else if ishelper(2) {
     let ret = 2;
-} else if ishelper (3) {
+} else if ishelper(3) {
     let ret = 3;
-} else if ishelper (4) {
+} else if ishelper(4) {
     let ret = 4;
-} else if ishelper (5) {
+} else if ishelper(5) {
     let ret = 5;
 }
 ```
