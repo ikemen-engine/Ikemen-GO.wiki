@@ -1,35 +1,44 @@
 ## Part 1: Setting up the compiler (This is only required to do one time)
 
-Step 1: download MSYS2 and follow the steps on the page.  
-https://www.msys2.org/
+Step 1: download the Release version of MinGW-w64 and extract it.
+http://winlibs.com/
 
 -----------------------------------------------------------------------------------------
-Step 2: Write this onto the console to install mingw-w64 (The MSYS2 console)  
-for 32-bit:  
-`pacman -S mingw-w64-i686-gcc`  
-for 64-bit:  
-`pacman -S mingw-w64-x86_64-gcc`
-
-Install the one based on your os version (Most computer today are 64-bit)
-
------------------------------------------------------------------------------------------
-Step 3: Add the `<insert MSYS2 install folder here>/mingw64/bin` to your PATH  
+Step 2: Add the `/mingw64/bin` folder to your PATH  
 https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/
 
+On 32 bit OS the folder is called `/mingw32/bin`
+
 -----------------------------------------------------------------------------------------
-Step 4: Download openAL `openal-soft-1.20.1-bin.zip` is the version that needs too be used.  
-https://openal-soft.org/openal-binaries/
+Step 4: Download openAL. 
+https://openal-soft.org/openal-binaries/  
+`openal-soft-1.21.1-bin.zip` is the version that needs too be used. 
+
+**On 64-bit os:**
 
 From that file, inside include folder, extract AL folder to the  
-`<insert MSYS2 install folder here>/mingw64/include` directory.  
+`mingw64\x86_64-w64-mingw32\include` directory.  
 
 Also from that .zip file, inside libs folder, `libOpenAL32.dll.a` file should be extracted to  
-`<insert msys64 install folder here>/mingw64/lib` directory.
+`mingw64\x86_64-w64-mingw32\lib` directory.
+
+**On 32-bit os:**
+
+From that file, inside include folder, extract AL folder to the  
+`mingw32\i686-w64-mingw32\include` directory.  
+
+Also from that .zip file, inside libs folder, `libOpenAL32.dll.a` file should be extracted to  
+`mingw32\i686-w64-mingw32\include` directory.
+
+-----------------------------------------------------------------------------------------
+Step 4: Install Git.
+https://git-scm.com/
 
 -----------------------------------------------------------------------------------------
 Step 5: Install GO-lang (The newest version should work)  
 https://golang.org/
 
+-----------------------------------------------------------------------------------------
 ## Part 2: Buildidng the code
 
 Step 1: Download the repo.  
