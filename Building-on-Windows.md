@@ -1,6 +1,6 @@
 ## Part 1: Setting up the compiler (This is only required to do one time)
 
-Step 1: download the Release version of MinGW-w64 and extract it.
+Step 1: download the Release version of MinGW-w64 and extract it.  
 http://winlibs.com/
 
 -----------------------------------------------------------------------------------------
