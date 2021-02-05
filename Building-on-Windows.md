@@ -43,10 +43,11 @@ https://golang.org/
 
 Step 1: Download the repo.  
 Step 2: Open the Build folder inside the `Ikemen_GO` folder.  
-Step 3: Run the GET.cmd file  
-Step 4: Run the BUILD.cmd file.
+Step 3: Run the `build.cmd` file.
 
 Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you can find the compiled exe there.
 
-PS: If you want to run the engine you can to donwload the mugen font and screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
-they need to be extracted at the `bin` directory.
+**PS:**  
+To to run the engine you need a screenpack.  
+You can to donwload the mugen font and screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
+they need to be extracted at the `bin` directory, besides the created exe.
