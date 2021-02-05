@@ -10,7 +10,7 @@ https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/
 On 32 bit OS the folder is called `/mingw32/bin`
 
 -----------------------------------------------------------------------------------------
-Step 4: Download openAL. 
+Step 3: Download openAL. 
 https://openal-soft.org/openal-binaries/  
 `openal-soft-1.21.1-bin.zip` is the version that needs too be used. 
 
