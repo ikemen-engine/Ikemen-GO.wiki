@@ -49,5 +49,5 @@ Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you 
 
 **PS:**  
 To to run the engine you need a screenpack.  
-You can to download the mugen font and screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
-they need to be extracted at the `bin` directory, besides the created exe.
+You can to download the screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
+they need to be extracted at the `bin` directory, next to the created exe.
