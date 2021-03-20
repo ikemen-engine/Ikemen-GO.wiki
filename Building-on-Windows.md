@@ -39,7 +39,7 @@ Step 5: Install GO-lang (The newest version should work)
 https://golang.org/
 
 -----------------------------------------------------------------------------------------
-## Part 2: Buildidng the code
+## Part 2: Building the code
 
 Step 1: Download the repo.  
 Step 2: Open the Build folder inside the `Ikemen_GO` folder.  
