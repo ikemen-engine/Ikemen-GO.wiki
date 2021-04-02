@@ -43,7 +43,7 @@ https://golang.org/
 
 Step 1: Download the repo.  
 Step 2: Open the Build folder inside the `Ikemen_GO` folder.  
-Step 3: Run the `get.cmd` file.
+Step 3: Run the `get.cmd` file.  
 Step 4: Once `get.cmd` finishes run the `build.bat` file.
 
 Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you can find the compiled exe there.
