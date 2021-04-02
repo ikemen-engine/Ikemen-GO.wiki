@@ -31,5 +31,7 @@ The compiled Ikemen GO binary now should be inside the bin folder.
 And now, Ikemen can be opened double clicking Ikemen_GO, or with the terminal:  
 `./Ikemen_GO`
 
-PS: If you want to run the engine you can to donwload the mugen font and screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack), 
-they need to be extracted at the `bin` directory.
+**PS:**  
+To to run the engine you need the `external` folder and a screenpack.  
+You can to download the screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
+they need to be extracted at the `bin` directory, next to the executable.
