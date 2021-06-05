@@ -30,7 +30,7 @@ FINALLY compile:
 
 The compiled Ikemen GO binary now should be inside the bin folder.  
 And now, Ikemen can be opened double clicking Ikemen_GO.command, or with the terminal:  
-`./Ikemen_GO_mac`
+`./Ikemen_GO_MacOS`
 
 **PS:**  
 To to run the engine you need the `external` and `font` folders and a screenpack.  
