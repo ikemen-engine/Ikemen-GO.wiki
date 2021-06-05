@@ -23,15 +23,15 @@ https://golang.org/
 Step 1: Download the repo.  
 Step 2: Open the Build folder inside the `Ikemen_GO` folder.  
 Step 3: Run the `get.cmd` file.  
-Step 4: Once `get.cmd` finishes run the `build.bat` file.
+Step 4: Once `get.cmd` finishes run the `build.cmd` file.
 
 Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you can find the compiled exe there.
 
-**Warning:**
-The OpenAL dlls are required to run the engine.  
-Place these besides the `.exe` file.  
-[32-bit DLL](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL32.dll)  
-[64-bit DLL](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL64.dll)  
+**Warning:**  
+The OpenAL dlls are required to run the .exe file.  
+Place these besides the .exe file.  
+[\[32-bit DLL\]](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL32.dll)
+[\[64-bit DLL\]](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL64.dll)  
 
 **PS:**  
 To to run the engine you need the `external` and `font` folders and a screenpack.  
