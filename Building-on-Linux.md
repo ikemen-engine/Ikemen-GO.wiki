@@ -1,4 +1,4 @@
-With a debian based system, it can be compiled executing the following commands on a terminal:
+On Linux it can be compiled executing the following commands on a terminal:
 
 Install golang:  
 `sudo apt install golang-go`
@@ -24,14 +24,15 @@ Then, move to the build folder:
 Execute get.sh to download Ikemen dependencies (it takes a while):  
 `./get.sh`
 
-FINALLY compile:  
+FINALLY compile.  
+`./build.sh`
+
 If you are on Ubuntu (Or any Debian based OS) launch `build.sh` with `cmpt` as a argument.  
-Example:  
-`./build.sh cmpt` or `sh build.sh cmpt`
+Example: `./build.sh cmpt`
 
 The compiled Ikemen GO binary now should be inside the bin folder.  
-And now, Ikemen can be opened double clicking Ikemen_GO, or with the terminal:  
-`./Ikemen_GO`
+And now, Ikemen can be opened double clicking `Ikemen_GO_Linux`, or with the terminal:  
+`./Ikemen_GO_Linux`
 
 **PS:**  
 To to run the engine you need the `external` and `font` folders and a screenpack.  
