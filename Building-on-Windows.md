@@ -28,10 +28,10 @@ Step 4: Once `get.cmd` finishes run the `build.bat` file.
 Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you can find the compiled exe there.
 
 **Warning:**
-The OpenAL dlls are required to run the engine.
-Place these besides the `.exe` file.
-[32-bit DLL](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL32.dll)
-[64-bit DLL](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL64.dll)
+The OpenAL dlls are required to run the engine.  
+Place these besides the `.exe` file.  
+[32-bit DLL](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL32.dll)  
+[64-bit DLL](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL64.dll)  
 
 **PS:**  
 To to run the engine you need the `external` and `font` folders and a screenpack.  
