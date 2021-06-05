@@ -25,7 +25,9 @@ Execute get.sh to download Ikemen dependencies (it takes a while):
 `./get.sh`
 
 FINALLY compile:  
-If you are on Ubuntu use `./build_cmpt.sh`, else run `./build.sh`.
+If you are on Ubuntu (Or any Debian based OS) launch `build.sh` with `cmpt` as a argument.  
+Example:  
+`./build.sh cmpt`
 
 The compiled Ikemen GO binary now should be inside the bin folder.  
 And now, Ikemen can be opened double clicking Ikemen_GO, or with the terminal:  
