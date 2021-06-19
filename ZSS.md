@@ -11,7 +11,7 @@ Almost all CNS descriptions can be replaced with ZSS, and local variables and fu
 
 common1.cns.zss can be used as a sample. Comparing it to the original common1.cns may help you understand how to use it properly.
 
-If you're using Notepad++ consider installing [ZSS syntax highlighter](https://github.com/K4thos/zss_npp).
+If you're using Notepad++ consider installing [ZSS syntax highlighter](https://github.com/ikemen-engine/zss_npp).
 
 Here is a brief manual for those who understand MUGEN CNS.
 
