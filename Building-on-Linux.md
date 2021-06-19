@@ -1,40 +1,31 @@
 On Linux it can be compiled executing the following commands on a terminal:
 
-Install golang:  
-`sudo apt install golang-go`
-
-Install git:  
-`sudo apt install git`
-
-Install [GLFW](https://github.com/go-gl/glfw) dependencies:  
-`sudo apt install libgl1-mesa-dev xorg-dev`
-
-Install OpenAL dependencies:  
-`sudo apt install libopenal1 libopenal-dev`
+Install golang, git, [GLFW](https://github.com/go-gl/glfw) dependencies, and OpenAL:  
+`sudo apt install golang-go git libgl1-mesa-dev xorg-dev libopenal1 libopenal-dev`
 
 Download Ikemen GO Plus repository:  
-`git clone https://github.com/Windblade-GR01/Ikemen_GO.git`
+`git clone https://github.com/Windblade-GR01/Ikemen-GO.git`
 
 Move to downloaded folder:  
-`cd Ikemen_GO`
+`cd Ikemen-GO`
 
-Then, move to the build folder:  
-`cd build`
+Compile for any non-Debian-based Linux:  
+`make linux`
 
-Execute get.sh to download Ikemen dependencies (it takes a while):  
-`./get.sh`
+Compile on Ubuntu (Or any Debian-based OS):  
+`make TAGS='-tags al_cmpt' linux`
 
-FINALLY compile.  
-`./build.sh`
-
-If you are on Ubuntu (Or any Debian based OS) launch `build.sh` with `cmpt` as a argument.  
-Example: `./build.sh cmpt`
-
-The compiled Ikemen GO binary now should be inside the bin folder.  
-And now, Ikemen can be opened double clicking `Ikemen_GO_Linux`, or with the terminal:  
-`./Ikemen_GO_Linux`
+And now, Ikemen can be opened double clicking `Ikemen_GO`, or with the terminal:  
+`./Ikemen_GO`
 
 **PS:**  
-To to run the engine you need the `external` and `font` folders and a screenpack.  
-You can to download the screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
-they need to be extracted at the `bin` directory, next to the executable.
+To run the engine you need the `data`, `external`, and `font` folders and a screenpack.  
+Download the screenpack files:  
+`make elecbyte`
+
+Merge engine files:  
+`cp -r Ikemen_GO data external font elecbyte`
+
+Run the executable (or just double click on it):  
+`cd elecbyte`  
+`./Ikemen_GO`
