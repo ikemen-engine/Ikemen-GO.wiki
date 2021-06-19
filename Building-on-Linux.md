@@ -15,7 +15,7 @@ Compile for any non-Debian-based Linux:
 Compile on Ubuntu (Or any Debian-based OS):  
 `make TAGS='-tags al_cmpt' linux`
 
-And now, Ikemen can be opened double clicking `Ikemen_GO`, or with the terminal:  
+And now, Ikemen can be opened by double clicking `Ikemen_GO`, or with the terminal:  
 `./Ikemen_GO`
 
 **PS:**  
