@@ -7,32 +7,30 @@ brew install git go
 brew install openal-soft
 ```
 
-The following packages are not required but they makes it a lot easier to code. 
-```
-brew cask install goland visual-studio-code
-```
-Get the code:
-```
-git clone 
-```
+The following packages are not required but they makes it a lot easier to code.  
+`brew cask install goland visual-studio-code`
+
+Get the code:  
+`git clone https://github.com/Windblade-GR01/Ikemen-GO.git`
+
 ## Compiling
 Open a terminal, move to downloaded folder:  
-`cd Ikemen_GO`
+`cd Ikemen-GO`
 
-Then, move to the build folder:  
-`cd build`
+Compile:  
+`make macos`
 
-Execute get.sh to download Ikemen dependencies (it takes a while):  
-`./get.sh`
-
-FINALLY compile:  
-`./build.sh`
-
-The compiled Ikemen GO binary now should be inside the bin folder.  
-And now, Ikemen can be opened double clicking Ikemen_GO.command, or with the terminal:  
-`./Ikemen_GO_MacOS`
+Ikemen can be opened by double clicking `Ikemen_GO`, or with the terminal:  
+`./Ikemen_GO`
 
 **PS:**  
-To to run the engine you need the `external` and `font` folders and a screenpack.  
-You can to download the screenpack files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
-they need to be extracted at the `bin` directory, next to the executable.
+To run the engine you need the `data`, `external`, and `font` folders and a screenpack.  
+Download the screenpack files:  
+`make elecbyte`
+
+Merge engine files:  
+`cp -r Ikemen_GO data external font elecbyte`
+
+Run the executable:  
+`cd elecbyte`  
+`./Ikemen_GO`
