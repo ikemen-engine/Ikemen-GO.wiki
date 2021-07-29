@@ -9,6 +9,7 @@ Tiny Core - Unsupported
 Puppy - Requires GlibC/Mesa/OpenAL installed/updated  
 Batocera - ?  
 Solus - ?  
-Kali - Requires GlibC/Mesa/OpenAL installed/updated  
+Kali - Requires GlibC/Mesa/OpenAL installed/updated
+Alpine - Requires building against MUSL
 
 Thanks to Cylia Margatroid and Gacel for testing.
