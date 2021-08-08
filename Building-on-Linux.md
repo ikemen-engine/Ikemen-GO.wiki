@@ -31,4 +31,4 @@ Run the executable (or just double click on it):
 `./Ikemen_GO`
 
 `*`**Compatibility Workaround:**
-To ensure compatibility with your system, append `MESA_GL_VERSION_OVVERIDE=3.0` before your binary, like this: `MESA_GL_VERSION_OVERRIDE=3.0 ./Ikemen_GO` this should fallback to software rendering if necessary
+To ensure compatibility with your system, append `MESA_GL_VERSION_OVVERIDE=3.0` before your binary, like this: `MESA_GL_VERSION_OVERRIDE=2.1 ./Ikemen_GO` this should fallback to software rendering if necessary
