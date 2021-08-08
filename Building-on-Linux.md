@@ -9,10 +9,10 @@ Download Ikemen GO Plus repository:
 Move to downloaded folder:  
 `cd Ikemen-GO`
 
-Compile for any non-Debian-based Linux:  
+Compile for any non-Debian-based Linux`*` :  
 `make linux`
 
-Compile on Ubuntu (Or any Debian-based OS):  
+Compile on Ubuntu (Or any Debian-based OS)`*` :  
 `make TAGS='-tags al_cmpt' linux`
 
 And now, Ikemen can be opened by double clicking `Ikemen_GO`, or with the terminal:  
@@ -29,3 +29,6 @@ Merge engine files:
 Run the executable (or just double click on it):  
 `cd elecbyte`  
 `./Ikemen_GO`
+
+`*`**Compatibility Workaround:**
+To ensure compatibility with your system, append `MESA_GL_VERSION_OVVERIDE=3.0` before your binary, like this: `MESA_GL_VERSION_OVERRIDE=3.0 ./Ikemen_GO` this should fallback to software rendering if necessary
