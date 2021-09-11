@@ -10,6 +10,27 @@ https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/
 On 32 bit OS the folder is called `/mingw32/bin`
 
 -----------------------------------------------------------------------------------------
+Step 3: Download openAL  
+https://openal-soft.org/openal-binaries/  
+`openal-soft-1.21.1-bin.zip` is the version that needs too be used.
+
+**On 64-bit OS:**
+
+From that file, inside include folder, extract `AL` folder to the  
+`mingw64\x86_64-w64-mingw32\include` directory.
+
+Also from that .zip file, inside libs folder, `libOpenAL32.dll.a` file should be extracted to  
+`mingw64\x86_64-w64-mingw32\lib` directory.
+
+**On 32-bit OS:**
+
+From that file, inside include folder, extract `AL` folder to the  
+`mingw32\i686-w64-mingw32\include` directory.
+
+Also from that .zip file, inside libs folder, `libOpenAL32.dll.a` file should be extracted to  
+`mingw32\i686-w64-mingw32\include` directory.
+
+-----------------------------------------------------------------------------------------
 Step 4: Install Git:  
 https://git-scm.com/
 
