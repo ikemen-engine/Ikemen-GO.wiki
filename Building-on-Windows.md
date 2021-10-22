@@ -1,21 +1,21 @@
 ## Part 1: Setting up the compiler (This is only required to do one time)
 
 Step 1: download the Release version of MinGW-w64 and extract it.  
-http://winlibs.com/
+[http://winlibs.com/](https://linkify.me/F7CTiuI)
 
 -----------------------------------------------------------------------------------------
 Step 2: Add the `/mingw64/bin` folder to your PATH  
-https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/
+[https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/](https://linkify.me/VxFYspU)
 
 On 32 bit OS the folder is called `/mingw32/bin`
 
 -----------------------------------------------------------------------------------------
 Step 3: Install Git:  
-https://git-scm.com/
+[https://git-scm.com/](https://linkify.me/8sDhwWg)
 
 -----------------------------------------------------------------------------------------
 Step 4: Install GO-lang (The newest version should work)  
-https://golang.org/
+[https://golang.org/](https://linkify.me/ib5GIgf)
 
 -----------------------------------------------------------------------------------------
 ## Part 2: Building the code
@@ -30,8 +30,8 @@ Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you 
 **Warning:**  
 The OpenAL dlls are required to run the .exe file.  
 Place these besides the .exe file.  
-[\[32-bit DLL\]](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL32.dll)
-[\[64-bit DLL\]](https://github.com/ikemen-engine/go-openal/raw/master/openal/lib/SoftOpenAL64.dll)  
+[\[32-bit DLL\]](https://linkify.me/vsVajsQ)
+[\[64-bit DLL\]](https://linkify.me/8wQKRbg)  
 
 **PS:**  
 To to run the engine you need the `external` and `font` folders and a screenpack.  
