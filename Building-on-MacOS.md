@@ -17,20 +17,14 @@ Get the code:
 Open a terminal, move to downloaded folder:  
 `cd Ikemen-GO`
 
-Compile:  
+Then run the makefile:  
 `make macos`
 
-Ikemen can be opened by double clicking `Ikemen_GO`, or with the terminal:  
-`./Ikemen_GO`
+The compiled Ikemen GO binary now should be inside the `bin` folder.
+And now, Ikemen can be opened double clicking `Ikemen_GO.command`, or with the terminal:
+`./bin/Ikemen_GO_MacOS`
 
 **PS:**  
-To run the engine you need the `data`, `external`, and `font` folders and a screenpack.  
-Download the screenpack files:  
-`make elecbyte`
-
-Merge engine files:  
-`cp -r Ikemen_GO data external font elecbyte`
-
-Run the executable:  
-`cd elecbyte`  
-`./Ikemen_GO`
+To run the engine you need the `data`, `external`, and `font` folders and a motif.  
+You can to download the motif files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
+they need to be extracted at the `bin` directory, next to the created executable.
