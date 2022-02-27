@@ -9,15 +9,16 @@ Download Ikemen GO repository:
 Move to downloaded folder:  
 `cd Ikemen-GO`
 
-Compile for any non-Debian-based Linux:
+Compile for any non-Debian-based Linux:  
 `make linux`
 
-Compile on Ubuntu (Or any Debian-based OS):
+Compile on Ubuntu (Or any Debian-based OS):  
 `make linux tags=cmpt`
 
 **PS:**  
-To to run the engine you need the external and font folders and a screenpack.
-You can to download the screenpack files at this repo, they need to be extracted at the bin directory, next to the executable.
+To to run the engine you need the `external` and `font` folders and a motif.  
+You can to download the motif files at this [repo](https://github.com/Windblade-GR01/Ikemen_GO-Elecbyte-Screenpack),
+they need to be extracted at the `bin` directory, next to the executable.
 
 `*`**Compatibility Workaround:**  
 To ensure compatibility with your system, append `MESA_GL_VERSION_OVVERIDE=3.0` before your binary, like this: `MESA_GL_VERSION_OVERRIDE=2.1 ./Ikemen_GO` this should fallback to software rendering if necessary.
