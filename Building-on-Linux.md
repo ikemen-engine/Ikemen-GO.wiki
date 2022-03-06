@@ -10,7 +10,7 @@ Move to downloaded folder:
 `cd Ikemen-GO`
 
 Compile for any non-Debian-based Linux:  
-`make linux`
+`make Ikemen_GO_Linux`
 
 Compile on Ubuntu (Or any Debian-based OS):  
 `make linux tags=cmpt`
