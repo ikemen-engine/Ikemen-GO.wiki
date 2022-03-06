@@ -18,7 +18,7 @@ Open a terminal, move to downloaded folder:
 `cd Ikemen-GO`
 
 Then run the makefile:  
-`make macos`
+`make Ikemen_GO_MacOS`
 
 The compiled Ikemen GO binary now should be inside the `bin` folder.
 And now, Ikemen can be opened double clicking `Ikemen_GO.command`, or with the terminal:
