@@ -9,11 +9,8 @@ Download Ikemen GO repository:
 Move to downloaded folder:  
 `cd Ikemen-GO`
 
-Compile for any non-Debian-based Linux:  
+Compile via GnuMake:
 `make Ikemen_GO_Linux`
-
-Compile on Ubuntu (Or any Debian-based OS):  
-`make linux tags=cmpt`
 
 **PS:**  
 To to run the engine you need the `external` and `font` folders and a motif.  
