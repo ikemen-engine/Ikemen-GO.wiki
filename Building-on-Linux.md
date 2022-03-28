@@ -9,7 +9,7 @@ Download Ikemen GO repository:
 Move to downloaded folder:  
 `cd Ikemen-GO`
 
-Compile via GnuMake:  
+Then run the makefile:  
 `make Ikemen_GO_Linux`
 
 **PS:**  
