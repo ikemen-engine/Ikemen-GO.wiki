@@ -1,0 +1,153 @@
+- [Changes to background parameters](Stage-features/#parameters)
+  * [zoomdelta](Stage-features/#parameters_zoomdelta)
+- [Background controllers](Stage-features/#bgctrl)
+  * [sctrlid](Stage-features/#bgctrl_sctrlid)
+- [Background definition](Stage-features/#background)
+  * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
+  * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
+  * [XBottomZoomDelta](Stage-features/#background_xbottomzoomdelta)
+- [[Constants]](Stage-features/#constants)
+- [[Info]](Stage-features/#info)
+  * [AttachedChar](Stage-features/#info_attachedchar)
+  * [RoundXDef](Stage-features/#info_roundxdef)
+  * [RoundLoop](Stage-features/#info_roundloop)
+- [[Music]](Stage-features/#music)
+  * [bgmusic.alt](Stage-features/#music_bgmusicalt)
+  * [bgmusic.life](Stage-features/#music_bgmusiclife)
+  * [bgmusic.victory](Stage-features/#music_bgmusicvictory)
+- [[PlayerInfo]](Stage-features/#playerinfo)
+  * [p1p3dist](Stage-features/#playerinfo_p1p3dist)
+- [[StageInfo]](Stage-features/#stageinfo)
+  * [PortraitScale](Stage-features/#stageinfo_portraitscale)
+
+# <a name="parameters">Changes to background parameters</a>
+
+## <a name="parameters_zoomdelta">zoomdelta</a>
+
+In [mugen 1.1](http://www.elecbyte.com/mugendocs-11b1/bgs.html) `zoomdelta` accepts single value. In Ikemen GO this parameter optionally accepts 2 values.
+
+>zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
+>Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
+
+If *dzoom_y* is not specified it defaults to *dzoom_x*.
+
+# <a name="bgctrl">Background controllers</a>
+
+## <a name="bgctrl_sctrlid">sctrlid</a>
+
+>sctrlid = *ID* (int)  
+>Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.  
+
+# <a name="background">Background definition</a>
+
+## <a name="background_autoresizeparallax">AutoResizeParallax</a>
+
+>AutoResizeParallax = resize_flag (boolean)  
+>Set to 1 to auto correct the parallax size when zooming out. Defaults to 0.  
+
+If this BG layer parameter is set to 0, specifying *ZoomDelta* allows to reproduce the Mugen 1.1 parallax zoomed out behaviour.
+
+## <a name="background_zoomscaledelta">ZoomScaleDelta</a>
+
+>ZoomScaleDelta = zscale_dx, zscale_dy (float, float)  
+>Reverse-correction of ZoomDelta. Defaults to 0,0.  
+
+The main use of this BG layer parameter is to reverse the correction of the image ratio when zooming out.
+
+## <a name="background_xbottomzoomdelta">XBottomZoomDelta</a>
+
+>XBottomZoomDelta = xzoom (float)  
+>Specifies the X scale reduction ratio of the bottom of the image when zooming out. Not taken into account, if omitted.  
+
+This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax (this behaviour is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#background_autoresizeparallax) is set to 1.
+
+# <a name="constants">[Constants]</a>
+
+Stages in Ikemen GO can have float type constant variables set under stage's DEF *[Constants]* section. In-game these constant variables are detectable by all characters via [StageConst](Triggers/#new_stageconst) trigger. Constant variable names should not have spaces and brackets.
+
+```ini
+[Constants]
+WaterGround = 1
+```
+
+# <a name="info">[Info]</a>
+
+## <a name="info_attachedchar">AttachedChar</a>
+
+The character with the specified path appears as the character on the stage side. The main use is to allow stages to realize functions that cannot be implemented with stage DEF file alone.
+
+This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 0 for this character.
+
+Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes. [RedirectID](State-controllers/#changed_all_redirectid) may be useful for creating stage interactions.
+
+*Example:*
+
+```ini
+AttachedChar = stages/myStage/stageInteraction.def
+```
+
+## <a name="info_roundxdef">RoundXDef</a>
+
+`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters are not read again in stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead. Last loaded stage remains if next round doesn't have `RoundXDef` parameter assigned. Specified path can be relative to the main stage DEF file, *data* directory, or top ikemen directory.
+
+Hint: The main stage itself can be either normal stage (in such case assigning `round1def` parameter doesn't make much sense) or a shell for example only with *[Info]* and *[Music]* sections, if it's meant to be used just to load particular `RoundXDef` parameters combination.
+
+*Example:*
+
+```ini
+round1def = stages/kfm.def
+round2def = stages/kfm_evenning.def
+round3def = stages/kfm_night.def
+```
+
+## <a name="info_roundloop">RoundLoop</a>
+
+If set to 1, main stage, as well as stages loaded via [RoundXDef](Stage-features/#info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
+
+# <a name="music">[Music]</a>
+
+## <a name="music_bgmusicalt">bgmusic.alt</a>
+
+Like bgmusic but refers to track that should trigger after first round.  This feature can be expanded via select.def musicalt character and stage parameters.
+
+Optional adjustments:
+* `bgmtrigger.alt`: 0 = music triggers in any round other then the first one, 1 = music limited to final round
+* `bgmloopstart.alt`
+* `bgmloopend.alt`
+* `bgmvolume.alt`
+
+## <a name="music_bgmusiclife">bgmusic.life</a>
+
+Like bgmusic but refers to track that should trigger when the character's life reaches certain percentage value. This feature can be expanded via select.def musiclife character and stage parameters.
+
+Optional adjustments:
+* `bgmratio.life`: percentage of life that should trigger bgmusic.life track (30% by default)
+* `bgmtrigger.life`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds
+* `bgmloopstart.life`
+* `bgmloopend.life`
+* `bgmvolume.life`
+
+## <a name="music_bgmusicvictory">bgmusic.victory</a>
+
+Like bgmusic but refers to track that should trigger right after the final round K.O. and continue throughout the victory screen. This feature can be expanded via select.def musicvictory character and stage parameters.
+
+Optional adjustments:
+* `bgmloopstart.victory`
+* `bgmloopend.victory`
+* `bgmvolume.victory`
+
+# <a name="playerinfo">[PlayerInfo]</a>
+
+## <a name="playerinfo_p1p3dist">p1p3dist</a>
+
+* `p1p3dist`: specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
+
+# <a name="stageinfo">[StageInfo]</a>
+
+## <a name="stageinfo_portraitscale">PortraitScale</a>
+
+Specifies the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
+
+```ini
+portraitscale = 1.0
+```
