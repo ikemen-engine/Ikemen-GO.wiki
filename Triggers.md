@@ -1,0 +1,1174 @@
+- [New triggers](Triggers/#new)
+  * [AiLevelF](Triggers/#new_ailevelf)
+  * [AnimElemLength](Triggers/#new_animelemlength)
+  * [AnimLength](Triggers/#new_animlength)
+  * [ComboCount](Triggers/#new_combocount)
+  * [ConsecutiveWins](Triggers/#new_consecutivewins)
+  * [Dizzy](Triggers/#new_dizzy)
+  * [DizzyPoints](Triggers/#new_dizzypoints)
+  * [DizzyPointsMax](Triggers/#new_dizzypointsmax)
+  * [GroundAngle](Triggers/#new_groundangle)
+  * [GuardBreak](Triggers/#new_guardbreak)
+  * [GuardPoints](Triggers/#new_guardpoints)
+  * [GuardPointsMax](Triggers/#new_guardpointsmax)
+  * [FirstAttack](Triggers/#new_firstattack)
+  * [FramesPerCount](Triggers/#new_framespercount)
+  * [Float (math)](Triggers/#new_float)
+  * [HelperName](Triggers/#new_helpername)
+  * [HitOverridden](Triggers/#new_hitoverridden)
+  * [GameMode](Triggers/#new_gamemode)
+  * [GetPlayerID](Triggers/#new_getplayerid)
+  * [InCustomState](Triggers/#new_incustomstate)
+  * [InDialogue](Triggers/#new_indialogue)
+  * [IsAsserted](Triggers/#new_isasserted)
+  * [IsHost](Triggers/#new_ishost)
+  * [LocalScale](Triggers/#new_localscale)
+  * [MajorVersion](Triggers/#new_majorversion)
+  * [Map](Triggers/#new_map)
+  * [Max (math)](Triggers/#new_max)
+  * [MemberNo](Triggers/#new_memberno)
+  * [Min (math)](Triggers/#new_min)
+  * [MoveCountered](Triggers/#new_movecountered)
+  * [P5Name, P6Name, P7Name, P8Name](Triggers/#new_pxname)
+  * [PauseTime](Triggers/#new_pausetime)
+  * [Physics](Triggers/#new_physics)
+  * [PlayerNo](Triggers/#new_playerno)
+  * [Rand (math)](Triggers/#new_rand)
+  * [RatioLevel](Triggers/#new_ratiolevel)
+  * [ReceivedHits](Triggers/#new_receivedhits)
+  * [ReceivedDamage](Triggers/#new_receiveddamage)
+  * [RedLife](Triggers/#new_redlife)
+  * [Round (math)](Triggers/#new_round)
+  * [RoundType](Triggers/#new_roundtype)
+  * [Score](Triggers/#new_score)
+  * [ScoreTotal](Triggers/#new_scoretotal)
+  * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
+  * [StageConst](Triggers/#new_stageconst)
+  * [StageBackEdge](Triggers/#new_stagebackedge)
+  * [StageFrontEdge](Triggers/#new_stagefrontedge)
+  * [StageTime](Triggers/#new_stagetime)
+  * [Standby](Triggers/#new_standby)
+  * [TeamLeader](Triggers/#new_teamleader)
+  * [TeamSize](Triggers/#new_teamsize)
+  * [TimeElapsed](Triggers/#new_timeelapsed)
+  * [TimeRemaining](Triggers/#new_timeremaining)
+  * [TimeTotal](Triggers/#new_timetotal)
+  * [WinHyper](Triggers/#new_winhyper)
+  * [WinSpecial](Triggers/#new_winspecial)
+- [Changes to triggers](Triggers/#changed)
+  * [Const(constants)](Triggers/#changed_const)
+  * [GetHitVar](Triggers/#changed_gethitvar)
+    + [attr](Triggers/#changed_gethitvar_attr)
+    + [dizzypoints](Triggers/#changed_gethitvar_dizzypoints)
+    + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
+    + [id](Triggers/#changed_gethitvar_id)
+    + [playerno](Triggers/#changed_gethitvar_playerno)
+    + [redlife](Triggers/#changed_gethitvar_redlife)
+    + [score](Triggers/#changed_gethitvar_score)
+  * [RoundState = -1](Triggers/#changed_roundstate)
+  * [TeamMode = Tag](Triggers/#changed_teammode)
+
+# <a name="new">New triggers</a>
+
+## <a name="new_ailevelf">AiLevelF</a>
+
+Returns the difficulty level of the player's AI as float value (unlike *AILevel* trigger, which is still floored for compatibility reasons). If AI is enabled on the player, the value ranges from 1 (easiest) to 8 (most difficult). If AI is not enabled on the player, the return value is 0. AI difficulty level with floating point is a result of AI Ramping system (refer to select.def distributed with engine for more information)
+
+>Format:  
+>AILevelF  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Random < (500 * (AILevelF ** 2 / 64.0))
+```
+
+## <a name="new_animelemlength">AnimElemLength</a>
+
+Returns total length of the P1 current animation element.
+
+>Format:  
+>AnimElemLength  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Time = AnimElemLength
+```
+
+## <a name="new_animlength">AnimLength</a>
+
+Returns total length of the P1 current animation.
+
+>Format:  
+>AnimLength  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Time = AnimTime - AnimLength
+trigger1 = Time = GetHitVar(hittime) - AnimLength
+```
+
+## <a name="new_combocount">ComboCount</a>
+
+Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
+
+>Format:  
+>ComboCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ComboCount > 8
+```
+
+## <a name="new_consecutivewins">ConsecutiveWins</a>
+
+Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match.
+
+>Format:  
+>ConsecutiveWins  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ConsecutiveWins > 0
+```
+
+## <a name="new_dizzy">Dizzy</a>
+
+Returns 1 if character is under [dizzy effect](Miscellaneous-Info/#dizzy) (assigned by [DizzySet](State-controllers/#new_dizzyset) sctrl).
+
+>Format:  
+>Dizzy  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !Dizzy
+```
+
+## <a name="new_dizzypoints">DizzyPoints</a>
+
+Returns the amount of [dizzy points](Character-features/#dizzypoints) the player has.
+
+>Format:  
+>DizzyPoints  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = DizzyPoints = 0
+```
+
+## <a name="new_dizzypointsmax">DizzyPointsMax</a>
+
+Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+
+>Format:  
+>DizzyPointsMax  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = DizzyPoints < DizzyPointsMax / 2
+```
+
+## <a name="new_firstattack">FirstAttack</a>
+
+Returns 1 if this character has landed the first attack (before any of the opponents or team partners) in the current round. Otherwise returns 0.
+
+>Format:  
+>FirstAttack  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = FirstAttack
+```
+
+## <a name="new_framespercount">FramesPerCount</a>
+
+Returns the `framespercount` value set under lifebar fight.def [Time] group. Can be divided by [TimeRemaining](Triggers/#new_timeremaining), [TimeTotal](Triggers/#new_timetotal), or [TimeElapsed ](Triggers/#new_timeelapsed) to get the representative value of the lifebar timer.
+
+>Format:  
+>FramesPerCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = (TimeRemaining / FramesPerCount) + 1 = 300
+```
+
+## <a name="new_float">Float (math)</a>
+
+Converts argument evaluating to int type into float type.
+
+>Format:  
+>Float(exp)  
+>  
+>Arguments:  
+>exp  
+>Expression  
+>  
+>Return type:  
+>float  
+
+```ini
+fvar(10) = Float(Life) / LifeMax
+```
+
+## <a name="new_helpername">HelperName</a>
+
+Returns the helper's name (assigned via helper's name parameter, defaults to "\<parent\>'s helper" if unique name is not assigned).
+
+>Format:  
+>HelperName [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HelperName = "Parry Detection"
+```
+
+## <a name="new_hitoverridden">HitOverridden</a>
+
+Returns 1 during frame in which player has overridden default gethit behavior via HitOverride state controller. Otherwise returns 0.
+
+>Format:  
+>HitOverridden  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HitOverridden
+```
+
+## <a name="new_gamemode">GameMode</a>
+
+Returns the current game mode.
+
+>Format:  
+>GameMode [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = GameMode = "arcade"
+```
+
+Following game modes are detectable by default:
+- arcade
+- bonus
+- bossrush
+- demo
+- freebattle
+- netplaysurvivalcoop
+- netplayteamcoop
+- netplayversus
+- randomtest
+- survival
+- survivalcoop
+- teamcoop
+- timeattack
+- training
+- versus
+- versuscoop
+- watch
+
+The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
+
+## <a name="new_getplayerid">GetPlayerID</a>
+
+Returns ID of the player with specified [playerno](Triggers/#new_playerno). Returns 0 if the player doesn't exist.
+
+>Format:  
+>GetPlayerID(player_number)  
+>  
+>Arguments:  
+>player_number  
+>Expression evaluating to player number (int) (P1 team members use odd values starting from 1, P2 team members use even values)  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
+```
+
+## <a name="new_groundangle">GroundAngle</a>
+
+TODO: ? Related to undocumented [PlatformAngle](State-controllers/#changed_projectile_platformangle) projectile parameter.
+
+>Format:  
+>GroundAngle  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = GroundAngle != 0
+```
+
+## <a name="new_guardbreak">GuardBreak</a>
+
+Returns 1 if character is under [guard break](Miscellaneous-Info/#guardbreak) (assigned by [GuardBreakSet](State-controllers/#new_guardbreakset) sctrl).
+
+>Format:  
+>GuardBreak  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !GuardBreak
+```
+
+## <a name="new_guardpoints">GuardPoints</a>
+
+Returns the amount of [guard points](Character-features/#guardpoints) the player has.
+
+>Format:  
+>GuardPoints  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = GuardPoints = 0
+```
+
+## <a name="new_guardpointsmax">GuardPointsMax</a>
+
+Returns the maximum amount of [guard points](Character-features/#guardpoints) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+
+>Format:  
+>GuardPointsMax  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = GuardPoints < GuardPointsMax / 2
+```
+
+## <a name="new_incustomstate">InCustomState</a>
+
+Returns 1 if character is in custom state (character forced into his opponent's statedef).
+
+>Format:  
+>InCustomState  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = InCustomState
+```
+
+## <a name="new_indialogue">InDialogue</a>
+
+Returns 1 during ongoing dialogue initiated by [Dialogue](State-controllers/#new_dialogue) state controller.
+
+>Format:  
+>InDialogue  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = InDialogue
+```
+
+## <a name="new_isasserted">IsAsserted</a>
+
+Returns 1 if the character has specified AssertSpecial state controller flag asserted. Flags that affect all characters at once don't have to be asserted directly by character to be detectable.
+
+>Format:  
+>IsAsserted(flag_name)  
+>  
+>Arguments:  
+>flag_name  
+>The name of the AssertSpecial state controller flag to check (string).  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = IsAsserted(noBG)
+```
+
+## <a name="new_ishost">IsHost</a>
+
+Returns if the player is host in online match.
+
+>Format:  
+>IsHost  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = IsHost
+```
+
+## <a name="new_localscale">LocalScale</a>
+
+Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
+
+>Format:  
+>LocalScale  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = floor(screenWidth * localScale) = 426
+```
+
+## <a name="new_majorversion">MajorVersion</a>
+
+Returns 1 if mugenversion in the def file is 1.0 or higher.
+
+>Format:  
+>MajorVersion  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !MajorVersion
+```
+
+## <a name="new_map">Map</a>
+
+Use the name of the map you want to recognize in parentheses. For example, a character with the below map will return Map(age) as a value set in character DEF file or via various state controllers that can modify character's map. If nothing is set, 0 is returned.
+
+>Format:  
+>Map  
+>  
+>Arguments:  
+>name  
+>Name of the map  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Map(age) >= 18
+```
+
+## <a name="new_max">Max (math)</a>
+
+Takes two arguments, and returns the highest-valued number.
+
+>Format:  
+>Max(exp1,exp2)  
+>  
+>Arguments:  
+>exp1  
+>Expression 1  
+>  
+>exp2  
+>Expression 2  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Max(var(3), 10)
+```
+
+## <a name="new_memberno">MemberNo</a>
+
+Returns character's team member position. Team leader is 1, partners recieve succesive numbers.
+
+>Format:  
+>MemberNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = MemberNo = 1
+```
+
+## <a name="new_min">Min (math)</a>
+
+Takes two arguments, and returns the lowest-valued number.
+
+>Format:  
+>Min(exp1,exp2)  
+>  
+>Arguments:  
+>exp1  
+>Expression 1  
+>  
+>exp2  
+>Expression 2  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Min(var(3), 10)
+```
+
+## <a name="new_movecountered">MoveCountered</a>
+
+This trigger is valid only when the player is in an attack state. MoveCountered returns 1 on attack contact, at the exact frame that p1 interrupts p2 attack (true for 1 frame, even if both P1 and P2 countered each other's moves). After contact, MoveCountered's return value will increase by 1 for each game tick that P1 is not paused. It gives 0 otherwise. See Details section of vanilla MoveContact trigger for more information.
+
+>Format:  
+>CounterCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = MoveCountered = 1
+```
+
+## <a name="new_pxname">P5Name, P6Name, P7Name, P8Name</a>
+
+Same as P1Name-P4Name, except that these return the name of other team members, if present. If there is no such opponent, then it returns 0 no matter what name is specified. Similarly, P5Name != "name" will return 1 no matter what name is specified.
+
+>Format:  
+>PXName [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = P5Name = "Kumquat"
+```
+
+## <a name="new_pausetime">PauseTime</a>
+
+Returns the time until the active Pause and/or SuperPause effect expires (whichever lasts longer). The non 0 value is returned only after movetime parameter of these sctrls expires (player can no longer move).
+
+Normally states are not running during Pause and SuperPause, so this trigger will only work when used in a special statedef -4, which ignores these state controllers.
+
+>Format:  
+>PauseTime  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PauseTime = 0
+  ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
+```
+
+## <a name="new_physics">Physics</a>
+
+Returns the player's physics-type. Refer to the section on StateDef in the CNS documentation for more details on physics.
+
+>Format:  
+>Physics [oper] physics_type  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>physics_type (string)  
+>S, C, A, N *(stand, crouch, air, none)*  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = Physics != A
+```
+
+## <a name="new_playerno">PlayerNo</a>
+
+Returns character's player number. Player 1 side uses odd numbers (1, 3, 5, 7), player 2 side even numbers (2, 4, 6, 8). Stage [AttachedChar](Stage-features/#info_attachedchar) uses number outside maximum player range (9).
+
+>Format:  
+>PlayerNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PlayerNo < 3
+```
+
+## <a name="new_rand">Rand (math)</a>
+
+Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller.
+
+>Format:  
+>Rand(lower,upper)  
+>  
+>Arguments:  
+>lower  
+>Lower range (inclusive)  
+>  
+>upper  
+>Upper range (inclusive)  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Rand(var(3), 666) > 100
+```
+
+## <a name="new_ratiolevel">RatioLevel</a>
+
+Returns the character's ratio level: from 1 to 4, if the level is set, otherwise it returns 0.
+
+>Format:  
+>RatioLevel  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = RatioLevel > 0
+```
+
+## <a name="new_receivedhits">ReceivedHits</a>
+
+Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. Unlike GetHitVar(hitcount), it takes into account all hits, including those applied by HitAdd. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
+
+>Format:  
+>ReceivedHits  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ReceivedHits > 10
+```
+
+## <a name="new_receiveddamage">ReceivedDamage</a>
+
+Returns the total damage dealt by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
+
+>Format:  
+>ReceivedDamage  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ReceivedDamage > (LifeMax / 10)
+```
+
+## <a name="new_redlife">RedLife</a>
+
+Returns the amount of [red life](Miscellaneous-Info/#redlife) the player has.
+
+>Format:  
+>RedLife  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = RedLife = 0
+```
+
+## <a name="new_round">Round (math)</a>
+
+Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
+
+>Format:  
+>Round(val,precision)  
+>  
+>Arguments:  
+>val  
+>Expression evaluating to the value to round.  
+>  
+>precision  
+>Expression evaluating to the number of decimal digits to round to. If the precision is positive, the rounding will occur after the decimal point. If the precision is negative, the rounding will occur before the decimal point. If the absolute value of the precision is greater than or equal to the number of digits, the result of the rounding is equal to 0.  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Round(var(3), -2) > 100
+```
+
+## <a name="new_roundtype">RoundType</a>
+
+Returns 3 during final round (the match will be over regardless of which team win), 2 if the match will be over if the opposite team win, or 1 if the match will be over if it's won by this team. Otherwise it returns 0.
+
+>Format:  
+>RoundType  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = RoundType != 0
+```
+
+## <a name="new_score">Score</a>
+
+Returns the score points gained in this round by all team members.
+
+>Format:  
+>Score  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Score > 10000
+```
+
+## <a name="new_scoretotal">ScoreTotal</a>
+
+Returns the total score points value. Takes into account all team members, previous rounds and previous matches since the start of this game mode.
+
+>Format:  
+>ScoreTotal  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = ScoreTotal > 1000000
+```
+
+## <a name="new_selfstatenoexist">SelfStatenoExist</a>
+
+Returns 1 if there is a statedef with the specified number. Otherwise it returns 0. Use the statedef number you want to recognize in parentheses.
+
+>Format:  
+>SelfStatenoExist(exprn)  
+>  
+>Arguments:  
+>exprn  
+>An expression evaluating to a state number (int).  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !SelfStatenoExist(200)
+  ;Triggers if the player is missing state 200.
+```
+
+## <a name="new_stageconst">StageConst</a>
+
+Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features/#constants) section.
+
+>Format:  
+>StageConst(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the constant to check (string).  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = StageConst(WaterGround) = 1
+```
+
+## <a name="new_stagebackedge">StageBackEdge</a>
+
+Returns the distance to the stage edge behind you.
+
+>Format:  
+>StageBackEdge  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageBackEdge < 100
+```
+
+## <a name="new_stagefrontedge">StageFrontEdge</a>
+
+Returns the distance to the stage edge in front of you.
+
+>Format:  
+>StageFrontEdge  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageFrontEdge < 100
+```
+
+## <a name="new_stagetime">StageTime</a>
+
+Returns the amount of ticks since the last stage background reset. Value returned by this trigger corresponds directly to amount of times stage backgrounds have been updated (taking into account pause, super pause, as well as `resetbg` stage parameter), which allows to reliably synchronize [attachedchar](Stage-features/#info_attachedchar) actions to what's currently displayed by stage.
+
+>Format:  
+>StageTime  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageTime > 600
+```
+
+## <a name="new_standby">Standby</a>
+
+Returns 1 if character is under standby effect (assigned by [TagOut](State-controllers/#new_tagout) sctrl).
+
+>Format:  
+>Standby  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !Standby
+```
+
+## <a name="new_teamleader">TeamLeader</a>
+
+Returns [playerno](Triggers/#new_playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamicaly adjusted via optional [TagIn](State-controllers/#new_tagin) sctrl *leader* parameter.
+
+Manually swapping leader changes lifebar elements assignment - leader always uses P1 (or P2, depending on team side) lifebar elements, remaining players positions are moved accordingly, in ascending players order.
+
+>Format:  
+>TeamLeader  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TeamLeader = PlayerNo
+```
+
+## <a name="new_teamsize">TeamSize</a>
+
+Returns character's team size (for *turns* mode it returns information that was previously not obtainable, for other team modes the returned value is equivalent to using `NumPartner + 1`)
+
+>Format:  
+>TeamSize  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TeamSize = 4
+```
+
+## <a name="new_timeelapsed">TimeElapsed</a>
+
+Returns the amount of clock ticks since the battle began (0 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
+
+>Format:  
+>TimeElapsed  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeElapsed > 600
+```
+
+## <a name="new_timeremaining">TimeRemaining</a>
+
+Returns the amount of clock ticks until time over (-1 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
+
+>Format:  
+>TimeRemaining  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeRemaining > 600
+```
+
+## <a name="new_timetotal">TimeTotal</a>
+
+Returns the total number of clock ticks that have elapsed so far. Takes into account previous rounds and matches since the start of this game mode.
+
+>Format:  
+>TimeTotal  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeTotal > 5940
+```
+
+## <a name="new_winhyper">WinHyper</a>
+
+Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a hyper attack.
+
+>Format:  
+>WinHyper  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !WinHyper
+```
+
+## <a name="new_winhyper">WinSpecial</a>
+
+Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a special attack.
+
+>Format:  
+>WinSpecial  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !WinSpecial
+```
+
+# <a name="changed">Changes to triggers</a>
+
+## <a name="changed_const">Const(constants)</a>
+
+Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [[Constants]](Character-features/#cns_constants) section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
+
+Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.
+
+```ini
+trigger1 = Ishelper(Const(MyNamedHelper))
+```
+
+## <a name="changed_gethitvar">GetHitVar</a>
+
+### <a name="changed_gethitvar_attr">attr</a>
+
+Returns numerical representation of the last HitDef `attr` assignment. (int)
+
+Possible values:
+* Standing Normal Attack = 65
+* Crouching Normal Attack = 66
+* Aerial Normal Attack = 68
+* Standing Normal Throw = 129
+* Crouching Normal Throw = 130
+* Aerial Normal Throw = 132
+* Standing Normal Projectile = 257
+* Crouching Normal Projectile = 258
+* Aerial Normal Projectile = 260
+* Standing Super Attack = 513
+* Crouching Super Attack = 514
+* Aerial Super Attack = 516
+* Standing Super Throw = 1025
+* Crouching Super Throw = 1026
+* Aerial Super Throw = 1028
+* Standing Super Projectile = 2049
+* Crouching Super Projectile = 2050
+* Aerial Super Projectile = 2052
+* Standing Hyper Attack = 4097
+* Crouching Hyper Attack = 4098
+* Aerial Hyper Attack = 4100
+* Standing Hyper Throw = 8193
+* Crouching Hyper Throw = 8194
+* Aerial Hyper Throw = 8196
+* Standing Hyper Projectile = 16385
+* Crouching Hyper Projectile = 16386
+* Aerial Hyper Projectile = 16388
+
+Hint: All of these values are present in `data/common.const` as constant varaiables that can be used with Const trigger.
+
+### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
+
+Returns last HitDef `dizzypoints` value. (int)
+
+### <a name="changed_gethitvar_guardpoints">guardpoints</a>
+
+Returns last HitDef `guardpoints` value. (int)
+
+### <a name="changed_gethitvar_id">id</a>
+
+Returns ID of the last attacker that applied HitDef. (int)
+
+### <a name="changed_gethitvar_playerno">playerno</a>
+
+Returns [PlayerNo](Triggers/#new_playerno) of the last attacker that applied HitDef. (int)
+
+### <a name="changed_gethitvar_redlife">redlife</a>
+
+Returns last HitDef `redlife` value. (int)
+
+### <a name="changed_gethitvar_score">score</a>
+
+Returns last HitDef `score` value. (float)
+
+## <a name="changed_roundstate">RoundState = -1</a>
+
+RoundState returns -1 during victory, win/results and continue screens.
+
+## <a name="changed_teammode">TeamMode = Tag</a>
+
+Now TeamMode can also return "Tag".
+
+```ini
+trigger1 = TeamMode = Tag
+```
