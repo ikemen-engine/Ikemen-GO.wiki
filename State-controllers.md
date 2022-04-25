@@ -66,6 +66,9 @@
     + [MulType](State-controllers/#changed_defencemulset_multype)
     + [OnHit](State-controllers/#changed_defencemulset_onhit)
   * [Explod parameters](State-controllers/#changed_explod)
+    + [FocalLength](State-controllers/#changed_explod_focallength)
+    + [PalFx](State-controllers/#changed_explod_palfx)
+    + [Projection](State-controllers/#changed_explod_projection)
     + [under](State-controllers/#changed_explod_under)
   * [Helper parameters](State-controllers/#changed_helper)
     + [ExtendsMap](State-controllers/#changed_helper_extendsmap)
@@ -917,9 +920,27 @@ Disables intro and victory pose skipping via button press
 
 ## <a name="changed_explod">Explod parameters</a>
 
+### <a name="changed_explod_focallength">FocalLength</a>
+
+Focal Length of the projection. Does nothing when `projection` is not perspective or perspective2. 
+This value is fixed in Mugen 1.1, the explods will look differently under different different resolution/loaclcoord/camera zoom.
+In Ikemen, this value scales internally like xy scales so that the explods will always look the same.
+Default value is 2048.
+
+### <a name="changed_explod_palfx">PalFx</a>
+
+Apply palette effects on explods. The parameters are the same as in the HitDef controller. Requires `ownpal` to be a nonzero value.
+
 ### <a name="changed_explod_under">under</a>
 
 If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
+
+### <a name="changed_explod_projection">Projection</a>
+
+Affect how the explod is drawn when `xangle` or `yangle` is not zero. 
+- orthographic: The default value when mugen version is not 1.1 or ikemen version is not 0. The explod is drawn using orthographic projection.
+- perspective: The default value when mugen version is 1.1 and ikemen version is 0. The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
+- perspective2: The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
 
 ## <a name="changed_helper">Helper parameters</a>
 
@@ -1017,4 +1038,3 @@ If 1, it multiplies the defence by mulType.
 - **onHit** `bool` `default: true`  
 If false, defenceMulSet works without delay.   
 If true, defenceMulSet effect is only active if the char is already in `moveType = H`. (Mugen default behaviour)  
-
