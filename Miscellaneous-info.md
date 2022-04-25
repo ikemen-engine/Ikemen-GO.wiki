@@ -56,7 +56,7 @@ There are also a number of stage creators who ignore the 1.1 zoom-out bug and se
 
 # <a name="angle">About Explod XAngle and YAngle</a>
 
-In Mugen 1.1, if *XAngle* and *YAngle* [Explod](http://www.elecbyte.com/mugendocs-11b1/sctrls.html#explod) parameters are used, image is arbitrarily distorted depending on the position. Ikemen GO does not have this distortion because it is drawn in orthographic projection. At the moment we're not aware about any character looking off due to this difference. It's easier to work without worrying about image distortion, so Ikemen opted not to follow mugen implementation.
+In Mugen 1.1, if *XAngle* and *YAngle* [Explod](http://www.elecbyte.com/mugendocs-11b1/sctrls.html#explod) parameters are used, image is drawn in perspective projection and is distorted depending on the position of the image on the screen. In Ikemen GO, the image will be drawn in orthographic projection by default if the mugen version of the character is not 1.1. Therefore, the image will not be distorted and is easier to work on. You can change the projection method using the new explod parameter `projection`.
 
 # <a name="arcs">Arcade Paths / Story Mode</a>
 
