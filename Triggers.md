@@ -57,6 +57,8 @@
   * [WinSpecial](Triggers/#new_winspecial)
 - [Changes to triggers](Triggers/#changed)
   * [Const(constants)](Triggers/#changed_const)
+  * [GameWidth](Triggers/#changed_gamewidth)
+  * [GameHeight](Triggers/#changed_gameheight)
   * [GetHitVar](Triggers/#changed_gethitvar)
     + [attr](Triggers/#changed_gethitvar_attr)
     + [dizzypoints](Triggers/#changed_gethitvar_dizzypoints)
@@ -1099,6 +1101,14 @@ Hint: New constant variables can be used to make your code easier to read by rep
 ```ini
 trigger1 = Ishelper(Const(MyNamedHelper))
 ```
+
+## <a name="changed_gameheight">GameHeight</a>
+
+If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#def_info) section, GameHeight returns the same value as ScreenHeight.
+
+## <a name="changed_gamewidth">GameWidth</a>
+
+If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#def_info) section, GameWidth returns the same value as ScreenWidth.
 
 ## <a name="changed_gethitvar">GetHitVar</a>
 
