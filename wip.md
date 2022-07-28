@@ -4,6 +4,8 @@
 
 - DefenceMulSet: Contrary to what the docs state, in all version of MUGEN, the value parameter for DefenceMulSet does not multiply the player's defense, but rather scales the amount of damage taken by that amount. Also mugen DefenceMulSet starts working only when character is already in hit state (typically from second hit onward). To maintain backward compatibility with this behaviour ikemen uses 2 new DefenceMulSet parameters ([mulType](State-controllers/#changed_defencemulset_multype) and [onHit](State-controllers/#changed_defencemulset_onhit)) which default values depends on ikemenversion. With ikemenversion > 0 the state controller works as advertised by default (defence is multiplied instead of divided, no delay before it kicks in), otherwise bugged mugen behaviour is replicated.
 
+- Projectile chainid, nochainid: Contrary to MUGEN docs, Projectile sctrl does not support ChainID and NochainID parameters at all, which has been replicated by default. With ikemenversion > 0 the Projectile state controller takes those parameters into account.
+
 --------------------
 [DefenceMulSet parameters](State-controllers/#changed_defencemulset)
 
