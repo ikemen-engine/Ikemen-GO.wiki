@@ -13,7 +13,6 @@
     + [LifebarName](Character-features/#def_info_lifebarname)
     + [PortraitScale](Character-features/#def_info_portraitscale)
   * [[Map]](Character-features/#def_map)
-- [SFF preloading](Character-features/#preload)
 
 # <a name="cns">Character CNS</a>
 
@@ -120,13 +119,3 @@ Ansatsuken = 1
 ```
 
 The map can be recognized by a [Map](Triggers/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers/#new_mapset) and [MapAdd](State-controllers/#new_mapadd) state controllers.
-
-# <a name="preload">SFF preloading</a>
-
-Ikemen GO, just like Mugen, preloads portion of character's SFF file during engine startup, used for motif portrait rendering. Custom motifs often use non-standard portraits, which requires manual editing of character's SFF file, each time character is updated. In order to eliminate this inconvenience, Ikemen GO allows to use additional SFF files with just portraits, named:
-
-`<defname>_preload.sff`
-
-where `<defname>` matches character's DEF filename (without extension).
-
-Another benefit of using dedicated SFF files for portraits is faster initial engine loading time.
