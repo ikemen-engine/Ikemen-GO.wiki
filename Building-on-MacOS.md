@@ -3,11 +3,10 @@ For mac, the easier way is using homebrew. Install homebrew [following these ins
 Next, open a terminal and use homebrew to install the dependencies.
 ```
 brew install git go
-brew install openal-soft
 ```
 
 The following packages are not required but they makes it a lot easier to code.  
-`brew install --cask goland visual-studio-code`
+`brew install --cask visual-studio-code`
 
 Get the code:  
 `git clone https://github.com/Windblade-GR01/Ikemen-GO.git`
