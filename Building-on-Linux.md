@@ -1,7 +1,7 @@
 On Linux it can be compiled executing the following commands on a terminal:
 
 Install golang, git, [GLFW](https://github.com/go-gl/glfw) dependencies, and OpenAL:  
-`sudo apt install golang-go git libgl1-mesa-dev xorg-dev libopenal1 libopenal-dev`
+`sudo apt install golang-go git libgl1-mesa-dev xorg-dev`
 
 Download Ikemen GO repository:  
 `git clone https://github.com/Windblade-GR01/Ikemen-GO.git`
