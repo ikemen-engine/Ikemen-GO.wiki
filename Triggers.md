@@ -866,6 +866,8 @@ trigger1 = ScoreTotal > 1000000
 
 ## <a name="new_selfstatenoexist">SelfStatenoExist</a>
 
+Like StateNoExist, except that this only checks P1's state numbers. If P1 has been given P2's state data by a hit, SelfStatenoExist will not check P2's states to determine whether or not a given state number exists.
+
 Returns 1 if there is a statedef with the specified number. Otherwise it returns 0. Use the statedef number you want to recognize in parentheses.
 
 >Format:  
