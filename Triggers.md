@@ -2,10 +2,8 @@
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
-  * [Attack](Triggers/#new_attack)
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
-  * [Defence](Triggers/#new_defence)
   * [Dizzy](Triggers/#new_dizzy)
   * [DizzyPoints](Triggers/#new_dizzypoints)
   * [DizzyPointsMax](Triggers/#new_dizzypointsmax)
@@ -127,23 +125,6 @@ trigger1 = Time = AnimTime - AnimLength
 trigger1 = Time = GetHitVar(hittime) - AnimLength
 ```
 
-## <a name="new_attack">Attack</a>
-
-Returns the current Attack value.
-
->Format:  
->Attack  
->  
->Arguments:  
->none  
->  
->Return type:  
->float  
-
-```ini
-trigger1 = Attack > Const(data.attack)
-```
-
 ## <a name="new_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
@@ -176,23 +157,6 @@ Returns number of matches won consecutively by this team side. The counter incre
 
 ```ini
 trigger1 = ConsecutiveWins > 0
-```
-
-## <a name="new_defence">Defence</a>
-
-Returns the current Defence value.
-
->Format:  
->Defence  
->  
->Arguments:  
->none  
->  
->Return type:  
->float  
-
-```ini
-trigger1 = Defence > Const(data.defence)
 ```
 
 ## <a name="new_dizzy">Dizzy</a>
