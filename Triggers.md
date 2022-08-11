@@ -2,8 +2,10 @@
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
+  * [Attack](Triggers/#new_attack)
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
+  * [Defence](Triggers/#new_defence)
   * [Dizzy](Triggers/#new_dizzy)
   * [DizzyPoints](Triggers/#new_dizzypoints)
   * [DizzyPointsMax](Triggers/#new_dizzypointsmax)
@@ -14,10 +16,10 @@
   * [FirstAttack](Triggers/#new_firstattack)
   * [FramesPerCount](Triggers/#new_framespercount)
   * [Float (math)](Triggers/#new_float)
-  * [HelperName](Triggers/#new_helpername)
-  * [HitOverridden](Triggers/#new_hitoverridden)
   * [GameMode](Triggers/#new_gamemode)
   * [GetPlayerID](Triggers/#new_getplayerid)
+  * [HelperName](Triggers/#new_helpername)
+  * [HitOverridden](Triggers/#new_hitoverridden)
   * [InCustomState](Triggers/#new_incustomstate)
   * [InDialogue](Triggers/#new_indialogue)
   * [IsAsserted](Triggers/#new_isasserted)
@@ -43,6 +45,7 @@
   * [Score](Triggers/#new_score)
   * [ScoreTotal](Triggers/#new_scoretotal)
   * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
+  * [SprPriority](Triggers/#new_sprpriority)
   * [StageConst](Triggers/#new_stageconst)
   * [StageBackEdge](Triggers/#new_stagebackedge)
   * [StageFrontEdge](Triggers/#new_stagefrontedge)
@@ -124,6 +127,23 @@ trigger1 = Time = AnimTime - AnimLength
 trigger1 = Time = GetHitVar(hittime) - AnimLength
 ```
 
+## <a name="new_attack">Attack</a>
+
+Returns the current Attack value.
+
+>Format:  
+>Attack  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Attack > Const(data.attack)
+```
+
 ## <a name="new_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
@@ -156,6 +176,23 @@ Returns number of matches won consecutively by this team side. The counter incre
 
 ```ini
 trigger1 = ConsecutiveWins > 0
+```
+
+## <a name="new_defence">Defence</a>
+
+Returns the current Defence value.
+
+>Format:  
+>Defence  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Defence > Const(data.defence)
 ```
 
 ## <a name="new_dizzy">Dizzy</a>
@@ -259,44 +296,6 @@ Converts argument evaluating to int type into float type.
 
 ```ini
 fvar(10) = Float(Life) / LifeMax
-```
-
-## <a name="new_helpername">HelperName</a>
-
-Returns the helper's name (assigned via helper's name parameter, defaults to "\<parent\>'s helper" if unique name is not assigned).
-
->Format:  
->HelperName [oper] "name"  
->  
->Arguments:  
->[oper]  
->=, != (other operators not valid)  
->  
->"name" (string)  
->Name to compare against. Must be in double quotes.  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = HelperName = "Parry Detection"
-```
-
-## <a name="new_hitoverridden">HitOverridden</a>
-
-Returns 1 during frame in which player has overridden default gethit behavior via HitOverride state controller. Otherwise returns 0.
-
->Format:  
->HitOverridden  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = HitOverridden
 ```
 
 ## <a name="new_gamemode">GameMode</a>
@@ -425,6 +424,44 @@ Returns the maximum amount of [guard points](Character-features/#guardpoints) th
 
 ```ini
 trigger1 = GuardPoints < GuardPointsMax / 2
+```
+
+## <a name="new_helpername">HelperName</a>
+
+Returns the helper's name (assigned via helper's name parameter, defaults to "\<parent\>'s helper" if unique name is not assigned).
+
+>Format:  
+>HelperName [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HelperName = "Parry Detection"
+```
+
+## <a name="new_hitoverridden">HitOverridden</a>
+
+Returns 1 during frame in which player has overridden default gethit behavior via HitOverride state controller. Otherwise returns 0.
+
+>Format:  
+>HitOverridden  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HitOverridden
 ```
 
 ## <a name="new_incustomstate">InCustomState</a>
@@ -881,6 +918,23 @@ Works like stateNoExist, except that this only checks P1's state numbers, even w
 ```ini
 trigger1 = !SelfStatenoExist(200)
   ;Triggers if the player is missing state 200.
+```
+
+## <a name="new_sprpriority">SprPriority</a>
+
+Returns the player's/helper's current SprPriority value.
+
+>Format:  
+>SprPriority  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = SprPriority > 0
 ```
 
 ## <a name="new_stageconst">StageConst</a>
