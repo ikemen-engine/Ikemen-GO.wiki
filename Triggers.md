@@ -957,7 +957,7 @@ trigger1 = StageConst(WaterGround) = 1
 
 ## <a name="new_stagebackedge">StageBackEdge</a>
 
-Returns the distance to the stage edge behind you.
+Returns the distance to the stage edge behind the player.
 
 >Format:  
 >StageBackEdge  
@@ -974,7 +974,7 @@ trigger1 = StageBackEdge < 100
 
 ## <a name="new_stagefrontedge">StageFrontEdge</a>
 
-Returns the distance to the stage edge in front of you.
+Returns the distance to the stage edge in front of the player.
 
 >Format:  
 >StageFrontEdge  
