@@ -571,7 +571,7 @@ trigger1 = Max(var(3), 10)
 
 ## <a name="new_memberno">MemberNo</a>
 
-Returns character's team member position. Team leader is 1, partners recieve succesive numbers.
+Returns character's team member position. Team leader is 1, partners receive successive numbers.
 
 >Format:  
 >MemberNo  
