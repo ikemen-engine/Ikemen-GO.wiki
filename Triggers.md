@@ -46,8 +46,8 @@
   * [ScoreTotal](Triggers/#new_scoretotal)
   * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
   * [SprPriority](Triggers/#new_sprpriority)
-  * [StageConst](Triggers/#new_stageconst)
   * [StageBackEdge](Triggers/#new_stagebackedge)
+  * [StageConst](Triggers/#new_stageconst)
   * [StageFrontEdge](Triggers/#new_stagefrontedge)
   * [StageTime](Triggers/#new_stagetime)
   * [Standby](Triggers/#new_standby)
@@ -937,6 +937,23 @@ Returns the player's/helper's current SprPriority value.
 trigger1 = SprPriority > 0
 ```
 
+## <a name="new_stagebackedge">StageBackEdge</a>
+
+Returns the distance to the stage edge behind the player.
+
+>Format:  
+>StageBackEdge  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageBackEdge < 100
+```
+
 ## <a name="new_stageconst">StageConst</a>
 
 Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features/#constants) section.
@@ -953,23 +970,6 @@ Returns the value of one of the stage's constants. Stage constant variables can 
 
 ```ini
 trigger1 = StageConst(WaterGround) = 1
-```
-
-## <a name="new_stagebackedge">StageBackEdge</a>
-
-Returns the distance to the stage edge behind the player.
-
->Format:  
->StageBackEdge  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = StageBackEdge < 100
 ```
 
 ## <a name="new_stagefrontedge">StageFrontEdge</a>
