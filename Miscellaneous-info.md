@@ -1079,6 +1079,8 @@ The process can be streamlined by using VLAN/LANbridgers/tunneling software like
 
 If this has all been done correctly and you're still not able to connect, make sure Ikemen GO and the VLAN are allowed through your firewall. Also try swapping who's hosting, as sometimes people aren't able to host, but can connect just fine.
 
+However, it's possible to open multiple instances and play online.
+
 ## <a name="netplay_hamachi">Hamachi LAN</a>
 
 You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your Hamachi network to connect to your LAN server via Hamachi connection.
