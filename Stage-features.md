@@ -12,7 +12,7 @@
   * [RoundXDef](Stage-features/#info_roundxdef)
   * [RoundLoop](Stage-features/#info_roundloop)
 - [[Music]](Stage-features/#music)
-  * [bgmusic.alt](Stage-features/#music_bgmusicalt)
+  * [bgmusic.roundX](Stage-features/#music_bgmusicroundX)
   * [bgmusic.life](Stage-features/#music_bgmusiclife)
   * [bgmusic.victory](Stage-features/#music_bgmusicvictory)
 - [[PlayerInfo]](Stage-features/#playerinfo)
@@ -106,15 +106,14 @@ If set to 1, main stage, as well as stages loaded via [RoundXDef](Stage-features
 
 # <a name="music">[Music]</a>
 
-## <a name="music_bgmusicalt">bgmusic.alt</a>
+## <a name="music_bgmusicroundX">bgmusic.roundX</a>
 
-Like bgmusic but refers to track that should trigger after first round.  This feature can be expanded via select.def musicalt character and stage parameters.
+Behaves like bgmusic, but refers to a track that should play on the round specified in the parameter's name (e.g. bgmusic.round2 would play on the second round).
 
 Optional adjustments:
-* `bgmtrigger.alt`: 0 = music triggers in any round other then the first one, 1 = music limited to final round
-* `bgmloopstart.alt`
-* `bgmloopend.alt`
-* `bgmvolume.alt`
+* `bgmloopstart.roundX`
+* `bgmloopend.roundX`
+* `bgmvolume.roundX`
 
 ## <a name="music_bgmusiclife">bgmusic.life</a>
 
