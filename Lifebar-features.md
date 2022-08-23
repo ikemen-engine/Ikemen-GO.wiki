@@ -184,7 +184,7 @@ There are some "D4" (hi-res) lifebars made for the 2002 version of MUGEN that re
 
 ### <a name="existing_info_localcoord">localcoord</a>
 
-`localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
+`localcoord`: local coordinate space width and height (default: same as screenpack localcoord). In MUGEN lifebars always use the same localcoord as screenpack. This parameter allows to set coordinate space for lifebar that is independent of the screenpack.
 
 ## <a name="existing_lifebar">[Lifebar] *(all variants)*</a>
 
