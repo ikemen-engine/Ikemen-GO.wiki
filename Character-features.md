@@ -1,19 +1,3 @@
-- [Character CNS](Character-features/#cns)
-  * [[Constants]](Character-features/#cns_constants)
-  * [[Data]](Character-features/#cns_data)
-    + [dizzypoints](Character-features/#cns_data_dizzypoints)
-    + [guardpoints](Character-features/#cns_data_guardpoints)
-  * [[RemapPreset]](Character-features/#cns_remappreset)
-- [Character DEF](Character-features/#def)
-  * [[Files]](Character-features/#def_files)
-    + [Font](Character-features/#def_files_font)
-    + [Movelist](Character-features/#def_files_movelist)
-  * [[Info]](Character-features/#def_info)
-    + [IkemenVersion](Character-features/#def_info_ikemenversion)
-    + [LifebarName](Character-features/#def_info_lifebarname)
-    + [PortraitScale](Character-features/#def_info_portraitscale)
-  * [[Map]](Character-features/#def_map)
-
 # <a name="cns">Character CNS</a>
 
 ## <a name="cns_constants">[Constants]</a>
@@ -101,6 +85,11 @@ Specifies the display scale of the portrait for screenpack rendering. This value
 ```ini
 portraitscale = 1.0
 ```
+
+## <a name="size">[Size]</a>
+### <a name="size_zenable">z.enable</a>
+Set to `1` to enable collision based on Z-Axis.
+Setting it to `0` will disable collision only, the `pos.z` variable can still be changed with `posSet/Add` and `velSet/Add` even with this feature disabled.
 
 ## <a name="def_map">[Map]</a>
 
