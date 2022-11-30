@@ -884,7 +884,7 @@ Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && Ge
 
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
-Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoGuard`, `NoAirGuard`)
+Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStateGuard`, `NoCrouchGuard`, `NoAirGuard`)
 
 ### <a name="changed_assertspecial_noinput">NoInput</a>
 
