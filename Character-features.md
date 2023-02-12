@@ -80,7 +80,7 @@ Name of character to display on lifebar (DisplayName is used by default, if Life
 
 ### <a name="def_info_portraitscale">PortraitScale</a>
 
-Specifies the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
+Specifies the display magnification of the portrait (the display magnification according to Localcoord is overwritten).
 
 ```ini
 portraitscale = 1.0
