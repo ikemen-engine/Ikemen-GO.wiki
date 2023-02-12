@@ -1,4 +1,5 @@
 - [Changes to background parameters](Stage-features/#parameters)
+  * [SinY, SinX of BGctrl](Stage-features/#parameters_sin)
   * [zoomdelta](Stage-features/#parameters_zoomdelta)
 - [Background controllers](Stage-features/#bgctrl)
   * [sctrlid](Stage-features/#bgctrl_sctrlid)
@@ -24,12 +25,14 @@
 
 ## <a name="parameters_zoomdelta">zoomdelta</a>
 
-In [mugen 1.1](http://www.elecbyte.com/mugendocs-11b1/bgs.html) `zoomdelta` accepts single value. In Ikemen GO this parameter optionally accepts 2 values.
+## <a name="parameters_sin">SinY, SinX of BGctrl</a>
+
+MUGEN 1.1 has a bug that SinY and SinX of BGctrl ignore BGCtrlDef's looptime. Therefore, in Ikemen GO, the movement of SinY and SinX of the stage created with MUGEN 1.1 in mind may look strange. This can be solved by matching the looptime of BGCtrlDef and the two items (period) of the value of SinY or SinX.
 
 >zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
 >Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
 
-If *dzoom_y* is not specified it defaults to *dzoom_x*.
+The second item of Zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction Zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
 
 # <a name="bgctrl">Background controllers</a>
 
