@@ -1,5 +1,6 @@
 - [Changes to background parameters](Stage-features/#parameters)
-  * [SinY, SinX of BGctrl](Stage-features/#parameters_sin)
+  * [SinY, SinX of BGctrl](Stage-features/#parameters_sinxy)
+  * [Skipped zoomout processing of boundhigh](Stage-features/#parameters_boundhigh)
   * [zoomdelta](Stage-features/#parameters_zoomdelta)
 - [Background controllers](Stage-features/#bgctrl)
   * [sctrlid](Stage-features/#bgctrl_sctrlid)
@@ -23,11 +24,21 @@
 
 # <a name="parameters">Changes to background parameters</a>
 
-## <a name="parameters_zoomdelta">zoomdelta</a>
-
-## <a name="parameters_sin">SinY, SinX of BGctrl</a>
+## <a name="parameters_sinxy">SinY, SinX of BGctrl</a>
 
 MUGEN 1.1 has a bug that SinY and SinX of BGctrl ignore BGCtrlDef's looptime. Therefore, in Ikemen GO, the movement of SinY and SinX of the stage created with MUGEN 1.1 in mind may look strange. This can be solved by matching the looptime of BGCtrlDef and the two items (period) of the value of SinY or SinX.
+
+## <a name="parameters_boundhigh">Skipped zoomout processing of boundhigh</a>
+
+Reason for not including processing of boundhigh due to Zoomout:
+
+In MUGEN 1.1, boundright and boundleft change according to the value of zoomout, so in Ikemen GO, processing to correspond to this is also included.
+
+Similarly, boundhigh also changes according to the value of zoomout, but the value to be corrected is not constant depending on the stage, so no correction processing is included. The reason why this value to be corrected is not constant is because the zoomdelta of the background layer that determines the boundhigh of the stage is different for each stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to the influence of zoomout is constant regardless of the stage. On the other hand, for boundhigh, the zoomdelta of the layer corresponding to the upper limit of the background is set to 0.2 so that it does not scroll much, or 1 in the case of a single picture stage. In this case, the correction value is smaller for the stage with zoomdelta 0.2 than for the stage with zoomdelta 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh (the layer with the smallest zoomdelta is not necessarily the one). Therefore, it is not possible to automatically correct the shift of boundhigh.
+
+The reason why this is not a problem in MUGEN 1.1 is because there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state. And in some cases, boundhigh is set according to this, so the value to be corrected is not constant depending on the stage. Also, there are a few creators who set boundhigh ignoring the zoomout bug of 1.1. In this case, the lack of correction is the intended behavior of the creator.
+
+## <a name="parameters_zoomdelta">zoomdelta</a>
 
 >zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
 >Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
