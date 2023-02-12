@@ -38,7 +38,7 @@ In MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected vari
 >zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
 >Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
 
-The second item of Zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction Zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
+The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
 
 # <a name="bgctrl">Background controllers</a>
 
