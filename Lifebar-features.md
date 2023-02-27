@@ -103,11 +103,9 @@
 
 ## <a name="existing_all">*(all sections)*</a>
 
-### <a name="existing_all_layerno">layerno = -1</a>
+`layerno` is an element that allows you to set the layer on which the display element will be drawn. Layer 0 is in front of the background, but behind the players. Layer 1 is in front of the players, but behind the foreground. Layer 2 is in front of the foreground. The default is usually layer 0.
 
-`layerno` is element that lets you set the layer to which the display element will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. The default is 0 in most cases.
-
-Ikemen GO adds support for additional layerno = -1, which works just like layerno = 0, but is rendered before it. With proper usage of this layer you should be able to change rendering order of various lifebar groups and elements (for example rendering faces below life gauge), without affecting how the lifebar is drawn in relation to players.
+Ikemen GO also supports an additional layer, -1, which works the same as layer 0, but is rendered before it. With the correct use of this layer, you can change the rendering order of various lifebar groups and elements (for example, rendering faces below the life gauge), without affecting how the lifebar is drawn in relation to the players.
 
 ### <a name="existing_all_palfx">PalFX</a>
 
@@ -129,26 +127,24 @@ p1.front90.palfx.mul = 250,224,120
 
 ### <a name="existing_all_top">Top layer</a>
 
-All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support additional `top` layer rendered on top of other elements from the same layerno.
+All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support an additional layer, called `top`, which is rendered on top of the other elements from the same layer.
 
 ### <a name="existing_all_window">window setting</a>
 
-Additional layout setting that can be used with display element types (*spr*, *anim*, *text*).
-
-`window`: specify window with four coordinates x1, y1, x2, and y2 respectively. Considering the upper left corner of the screen as (0,0), these coordinates are taken to form a rectangular box with (x1,y1) and (x2,y2) at opposite corners. Only the part of the display element type that comes within this box (the "window") will be drawn. If you do not need the windowing effect, omit this line entirely.
+Additional layout settings can be used with display element types such as spr, anim, and text. The `window` setting specifies a rectangular box with (x1, y1) and (x2, y2) at opposite corners, with the upper left corner of the screen as (0, 0). Only the part of the display element type that comes within this box (the "window") will be drawn. If you do not need the windowing effect, you can omit this line.
 
 ## <a name="existing_combo">[Combo]</a>
 
 ### <a name="existing_combo_value">Damage and percentage value</a>
 
-`teamX.text.text` can display following data:
-* `%i`: combo count (already existed in mugen)
-* `%d`: combo damage (integer value returning total combo damage up to this point)
-* `%p`: combo damage percentage in relation to max life
+`teamX.text.text` can display the following data:
+* `%i`: combo count (already existing in MUGEN)
+* `%d`: combo damage (integer value returning the total combo damage up to this point)
+* `%p`: combo damage percentage in relation to the maximum life
 
-Combo percentage value can be formatted using following new parameters:
-* `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
-* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+The combo percentage value can be formatted using the following new parameters:
+* `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown)
+* `format.decimal.separator`: what symbol should be used to separate the decimal points of the value
 
 ### <a name="existing_combo_shake">Unhardcoded counter shake intensity</a>
 
@@ -166,31 +162,31 @@ Combo percentage value can be formatted using following new parameters:
 
 `pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 
-Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
+Works just like turns mode pX.teammate.ko, with an overlay rendered on top of the defeated party member.
 
 ### <a name="existing_face_palshare">Palette share</a>
 
-`pX.face.palshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, winmugen and mugen 1.0 behaviour)
+`pX.face.palshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, WinMugen and MUGEN 1.0 behavior)
 
 ### <a name="existing_face_palfxshare">PalFX share</a>
 
-`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behaviour)
+`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behavior)
 
 ## <a name="existing_info">[Info]</a>
 
 ### <a name="existing_info_doubleres">doubleres</a>
 
-There are some "D4" (hi-res) lifebars made for the 2002 version of MUGEN that require the Doubleres = 4 parameter in mugen.cfg. Mugen 1.0 deprecated the Doubleres functionality in favor of coordinate spaces. Setting this option to 1 replicates Doubleres = 4 lifebar behaviour (all fonts scaled down 50%). Defaults to 0.
+Some "D4" (high-resolution) lifebars made for the 2002 version of MUGEN require the Doubleres = 4 parameter in mugen.cfg. Mugen 1.0 replaced the Doubleres functionality with coordinate spaces. Setting this option to 1 replicates the Doubleres = 4 lifebar behavior (all fonts are scaled down by 50%). The default setting is 0.
 
 ### <a name="existing_info_localcoord">localcoord</a>
 
-`localcoord`: local coordinate space width and height (default: same as screenpack localcoord). In MUGEN lifebars always use the same localcoord as screenpack. This parameter allows to set coordinate space for lifebar that is independent of the screenpack.
+`localcoord` sets the width and height of the local coordinate space, which is the same as the screenpack's localcoord by default. In MUGEN, lifebars always use the same localcoord as the screenpack. This parameter allows you to set a coordinate space for the lifebar that is independent of the screenpack.
 
 ## <a name="existing_lifebar">[Lifebar] *(all variants)*</a>
 
 ### <a name="existing_lifebar_shift">Front / mid element shifting</a>
 
-Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of life (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
+Parameters are used to shift from one sprite/animation (front and mid elements) to another sprite/animation (shift element) depending on the amount of life. This is done by automatically adjusting the trans addalpha values of the shift element rendered on top of the front and mid elements.
 
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
