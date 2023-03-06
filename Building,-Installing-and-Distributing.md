@@ -90,7 +90,7 @@ To ensure compatibility with your system, append `MESA_GL_VERSION_OVVERIDE=3.0` 
 
 # <a name="building_macos">Building on MacOS</a>
 
-## Setup the development environment. (execute only once)
+### Setup the development environment. (execute only once)
 For mac, the easier way is using homebrew. Install homebrew [following these instructions](https://brew.sh)  
 Next, open a terminal and use homebrew to install the dependencies.
 ```
@@ -103,7 +103,7 @@ The following packages are not required but they makes it a lot easier to code.
 Get the code:  
 `git clone https://github.com/ikemen-engine/Ikemen-GO.git`
 
-## Compiling
+### Compiling
 Open a terminal, move to downloaded folder:  
 `cd Ikemen-GO`
 
@@ -116,7 +116,7 @@ And now, Ikemen can be opened double clicking `Ikemen_GO.command`, or with the t
 
 # <a name="building_windows">Building on Windows</a>
 
-## Part 1: Setting up the compiler (This is only required to do one time)
+### Part 1: Setting up the compiler (This is only required to do one time)
 
 Step 1: download the Release version of MinGW-w64 and extract it.  
 http://winlibs.com/
@@ -136,7 +136,7 @@ Step 4: Install GO-lang (The newest version should work)
 https://golang.org/
 
 -----------------------------------------------------------------------------------------
-## Part 2: Building the code
+### Part 2: Building the code
 
 Step 1: Download the repo.  
 Step 2: Open the Build folder inside the `Ikemen_GO` folder.  
@@ -149,3 +149,21 @@ Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you 
 To to run the engine you need the `external` and `font` folders and a screenpack.  
 You can to download the screenpack files at this [repo](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack),
 they need to be extracted at the `bin` directory, next to the created exe.
+
+# <a name="linux_compatibility">Linux Distro Compatibility</a>
+
+Linux distro compatibility as of 2021-06-08
+
+- Ubuntu/Debian - Supported
+- Arch/Artix - Requires GlibC/Mesa/OpenAL installed/updated
+- SUSE - Supported
+- Manjaro - Supported
+- Fedora - Supported
+- Tiny Core - Unsupported
+- Puppy - Requires GlibC/Mesa/OpenAL installed/updated
+- Batocera - ?
+- Solus - ?
+- Kali - Requires GlibC/Mesa/OpenAL installed/updated  
+- Alpine - Requires building against MUSL
+
+Thanks to Cylia Margatroid and Gacel for testing.
