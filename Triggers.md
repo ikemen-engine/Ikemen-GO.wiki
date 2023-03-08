@@ -33,6 +33,7 @@
   * [PauseTime](Triggers/#new_pausetime)
   * [Physics](Triggers/#new_physics)
   * [PlayerNo](Triggers/#new_playerno)
+  * [PrevAnim](Triggers/#new_prevanim)
   * [RandomRange (math)](Triggers/#new_rand)
   * [RatioLevel](Triggers/#new_ratiolevel)
   * [ReceivedHits](Triggers/#new_receivedhits)
@@ -703,6 +704,27 @@ Returns character's player number. Player 1 side uses odd numbers (1, 3, 5, 7), 
 ```ini
 trigger1 = PlayerNo < 3
 ```
+
+## <a name="new_prevanim">PrevAnim</a>
+
+
+Returns the number of the anim that the player was last in.
+
+Example:
+
+>Format:  
+>PrevAnim
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PrevAnim = 200
+```
+
 
 ## <a name="new_rand">RandomRange(math), formerly Rand </a>
 
