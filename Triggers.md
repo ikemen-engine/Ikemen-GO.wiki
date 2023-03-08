@@ -704,12 +704,12 @@ Returns character's player number. Player 1 side uses odd numbers (1, 3, 5, 7), 
 trigger1 = PlayerNo < 3
 ```
 
-## <a name="new_rand">Rand (math)</a>
+## <a name="new_rand">RandomRange(math), formerly Rand </a>
 
-Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller.
+Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller. This is now named RandomRange, Rand will still work but is deprecated.
 
 >Format:  
->Rand(lower,upper)  
+>RandomRange(lower,upper)  
 >  
 >Arguments:  
 >lower  
@@ -722,7 +722,7 @@ Generates pseudo-random numbers uniformly distributed between given range (both 
 >int  
 
 ```ini
-trigger1 = Rand(var(3), 666) > 100
+trigger1 = RandomRange(var(3), 666) > 100
 ```
 
 ## <a name="new_ratiolevel">RatioLevel</a>
