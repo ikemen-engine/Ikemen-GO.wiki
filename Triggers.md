@@ -33,7 +33,7 @@
   * [PauseTime](Triggers/#new_pausetime)
   * [Physics](Triggers/#new_physics)
   * [PlayerNo](Triggers/#new_playerno)
-  * [Rand (math)](Triggers/#new_rand)
+  * [RandomRange (math)](Triggers/#new_rand)
   * [RatioLevel](Triggers/#new_ratiolevel)
   * [ReceivedHits](Triggers/#new_receivedhits)
   * [ReceivedDamage](Triggers/#new_receiveddamage)
