@@ -1,24 +1,23 @@
 # About ZSS
 
-ZSS (Zantei State Script) added in IKEMEN GO is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the grammar is significantly different.
+ZSS (Zantei State Script) is a state description format new to IKEMEN GO that can be used instead of CNS. The basic structure is the same as CNS, but the grammar is significantly different.
 
-Almost all CNS descriptions can be replaced with ZSS, and local variables and functions can be used as features that are not available in CNS. ZSS could be useful for the people who:
+Almost all CNS descriptions can be replaced with ZSS, with new features such as local variables and functions. ZSS could be useful for people that:
 
-- Feel that the CNS format is redundant.
-- Want to compress or reuse code.
-- Don't like to describe complicated processes many times.
-- Have programing experience.
+- Feels that the CNS format is redundant.
+- Wants to compress or reuse code.
+- Doesn't like to describe complicated processes many times.
+- Has programming experience.
 
 common1.cns.zss can be used as a sample. Comparing it to the original common1.cns may help you understand how to use it properly.
 
-If you're using Notepad++ consider installing [ZSS syntax highlighter](https://github.com/ikemen-engine/zss_npp).
+If you're using Notepad++, consider installing [ZSS syntax highlighter](https://github.com/ikemen-engine/zss_npp).
 
 Here is a brief manual for those who understand MUGEN CNS.
 
 # Loading ZSS
 
-Specify the ZSS file where you type the CNS filename in the character def file.  
-Characters can mix CNS and ZSS code, as long as they are in separate files.
+Specify the ZSS file like any other file in the character DEF's [Files] section. Additionally, characters can mix CNS and ZSS code, as long as they are in separate files.
 
 The file extension describing ZSS is fixed with .zss.
 
@@ -27,24 +26,23 @@ The file extension describing ZSS is fixed with .zss.
 st1 = kfm.zss
 ```
 
-It's also possible to load zss file if referenced file is missing but the same file name with additional .zss extension is present.
+It's also possible to load a ZSS file if the referenced file is missing, but the same file name with additional .zss extension is present.
 
 **Example: File name**
 ```ini
 common1.cns.zss
 ```
 
-**Example: Description in def file. (under [Files])**
+**Example: Description in DEF file. (under [Files])**
 ```ini
 stcommon = common1.cns
 ```
 
 # How to write ZSS
 
-## Statedef definition
+## StateDefs
 
-ZSS is composed of a collection of Statedefs much like CNS.  
-Statedef definition and all its options (parameters) are written within `[]` brackets.
+ZSS is composed of a collection of Statedefs much like CNS. All it's options (parameters) are written inside square/box brackets.
 
 **Example: CNS**
 ```ini
@@ -56,27 +54,28 @@ sprpriority = 0
 
 **Example: ZSS**
 ```ini
-[Statedef 0; type: S; physics: S; sprpriority: 0;]
+[StateDef 0; type: S; physics: S; sprPriority: 0;]
 ```
 
-To specify a value, write `:` instead of `=`.  
-When writing multiple parameters, use `;` to separate them.  
-Statedef parameters definition always ends with `;`
+To specify a value, write `:` instead of `=`.
+Separating parameters is done using `;`. All of these in the Statedef bracket always end using this.
 
-Above example can be also written as follows (whitespace doesn't matter)
+Above example can be also written like this (whitespace doesn't matter):
 ```c#
-[Statedef 0;
+[StateDef 0;
   type: S;
   physics: S;
-  sprpriority: 0;]
+  sprPriority: 0;]
 ```
 
-Write state code under the Statedef definition.
+Write state code under Statedefs.
 
-## State controller
+## State controllers
 
-`State controller name {parameter name: value}`  
-State controllers in ZSS are written in a similar format to CNS, but triggers are not part of sctrl definition.
+**Format:**
+`State controller name {parameter name: value}`
+
+State controllers in ZSS are written in a similar format to CNS, but triggers are not part of SCTRL definition.
 
 **Example: CNS**
 ```ini
@@ -88,10 +87,10 @@ x = 10
 
 **Example: ZSS**
 ```c#
-PosAdd{x: 10}
+posAdd{x: 10}
 ```
 
-When writing multiple parameters, use `;` to separate them.
+When writing multiple parameters, use `;` to separate them, just like in Statedefs.
 
 **Example: CNS**
 ```ini
@@ -104,27 +103,32 @@ y = -10
 
 **Example: ZSS**
 ```c#
-PosAdd{x: 10; y: -10}
+posAdd{x: 10; y: -10}
 ```
+
+**Example: With whitespace**
 ```c#
-PosAdd{
+posAdd{
     x: 10;
     y: -10;
 }
 ```
 
-On state controllers without parameters leave the `{}` empty
+On state controllers without parameters, leave the brace brackets inside empty.
+
+**Example:**
 ```
-Turn{}
+turn{}
 ```
 
 ## If statement
 
-In the examples so far, nothing is written in the surrounding area, so that the Statedef is executed every frame.
+In the examples so far, nothing is written in the surrounding area, so that the Statedef is executed every frame (like writing "1" as the trigger of any SCTRL in CNS).
 
 ZSS uses `if` statements instead of CNS triggers.  
-Usage is roughly the same as "if" sentences in a typical programming language.
+Usage is roughly the same to the "if" sentences in a typical programming language.
 
+**Format:**
 `"if" conditional statement {code to be executed}`
 
 **Example: CNS**
@@ -138,14 +142,14 @@ x = 10
 **Example: ZSS**
 ```go
 if time = 0 {
-    PosAdd{x: 10}
+    posAdd{x: 10}
 }
 ```
 
-`if` uses the same conditional statement as CNS triggers.  
-If code is added after the conditional statement, and is enclosed in `{}`. The code within `{}` is executed only while the `if` condition is satisfied.
+`if` uses the same conditional statement as CNS triggers.
+If code is added after the conditional statement, and is enclosed in `{}`. The code within it is executed only while the `if` condition is satisfied.
 
-When you want to put more than one condition, you can write like this:
+When you want to put more than one condition, you can write it like this:
 
 **Example: CNS**
 ```ini
@@ -161,14 +165,14 @@ x = 10
 ```go
 if time = 0 {
     if stateType = S || stateType = C || stateType = L {
-        PosAdd{x: 10}
+        posAdd{x: 10}
     }
 }
 ```
 
-You can put an `if` statement inside an `if` statement to write more complex conditions.  
-An `if` statement tests its condition and executes its `{`-part or its `else`-part accordingly. The else-part is optional.  
-When you write nested ifs, you can also combine both `if` and `else` in the same line (so called `elseif` statement)
+You can write ifs inside another ifs to write more complex conditions.
+An `if` statement tests it's condition and executes it's `{`-part or it's `else`-part accordingly. The else-part is optional.  
+When you write nested ifs, you can also combine both `if` and `else` in the same line (the so called `else if` statement in programming languages).
 
 **Example: CNS**
 ```ini
@@ -196,21 +200,21 @@ y = -20
 ```go
 if time = 0 {
     if stateType = S {
-        PosAdd{y: -50}
+        posAdd{y: -50}
     } else if stateType = A {
-        VelAdd{y: 0.1}
+        velAdd{y: 0.1}
     } else {
-        PosSet{y: -20}
+        posSet{y: -20}
     }
 }
 ```
 ## IgnoreHitPause and Persistent
 
-Use `IgnoreigHitPause` for ignoring hit pauses.  
-Use `Persistent` for specifying the interval between execution frames.  
+Use `ignoreHitPause` for ignoring hit pauses.  
+Use `persistent` for specifying the interval between execution frames.  
 Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {}.  
-They can be used individually, or as part of `if` statement (typed before `if`)  
-Unlike CNS IgnoreHitPause is not a separate sctrl parameter (except Explod, which allows setting this parameter arbitrarily)
+They can be used individually, or as part of `if` statement (typed before `if`).
+Unlike IgnoreHitPause from CNS, it's not a separate SCTRL parameter (except Explod, which allows setting this parameter arbitrarily).
 
 **Example: CNS**
 ```ini
@@ -222,8 +226,8 @@ ignorehitpause = 1
 ```
 **Example: ZSS**
 ```go
-IgnoreHitPause {
-    PosAdd{x: 10}
+ignoreHitPause {
+    posAdd{x: 10}
 }
 ```
 **Example: CNS**
@@ -236,8 +240,8 @@ persistent = 5
 ```
 **Example: ZSS**
 ```go
-Persistent(5) {
-    PosAdd{x: 10}
+persistent(5) {
+    posAdd{x: 10}
 }
 ```
 
@@ -254,15 +258,15 @@ persistent = 5
 ```
 Example: ZSS
 ```go
-IgnoreHitPause Persistent(5) if time = 0 {
-    PosAdd{x: 10}
+ignoreHitPause persistent(5) if time = 0 {
+    posAdd{x: 10}
 }
 ```
 
-## About Var
+## About Variables
 
-In ZSS, simple Var operations such as Varset are obsolete.  
-Instead, manipulate Var with an `:=`  
+In ZSS, simple variable operations such as VarSet are obsolete.  
+Instead, manipulate variables using `:=`.
 It looks like an assignment expression that can be written with CNS trigger.
 
 Example: CNS
@@ -274,7 +278,7 @@ Var(59) = 1
 ```
 Example: ZSS
 ```go
-Var(59) := 1;
+var(59) := 1;
 ```
 Example: CNS
 ```ini
@@ -285,11 +289,12 @@ Var(59) = 1
 ```
 Example: ZSS
 ```go
-Var(59) := Var(59) + 1;
+var(59) := var(59) + 1;
 ```
-Add `;` at the end of the assignment expression.
+Add `;` at the end of each assignment expression.
 
-If you want to assign a Var to another character, specify a redirect to that character.
+If you want to assign a variable to another character, specify the redirect to that character/helper as usual.
+
 Example: CNS
 ```ini
 [State Sample]
@@ -299,25 +304,24 @@ Var(59) = 1
 ```
 Example: ZSS
 ```go
-Parent, Var(59) := 1;
+parent,var(59) := 1;
 ```
 
 ## Comments
-In ZSS, use `#` to comment lines of code instead of `;`
+In ZSS, use `#` to comment lines of code instead of `;`.
 
-## Local variables
+## Local Variables
 
-A variable that can only be used within a defined state and does not affect other states.  
-Up to 256 can be set.  
-Used primarily for passing disposable variables in the state or for passing functions numerically.
+A variable that can only be used within a defined state and doesn't affect other states.
+Up to 256 can be set. Used primarily for passing disposable variables in the state or for passing functions numerically.
 
-### Local variable declaration
+### Local Variable declaration
 
-Write in the form of:  
+**Format:**  
 `let < variable name > = value;`  
 Put a `;` at the end.
 
-**Example**
+**Example:**
 
 ```js
 let randomValue100 = Random%100;
@@ -337,29 +341,26 @@ $randomValue100
 
 ## Functions
 
-A function is a group of processes.  
-A function that allows you to call and execute the work that you have previously written in a separate location from Statedef, called from within the state.
+A function is a group of processes that allows you to call and execute the work you have written previously in a separate location.
 
-Instead of writing a process to be used many times, it is possible to abstract the process in the form of a function and only write the call statement.
+Instead of writing a process to be used many times, it is possible to abstract the process in the form of a function and only write the call statement in a Statedef itself.
 
 In CNS, the more complicated the functions to be implemented, the more complicated the code becomes. However, in ZSS, this can be solved to some extent by using functions.
 
 ### Function definition
 
-Use: ``Function FunctionName()``
-
-Similar to Statedef definition.
+Use: ``[Function FunctionName()]``
 
 **Example:** Function that plays voice during KO.
 
 ```c#
 [Function PlayKOSound()]
-PlaySnd{value: 11,0}
+playSnd{value: 11,0}
 ```
 
-You can also write arguments and return values, if you need them.
+You can also write arguments and return values if you need them.
 
-`[Function FunctionName(argumentName) return valueName] `
+`[Function FunctionName(argumentName) return valueName]`
 
 ### Calling a function
 
@@ -369,20 +370,21 @@ Only the functions written above the calling state can be called, so pay attenti
 
 Example: Calling the PlayKOSound() function written above:  
 `call PlayKOSound ();`  
-You can also include argument by using:
-`call FunctionName(argument);`  
+You can also include arguments by using:
+`call FunctionName(argumentName);`  
 See below for details.
 
 ### Function arguments 
 A function can receive arguments and process it. This could be used to write processes that differ in input.  
 Arguments are listed within the parentheses, and are separated by commas.
+To call the argument inside the function, use `$`.
 
 **Example:** Play a sound in the volume specified in the argument.
 ```csharp
 [Function PlayKOSound(VoiceVolume)]
-PlaySnd{
+playSnd{
     value: 11,0;
-    volumeScale: $VoiceVolume;
+    volumescale: $VoiceVolume;
 }
 ```
 * The received argument is treated as a local variable by the function.  
@@ -403,28 +405,28 @@ And to call it we use:
 `call PlayKOSound(200, 0.5);`
 
 ### Function return value 
-Functions can reutn values to the caller. The return value can be specified by writing it after the function definition. The returned value can be assigned to a variable.
+Functions can return values to the caller. The value can be specified by writing it after the function definition. The returned value can be assigned to a variable.
 
 A example of a Function with return argument:
 ```js
-[Function IshelperID() ret]
+[Function IsHelperID() ret]
 
 let ret = 0;
 
-if ishelper(1) {
+if isHelper(1) {
     let ret = 1;
-} else if ishelper(2) {
+} else if isHelper(2) {
     let ret = 2;
-} else if ishelper(3) {
+} else if isHelper(3) {
     let ret = 3;
-} else if ishelper(4) {
+} else if isHelper(4) {
     let ret = 4;
-} else if ishelper(5) {
+} else if isHelper(5) {
     let ret = 5;
 }
 ```
-In this case the return value was specified as `ret` in `[Function IshelperID () ret]`  
-You can retrieve the this value for example like this:
+In this case the return value was specified as `ret` in `[Function IsHelperID () ret]`  
+As an example, you can retrieve the value like this:
 ```js
-let helperIdValue = call IshelperID();
+let helperIdValue = call IsHelperID();
 ```
