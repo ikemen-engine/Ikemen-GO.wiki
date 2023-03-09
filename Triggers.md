@@ -778,7 +778,7 @@ trigger1 = ReversalDefAttr = SC, NA, SA
 
 ## <a name="new_rand">RandomRange(math), formerly Rand </a>
 
-Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller. This is now named RandomRange, Rand will still work but is deprecated.
+Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller. This is now named RandomRange as of I.K.E.M.E.N. Go .99 RC1, Rand will still work but is deprecated. 
 
 >Format:  
 >RandomRange(lower,upper)  
