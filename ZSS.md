@@ -208,6 +208,34 @@ if time = 0 {
     }
 }
 ```
+
+## Switch statement
+
+As an alternative to if/else, `switch` statement can be used to produce tidier, more understandable code. Cases are defined inside the statement, where multiple cases can trigger the same code block (separating them by using `;`), and a default block can be defined in case all the other cases fail to trigger.
+
+**Example: If statement**
+```go
+if stateNo = 0 {
+     playSnd{value: 2,1}
+} else if stateNo = 10 || stateNo = 20 {
+     playSnd{value: 2,2}
+} else {
+     playSnd{value: 2,0}
+}
+```
+
+**Example: Switch statement**
+```go
+switch stateNo {
+    case 0:
+        playSnd{value: 2,1}
+    case 10; 20:
+        playSnd{value: 2,2}
+    default:
+        playSnd{value: 2,0}
+}
+```
+
 ## IgnoreHitPause and Persistent
 
 Use `ignoreHitPause` for ignoring hit pauses.  
@@ -265,7 +293,7 @@ ignoreHitPause persistent(5) if time = 0 {
 
 ## About Variables
 
-In ZSS, simple variable operations such as VarSet are obsolete.  
+In ZSS, simple variable operations such as VarSet/MapSet are obsolete.  
 Instead, manipulate variables using `:=`.
 It looks like an assignment expression that can be written with CNS trigger.
 
@@ -283,13 +311,13 @@ var(59) := 1;
 Example: CNS
 ```ini
 [State Sample]
-type = VarAdd
+type = MapAdd
 trigger1 = 1
-Var(59) = 1
+Map(collection) = 1
 ```
 Example: ZSS
 ```go
-var(59) := var(59) + 1;
+map(collection) := map(collection) + 1;
 ```
 Add `;` at the end of each assignment expression.
 
@@ -337,6 +365,58 @@ To refer to the variable declared in the above example.
 
 ```go
 $randomValue100
+```
+
+## Loop statements
+
+### For
+
+`For` iterates code inside a strict range. Statement header accepts three expressions, where `exp1` and `exp2` are the range of the loop, in integers, and `exp3` is an optional incremental expression that can be positive or negative (a negative increment value will perform looping from a greater number to a lower one).
+
+**Example 1:**
+```go
+for 0; 10 {
+    map(collection) := map(collection) + 1;
+}
+```
+
+Additionally, a control variable can be declared in the first expression of the header. Value from this local variable will persist after the loop has ended.
+
+**Example 2:**
+```go
+for i = 20; 10; -1 {
+    map(collection) := map(collection) + $i%4;
+}
+```
+
+### While
+
+`While` will iterate a state block indefinitely until the header expression returns false.
+
+**Example:**
+```go
+while var(20) < 40 {
+    var(20) := var(20) + 1;
+}
+```
+
+### Break/Continue
+
+Break/continue statements are useful to control the flow of the loop blocks. They're expected to be inside a loop block and must end with a `;`. Changing states inside loops will also break them.
+
+**Example:**
+```go
+let i = 0;
+while $i < 10 {
+    if $i = 8 {
+        break;
+    }
+    let i = $i + 1;
+    if $i > 5 {
+        continue;
+    }
+    map(collector) := map(collector) + 1;
+}
 ```
 
 ## Functions
