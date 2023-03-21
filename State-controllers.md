@@ -46,6 +46,8 @@
   * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
     + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
     + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
+    + [GlobalNoKo](State-controllers/#changed_assertspecial_globalnoko)
+    + [NoAiLevel](State-controllers/#changed_assertspecial_noailevel)
     + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
     + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
     + [NoCrouch](State-controllers/#changed_assertspecial_nocrouch)
@@ -53,9 +55,11 @@
     + [NoFallCount](State-controllers/#changed_assertspecial_nofallcount)
     + [NoFallDefenceUp](State-controllers/#changed_assertspecial_nofalldefenceup)
     + [NoGetUpFromLieDown](State-controllers/#changed_assertspecial_nogetupfromliedown)
+    + [NoGuardKo](State-controllers/#changed_assertspecial_noguardko)
     + [NoHardcodedKeys](State-controllers/#changed_assertspecial_nohardcodedkeys)
     + [NoInput](State-controllers/#changed_assertspecial_noinput)
     + [NoJump](State-controllers/#changed_assertspecial_nojump)
+    + [NoKo](State-controllers/#changed_assertspecial_noko)
     + [NoKoVelocity](State-controllers/#changed_assertspecial_nokovelocity)
     + [NoPowerBarDisplay](State-controllers/#changed_assertspecial_nopowerbardisplay)
     + [NoStand](State-controllers/#changed_assertspecial_nostand)
@@ -854,6 +858,14 @@ While asserted, the player's animation will be frozen on the current frame
 
 While asserted, makes the player guard automatically, without need to press back direction
 
+### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
+
+While asserted all players won't die from taking damage.
+
+### <a name="changed_assertspecial_noailevel">NoAiLevel</a>
+
+While asserted, makes the player AILevel and AILevelF triggers return 0
+
 ### <a name="changed_assertspecial_noairjump">NoAirJump</a>
 
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
@@ -882,6 +894,10 @@ Disables the hard-coded defence-up when `StateNo=5070 || StateNo=5100`
 
 Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`
 
+### <a name="changed_assertspecial_noguardko">NoGuardKo</a>
+
+While asserted player won't die from taking cheap damage
+
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`)
@@ -894,9 +910,15 @@ While asserted, makes the player ignore any player/cpu inputs
 
 Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
 
+### <a name="changed_assertspecial_noko">NoKo</a>
+
+While asserted player won't die from taking damage
+
+**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag
+
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
-While asserted, keeps engine from applying HitDef velocity adjustments upon KO
+While asserted player won't be affected by HitDef velocity adjustments upon KO
 
 ### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
 
