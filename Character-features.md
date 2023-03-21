@@ -65,11 +65,30 @@ The Ikemen GO Pause menu allows you to view a character's commands during the ga
 
 ### <a name="def_info_ikemenversion">IkemenVersion</a>
 
-The `IkemenVersion` flag is an optional flag used to enable engine functionality or change older behaviour, based on engine version, in order to maintain backward compatibility with legacy content. It defaults to 0.
+The IkemenVersion flag is an optional flag that can be used to enable specific engine functionalities or modify older behaviors based on the engine version. Its purpose is to maintain backward compatibility with legacy content. The default value of this flag is 0.
+Functionality affected by IkemenVersion
 
-Currently, `IkemenVersion` affects the following functionality:
-- `ModifyExplod`: Ikemen GO exclusive [ModifyExplod parameters](State-controllers/#changed_modifyexplod) that also existed in MUGEN for Explod controller (`anim`, `space`, `ignorehitpause`) only work for players with `ikemenversion` greater than 0.
-- Negative states: In MUGEN, declaring negative `StateDef` in one file prevents doing so in other files. For players with `ikemenversion` greater than 0, this limitation is lifted - if `StateDef` declaration is found in multiple files, extra states will be appended on top of existing ones. Special case are files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require `ikemenversion` declared to work like this.
+Currently, the IkemenVersion flag affects the following functionalities:
+
+#### ModifyExplod
+
+Ikemen GO exclusive [ModifyExplod parameters](State-controllers/#changed_modifyexplod) that also existed in MUGEN for Explod controller (`anim`, `space`, `ignorehitpause`) only work for players with `ikemenversion` greater than 0.
+
+#### Negative states
+
+In MUGEN, declaring negative StateDef in one file prevents doing so in other files. However, for players with an IkemenVersion greater than 0, this limitation is lifted. If StateDef declaration is found in multiple files, extra states will be appended on top of existing ones. A special case exists for files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require an IkemenVersion declared to work like this.
+
+#### DefenceMulSet
+
+In MUGEN, the DefenceMulSet state controller multiplies the amount of damage taken by the player's defense value. However, this is not the behavior stated in the docs. Additionally, the DefenceMulSet state controller in MUGEN only starts working when the character is already in a hit state (typically from the second hit onward). To maintain backward compatibility with this behavior, Ikemen GO uses two new DefenceMulSet parameters: mulType and onHit. The default values of these parameters depend on the IkemenVersion. When IkemenVersion is greater than 0, the DefenceMulSet state controller works as advertised in the docs (defense is multiplied instead of divided, and there is no delay before it kicks in). Otherwise, the bugged MUGEN behavior is replicated.
+
+#### Projectile chainid and nochainid
+
+Contrary to the MUGEN docs, the Projectile state controller does not support the ChainID and NochainID parameters. This behavior has been replicated by default in Ikemen GO. However, when IkemenVersion is greater than 0, the Projectile state controller takes these parameters into account.
+
+#### AssertSpecial NoKO flag
+
+When IkemenVersion is greater than 0, the AssertSpecial state controller NoKO flag affects only the player/helper that called it. Otherwise, the MUGEN behavior is replicated, and all players and helpers are affected. The new GlobalNoKo flag can be used to replicate the old MUGEN behavior.
 
 ### <a name="def_info_lifebarname">LifebarName</a>
 
