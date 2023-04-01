@@ -66,9 +66,7 @@ The Ikemen GO Pause menu allows you to view a character's commands during the ga
 ### <a name="def_info_ikemenversion">IkemenVersion</a>
 
 The IkemenVersion flag is an optional flag that can be used to enable specific engine functionalities or modify older behaviors based on the engine version. Its purpose is to maintain backward compatibility with legacy content. The default value of this flag is 0.
-Functionality affected by IkemenVersion
-
-Currently, the IkemenVersion flag affects the following functionalities:
+Functionality affected by IkemenVersion:
 
 #### ModifyExplod
 
