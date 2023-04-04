@@ -74,7 +74,7 @@ Ikemen GO exclusive [ModifyExplod parameters](State-controllers/#changed_modifye
 
 ##### Negative states
 
-In MUGEN, declaring negative StateDef in one file prevents doing so in other files. However, for players with an IkemenVersion greater than 0, this limitation is lifted. If StateDef declaration is found in multiple files, extra states will be appended on top of existing ones. A special case exists for files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require an IkemenVersion declared to work like this.
+In MUGEN, declaring negative StateDef in one file prevents doing so in other files. However, for players with an IkemenVersion greater than 0, this limitation is lifted. States defined in the current statedef will be appended to the states of the previously defined statedef. A special case exists for ZSS files and files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require an IkemenVersion declared to work like this.
 
 ##### DefenceMulSet
 
