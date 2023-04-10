@@ -376,6 +376,7 @@ Quick VS Options:
 * `-rounds <num>`: Plays for *\<num\>* rounds, and then quits
 * `-s <stagename>`: Loads stage *\<stagename\>*. eg. -s stages/stage0.def
 * `-loadmotif`: Quick-VS started without skipping motif, chars and stage loading
+* `-ip`: Can be used to establish netplay connection for Quick-VS. Set IP address for peer, leave the argument blank for host
 
 General/Debug Options:
 * `-h` / `-?`: Displays help screen listing some of these parameters
@@ -396,6 +397,7 @@ General/Debug Options:
 * `-stresstest <frameskip>`: Stability test (AI matches at speed increased by *\<frameskip\>*)
 * `-speedtest`: Speed test (match speed x100)
 * `-windowed`: Disables fullscreen
+* `-setport`: Overrides port number
 
 # <a name="common">Common files (air, cmd, const, fx, states))</a>
 
