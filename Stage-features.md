@@ -2,12 +2,15 @@
   * [SinY, SinX of BGctrl](Stage-features/#parameters_sinxy)
   * [Skipped zoomout processing of boundhigh](Stage-features/#parameters_boundhigh)
   * [zoomdelta](Stage-features/#parameters_zoomdelta)
-- [Background controllers](Stage-features/#bgctrl)
-  * [sctrlid](Stage-features/#bgctrl_sctrlid)
-- [Background definition](Stage-features/#background)
+- [New background parameters](Stage-features/#background)
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
-  * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
+  * [RoundPos](Stage-features/#background_roundpos)
   * [XBottomZoomDelta](Stage-features/#background_xbottomzoomdelta)
+  * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
+- [BGCtrls](Stage-features/#bgctrls)
+  * [PalFX](Stage-features/#bgctrls_palfx)
+  * [RemapPal](Stage-features/#bgctrls_remappal)
+  * [SctrlId](Stage-features/#bgctrls_sctrlid)
 - [[Constants]](Stage-features/#constants)
 - [[Info]](Stage-features/#info)
   * [AttachedChar](Stage-features/#info_attachedchar)
@@ -40,14 +43,7 @@ In MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected vari
 
 The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
 
-# <a name="bgctrl">Background controllers</a>
-
-## <a name="bgctrl_sctrlid">sctrlid</a>
-
->sctrlid = *ID* (int)  
->Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.  
-
-# <a name="background">Background definition</a>
+# <a name="background">New background parameters</a>
 
 ## <a name="background_autoresizeparallax">AutoResizeParallax</a>
 
@@ -56,12 +52,11 @@ The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed 
 
 A parameter for the BG layer. Specifies whether to automatically adjust the size of the parallax when zooming out. Omitted by default. By setting this to 0 and specifying *ZoomDelta*, you can reproduce the same behavior as when the parallax zooms out in MUGEN 1.1.
 
-## <a name="background_zoomscaledelta">ZoomScaleDelta</a>
+## <a name="background_roundpos">RoundPos</a>
 
->ZoomScaleDelta = zscale_dx, zscale_dy (float, float)  
->Reverse-correction of ZoomDelta. Defaults to 0,0.  
+>Roundpos = *round_flag* (bool)  
 
-A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Mainly used to correct the distortion of the image ratio when zooming out. Reads two values for x and y, and it is also possible to apply the inverse correction only to one side by omitting one.
+Set to 1 to round the position of the background element to floor. Defaults to 0 for stages with mugenversion >= 1.0, otherwise it defaults to 1. This parameter can be used in an individual background element, or in BGDef itself to apply globally.
 
 ## <a name="background_xbottomzoomdelta">XBottomZoomDelta</a>
 
@@ -69,6 +64,30 @@ A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Main
 >Specifies the X scale reduction rate of the bottom edge of the image when zooming out. Omitted by default.  
 
 This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom surface becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax (this behavior is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#background_autoresizeparallax) is set to 1.
+
+## <a name="background_zoomscaledelta">ZoomScaleDelta</a>
+
+>ZoomScaleDelta = zscale_dx, zscale_dy (float, float)  
+>Reverse-correction of ZoomDelta. Defaults to 0,0.  
+
+A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Mainly used to correct the distortion of the image ratio when zooming out. Reads two values for x and y, and it is also possible to apply the inverse correction only to one side by omitting one.
+
+# <a name="bgctrls">BGCtrls</a>
+
+## <a name="bgctrls_palfx">PalFX</a>
+
+TODO
+Works like char PalFX, but for background elements instead. The effect gets applied permanently, due to how BGCtrls work, so, to reset it, you just simply have to declare it with empty parameters, as all of them are optional. Using BGPalFX in a char will temporarily override all PalFX BGCtrls.
+
+## <a name="bgctrls_remappal">RemapPal</a>
+
+TODO
+Remaps a palette from stage sff file to another palette from the same file.
+
+## <a name="bgctrls_sctrlid">SctrlId</a>
+
+>sctrlid = *ID* (int)  
+>Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.  
 
 # <a name="constants">[Constants]</a>
 
@@ -85,7 +104,7 @@ WaterGround = 1
 
 The character with the specified path appears as the character on the stage side. The main use is to allow stages to realize functions that cannot be implemented with stage DEF file alone.
 
-This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 0 for this character.
+This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 0 for this character. AttachedChar initially begins in standby mode ("Tagged Out"). They must be tagged in prior to being able to interfere with characters via RedirectID.
 
 Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes. [RedirectID](State-controllers/#changed_all_redirectid) may be useful for creating stage interactions.
 
