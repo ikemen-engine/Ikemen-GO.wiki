@@ -92,6 +92,7 @@
     + [keyctrl](State-controllers/#changed_helper_keyctrl)
     + [KOVelocity](State-controllers/#changed_helper_kovelocity)
     + [Preserve](State-controllers/#changed_helper_preserve)
+    + [Standby](State-controllers/#changed_helper_standby)
   * [HitDef parameters](State-controllers/#changed_hitdef)
     + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
@@ -113,8 +114,12 @@
     + [StageBound](State-controllers/#changed_screenbound_stagebound)
   * [SelfState parameters](State-controllers/#changed_selfstate)
     + [ReadPlayerID](State-controllers/#changed_selfstate_readplayerid)
+  * [TargetLifeAdd parameters](State-controllers/#changed_targetlifeadd)
+    + [Dizzy](State-controllers/#changed_targetlifeadd_dizzy)
   * [Zoom parameters](State-controllers/#changed_zoom)
     + [CameraBound](State-controllers/#changed_zoom_camerabound)
+    + [StageBound](State-controllers/#changed_zoom_stagebound)
+    + [Time](State-controllers/#changed_zoom_time)
 
 # <a name="new">New state controllers</a>
 
@@ -1087,6 +1092,10 @@ If set to 1, the helper will be affected by increased KO Velocity (defeated char
 
 If set to 1, the helper won't be destroyed after skipping round 1 intro and will move over to the next round, just like normal player. Defaults to 0.
 
+### <a name="changed_helper_standby">Standby</a>
+
+Helpers inherit standby flag from root characters. By using this parameter, a character can force a specific standby for its helper, regardless of the standby value of the character itself.
+
 ## <a name="changed_hitdef">HitDef parameters</a>
 
 ### <a name="changed_hitdef_dizzypoints">DizzyPoints</a>
@@ -1173,9 +1182,23 @@ Lets a character bypass leftbound and rightbound from stage.
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
+## <a name="changed_targetlifeadd">TargetLifeAdd parameters</a>
+
+### <a name="changed_targetlifeadd_dizzy">Dizzy</a>
+
+If set to 1, enables dmg to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
+
 ## <a name="changed_zoom">Zoom parameters</a>
 
 ### <a name="changed_zoom_camerabound">CameraBound</a>
+
+TODO
+
+### <a name="changed_zoom_stagebound">StageBound</a>
+
+TODO
+
+### <a name="changed_zoom_time">Time</a>
 
 TODO
 
