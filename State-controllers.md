@@ -66,7 +66,10 @@
     + [NoStand](State-controllers/#changed_assertspecial_nostand)
     + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
     + [PostRoundInput](State-controllers/#changed_assertspecial_postroundinput)
+    + [RoundFreeze](State-controllers/#changed_assertspecial_roundfreeze)
     + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
+  * [ChangeAnim parameters](State-controllers/#changed_changeanim)
+    + [ReadPlayerID](State-controllers/#changed_changeanim_readplayerid)
   * [DefenceMulSet parameters](State-controllers/#changed_defencemulset)
     + [MulType](State-controllers/#changed_defencemulset_multype)
     + [OnHit](State-controllers/#changed_defencemulset_onhit)
@@ -75,6 +78,7 @@
     + [PalFx](State-controllers/#changed_explod_palfx)
     + [Projection](State-controllers/#changed_explod_projection)
     + [under](State-controllers/#changed_explod_under)
+    + [window](State-controllers/#changed_explod_window)
   * [Helper parameters](State-controllers/#changed_helper)
     + [ExtendsMap](State-controllers/#changed_helper_extendsmap)
     + [Immortal](State-controllers/#changed_helper_immortal)
@@ -853,7 +857,9 @@ All the remaining CNS parameters used to assign character's actions, that didn't
 
 ### <a name="changed_all_redirectid">RedirectID</a>
 
-Can be used for all state controllers. An optional parameter that changes the executor of the statedef to a specified PlayerID character. It is possible to interfere with the target without taking the target. You can easily implement the behaviour of a so-called persistent target.
+This feature can be utilized with all state controllers. It includes an optional parameter that enables the modification of the executor of the statedef to a designated PlayerID character. Unlike Custom States this parameter allows for interference with the target without taking over the target. This makes it feasible to conveniently implement the behavior of a persistent target.
+
+For state controllers that normally stop state execution (ChangeState/SelfState), redirecting to an ID different from the owner will keep the execution of the current state code.
 
 Example of a poison effect that reduces life, applied without touching the opponent:
 
@@ -974,6 +980,10 @@ While asserted, keeps the opponent from automatically turning to face the player
 
 While asserted, player's inputs are not disabled post-match (`RoundState>2 || RoundState=-1`)
 
+### <a name="changed_assertspecial_roundfreeze">RoundFreeze</a>
+
+While asserted, round related lifebar actions and internal timers are frozen (allows maintaining current roundstate).
+
 ### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
 
 Disables intro and victory pose skipping via button press
@@ -991,16 +1001,22 @@ Default value is 2048.
 
 Apply palette effects on explods. The parameters are the same as in the HitDef controller. Requires `ownpal` to be a nonzero value.
 
-### <a name="changed_explod_under">under</a>
-
-If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
-
 ### <a name="changed_explod_projection">Projection</a>
 
 Affect how the explod is drawn when `xangle` or `yangle` is not zero. 
 - orthographic: The default value when mugen version is not 1.1 or ikemen version is not 0. The explod is drawn using orthographic projection.
 - perspective: The default value when mugen version is 1.1 and ikemen version is 0. The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
 - perspective2: The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
+
+### <a name="changed_explod_under">under</a>
+
+If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
+
+
+### <a name="changed_explod_window">window</a>
+
+> window = *x1*, *y1*, *x2*, *y2* (float)  
+This parameter takes four numbers in the format of clsn which forms a rectangle where pixels beyond the rectangle are not rendered.
 
 ## <a name="changed_helper">Helper parameters</a>
 
@@ -1036,18 +1052,22 @@ If set to 1, the helper won't be destroyed after skipping round 1 intro and will
 
 ### <a name="changed_hitdef_dizzypoints">DizzyPoints</a>
 
-Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
+>dizzypoints = *hit_value* (int)  
+Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 ### <a name="changed_hitdef_guardpoints">GuardPoints</a>
 
-Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+>guardpoints = *hit_value* (int)  
+Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 ### <a name="changed_hitdef_redlife">RedLife</a>
 
-Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
+>redlife = *hit_value*, *guard_value* (int)  
+Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary. Additional second value is optional and assigns an ammout of guard red life to P2.
 
 ### <a name="changed_hitdef_score">Score</a>
 
+>score = *p1_value*, *p2_value* (float)  
 Specifies the score value added to P1 and P2 score count.
 
 ### <a name="changed_hitdef_teamside">TeamSide</a>
@@ -1084,7 +1104,14 @@ Specifies the angle to rotate the Projectile animation.
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
+## <a name="changed_changeanim">ChangeAnim Parameters</a>
+
+### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
+
+This parameter lets a character get into the animation (including sprites) from another character.
+
 ## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
+
 Allows to scale the damage that the char receives or the defense stat of the character.  
 This scaling happens before fallDefence and superDefence buffs.
 
