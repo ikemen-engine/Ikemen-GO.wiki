@@ -1,5 +1,7 @@
 - [New trigger redirections](Triggers/#redirection)
-  * [Player](Triggers/#redirection_player)
+  * [p2(n)](Triggers/#redirection_p2)
+  * [player(n)](Triggers/#redirection_player)
+  * [stateowner](Triggers/#redirection_stateowner)
 - [New triggers](Triggers/#new)
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
@@ -85,12 +87,30 @@
 
 # <a name="redirection">New trigger redirections</a>
 
-## <a name="redirection_player">Player</a>
+## <a name="redirection_p2">p2(n)</a>
+
+Redirects the trigger to n-th nearest alive opponent.
+
+TODO: clarify 30 pixels difference
+
+```ini
+trigger1 = p2(1),Life <= 100
+```
+
+## <a name="redirection_player">player(n)</a>
 
 Redirects a trigger to a player with specified PlayerNo.
 
 ```ini
 trigger1 = player(1),AILevel
+```
+
+## <a name="redirection_stateowner">stateowner</a>
+
+Redirects a trigger to an owner of the state.
+
+```ini
+trigger1 = stateowner,AILevel
 ```
 
 # <a name="new">New triggers</a>
