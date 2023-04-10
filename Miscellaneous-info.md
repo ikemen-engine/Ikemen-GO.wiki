@@ -5,7 +5,7 @@
     + [launchStoryboard](Miscellaneous-Info/#arcs_functions_launchstoryboard)
 - [Attract mode](Miscellaneous-Info/#attract)
 - [Command line arguments](Miscellaneous-Info/#cmd)
-- [Common files (CommonAir, CommonCmd, CommonConst, CommonFX, CommonStates)](Miscellaneous-Info/#common)
+- [Common files (air, cmd, const, fx, states)](Miscellaneous-Info/#common)
 - [Dizzy mechanics](Miscellaneous-Info/#dizzy)
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
@@ -397,7 +397,7 @@ General/Debug Options:
 * `-speedtest`: Speed test (match speed x100)
 * `-windowed`: Disables fullscreen
 
-# <a name="common">Common files (CommonAir, CommonCmd, CommonConst, CommonFX, CommonStates)</a>
+# <a name="common">Common files (air, cmd, const, fx, states))</a>
 
 Common files can be defined in dedicated *save/config.json* arrays. Files path lookup priority: character def directory, screenpack directory, lifebar directory, main ikemen directory, data directory.
 
@@ -423,7 +423,7 @@ Amount of Dizzy Points to start with can be set via [dizzypoints](Character-feat
 
 Dizzy Points can be optionally visualized by meter, via lifebar [[StunBar]](Lifebar-features#new_stunbar) section. Being strucked increases the meter (full stun meter means that the character has no Dizzy Points left and is forced to Dizzy state)
 
-State numbers reserved by Ikemen GO Dizzy implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
+State numbers reserved by Ikemen GO Dizzy implementation, as defined in [common.const](Miscellaneous-Info/#CommonConst):
 ```ini
 ; dizzy.zss states
 StateDizzy = 5300
@@ -477,7 +477,7 @@ Amount of Guard Points to start with can be set via [guardpoints](Character-feat
 
 Guard Points can be optionally visualized by meter, via lifebar [[GuardBar]](Lifebar-features#new_guardbar) section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
 
-State numbers reserved by Ikemen GO Guard Break implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
+State numbers reserved by Ikemen GO Guard Break implementation, as defined in [common.const](Miscellaneous-Info/#CommonConst):
 ```ini
 ; guardbreak.zss states
 StateGuardBreakHit = 5400
@@ -749,7 +749,7 @@ Ikemen GO is distributed with barebones implementation of tag system that by def
 
 If you're using some other tag system, default zss file assignment in [CommonStates](Miscellaneous-Info/#CommonStates) should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
 
-State numbers reserved by Ikemen GO tag implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
+State numbers reserved by Ikemen GO tag implementation, as defined in [common.const](Miscellaneous-Info/#CommonConst):
 ```ini
 ; tag.zss states
 StateTagEnteringScreen = 5600
