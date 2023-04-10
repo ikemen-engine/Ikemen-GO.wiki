@@ -14,6 +14,7 @@
   * [MapSet](State-controllers/#new_mapset)
   * [MatchRestart](State-controllers/#new_matchrestart)
   * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
+  * [ModifyStageVar](State-controllers/#new_modifystagevar)
   * [ParentMapAdd](State-controllers/#new_parentmapadd)
   * [ParentMapSet](State-controllers/#new_parentmapset)
   * [PlayBgm](State-controllers/#new_playbgm)
@@ -400,6 +401,43 @@ type = ModifyBGCtrl
 sctrlID = 1
 value = 0
 ```
+
+## <a name="new_modifystagevar">ModifyStageVar</a>
+
+This SCTRL lets a character modify basic stage parameters or "stage vars", as declared in the stage .def file. Not all parameters are modifable for now, but the SCTRL could be expanded in the future to allow it.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>camera.ytension.enable = *enable_flag* (bool)  
+>camera.boundleft = *bound_left* (int)  
+>camera.boundright = *bound_right* (int)  
+>camera.boundhigh = *bound_high* (int)  
+>camera.boundlow = *bound_low* (int)  
+>camera.verticalfollow = *vertical_follow* (float)  
+>camera.floortension = *floor_tension* (int)  
+>camera.tensionhigh = *tension_high* (int)  
+>camera.tensionlow = *tension_low* (int)  
+>camera.tension = *tension* (int)  
+>camera.startzoom = *start_zoom* (float)  
+>camera.zoomout = *zoom_in* (float)  
+>camera.zoomin = *zoom_out* (float)  
+>playerinfo.leftbound = *left_bound* (float)  
+>playerinfo.rightbound = *right_bound* (float)  
+>scaling.topscale = *top_scale* (float) (<mugen 1.0)  
+>bound.screenleft = *screen_left* (int)  
+>bound.screenright = *screen_right* (int)  
+>stageinfo.zoffset = *zoffset* (int)  
+>stageinfo.zoffsetlink = *zoffset_link* (int)  
+>stageinfo.xscale = *xscale* (float)  
+>stageinfo.yscale = *yscale* (float)  
+>shadow.intensity = *intensity* (int)  
+>shadow.color = *r* (int), *g* (int), *b* (int) (<mugen 1.1)  
+>shadow.yscale = *yscale* (float)  
+>shadow.fade.range = *end* (int), *begin* (int)  
+>shadow.xshear = *xshear* (float)  
+>reflection.intensity = *intensity* (int)  
 
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
