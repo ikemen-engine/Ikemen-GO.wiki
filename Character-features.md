@@ -42,9 +42,20 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 5071,20 = 5071,220
 ```
 
-# <a name="def">Character DEF</a>
+## <a name="cns_size">[Data]</a>
+
+### <a name="cns_size_z">Z axis constants</a>
+
+The support for the full z-axis is currently a work in progress. At present, there are three undocumented constants in the [Size] section that have been backported from DosMugen. However, please note that complete documentation will only be made available once the development of z-axis functionality has been completed.
+- z.enable
+- z.width
+- attack.z.width
+
+# <a name="def">Character Definition</a>
 
 ## <a name="def_files">[Files]</a>
+
+All parameters in the [Files] section of the character definition file are now optional. This update is particularly beneficial for AttachedChars that do not intend to utilize sprites, sounds or commands, but solely character state code. In such cases, they can simply declare st files and proceed accordingly without the need for additional parameters.
 
 ### <a name="def_files_font">Font</a>
 
