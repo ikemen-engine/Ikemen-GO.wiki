@@ -97,10 +97,16 @@
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
     + [space](State-controllers/#changed_modifyexplod_space)
     + [under](State-controllers/#changed_modifyexplod_under)
+  * [PlaySnd parameters](State-controllers/#changed_playsnd)
+    + [Priority](State-controllers/#changed_playsnd_priority)
   * [Projectile parameters](State-controllers/#changed_projectile)
     + [ProjAngle](State-controllers/#changed_projectile_projangle)
+  * [ScreenBound parameters](State-controllers/#changed_screenbound)
+    + [StageBound](State-controllers/#changed_screenbound_stagebound)
   * [SelfState parameters](State-controllers/#changed_selfstate)
     + [ReadPlayerID](State-controllers/#changed_selfstate_readplayerid)
+  * [Zoom parameters](State-controllers/#changed_zoom)
+    + [CameraBound](State-controllers/#changed_zoom_camerabound)
 
 # <a name="new">New state controllers</a>
 
@@ -487,6 +493,9 @@ Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*.
 >  
 >loopend = *end_sample* (int)  
 >Loop end position sample number.  
+>  
+>startposition = *sample_point* (int)  
+>Sample point where the music should start playing.  
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
 
@@ -1097,17 +1106,37 @@ Modifies the `space` parameter of an existing Explod.
 
 Modifies the `under` parameter of an existing Explod.
 
+## <a name="changed_playsnd">PlaySnd parameters</a>
+
+### <a name="changed_playsnd_priority">Priority</a>
+
+>priority = *snd_priority* (int)  
+
+Sets the priority of the sound. Does nothing when channel is not specified. A sound with higher priority will not be interrupted by sounds with lower priority. Defaults to 0.
+
 ## <a name="changed_projectile">Projectile parameters</a>
 
 ### <a name="changed_projectile_projangle">ProjAngle</a>
 
 Specifies the angle to rotate the Projectile animation.
 
+## <a name="changed_screenbound">ScreenBound parameters</a>
+
+### <a name="changed_screenbound_stagebound">StageBound</a>
+
+Lets a character bypass leftbound and rightbound from stage.
+
 ## <a name="changed_selfstate">SelfState parameters</a>
 
 ### <a name="changed_selfstate_readplayerid">ReadPlayerID</a>
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
+
+## <a name="changed_zoom">Zoom parameters</a>
+
+### <a name="changed_zoom_camerabound">CameraBound</a>
+
+TODO
 
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
 
