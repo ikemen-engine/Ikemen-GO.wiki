@@ -46,10 +46,24 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 
 ### <a name="cns_size_z">z-axis constants</a>
 
-The support for the full z-axis is currently a work in progress. At present, there are three undocumented constants in the [Size] section that have been backported from DosMugen. However, please note that complete documentation will only be made available once the development of z-axis functionality has been completed.
+The full support for z-axis is currently a work in progress. Complete documentation will be made available once the development of z-axis functionality has been completed.
 - z.enable
 - z.width
 - attack.z.width
+
+## <a name="cns_vlocity">[Velocity]</a>
+
+### <a name="cns_vlocity_z">unhardcoded KO velocity values</a>
+
+Default values used by 240p chars: (auto scaled based on localcoord, if omitted)
+
+```ini
+air.gethit.ko.add = -2, -2, 0         ;Extra velocity for a KOed character in the air (x, y, z)
+air.gethit.ko.ymin = -3               ;Minimum y-velocity for a non-falling KOed character in the air
+ground.gethit.ko.xmul = 0.66          ;Multiplier for the x-velocity of a KOed character on the ground
+ground.gethit.ko.add = -2.5, -2, 0    ;Extra velocity for a KOed character on the ground (x, y, z)
+ground.gethit.ko.ymin = -6            ;Minimum y-velocity for a non-falling KOed character on the ground
+```
 
 # <a name="def">Character Definition</a>
 
@@ -114,11 +128,6 @@ This setting specifies the display magnification of the portrait, overriding the
 ```ini
 portraitscale = 1.0
 ```
-
-## <a name="size">[Size]</a>
-### <a name="size_zenable">z.enable</a>
-
-Set this to `1` to enable collision based on the Z-axis. Setting it to `0` will disable collision, but the `pos.z` variable can still be changed with `posSet/Add` and `velSet/Add` even when this feature is disabled.
 
 ## <a name="def_map">[Map]</a>
 
