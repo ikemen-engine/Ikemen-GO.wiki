@@ -1198,9 +1198,16 @@ trigger1 = !WinSpecial
 
 Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [[Constants]](Character-features/#cns_constants) section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
+Constants can now be also parsed in Statedef headers using const() trigger. This allows to easily change character state numbers to avoid conflicts between characters and gameplay systems.
+
 Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.
 
 ```ini
+[StateDef const(MyNamedStateDef)]
+type = S
+
+[State 170, 1]
+type = NotHitBy
 trigger1 = Ishelper(Const(MyNamedHelper))
 ```
 
