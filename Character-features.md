@@ -97,7 +97,11 @@ Contrary to the MUGEN docs, the Projectile state controller does not support the
 
 ##### AssertSpecial NoKO flag
 
-When IkemenVersion is greater than 0, the AssertSpecial state controller NoKO flag affects only the player/helper that called it. Otherwise, the MUGEN behavior is replicated, and all players and helpers are affected. The new GlobalNoKo flag can be used to replicate the old MUGEN behavior.
+If IkemenVersion is greater than 0, the AssertSpecial state controller NoKO flag affects only the player/helper that called it. Otherwise, the MUGEN behavior is replicated, and all players and helpers are affected. The new GlobalNoKo flag can be used to replicate the old MUGEN behavior.
+
+##### Command
+
+If IkemenVersion is greater than 0, when redirecting a command trigger to another player, command will first check if the other player is performing its own command with that name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like mugen.
 
 ### <a name="def_info_lifebarname">LifebarName</a>
 
