@@ -76,13 +76,25 @@ A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Main
 
 ## <a name="bgctrls_palfx">PalFX</a>
 
-TODO
 Works like char PalFX, but for background elements instead. The effect gets applied permanently, due to how BGCtrls work, so, to reset it, you just simply have to declare it with empty parameters, as all of them are optional. Using BGPalFX in a char will temporarily override all PalFX BGCtrls.
+
+Example syntax:
+
+```ini
+TODO
+```
 
 ## <a name="bgctrls_remappal">RemapPal</a>
 
-TODO
-Remaps a palette from stage sff file to another palette from the same file.
+Remaps  a palette from stage sff file to another palette from the same file. This can be used to perform static palette changes without having to duplicate sprites, and be able to remap palettes dynamically using ModifyBGCtrl. Example syntax:
+
+```ini
+[BGCtrl 1]
+type = RemapPal
+time = 200
+source = 0,0
+dest = 2,5
+```
 
 ## <a name="bgctrls_sctrlid">SctrlId</a>
 
