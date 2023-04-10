@@ -186,11 +186,37 @@ trigger1 = Time = GetHitVar(hittime) - AnimLength
 
 ## <a name="new_bgmlength">BgmLength</a>
 
-TODO
+Returns total duration in samples of the currently playing track.
+
+>Format:  
+>BgmLength  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = BgmLength - BgmPosition < 100
+```
 
 ## <a name="new_bgmposition">BgmPosition</a>
 
-TODO
+Returns current track position in samples.
+
+>Format:  
+>BgmPosition  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = BgmLength - BgmPosition < 100
+```
 
 ## <a name="new_combocount">ComboCount</a>
 
