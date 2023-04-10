@@ -24,6 +24,8 @@
   * [p1p3dist](Stage-features/#playerinfo_p1p3dist)
 - [[StageInfo]](Stage-features/#stageinfo)
   * [PortraitScale](Stage-features/#stageinfo_portraitscale)
+- [[StageCamera]](Stage-features/#stagecamera)
+  * [ytensionenable](Stage-features/#stageinfo_ytensionenable)
 
 # <a name="parameters">Changes to background parameters</a>
 
@@ -190,3 +192,9 @@ Specifies the display scale of the portrait for screenpack rendering. This value
 ```ini
 portraitscale = 1.0
 ```
+
+# <a name="stagecamera">[StageCamera]</a>
+
+## <a name="stageinfo_ytensionenable">ytensionenable</a>
+
+Enables/disables tensionhigh and tensionlow functionality. Defaults to 1.
