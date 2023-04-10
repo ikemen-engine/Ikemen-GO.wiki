@@ -52,7 +52,6 @@
   * [Round (math)](Triggers/#new_round)
   * [RoundType](Triggers/#new_roundtype)
   * [Score](Triggers/#new_score)
-  * [SelfCommand](Triggers/#new_selfcommand)
   * [ScoreTotal](Triggers/#new_scoretotal)
   * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
   * [SprPriority](Triggers/#new_sprpriority)
@@ -1039,10 +1038,6 @@ Returns the score points gained in this round by all team members.
 ```ini
 trigger1 = Score > 10000
 ```
-
-## <a name="new_selfcommand">SelfCommand</a>
-
-TODO
 
 ## <a name="new_scoretotal">ScoreTotal</a>
 
