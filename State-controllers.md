@@ -891,11 +891,8 @@ value = 1
 RedirectID = GetPlayerID(TeamSide)
 ```
 
-The following SCTLs does not work for RedirectID because they are only active in the frame they are executed:
-
-* PosFreeze
-* Trans
-* Part of AssertSpecial (ScreenBound, PlayerPush, AngleDraw)
+Some state controllers does not work for RedirectID because they are only active in the frame they are executed.
+TODO: list of sctrls that can't be redirected.
 
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
