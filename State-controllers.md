@@ -87,6 +87,7 @@
   * [Helper parameters](State-controllers/#changed_helper)
     + [ExtendsMap](State-controllers/#changed_helper_extendsmap)
     + [Immortal](State-controllers/#changed_helper_immortal)
+    + [InheritChannels](State-controllers/#changed_helper_inheritchannels)
     + [InheritJuggle](State-controllers/#changed_helper_inheritjuggle)
     + [keyctrl](State-controllers/#changed_helper_keyctrl)
     + [KOVelocity](State-controllers/#changed_helper_kovelocity)
@@ -94,6 +95,8 @@
   * [HitDef parameters](State-controllers/#changed_hitdef)
     + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
+    + [guardsound.channel](State-controllers/#changed_hitdef_guardsoundchannel)
+    + [hitsound.channel](State-controllers/#changed_hitdef_hitsoundchannel)
     + [RedLife](State-controllers/#changed_hitdef_redlife)
     + [Score](State-controllers/#changed_hitdef_score)
     + [TeamSide](State-controllers/#changed_hitdef_teamside)
@@ -1060,6 +1063,10 @@ If set to 1, the parent map is inherited by helper. Defaults to 0.
 
 If set to 1, the helper's life can't be reduced to 0. Defaults to 0.
 
+### <a name="changed_helper_inheritchannels">InheritChannels</a>
+
+If set to 1, helper shares parent's sound channels. Setting it to 2 does the same thing but for root instead of parent. Defaults to 0.
+
 ### <a name="changed_helper_inheritjuggle">InheritJuggle</a>
 
 If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points. Also, the helper will inherit its parent's juggle points against attacked enemy. Setting it to 2 does the same thing but for root instead of parent. Defaults to 0.
@@ -1093,6 +1100,18 @@ Specifies the amount of dizzy points to give P2 if this HitDef connects successf
 >guardpoints = *hit_value* (int)  
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+
+### <a name="changed_hitdef_guardsoundchannel">guardsound.channel</a>
+
+>guardsound.channel = *channel_no* (int)
+
+Specifies which of the player's sound channels the guardsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
+
+### <a name="changed_hitdef_hitsoundchannel">hitsound.channel</a>
+
+>hitsound.channel = *channel_no* (int)
+
+Specifies which of the player's sound channels the hitsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
 ### <a name="changed_hitdef_redlife">RedLife</a>
 
