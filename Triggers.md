@@ -4,10 +4,12 @@
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
+  * [Attack](Triggers/#new_attack)
   * [BgmLength](Triggers/#new_bgmlength)
   * [BgmPosition](Triggers/#new_bgmposition)
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
+  * [Defence](Triggers/#new_defence)
   * [Dizzy](Triggers/#new_dizzy)
   * [DizzyPoints](Triggers/#new_dizzypoints)
   * [DizzyPointsMax](Triggers/#new_dizzypointsmax)
@@ -15,6 +17,7 @@
   * [GuardBreak](Triggers/#new_guardbreak)
   * [GuardPoints](Triggers/#new_guardpoints)
   * [GuardPointsMax](Triggers/#new_guardpointsmax)
+  * [FightTime](Triggers/#new_fighttime)
   * [FirstAttack](Triggers/#new_firstattack)
   * [FramesPerCount](Triggers/#new_framespercount)
   * [Float (math)](Triggers/#new_float)
@@ -126,6 +129,23 @@ Returns total length of the P1 current animation element.
 trigger1 = Time = AnimElemLength
 ```
 
+## <a name="new_attack">Attack</a>
+
+Returns P1 current attack value.
+
+>Format:  
+>Attack  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Attack = 100
+```
+
 ## <a name="new_animlength">AnimLength</a>
 
 Returns total length of the P1 current animation.
@@ -186,6 +206,23 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
+## <a name="new_defence">Defence</a>
+
+Returns P1 current defence value.
+
+>Format:  
+>Defence  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Defence = 100
+```
+
 ## <a name="new_dizzy">Dizzy</a>
 
 Returns 1 if character is under [dizzy effect](Miscellaneous-Info/#dizzy) (assigned by [DizzySet](State-controllers/#new_dizzyset) sctrl).
@@ -235,6 +272,23 @@ Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) th
 
 ```ini
 trigger1 = DizzyPoints < DizzyPointsMax / 2
+```
+
+## <a name="new_fighttime">FightTime</a>
+
+Returns the amount of ticks since the start of the actual fight.
+
+>Format:  
+>FightTime  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = FightTime > 600
 ```
 
 ## <a name="new_firstattack">FirstAttack</a>
