@@ -395,6 +395,7 @@ General/Debug Options:
 * `-speed <speed>`: Changes game speed setting to *\<speed\>* (10%-200%)
 * `-stresstest <frameskip>`: Stability test (AI matches at speed increased by *\<frameskip\>*)
 * `-speedtest`: Speed test (match speed x100)
+* `-windowed`: Disables fullscreen
 
 # <a name="common">Common files</a>
 
