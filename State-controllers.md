@@ -52,16 +52,21 @@
     + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
     + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
     + [NoCrouch](State-controllers/#changed_assertspecial_nocrouch)
+    + [NoDizzyPointsDamage](State-controllers/#changed_assertspecial_nodizzypointsdamage)
     + [NoFastRecoverFromLieDown](State-controllers/#changed_assertspecial_nofastrecoverfromliedown)
     + [NoFallCount](State-controllers/#changed_assertspecial_nofallcount)
     + [NoFallDefenceUp](State-controllers/#changed_assertspecial_nofalldefenceup)
     + [NoGetUpFromLieDown](State-controllers/#changed_assertspecial_nogetupfromliedown)
     + [NoGuardKo](State-controllers/#changed_assertspecial_noguardko)
+    + [NoGuardDamage](State-controllers/#changed_assertspecial_noguarddamage)
+    + [NoGuardPointsDamage](State-controllers/#changed_assertspecial_noguardpointsdamage)
     + [NoHardcodedKeys](State-controllers/#changed_assertspecial_nohardcodedkeys)
+    + [NoHitDamage](State-controllers/#changed_assertspecial_nohitdamage)
     + [NoInput](State-controllers/#changed_assertspecial_noinput)
     + [NoJump](State-controllers/#changed_assertspecial_nojump)
     + [NoKo](State-controllers/#changed_assertspecial_noko)
     + [NoKoVelocity](State-controllers/#changed_assertspecial_nokovelocity)
+    + [NoMakeDust](State-controllers/#changed_assertspecial_nomakedust)
     + [NoPowerBarDisplay](State-controllers/#changed_assertspecial_nopowerbardisplay)
     + [NoStand](State-controllers/#changed_assertspecial_nostand)
     + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
@@ -928,6 +933,10 @@ Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command
 
 Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`
 
+### <a name="changed_assertspecial_nodizzypointsdamage">NoDizzyPointsDamage</a>
+
+While asserted, player won't be affected by HitDef dizzypoints
+
 ### <a name="changed_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
 Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`
@@ -948,9 +957,21 @@ Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && Ge
 
 While asserted player won't die from taking cheap damage
 
+### <a name="changed_assertspecial_noguarddamage">NoGuardDamage</a>
+
+While asserted, player won't be affected by HitDef damage *guard_damage*
+
+### <a name="changed_assertspecial_noguardpointsdamage">NoGuardPointsDamage</a>
+
+While asserted, player won't be affected by HitDef guardpoints
+
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`)
+
+### <a name="changed_assertspecial_nohitdamage">NoHitDamage</a>
+
+While asserted, player won't be affected by HitDef damage *hit_damage*
 
 ### <a name="changed_assertspecial_noinput">NoInput</a>
 
@@ -962,13 +983,17 @@ Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=
 
 ### <a name="changed_assertspecial_noko">NoKo</a>
 
-While asserted player won't die from taking damage
+While asserted, player won't die from taking damage
 
 **Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag
 
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
-While asserted player won't be affected by HitDef velocity adjustments upon KO
+While asserted, player won't be affected by HitDef velocity adjustments upon KO
+
+### <a name="changed_assertspecial_nomakedust">NoMakeDust</a>
+
+While asserted, player is not generating hardcoded dust
 
 ### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
 
