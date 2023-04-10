@@ -53,7 +53,7 @@ The full support for z-axis is currently a work in progress. Complete documentat
 
 ## <a name="cns_vlocity">[Velocity]</a>
 
-### <a name="cns_vlocity_z">unhardcoded KO velocity values</a>
+### <a name="cns_vlocity_z">unhardcoded KO velocity</a>
 
 Default values used by 240p chars: (auto scaled based on localcoord, if omitted)
 
