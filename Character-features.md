@@ -44,7 +44,7 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 
 ## <a name="cns_size">[Size]</a>
 
-### <a name="cns_size_z">Z axis constants</a>
+### <a name="cns_size_z">z-axis constants</a>
 
 The support for the full z-axis is currently a work in progress. At present, there are three undocumented constants in the [Size] section that have been backported from DosMugen. However, please note that complete documentation will only be made available once the development of z-axis functionality has been completed.
 - z.enable
