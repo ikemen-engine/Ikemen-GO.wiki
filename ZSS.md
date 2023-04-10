@@ -240,7 +240,7 @@ switch stateNo {
 
 Use `ignoreHitPause` for ignoring hit pauses.  
 Use `persistent` for specifying the interval between execution frames.  
-Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {}.  
+Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {} (also affects nested blocks).  
 They can be used individually, or as part of `if` statement (typed before `if`).
 Unlike IgnoreHitPause from CNS, it's not a separate SCTRL parameter (except Explod, which allows setting this parameter arbitrarily).
 
