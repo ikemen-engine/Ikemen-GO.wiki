@@ -12,6 +12,8 @@
     + [KO overlay](Lifebar-features/#existing_face_ko)
     + [Palette share](Lifebar-features/#existing_face_palshare)
     + [PalFX share](Lifebar-features/#existing_face_palfxshare)
+  * [[Files]](Lifebar-features/#existing_files)
+    + [CommonFX](Lifebar-features/#existing_files_commonfx)
   * [[Info]](Lifebar-features/#existing_info)
     + [doubleres](Lifebar-features/#existing_info_doubleres)
     + [localcoord](Lifebar-features/#existing_info_localcoord)
@@ -171,6 +173,12 @@ Works just like turns mode pX.teammate.ko, with an overlay rendered on top of th
 ### <a name="existing_face_palfxshare">PalFX share</a>
 
 `pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behavior)
+
+## <a name="existing_files">[Info]</a>
+
+### <a name="existing_files_commonfx">CommonFx</a>
+
+`fx1 / fx2 / fx3`: common fx file declaration. These parameters work like [CommonFX from config.json](Miscellaneous-Info/#CommonFX).
 
 ## <a name="existing_info">[Info]</a>
 
