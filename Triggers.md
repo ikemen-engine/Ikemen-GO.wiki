@@ -1,3 +1,5 @@
+- [New trigger redirections](Triggers/#redirection)
+  * [Player](Triggers/#redirection_player)
 - [New triggers](Triggers/#new)
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
@@ -77,6 +79,16 @@
   * [RoundState = -1](Triggers/#changed_roundstate)
   * [StageVar](Triggers/#changed_stagevar)
   * [TeamMode = Tag](Triggers/#changed_teammode)
+
+# <a name="redirection">New trigger redirections</a>
+
+## <a name="redirection_player">Player</a>
+
+Redirects a trigger to a player with specified PlayerNo.
+
+```ini
+trigger1 = player(1),AILevel
+```
 
 # <a name="new">New triggers</a>
 
