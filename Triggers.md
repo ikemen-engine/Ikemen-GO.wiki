@@ -2,6 +2,8 @@
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
+  * [BgmLength](Triggers/#new_bgmlength)
+  * [BgmPosition](Triggers/#new_bgmposition)
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
   * [Dizzy](Triggers/#new_dizzy)
@@ -39,10 +41,11 @@
   * [ReceivedHits](Triggers/#new_receivedhits)
   * [ReceivedDamage](Triggers/#new_receiveddamage)
   * [RedLife](Triggers/#new_redlife)
-  * [ReversalDefAttr(x,x)](Triggers/#new_reversaldefattr)
+  * [ReversalDefAttr](Triggers/#new_reversaldefattr)
   * [Round (math)](Triggers/#new_round)
   * [RoundType](Triggers/#new_roundtype)
   * [Score](Triggers/#new_score)
+  * [SelfCommand](Triggers/#new_selfcommand)
   * [ScoreTotal](Triggers/#new_scoretotal)
   * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
   * [SprPriority](Triggers/#new_sprpriority)
@@ -63,6 +66,7 @@
   * [GameWidth](Triggers/#changed_gamewidth)
   * [GameHeight](Triggers/#changed_gameheight)
   * [GetHitVar](Triggers/#changed_gethitvar)
+    + [air.animtype, fall.animtype, ground.animtype](Triggers/#changed_gethitvar_animtype)
     + [attr](Triggers/#changed_gethitvar_attr)
     + [dizzypoints](Triggers/#changed_gethitvar_dizzypoints)
     + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
@@ -71,6 +75,7 @@
     + [redlife](Triggers/#changed_gethitvar_redlife)
     + [score](Triggers/#changed_gethitvar_score)
   * [RoundState = -1](Triggers/#changed_roundstate)
+  * [StageVar](Triggers/#changed_stagevar)
   * [TeamMode = Tag](Triggers/#changed_teammode)
 
 # <a name="new">New triggers</a>
@@ -126,6 +131,14 @@ Returns total length of the P1 current animation.
 trigger1 = Time = AnimTime - AnimLength
 trigger1 = Time = GetHitVar(hittime) - AnimLength
 ```
+
+## <a name="new_bgmlength">BgmLength</a>
+
+TODO
+
+## <a name="new_bgmposition">BgmPosition</a>
+
+TODO
 
 ## <a name="new_combocount">ComboCount</a>
 
@@ -708,7 +721,6 @@ trigger1 = PlayerNo < 3
 
 ## <a name="new_prevanim">PrevAnim</a>
 
-
 Returns the number of the anim that the player was last in.
 
 Example:
@@ -726,14 +738,11 @@ Example:
 trigger1 = PrevAnim = 200
 ```
 
-
-
-
-## <a name="new_reversaldefattr">ReversalDefAttr(x,x)</a>
+## <a name="new_reversaldefattr">ReversalDefAttr</a>
 
 Checks the attribute parameter of the player's currently-active ReversalDef. If the player does not currently have an active ReversalDef, then no parameters will match. Can be used for AI to detect a counter or to code something to happen if it exists.
 
-Note: ReversalDefAttr!= value1, value2 is logically equivalent to !(ReversalDefAttr= value1, value2).
+Note: ReversalDefAttr != value1, value2 is logically equivalent to !(ReversalDefAttr= value1, value2).
 
 >Format:  
 >ReversalDefAttr [oper] value1, value2
@@ -774,7 +783,6 @@ trigger1 = ReversalDefAttr = SC, NA, SA
       1. player will reverse with either a standing or a crouching attack
   and 2. player will reverse with either a normal attack or a special attack
 ```
-
 
 ## <a name="new_rand">RandomRange(math), formerly Rand </a>
 
@@ -919,6 +927,10 @@ Returns the score points gained in this round by all team members.
 ```ini
 trigger1 = Score > 10000
 ```
+
+## <a name="new_selfcommand">SelfCommand</a>
+
+TODO
 
 ## <a name="new_scoretotal">ScoreTotal</a>
 
@@ -1202,6 +1214,10 @@ If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#
 
 ## <a name="changed_gethitvar">GetHitVar</a>
 
+### <a name="changed_gethitvar_animtype">air.animtype, fall.animtype, ground.animtype</a>
+
+Returns the literal value specified in the HitDef.
+
 ### <a name="changed_gethitvar_attr">attr</a>
 
 Returns numerical representation of the last HitDef `attr` assignment. (int)
@@ -1264,6 +1280,10 @@ Returns last HitDef `score` value. (float)
 ## <a name="changed_roundstate">RoundState = -1</a>
 
 RoundState returns -1 during victory, win/results and continue screens.
+
+## <a name="changed_stagevar">StageVar</a>
+
+StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers/#new_modifystagevar) state controller can change.
 
 ## <a name="changed_teammode">TeamMode = Tag</a>
 
