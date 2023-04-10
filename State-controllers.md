@@ -1015,7 +1015,8 @@ If set to 1, the explod will be drawn under lifebar and below character shadows 
 
 ### <a name="changed_explod_window">window</a>
 
-> window = *x1*, *y1*, *x2*, *y2* (float)  
+>window = *x1*, *y1*, *x2*, *y2* (float)  
+
 This parameter takes four numbers in the format of clsn which forms a rectangle where pixels beyond the rectangle are not rendered.
 
 ## <a name="changed_helper">Helper parameters</a>
@@ -1053,21 +1054,25 @@ If set to 1, the helper won't be destroyed after skipping round 1 intro and will
 ### <a name="changed_hitdef_dizzypoints">DizzyPoints</a>
 
 >dizzypoints = *hit_value* (int)  
+
 Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 ### <a name="changed_hitdef_guardpoints">GuardPoints</a>
 
 >guardpoints = *hit_value* (int)  
+
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 ### <a name="changed_hitdef_redlife">RedLife</a>
 
 >redlife = *hit_value*, *guard_value* (int)  
+
 Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary. Additional second value is optional and assigns an ammout of guard red life to P2.
 
 ### <a name="changed_hitdef_score">Score</a>
 
 >score = *p1_value*, *p2_value* (float)  
+
 Specifies the score value added to P1 and P2 score count.
 
 ### <a name="changed_hitdef_teamside">TeamSide</a>
