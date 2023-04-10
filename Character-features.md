@@ -42,7 +42,7 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 5071,20 = 5071,220
 ```
 
-## <a name="cns_size">[Data]</a>
+## <a name="cns_size">[Size]</a>
 
 ### <a name="cns_size_z">Z axis constants</a>
 
