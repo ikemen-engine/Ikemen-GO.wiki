@@ -17,6 +17,7 @@
   * [RoundXDef](Stage-features/#info_roundxdef)
   * [RoundLoop](Stage-features/#info_roundloop)
 - [[Music]](Stage-features/#music)
+  * [bgmusic.final](Stage-features/#music_bgmusicfinal)
   * [bgmusic.roundX](Stage-features/#music_bgmusicroundX)
   * [bgmusic.life](Stage-features/#music_bgmusiclife)
   * [bgmusic.victory](Stage-features/#music_bgmusicvictory)
@@ -147,6 +148,15 @@ round3def = stages/kfm_night.def
 If set to 1, main stage, as well as stages loaded via [RoundXDef](Stage-features/#info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
 
 # <a name="music">[Music]</a>
+
+## <a name="music_bgmusicfinal">bgmusic.final</a>
+
+Behaves like bgmusic, but refers to a track that should play on the final round.
+
+Optional adjustments:
+* `bgmloopstart.final`
+* `bgmloopend.final`
+* `bgmvolume.final`
 
 ## <a name="music_bgmusicroundX">bgmusic.roundX</a>
 
