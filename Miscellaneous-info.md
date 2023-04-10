@@ -628,6 +628,7 @@ State -1 generally contains state controllers that determine state transition ru
 Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file). Ikemen GO also offers additional -4 statedef that works like -1, but is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](State-controllers/#changed_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
 
 States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`
+Characters normal states are processed following the next priority rule based on movetype: A > I > H.
 
 # <a name="netplay">Netplay</a>
 
