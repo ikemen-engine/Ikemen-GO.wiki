@@ -1,5 +1,5 @@
 - [New trigger redirections](Triggers/#redirection)
-  * [p2(n)](Triggers/#redirection_p2)
+  * [p2](Triggers/#redirection_p2)
   * [player(n)](Triggers/#redirection_player)
   * [stateowner](Triggers/#redirection_stateowner)
 - [New triggers](Triggers/#new)
