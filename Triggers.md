@@ -106,7 +106,7 @@ trigger1 = player(1),AILevel
 
 ## <a name="redirection_stateowner">stateowner</a>
 
-Redirects a trigger to an owner of the state.
+Redirects a trigger to the owner of the current state the character is in. Useful when a custom stated target needs to redirect a trigger to the player.
 
 ```ini
 trigger1 = stateowner,AILevel
