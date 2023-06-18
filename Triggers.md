@@ -86,14 +86,14 @@
 
 # <a name="redirection">New trigger redirections</a>
 
-## <a name="redirection_p2">p2(n)</a>
+## <a name="redirection_p2">p2</a>
 
-Redirects the trigger to n-th nearest alive opponent.
+Redirects the trigger to nearest alive opponent. Using this redirection refers to the same character as the "p2" family of triggers (p2StateNo, etc).
 
-TODO: clarify 30 pixels difference
+To avoid unstable behavior during team modes, the character this redirection refers to only changes when another opponent is at least 30 pixels closer to the player.
 
 ```ini
-trigger1 = p2(1),Life <= 100
+trigger1 = p2,Life <= 100
 ```
 
 ## <a name="redirection_player">player(n)</a>
