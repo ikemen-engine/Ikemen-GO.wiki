@@ -88,9 +88,9 @@
 
 ## <a name="redirection_p2">P2</a>
 
-Redirects the trigger to nearest alive opponent. Using this redirection refers to the same character as the "p2" family of triggers (p2StateNo, etc).
+Redirects the trigger to the nearest alive opponent. Using this redirection refers to the same character as the "P2" family of triggers (P2StateNo, etc).
 
-To avoid erratic behavior during team modes, the character this redirection refers to only changes when another opponent is at least 30 pixels closer to the player.
+To avoid erratic behavior during team modes, the character "P2" refers to only changes when another opponent is at least 30 pixels closer to the player.
 
 ```ini
 trigger1 = P2, Life <= 100
@@ -105,12 +105,12 @@ trigger1 = Player(1), AILevel
 trigger2 = Player(TeamLeader), MoveType = A
 ```
 
-## <a name="redirection_stateowner">stateowner</a>
+## <a name="redirection_stateowner">StateOwner</a>
 
 Redirects a trigger to the owner of the current state the character is in. Useful when a custom stated target needs to redirect a trigger to the player.
 
 ```ini
-trigger1 = stateowner,AILevel
+trigger1 = StateOwner,AILevel
 ```
 
 # <a name="new">New triggers</a>
