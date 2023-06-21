@@ -1,7 +1,7 @@
 - [New trigger redirections](Triggers/#redirection)
-  * [p2](Triggers/#redirection_p2)
-  * [player(n)](Triggers/#redirection_player)
-  * [stateowner](Triggers/#redirection_stateowner)
+  * [P2](Triggers/#redirection_p2)
+  * [Player(n)](Triggers/#redirection_player)
+  * [StateOwner](Triggers/#redirection_stateowner)
 - [New triggers](Triggers/#new)
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
@@ -86,22 +86,23 @@
 
 # <a name="redirection">New trigger redirections</a>
 
-## <a name="redirection_p2">p2</a>
+## <a name="redirection_p2">P2</a>
 
 Redirects the trigger to nearest alive opponent. Using this redirection refers to the same character as the "p2" family of triggers (p2StateNo, etc).
 
-To avoid unstable behavior during team modes, the character this redirection refers to only changes when another opponent is at least 30 pixels closer to the player.
+To avoid erratic behavior during team modes, the character this redirection refers to only changes when another opponent is at least 30 pixels closer to the player.
 
 ```ini
-trigger1 = p2,Life <= 100
+trigger1 = P2, Life <= 100
 ```
 
-## <a name="redirection_player">player(n)</a>
+## <a name="redirection_player">Player(n)</a>
 
-Redirects a trigger to a player with specified PlayerNo.
+Redirects a trigger to the character with the specified PlayerNo.
 
 ```ini
-trigger1 = player(1),AILevel
+trigger1 = Player(1), AILevel
+trigger2 = Player(TeamLeader), MoveType = A
 ```
 
 ## <a name="redirection_stateowner">stateowner</a>
@@ -253,7 +254,7 @@ trigger1 = ConsecutiveWins > 0
 
 ## <a name="new_defence">Defence</a>
 
-Returns P1 current defence value.
+Returns P1 current defence value. This value accounts for all defence multipliers.
 
 >Format:  
 >Defence  
@@ -409,7 +410,7 @@ Returns the current game mode.
 trigger1 = GameMode = "arcade"
 ```
 
-Following game modes are detectable by default:
+The following game modes are detectable by default:
 - arcade
 - bonus
 - bossrush
@@ -432,7 +433,7 @@ The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arc
 
 ## <a name="new_getplayerid">GetPlayerID</a>
 
-Returns ID of the player with specified [playerno](Triggers/#new_playerno). Returns 0 if the player doesn't exist.
+Returns the ID of the player with the specified [playerno](Triggers/#new_playerno). Returns 0 if the player doesn't exist.
 
 >Format:  
 >GetPlayerID(player_number)  
@@ -518,7 +519,7 @@ trigger1 = GuardPoints < GuardPointsMax / 2
 
 ## <a name="new_helpername">HelperName</a>
 
-Returns the helper's name (assigned via helper's name parameter, defaults to "\<parent\>'s helper" if unique name is not assigned).
+Returns the helper's name (assigned via helper's name parameter, which defaults to "\<parent\>'s helper" if a unique name is not assigned).
 
 >Format:  
 >HelperName [oper] "name"  
@@ -556,7 +557,7 @@ trigger1 = HitOverridden
 
 ## <a name="new_incustomstate">InCustomState</a>
 
-Returns 1 if character is in custom state (character forced into his opponent's statedef).
+Returns 1 if the character is in a custom state (sent into another player's state).
 
 >Format:  
 >InCustomState  
