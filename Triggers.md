@@ -1005,6 +1005,9 @@ Returns the rounded value of `val` to specified `precision` (number of digits af
 ```ini
 trigger1 = Round(var(3), -2) > 100
 ```
+```ini
+trigger1 = Round(1.0055, 3) ; returns 1.006
+```
 
 ## <a name="new_roundtype">RoundType</a>
 
