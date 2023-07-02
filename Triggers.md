@@ -254,7 +254,7 @@ trigger1 = ConsecutiveWins > 0
 
 ## <a name="new_defence">Defence</a>
 
-Returns P1 current defence value. This value accounts for all defence multipliers.
+Returns the player's current defence value. This value accounts for all defence multipliers.
 
 >Format:  
 >Defence  
@@ -263,7 +263,7 @@ Returns P1 current defence value. This value accounts for all defence multiplier
 >none  
 >  
 >Return type:  
->int  
+>float  
 
 ```ini
 trigger1 = Defence = 100
