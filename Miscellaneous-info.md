@@ -10,6 +10,7 @@
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
 - [Movelists](Miscellaneous-Info/#movelists)
+- [MIDI playback](Miscellaneous-Info/#midi)
 - [New buttons](Miscellaneous-Info/#buttons)
 - [Negative states](Miscellaneous-Info/#states)
 - [Netplay](Miscellaneous-Info/#netplay)
@@ -465,7 +466,7 @@ By default Ikemen GO supports following game modes:
 * **Online Versus** (`netplayversus`) choose fighter(s) to defeat online player controlled opponent(s)
 * **Online Cooperative** (`netplayteamcoop`) team up with online player against AI-controlled opponents in a customizable arcade ladder
 * **Online Survival** (`netplaysurvivalcoop`) defeat as many opponents as you can in a row with an online player controlled teammate
-* **Training Mode** (`training`) practice special attacks and combos with training KFM by stupa
+* **Training Mode** (`training`) practice special attacks and combos with a customizable AI-controlled opponent
 * **Time Attack** (`timeattack`) fight against AI-controlled opponents in a customizable arcade ladder, beating previous time records
 * **Survival** (`survival`) defeat as many opponents as you can on a single Health Meter
 * **Survival Cooperative** (`survivalcoop`) defeat as many opponents as you can with a player controlled teammate, on a single Health Meter
@@ -624,6 +625,10 @@ List of all glyphs assigned by default
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097030-7af3a900-166c-11eb-80d2-7ed42184f666.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
 </table>
 
+# <a name="midi">MIDI playback</a>
+
+Ikemen GO supports playback of MIDI files with use of a soundfont (.sf2) file. This file is not included in Ikemen GO by default, but can be supplied by placing a `soundfont.sf2` file into the `sound` directory.
+
 # <a name="buttons">New buttons</a>
 
 Ikemen GO supports 2 more button assignments: `d` and `w`. By default they're declared in common.cmd file and are used by common tag  code (tag.zss) to switch tag team players.
@@ -643,7 +648,7 @@ Characters normal states are processed following the next priority rule based on
 
 ## <a name="netplay_general">General information</a>
 
-In Ikemen Go there are no dedicated servers, one player hosts and the other connects. Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both players essentially need the same game and configuration (all options from `Game Settings` and `Engine Settings` should not differ, e.g. speed, life, time etc. Video, Audio, and Input settings can be unique to each game since they don't affect gameplay)
+In Ikemen GO there are no dedicated servers, one player hosts and the other connects. Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both players essentially need the same game and configuration (all options from `Game Settings` and `Engine Settings` should not differ, e.g. speed, life, time etc. Video, Audio, and Input settings can be unique to each game since they don't affect gameplay)
 
 The host never has to enter anything in the IP window when attempting netplay; the peer, however, needs to enter the host's public IP. By default, simply doing that won't work, even with Ikemen Go being allowed through the firewall.
 
