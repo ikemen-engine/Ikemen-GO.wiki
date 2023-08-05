@@ -850,6 +850,9 @@ Text controller is used for displaying text on screen.
 >layerno = *layer_no* (int)  
 >Sets the layer to which the text will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. Defaults to 1.  
 >  
+>localcoord = *coord_x, coord_y* (int, int)    
+>Sets custom localcoord. If omitted, lifebar font defaults to the lifebar localcoord, character font and debug font defaults to the screen localcoord.  
+>  
 >text = *"format_string"* (string)  
 >Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.  
 >  
@@ -866,7 +869,7 @@ Text controller is used for displaying text on screen.
 >*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.  
 >  
 >pos = *off_x, off_y* (int, int)  
->Specify the offset at which to create the text, using 240p coordinate space (the upper-left corner is 0,0 and the lower-right corner is 320,240). Defaults to 0,0.  
+>Specify the offset at which to create the text. Defaults to 0,0.  
 >  
 >scale = *x_scale, y_scale* (float, float)  
 >Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.  
