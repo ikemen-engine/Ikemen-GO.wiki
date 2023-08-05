@@ -1,4 +1,5 @@
 - [New trigger redirections](Triggers/#redirection)
+  * [HelperIndex](Triggers/#redirection_helperindex)
   * [P2](Triggers/#redirection_p2)
   * [Player(n)](Triggers/#redirection_player)
   * [StateOwner](Triggers/#redirection_stateowner)
@@ -104,6 +105,14 @@
   * [TeamMode = Tag](Triggers/#changed_teammode)
 
 # <a name="redirection">New trigger redirections</a>
+
+## <a name="redirection_helperindex">HelperIndex</a>
+
+Redirects the trigger to the helper entity by index.
+
+```ini
+trigger1 = HelperIndex(1), MoveType = A
+```
 
 ## <a name="redirection_p2">P2</a>
 
@@ -367,7 +376,9 @@ Allows checking the (remaining) time, frequency and amplitude of the current Env
 >float  
 
 ```ini
-trigger1 = EnvShakeVar(ampl) >= -4
+trigger1 = EnvShakeVar(time) = 1
+trigger2 = EnvShakeVar(freq) = 60
+trigger3 = EnvShakeVar(ampl) = -4
 ```
 
 ## <a name="new_fighttime">FightTime</a>
