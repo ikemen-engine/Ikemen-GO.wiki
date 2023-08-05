@@ -69,7 +69,9 @@
   * [WinHyper](Triggers/#new_winhyper)
   * [WinSpecial](Triggers/#new_winspecial)
 - [Changes to triggers](Triggers/#changed)
-  * [Const(constants)](Triggers/#changed_const)
+  * [Const](Triggers/#changed_const)
+    + [Const(constants)](Triggers/#changed_const_constants)
+    + [data.fall.defence_up](Triggers/#changed_const_datafalldefenceup)
   * [GameWidth](Triggers/#changed_gamewidth)
   * [GameHeight](Triggers/#changed_gameheight)
   * [GetHitVar](Triggers/#changed_gethitvar)
@@ -1330,7 +1332,9 @@ trigger1 = !WinSpecial
 
 # <a name="changed">Changes to triggers</a>
 
-## <a name="changed_const">Const(constants)</a>
+## <a name="changed_const">Const</a>
+
+### <a name="changed_const_constants">Const(constants)</a>
 
 Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [[Constants]](Character-features/#cns_constants) section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
@@ -1346,6 +1350,10 @@ type = S
 type = NotHitBy
 trigger1 = Ishelper(Const(MyNamedHelper))
 ```
+
+### <a name="changed_const_datafalldefenceup">data.fall.defence_up</a>
+
+Returns the value of the player's data.fall.defence_up constant.
 
 ## <a name="changed_gameheight">GameHeight</a>
 
