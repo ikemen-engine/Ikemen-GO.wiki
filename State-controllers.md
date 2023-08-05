@@ -85,6 +85,7 @@
     + [FocalLength](State-controllers/#changed_explod_focallength)
     + [PalFx](State-controllers/#changed_explod_palfx)
     + [Projection](State-controllers/#changed_explod_projection)
+    + [RemoveOnChangeState](State-controllers/#changed_explod_removeonchangestate)
     + [under](State-controllers/#changed_explod_under)
     + [window](State-controllers/#changed_explod_window)
   * [Helper parameters](State-controllers/#changed_helper)
@@ -1081,6 +1082,10 @@ Affect how the explod is drawn when `xangle` or `yangle` is not zero.
 - orthographic: The default value when mugen version is not 1.1 or ikemen version is not 0. The explod is drawn using orthographic projection.
 - perspective: The default value when mugen version is 1.1 and ikemen version is 0. The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
 - perspective2: The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
+
+### <a name="changed_explod_removeonchangestate">RemoveOnChangeState</a>
+
+If set to 1, the Explod will be removed if the character changes state. Defaults to 0.
 
 ### <a name="changed_explod_under">under</a>
 
