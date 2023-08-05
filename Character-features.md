@@ -26,6 +26,14 @@ Amount of [Dizzy](Miscellaneous-Info/#dizzy) Points to start with (defaults to L
 
 Amount of [Guard](Miscellaneous-Info/#guardbreak) Points to start with (defaults to Life)
 
+### <a name="cns_data_guardsoundchannel">guardsound.channel</a>
+
+The default channel for guardsounds. Defaults to -1, meaning the sound will play on any free channel.
+
+### <a name="cns_data_hitsoundchannel">hitsound.channel</a>
+
+The default channel for hitsounds. Defaults to -1, meaning the sound will play on any free channel.
+
 ## <a name="cns_remappreset">[RemapPreset X]</a>
 
 Ikemen GO allows you to remap your character's sprites using the [RemapSprite](State-controllers/#new_remapsprite) state controller. You can use the *[RemapPreset X]* sections, declared in your character's CNS (referenced as `cns` in the character's DEF file), alongside other constant groups, to prepare multiple sprite remaps in advance and use them all at once. There can be multiple *[RemapPreset X]* sections in the cns file; `X` is the name of the preset.
