@@ -94,6 +94,7 @@
     + [fall.envshake.mul](Triggers/#changed_gethitvar_fallenvshakemul)
     + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
     + [id](Triggers/#changed_gethitvar_id)
+    + [kill](Triggers/#changed_gethitvar_kill)
     + [playerno](Triggers/#changed_gethitvar_playerno)
     + [redlife](Triggers/#changed_gethitvar_redlife)
     + [score](Triggers/#changed_gethitvar_score)
@@ -1493,6 +1494,10 @@ Returns last HitDef `guardpoints` value. (int)
 ### <a name="changed_gethitvar_id">id</a>
 
 Returns ID of the last attacker that applied HitDef. (int)
+
+### <a name="changed_gethitvar_kill">kill</a>
+
+Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
 
 ### <a name="changed_gethitvar_playerno">playerno</a>
 
