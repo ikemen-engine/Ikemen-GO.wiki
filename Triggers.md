@@ -4,6 +4,7 @@
   * [StateOwner](Triggers/#redirection_stateowner)
 - [New triggers](Triggers/#new)
   * [AiLevelF](Triggers/#new_ailevelf)
+  * [AirJumpCount](Triggers/#new_airjumpcount)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
   * [Attack](Triggers/#new_attack)
@@ -135,6 +136,19 @@ Returns the difficulty level of the player's AI as float value (unlike *AILevel*
 ```ini
 trigger1 = Random < (500 * (AILevelF ** 2 / 64.0))
 ```
+
+## <a name="new_airjumpcount">AirJumpCount</a>
+
+Returns the number of (conventional) air jumps the P1 has performed.
+
+>Format:  
+>AirJumpCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
 
 ## <a name="new_animelemlength">AnimElemLength</a>
 
