@@ -25,7 +25,7 @@
   * [FramesPerCount](Triggers/#new_framespercount)
   * [Float (math)](Triggers/#new_float)
   * [GameMode](Triggers/#new_gamemode)
-  * [GetPlayerID](Triggers/#new_getplayerid)
+  * [GetPlayerID [DEPRECATED]](Triggers/#new_getplayerid)
   * [HelperName](Triggers/#new_helpername)
   * [HitOverridden](Triggers/#new_hitoverridden)
   * [InCustomState](Triggers/#new_incustomstate)
@@ -449,7 +449,9 @@ The following game modes are detectable by default:
 
 The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
 
-## <a name="new_getplayerid">GetPlayerID</a>
+## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
+
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [player redirecton](Triggers/#redirection_player) instead.
 
 Returns the ID of the player with the specified [playerno](Triggers/#new_playerno). Returns 0 if the player doesn't exist.
 
