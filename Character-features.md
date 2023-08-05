@@ -64,19 +64,27 @@ The full support for z-axis is currently a work in progress. Complete documentat
 
 The full support for z-axis is currently a work in progress. Complete documentation will be made available once the development of z-axis functionality has been completed.
 
-## <a name="cns_vlocity">[Velocity]</a>
+## <a name="cns_velocity">[Velocity]</a>
 
-### <a name="cns_vlocity_z">unhardcoded KO velocity</a>
+### <a name="cns_velocity_airgethitkoadd">air.gethit.ko.add</a>
 
-Default values used by 240p chars: (auto scaled based on localcoord, if omitted)
+Extra velocity for a KOed character in the air (x, y, z). Defaults to -2, -2, 0 for 240p chars (auto scaled based on localcoord, if omitted)
 
-```ini
-air.gethit.ko.add = -2, -2, 0         ;Extra velocity for a KOed character in the air (x, y, z)
-air.gethit.ko.ymin = -3               ;Minimum y-velocity for a non-falling KOed character in the air
-ground.gethit.ko.xmul = 0.66          ;Multiplier for the x-velocity of a KOed character on the ground
-ground.gethit.ko.add = -2.5, -2, 0    ;Extra velocity for a KOed character on the ground (x, y, z)
-ground.gethit.ko.ymin = -6            ;Minimum y-velocity for a non-falling KOed character on the ground
-```
+### <a name="cns_velocity_airgethitkoymin">air.gethit.ko.ymin</a>
+
+Minimum y-velocity for a non-falling KOed character in the air. Defaults to 3 for 240p chars (auto scaled based on localcoord, if omitted)
+
+### <a name="cns_velocity_groundgethitkoxmul">ground.gethit.ko.xmul</a>
+
+Multiplier for the x-velocity of a KOed character on the ground. Defaults to 0.66 for 240p chars (auto scaled based on localcoord, if omitted)
+
+### <a name="cns_velocity_groundgethitkoadd">ground.gethit.ko.add</a>
+
+Extra velocity for a KOed character on the ground (x, y, z). Defaults to -2.5, -2, 0 for 240p chars (auto scaled based on localcoord, if omitted)
+
+### <a name="cns_velocity_groundgethitkoymin">ground.gethit.ko.ymin</a>
+
+Minimum y-velocity for a non-falling KOed character on the ground. Defaults to -6 for 240p chars (auto scaled based on localcoord, if omitted)
 
 # <a name="def">Character Definition</a>
 
