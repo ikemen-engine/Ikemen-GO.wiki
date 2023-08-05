@@ -75,6 +75,7 @@
     + [air.animtype, fall.animtype, ground.animtype](Triggers/#changed_gethitvar_animtype)
     + [attr](Triggers/#changed_gethitvar_attr)
     + [dizzypoints](Triggers/#changed_gethitvar_dizzypoints)
+    + [fall.envshake.mul](Triggers/#changed_gethitvar_fallenvshakemul)
     + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
     + [id](Triggers/#changed_gethitvar_id)
     + [playerno](Triggers/#changed_gethitvar_playerno)
@@ -1374,6 +1375,10 @@ Hint: All of these values are present in `data/common.const` as constant varaiab
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
 
 Returns last HitDef `dizzypoints` value. (int)
+
+### <a name="changed_gethitvar_fallenvshakemul">fall.envshake.mul</a>
+
+Returns last HitDef `fall.envshake.mul` value. (float)
 
 ### <a name="changed_gethitvar_guardpoints">guardpoints</a>
 
