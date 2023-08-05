@@ -78,6 +78,8 @@
   * [DefenceMulSet parameters](State-controllers/#changed_defencemulset)
     + [MulType](State-controllers/#changed_defencemulset_multype)
     + [OnHit](State-controllers/#changed_defencemulset_onhit)
+  * [EnvShake parameters](State-controllers/#changed_envshake)
+    + [Mul](State-controllers/#changed_envshake_mul)
   * [Explod parameters](State-controllers/#changed_explod)
     + [FocalLength](State-controllers/#changed_explod_focallength)
     + [PalFx](State-controllers/#changed_explod_palfx)
@@ -1027,6 +1029,24 @@ While asserted, round related lifebar actions and internal timers are frozen (al
 
 Disables intro and victory pose skipping via button press
 
+## <a name="changed_envshake">EnvShake parameters</a>
+
+### <a name="changed_envshake_mul">Mul</a>
+
+For every EnvShake cycle, the amplitude is multiplied by this value. Defaults to 1.
+
+Example:
+```ini
+[State 3051, Shake]
+type = envshake
+trigger1 = !time
+time = 30
+ampl = 5
+freq = 180
+mul = 0.9
+```
+In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
+
 ## <a name="changed_explod">Explod parameters</a>
 
 ### <a name="changed_explod_focallength">FocalLength</a>
@@ -1050,7 +1070,6 @@ Affect how the explod is drawn when `xangle` or `yangle` is not zero.
 ### <a name="changed_explod_under">under</a>
 
 If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
-
 
 ### <a name="changed_explod_window">window</a>
 
