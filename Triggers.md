@@ -20,6 +20,7 @@
   * [GuardBreak](Triggers/#new_guardbreak)
   * [GuardPoints](Triggers/#new_guardpoints)
   * [GuardPointsMax](Triggers/#new_guardpointsmax)
+  * [EnvShake](Triggers/#new_envshake)
   * [FightTime](Triggers/#new_fighttime)
   * [FirstAttack](Triggers/#new_firstattack)
   * [FramesPerCount](Triggers/#new_framespercount)
@@ -349,6 +350,23 @@ Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) th
 
 ```ini
 trigger1 = DizzyPoints < DizzyPointsMax / 2
+```
+
+## <a name="new_envshake">EnvShake</a>
+
+Returns the current (absolute) amplitude of the active EnvShake effect.
+
+>Format:  
+>EnvShake  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = EnvShake = -4
 ```
 
 ## <a name="new_fighttime">FightTime</a>
