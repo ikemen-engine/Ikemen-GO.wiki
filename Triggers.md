@@ -20,7 +20,7 @@
   * [GuardBreak](Triggers/#new_guardbreak)
   * [GuardPoints](Triggers/#new_guardpoints)
   * [GuardPointsMax](Triggers/#new_guardpointsmax)
-  * [EnvShake](Triggers/#new_envshake)
+  * [EnvShakeVar](Triggers/#new_envshakevar)
   * [FightTime](Triggers/#new_fighttime)
   * [FirstAttack](Triggers/#new_firstattack)
   * [FramesPerCount](Triggers/#new_framespercount)
@@ -352,21 +352,22 @@ Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) th
 trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
 
-## <a name="new_envshake">EnvShake</a>
+## <a name="new_envshake">EnvShakeVar</a>
 
-Returns the current (absolute) amplitude of the active EnvShake effect.
+Allows checking the (remaining) time, frequency and amplitude of the current EnvShake.
 
 >Format:  
->EnvShake  
+>EnvShakeVar  
 >  
 >Arguments:  
->none  
+>param_name  
+>The name of the constant to check. Valid values are: time, freq, ampl  
 >  
 >Return type:  
 >float  
 
 ```ini
-trigger1 = EnvShake = -4
+trigger1 = EnvShakeVar(ampl) >= -4
 ```
 
 ## <a name="new_fighttime">FightTime</a>
