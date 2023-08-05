@@ -352,7 +352,7 @@ Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) th
 trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
 
-## <a name="new_envshake">EnvShakeVar</a>
+## <a name="new_envshakevar">EnvShakeVar</a>
 
 Allows checking the (remaining) time, frequency and amplitude of the current EnvShake.
 
