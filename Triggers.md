@@ -43,6 +43,7 @@
   * [Physics](Triggers/#new_physics)
   * [PlayerNo](Triggers/#new_playerno)
   * [PrevAnim](Triggers/#new_prevanim)
+  * [PrevMoveType](Triggers/#new_prevmovetype)
   * [RandomRange (math)](Triggers/#new_rand)
   * [RatioLevel](Triggers/#new_ratiolevel)
   * [ReceivedHits](Triggers/#new_receivedhits)
@@ -839,7 +840,7 @@ Returns the number of the anim that the player was last in.
 Example:
 
 >Format:  
->PrevAnim
+>PrevAnim  
 >  
 >Arguments:  
 >none  
@@ -851,6 +852,29 @@ Example:
 trigger1 = PrevAnim = 200
 ```
 
+## <a name="new_prevmovetype">PrevMoveType</a>
+
+Returns the number of the MoveType that the player was last in.
+
+Example:
+
+>Format:  
+>PrevMoveType  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>move_type (char)  
+>move_type to compare against: A, I, H (Attack, Idle and GetHit move-types respectively) 
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = PrevMoveType = H
+```
+
 ## <a name="new_reversaldefattr">ReversalDefAttr</a>
 
 Checks the attribute parameter of the player's currently-active ReversalDef. If the player does not currently have an active ReversalDef, then no parameters will match. Can be used for AI to detect a counter or to code something to happen if it exists.
@@ -858,7 +882,7 @@ Checks the attribute parameter of the player's currently-active ReversalDef. If 
 Note: ReversalDefAttr != value1, value2 is logically equivalent to !(ReversalDefAttr= value1, value2).
 
 >Format:  
->ReversalDefAttr [oper] value1, value2
+>ReversalDefAttr [oper] value1, value2  
 >  
 >Arguments:  
 >[oper]  
