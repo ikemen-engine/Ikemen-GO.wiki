@@ -1237,11 +1237,15 @@ Modifies the `under` parameter of an existing Explod.
 
 ### <a name="changed_palfx_sinmul">sinmul</a>
 
-TODO
+>sinmul = *ampl_r*, *ampl_g*, *ampl_b*, *period* (int)  
+
+Similliar to "sinadd" parameter but instead it creates effect related to "mul" parameter.
 
 ### <a name="changed_palfx_sincolor">sincolor</a>
 
-TODO
+>sincolor= *ampl*, *period* (int)  
+
+Similliar to "sinadd" parameter but instead it creates effect related to "color" parameter.
 
 ## <a name="changed_playsnd">PlaySnd parameters</a>
 
