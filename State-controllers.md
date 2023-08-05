@@ -82,6 +82,8 @@
   * [EnvShake parameters](State-controllers/#changed_envshake)
     + [Mul](State-controllers/#changed_envshake_mul)
   * [Explod parameters](State-controllers/#changed_explod)
+    + [AnimElem](State-controllers/#changed_explod_animelem)
+    + [AnimElemLooped](State-controllers/#changed_explod_animelemlooped)
     + [FocalLength](State-controllers/#changed_explod_focallength)
     + [PalFx](State-controllers/#changed_explod_palfx)
     + [Projection](State-controllers/#changed_explod_projection)
@@ -1064,6 +1066,18 @@ mul = 0.9
 In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
 
 ## <a name="changed_explod">Explod parameters</a>
+
+### <a name="changed_explod_animelem">AnimElem</a>
+
+>animelem = *elem_no* (int)  
+
+Explod anim start elem.
+
+### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
+
+>animelemlooped = *bvalue* (boolean int)  
+
+Setting this parameter to 1 makes the Explod anim elem being looped. Defaults to 0.
 
 ### <a name="changed_explod_focallength">FocalLength</a>
 
