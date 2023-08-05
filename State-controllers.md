@@ -101,10 +101,12 @@
     + [envshake.mul](State-controllers/#changed_hitdef_envshakemul)
     + [fall.envshake.mul](State-controllers/#changed_hitdef_fallenvshakemul)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
+    + [guard.sparkangle](State-controllers/#changed_hitdef_guardsparkangle)
     + [guardsound.channel](State-controllers/#changed_hitdef_guardsoundchannel)
     + [hitsound.channel](State-controllers/#changed_hitdef_hitsoundchannel)
     + [RedLife](State-controllers/#changed_hitdef_redlife)
     + [Score](State-controllers/#changed_hitdef_score)
+    + [sparkangle](State-controllers/#changed_hitdef_sparkangle)
     + [TeamSide](State-controllers/#changed_hitdef_teamside)
   * [ModifyExplod parameters](State-controllers/#changed_modifyexplod)
     + [anim](State-controllers/#changed_modifyexplod_anim)
@@ -1151,6 +1153,12 @@ For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this valu
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
+### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
+
+>guard.sparkangle = *angle_value* (float)  
+
+Specifies the guard hitspark rotation directly from a Hitdef. Defaults to 0.
+
 ### <a name="changed_hitdef_guardsoundchannel">guardsound.channel</a>
 
 >guardsound.channel = *channel_no* (int)
@@ -1174,6 +1182,12 @@ Specifies the amount of red life to give P2 if this HitDef connects successfully
 >score = *p1_value*, *p2_value* (float)  
 
 Specifies the score value added to P1 and P2 score count.
+
+### <a name="changed_hitdef_sparkangle">sparkangle</a>
+
+>sparkangle = *angle_value* (float)  
+
+Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
 
 ### <a name="changed_hitdef_teamside">TeamSide</a>
 
