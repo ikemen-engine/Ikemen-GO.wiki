@@ -12,7 +12,7 @@
 - [Movelists](Miscellaneous-Info/#movelists)
 - [MIDI playback](Miscellaneous-Info/#midi)
 - [New buttons](Miscellaneous-Info/#buttons)
-- [Negative states](Miscellaneous-Info/#states)
+- [Global states](Miscellaneous-Info/#states)
 - [Netplay](Miscellaneous-Info/#netplay)
   * [General information](Miscellaneous-Info/#netplay_general)
   * [Hamachi LAN](Miscellaneous-Info/#netplay_hamachi)
@@ -633,15 +633,19 @@ Ikemen GO supports playback of MIDI files with use of a soundfont (.sf2) file. T
 
 Ikemen GO supports 2 more button assignments: `d` and `w`. By default they're declared in common.cmd file and are used by common tag  code (tag.zss) to switch tag team players.
 
-# <a name="states">Negative states</a>
+# <a name="states">Global states</a>
 
-In MUGEN each character has three special states, numbered -1, -2, and -3, constantly monitored without the character having to be in them. Once declared in one file they can't be assigned again in different file.
+In MUGEN each character has three special, global states, numbered -1, -2, and -3, constantly monitored without the character having to be in them. Once declared in one file they can't be assigned again in different file.
 
 State -1 generally contains state controllers that determine state transition rules based on user input (commands). State -2 contains other state controllers that need to be checked every tick. State -3 contains state controllers which are checked every tick unless the player is temporarily using another player's state data (for instance, when the player is being thrown). If the character is a "helper" character, i.e., spawned by the Helper state controller, that character will not have the special states -3 and -2. The helper character will not have the special state -1 either, unless it has keyctrl parameter enabled.
 
-Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file). Ikemen GO also offers additional -4 statedef that works like -1, but is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](State-controllers/#changed_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
+Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file).
 
-States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`
+Ikemen GO also offers 2 new global states:
+* StateDef -4: This state functions like StateDef -1, except that is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](State-controllers/#changed_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
+* StateDef +1: This state functions like StateDef -4, except that it is processed after the character's current state. This allows some checks that are not possible in negative states.
+
+States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`, `+1`
 Characters normal states are processed following the next priority rule based on movetype: A > I > H.
 
 # <a name="netplay">Netplay</a>
