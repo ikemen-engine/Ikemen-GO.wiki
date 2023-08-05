@@ -1077,7 +1077,7 @@ Explod anim start elem.
 
 >animelemlooped = *bvalue* (boolean int)  
 
-Setting this parameter to 1 makes the Explod anim elem being looped. Defaults to 0.
+if 1 Explod anim will keep the same animelem chosen instead of actually animating.
 
 ### <a name="changed_explod_focallength">FocalLength</a>
 
