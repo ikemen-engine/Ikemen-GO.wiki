@@ -116,6 +116,8 @@ Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.h
 * `palfx.add`: *add_r*, *add_g*, *add_b*: see below
 * `palfx.mul`: *mul_r*, *mul_g*, *mul_b*: each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: no change, i.e. add = 0,0,0 and mul = 256,256,256)
 * `palfx.sinadd`: *ampl_r*, *ampl_g*, *ampl_b*, *period*: creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components)
+* `palfx.sinmul`: *ampl_r*, *ampl_g*, *ampl_b*, *period*: Similliar to "sinadd" parameter but instead it creates effect related to "mul" parameter.
+* `palfx.sincolor`: *ampl*, *period*: Similliar to "sinadd" parameter but instead it creates effect related to "color" parameter.
 * `palfx.invertall`: if non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0)
 * `palfx.color`: this affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256)
 
