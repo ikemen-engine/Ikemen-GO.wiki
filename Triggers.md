@@ -72,7 +72,11 @@
 - [Changes to triggers](Triggers/#changed)
   * [Const](Triggers/#changed_const)
     + [Const(constants)](Triggers/#changed_const_constants)
+    + [data.dizzypoints](Triggers/#changed_const_datadizzypoints)
     + [data.fall.defence_up](Triggers/#changed_const_datafalldefenceup)
+    + [data.guardpoints](Triggers/#changed_const_dataguardpoints)
+    + [data.guardsound.channel](Triggers/#changed_const_dataguardsoundchannel)
+    + [data.hitsound.channel](Triggers/#changed_const_datahitsoundchannel)
   * [GameWidth](Triggers/#changed_gamewidth)
   * [GameHeight](Triggers/#changed_gameheight)
   * [GetHitVar](Triggers/#changed_gethitvar)
@@ -1367,9 +1371,25 @@ type = NotHitBy
 trigger1 = Ishelper(Const(MyNamedHelper))
 ```
 
+### <a name="changed_const_datadizzypoints">data.dizzypoints</a>
+
+Returns the value of the player's *[Data]* [dizzypoints](Character-features/#cns_data_dizzypoints) constant.
+
 ### <a name="changed_const_datafalldefenceup">data.fall.defence_up</a>
 
-Returns the value of the player's data.fall.defence_up constant.
+Returns the value of the player's *[Data]* fall.defence_up constant.
+
+### <a name="changed_const_dataguardpoints">data.guardpoints</a>
+
+Returns the value of the player's *[Data]* [guardpoints](Character-features/#cns_data_guardpoints) constant.
+
+### <a name="changed_const_dataguardsoundchannel">data.guardsound.channel</a>
+
+Returns the value of the player's *[Data]* [guardsound.channel](Character-features/#cns_data_guardsoundchannel) constant.
+
+### <a name="changed_const_dataguardsoundchannel">data.hitsound.channel</a>
+
+Returns the value of the player's *[Data]* [hitsound.channel](Character-features/#cns_data_hitsoundchannel) constant.
 
 ## <a name="changed_gameheight">GameHeight</a>
 
