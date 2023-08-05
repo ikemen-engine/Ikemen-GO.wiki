@@ -793,4 +793,4 @@ Almost all CNS descriptions can be replaced with ZSS, and local variables and fu
 
 For a reference check out kfmZ character and default zss files distributed with the engine, located in data directory.
 
-Full ZSS documentation is available here: https://github.com/Windblade-GR01/Ikemen_GO/wiki/ZSS
+Full ZSS documentation is available here: https://github.com/ikemen-engine/Ikemen_GO/wiki/ZSS
