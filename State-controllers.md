@@ -63,6 +63,7 @@
     + [NoHardcodedKeys](State-controllers/#changed_assertspecial_nohardcodedkeys)
     + [NoHitDamage](State-controllers/#changed_assertspecial_nohitdamage)
     + [NoInput](State-controllers/#changed_assertspecial_noinput)
+    + [NoIntroReset](State-controllers/#changed_assertspecial_nointroreset)
     + [NoJump](State-controllers/#changed_assertspecial_nojump)
     + [NoKo](State-controllers/#changed_assertspecial_noko)
     + [NoKoVelocity](State-controllers/#changed_assertspecial_nokovelocity)
@@ -988,6 +989,10 @@ While asserted, player won't be affected by HitDef damage *hit_damage*
 ### <a name="changed_assertspecial_noinput">NoInput</a>
 
 While asserted, makes the player ignore any player/cpu inputs
+
+### <a name="changed_assertspecial_nointroreset">NoIntroReset</a>
+
+While asserted, prevents a player from being forced to the starting position after the intro
 
 ### <a name="changed_assertspecial_nojump">NoJump</a>
 
