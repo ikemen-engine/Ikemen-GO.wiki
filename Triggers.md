@@ -77,6 +77,15 @@
     + [data.guardpoints](Triggers/#changed_const_dataguardpoints)
     + [data.guardsound.channel](Triggers/#changed_const_dataguardsoundchannel)
     + [data.hitsound.channel](Triggers/#changed_const_datahitsoundchannel)
+    + [size.z.enable](Triggers/#changed_const_sizezenable)
+    + [size.z.width](Triggers/#changed_const_sizezwidth)
+    + [size.attack.z.width](Triggers/#changed_const_sizeattackzwidth)
+    + [velocity.air.gethit.ko.add.x](Triggers/#changed_const_velocityairgethitkoaddx)
+    + [velocity.air.gethit.ko.add.y](Triggers/#changed_const_velocityairgethitkoaddy)
+    + [velocity.air.gethit.ko.ymin](Triggers/#changed_const_velocityairgethitkoymin)
+    + [velocity.ground.gethit.ko.add.x](Triggers/#changed_const_velocitygroundgethitkoaddx)
+    + [velocity.ground.gethit.ko.add.y](Triggers/#changed_const_velocitygroundgethitkoaddy)
+    + [velocity.ground.gethit.ko.ymin](Triggers/#changed_const_velocitygroundgethitkoymin)
   * [GameWidth](Triggers/#changed_gamewidth)
   * [GameHeight](Triggers/#changed_gameheight)
   * [GetHitVar](Triggers/#changed_gethitvar)
@@ -1373,23 +1382,51 @@ trigger1 = Ishelper(Const(MyNamedHelper))
 
 ### <a name="changed_const_datadizzypoints">data.dizzypoints</a>
 
-Returns the value of the player's *[Data]* [dizzypoints](Character-features/#cns_data_dizzypoints) constant.
+Returns the value of the player's [Data] [dizzypoints](Character-features/#cns_data_dizzypoints) constant.
 
 ### <a name="changed_const_datafalldefenceup">data.fall.defence_up</a>
 
-Returns the value of the player's *[Data]* fall.defence_up constant.
+Returns the value of the player's [Data] fall.defence_up constant.
 
 ### <a name="changed_const_dataguardpoints">data.guardpoints</a>
 
-Returns the value of the player's *[Data]* [guardpoints](Character-features/#cns_data_guardpoints) constant.
+Returns the value of the player's [Data] [guardpoints](Character-features/#cns_data_guardpoints) constant.
 
 ### <a name="changed_const_dataguardsoundchannel">data.guardsound.channel</a>
 
-Returns the value of the player's *[Data]* [guardsound.channel](Character-features/#cns_data_guardsoundchannel) constant.
+Returns the value of the player's [Data] [guardsound.channel](Character-features/#cns_data_guardsoundchannel) constant.
 
-### <a name="changed_const_dataguardsoundchannel">data.hitsound.channel</a>
+### <a name="changed_const_datahitsoundchannel">data.hitsound.channel</a>
 
-Returns the value of the player's *[Data]* [hitsound.channel](Character-features/#cns_data_hitsoundchannel) constant.
+Returns the value of the player's [Data] [hitsound.channel](Character-features/#cns_data_hitsoundchannel) constant.
+
+### <a name="changed_const_sizezenable">size.z.enable</a>
+
+Returns the value of the player's [Size] [z.enable](Character-features/#cns_size_zenable) constant.
+
+### <a name="changed_const_velocityairgethitkoadd">velocity.air.gethit.ko.add</a>
+
+* `velocity.air.gethit.ko.add.x`: Returns the value of the player's [Velocity] [air.gethit.ko.add](Character-features/#cns_velocity_airgethitkoadd) constant (x value).
+* `velocity.air.gethit.ko.add.y`: Returns the value of the player's [Velocity] [air.gethit.ko.add](Character-features/#cns_velocity_airgethitkoadd) constant (y value).
+* `velocity.air.gethit.ko.add.z`: Returns the value of the player's [Velocity] [air.gethit.ko.add](Character-features/#cns_velocity_airgethitkoadd) constant (z value).
+
+### <a name="changed_const_velocityairgethitkoymin">velocity.air.gethit.ko.ymin</a>
+
+Returns the value of the player's [Velocity] [air.gethit.ko.ymin](Character-features/#cns_velocity_airgethitkoymin) constant.
+
+### <a name="changed_const_velocitygroundgethitkoxmul">velocity.ground.gethit.ko.xmul</a>
+
+Returns the value of the player's [Velocity] [ground.gethit.ko.xmul](Character-features/#cns_velocity_groundgethitkoxmul) constant.
+
+### <a name="changed_const_velocitygroundgethitkoadd">velocity.ground.gethit.ko.add</a>
+
+* `velocity.ground.gethit.ko.add.x`: Returns the value of the player's [Velocity] [ground.gethit.ko.add](Character-features/#cns_velocity_groundgethitkoadd) constant (x value).
+* `velocity.ground.gethit.ko.add.y`: Returns the value of the player's [Velocity] [ground.gethit.ko.add](Character-features/#cns_velocity_groundgethitkoadd) constant (y value).
+* `velocity.ground.gethit.ko.add.z`: Returns the value of the player's [Velocity] [ground.gethit.ko.add](Character-features/#cns_velocity_groundgethitkoadd) constant (z value).
+
+### <a name="changed_const_velocitygroundgethitkoymin">velocity.ground.gethit.ko.ymin</a>
+
+Returns the value of the player's [Velocity] [ground.gethit.ko.ymin](Character-features/#cns_velocity_groundgethitkoymin) constant.
 
 ## <a name="changed_gameheight">GameHeight</a>
 
