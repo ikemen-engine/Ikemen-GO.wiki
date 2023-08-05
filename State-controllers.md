@@ -113,6 +113,9 @@
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
     + [space](State-controllers/#changed_modifyexplod_space)
     + [under](State-controllers/#changed_modifyexplod_under)
+  * [PalFx parameters](State-controllers/#changed_palfx)
+    + [sinmul](State-controllers/#changed_palfx_sinmul)
+    + [sincolor](State-controllers/#changed_palfx_sincolor)
   * [PlaySnd parameters](State-controllers/#changed_playsnd)
     + [Priority](State-controllers/#changed_playsnd_priority)
   * [Projectile parameters](State-controllers/#changed_projectile)
@@ -1210,6 +1213,16 @@ Modifies the `space` parameter of an existing Explod.
 ### <a name="changed_modifyexplod_under">under</a>
 
 Modifies the `under` parameter of an existing Explod.
+
+## <a name="changed_palfx">PalFx parameters</a>
+
+### <a name="changed_palfx_sinmul">sinmul</a>
+
+TODO
+
+### <a name="changed_palfx_sincolor">sincolor</a>
+
+TODO
 
 ## <a name="changed_playsnd">PlaySnd parameters</a>
 
