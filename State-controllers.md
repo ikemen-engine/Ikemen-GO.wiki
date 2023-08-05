@@ -97,6 +97,8 @@
     + [Standby](State-controllers/#changed_helper_standby)
   * [HitDef parameters](State-controllers/#changed_hitdef)
     + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
+    + [envshake.mul](State-controllers/#changed_hitdef_envshakemul)
+    + [fall.envshake.mul](State-controllers/#changed_hitdef_fallenvshakemul)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
     + [guardsound.channel](State-controllers/#changed_hitdef_guardsoundchannel)
     + [hitsound.channel](State-controllers/#changed_hitdef_hitsoundchannel)
@@ -1123,9 +1125,21 @@ Helpers inherit standby flag from root characters. By using this parameter, a ch
 
 Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
+### <a name="changed_hitdef_envshakemul">envshake.mul</a>
+
+>envshake.mul = *envshake_mul* (float) 
+
+For every envshake cycle, the envshake.ampl is multiplied by this value. Defaults to 1.
+
+### <a name="changed_hitdef_fallenvshakemul">fall.envshake.mul</a>
+
+>fall.envshake.mul = *fall_envshake_mul* (float) 
+
+For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this value. Defaults to 1.
+
 ### <a name="changed_hitdef_guardpoints">GuardPoints</a>
 
->guardpoints = *hit_value* (int)  
+>guardpoints = *hit_value* (float)  
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
