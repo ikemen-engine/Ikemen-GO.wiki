@@ -82,6 +82,7 @@
     + [size.attack.z.width](Triggers/#changed_const_sizeattackzwidth)
     + [velocity.air.gethit.ko.add](Triggers/#changed_const_velocityairgethitkoadd)
     + [velocity.air.gethit.ko.ymin](Triggers/#changed_const_velocityairgethitkoymin)
+    + [velocity.ground.gethit.ko.xmul](Triggers/#changed_const_velocitygroundgethitkoxmul)
     + [velocity.ground.gethit.ko.add](Triggers/#changed_const_velocitygroundgethitkoadd)
     + [velocity.ground.gethit.ko.ymin](Triggers/#changed_const_velocitygroundgethitkoymin)
   * [GameWidth](Triggers/#changed_gamewidth)
