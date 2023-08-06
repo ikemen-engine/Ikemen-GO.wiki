@@ -1126,6 +1126,7 @@ sprpriority = 10
 ontop = 0
 shadow = 0,0,0
 ownpal = 1
+trans = add
 removetime = 40
 palfx.time = 40
 palfx.sinmul = -255,-255,-255,160
