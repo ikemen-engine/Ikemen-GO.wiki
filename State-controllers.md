@@ -1071,7 +1071,7 @@ In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, t
 
 >animelem = *elem_no* (int)  
 
-Changes explod anim start frame. Defaults to 1.
+Changes explod animation start frame. Defaults to 1.
 
 Example:
 ```ini
@@ -1097,13 +1097,13 @@ removetime = 10
 removeongethit = 0
 ignorehitpause = 1
 ```
-In this case, when explod spawns its anim will be started from 3 frame.
+In this case, when explod spawns its animation will be started from 3 frame.
 
 ### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
 
 >animelemlooped = *bvalue* (boolean int)  
 
-Makes explod anim freeze on its current frame. Defaults to 0.
+Makes explod animation frame being looped to itself (animation freezing). Defaults to 0.
 
 Example:
 ```ini
