@@ -1071,13 +1071,69 @@ In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, t
 
 >animelem = *elem_no* (int)  
 
-Explod anim start elem.
+Changes explod anim start frame. Defaults to 1.
+
+Example:
+```ini
+[State 0, Explod]
+type = Explod
+trigger1 = !time
+anim = 100
+animelem = 3
+ID = 1000
+postype = none
+pos = pos x+camerapos x,pos y
+facing = 1
+vfacing = 1
+bindtime = 1
+supermovetime = 0
+pausemovetime = 0
+scale = 1,1
+sprpriority = 1
+ontop = 0
+shadow = 0,0,0
+ownpal = 1
+removetime = 10
+removeongethit = 0
+ignorehitpause = 1
+```
+In this case, when explod spawns its anim will be started from 3 frame.
 
 ### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
 
 >animelemlooped = *bvalue* (boolean int)  
 
-if 1 Explod anim will keep the same animelem chosen instead of actually animating.
+Makes explod anim freeze on its current frame. Defaults to 0.
+
+Example:
+```ini
+[State 0, Explod]
+type = Explod
+trigger1 = time%5=0
+anim = anim
+animelem = animelemno(0)
+animelemlooped = 1
+ID = 1000
+postype = none
+pos = pos x+camerapos x,pos y
+facing = 1
+vfacing = 1
+bindtime = 1
+supermovetime = 0
+pausemovetime = 0
+scale = 1,1
+sprpriority = 10
+ontop = 0
+shadow = 0,0,0
+ownpal = 1
+removetime = 40
+palfx.time = 40
+palfx.sinmul = -255,-255,-255,160
+removeongethit = 0
+ignorehitpause = 1
+```
+In this case, example of custom afterimage.
+
 
 ### <a name="changed_explod_focallength">FocalLength</a>
 
