@@ -1097,7 +1097,7 @@ removetime = 10
 removeongethit = 0
 ignorehitpause = 1
 ```
-In this case, when explod spawns its animation will be started from 3 frame.
+In this case, when explod spawns its animation will start from the 3'rd frame.
 
 ### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
 
