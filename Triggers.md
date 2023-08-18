@@ -120,8 +120,10 @@ Redirects the trigger to the nearest alive opponent. Using this redirection refe
 
 To avoid erratic behavior during team modes, the character "P2" refers to only changes when another opponent is at least 30 pixels closer to the player.
 
+This redirection should not be mistaken for "Player(2)".
+
 ```ini
-trigger1 = P2, Life <= 100
+trigger1 = P2, DizzyPoints <= 100
 ```
 
 ## <a name="redirection_player">Player(n)</a>
