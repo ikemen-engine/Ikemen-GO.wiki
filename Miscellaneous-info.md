@@ -738,11 +738,11 @@ In order to display ratio level during match lifebar needs to be updated, as exp
 
 Ikemen GO offers common solution for Red Life mechanics, often found in commercial games with Tag mode.
 
-When this feature is enabled in options, percentage of the amount of damage character receives from a hit adds into Red Life value.
+When this feature is enabled in options, characters utilize a Red Life bar in addition to their regular Life bar.
 
-Exact Red Life value can be assigned directly in HitDef, via optional [redlife](State-controllers/#changed_hitdef_redlife) parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in `data/common.const`. *TargetLifeAdd* damage also adds into Red Life and is multiplied by this constant.
+Red Life measures how much life a character can recover under the right conditions. Its working principle is that characters start each round with their secondary Red Life bar set to the same value as their maximum Life. Whenever a character takes damage, a percentage of it is subtracted from their Red Life. When the character is resting, their Life recovers slowly until it is the same as their Red Life. Life regeneration implementation can be adjusted via `data/tag.zss` file.
 
-Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by [TagOut](State-controllers/#new_tagout) sctrl). Character's normal Life is recovered alongside Red Life. Life regeneration implementation can be adjusted via `data/tag.zss` file.
+Exact Red Life value can be assigned directly in HitDef, via optional [redlife](State-controllers/#changed_hitdef_redlife) parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of `Default.LifeToRedLifeMul` (for normal and special attacks) or `Super.LifeToRedLifeMul` (for hyper attacks) specified in `data/common.const`. *TargetLifeAdd* by default also affects Red Life and is multiplied by this constant.
 
 Dedicated state controllers can be used to manually control red life value: [TargetRedLifeAdd](State-controllers/#new_targetredlifeadd), [RedLifeAdd](State-controllers/#new_redlifeadd), [RedLifeSet](State-controllers/#new_redlifeset).
 
