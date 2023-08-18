@@ -1003,7 +1003,7 @@ While asserted, makes the player ignore any player/cpu inputs
 
 ### <a name="changed_assertspecial_nointroreset">NoIntroReset</a>
 
-While asserted, prevents a player from being forced to the starting position after the intro
+While asserted, prevents a player from being forced to their starting position after the round number announcement.
 
 ### <a name="changed_assertspecial_nojump">NoJump</a>
 
