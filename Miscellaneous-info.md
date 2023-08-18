@@ -429,7 +429,7 @@ snd = mk.snd
 
 Ikemen GO offers common solution for Dizzy mechanics, often found in commercial games.
 
-When this feature is enabled in options, character looses Dizzy Points by receiving damage. Once there are no Dizzy Points left, character goes into Dizzy state (short stun period in which they are vulnerable).
+When this feature is enabled in options, the character loses Dizzy Points by receiving damage. Once there are no Dizzy Points left, the character goes into Dizzy state (short stun period in which they are vulnerable).
 
 Dizzy functionality can be adjusted via `data/dizzy.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Dizzy` to 0 in character's CNS file under [[Constants]](Character-features/#cns_constants) section.
 
@@ -483,7 +483,7 @@ Which modes are selectable in-game and how they are orginized is [adjustable](Sc
 
 Ikemen GO offers common solution for Guard Break (Guard Crush) mechanics, often found in commercial games.
 
-When this feature is enabled in options, character looses Guard Points by blocking attacks. Once there are no Guard Points left, character goes into Guard Break state (short stun period in which they are vulnerable).
+When this feature is enabled in options, the character loses Guard Points by blocking attacks. Once there are no Guard Points left, the character goes into Guard Break state (short stun period in which they are vulnerable).
 
 Guard Break functionality can be adjusted via `data/guardbreak.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.GuardBreak` to 0 in character's CNS file under [[Constants]](Character-features/#cns_constants) section.
 
