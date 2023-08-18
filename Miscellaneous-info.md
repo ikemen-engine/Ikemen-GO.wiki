@@ -328,6 +328,23 @@ Receiving credit during any of these screens (credit key is adjustable in *[Attr
 
 Refer to screenpack distributed with engine for a working example of fully functional attract mode.
 
+# <a name="states">Charatcer processing order</a>
+
+Individual characters have a specific order in which they are processed in relation to one another, determined by their MoveType or ID. Characters are processed as follows:
+
+1 - Players in MoveType A
+2 - Helpers in MoveType A
+3 - Players in MoveType I
+4 - Players in MoveType H
+5 - Helpers in MoveType I
+6 - Helpers in MoveType H
+
+If two characters are in the same tier, they will be processed according to their ID, with characters with a lower ID being processed first.
+
+For example, when both P1 and P2 are idle, P1 will be processed before P2. If P2 attacks and P1 does not, however, P2 will be processed first.
+
+This order serves to minimize the mechanical differences between characters fighting in the left or right side of the screen.
+
 # <a name="cmd">Command line arguments</a>
 
 Ikemen GO accepts optional command line parameters for Quick-VS mode.
@@ -642,11 +659,10 @@ State -1 generally contains state controllers that determine state transition ru
 Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file).
 
 Ikemen GO also offers 2 new global states:
-* StateDef -4: This state functions like StateDef -1, except that is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](State-controllers/#changed_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
-* StateDef +1: This state functions like StateDef -4, except that it is processed after the character's current state. This allows some checks that are not possible in negative states.
+* StateDef -4: This state functions like State -2, except that is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](State-controllers/#changed_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
+* StateDef +1: This state functions like State -4, except that it is processed after the character's current state. This allows some checks that are not possible in negative states.
 
 States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`, `+1`
-Characters normal states are processed following the next priority rule based on movetype: A > I > H.
 
 # <a name="netplay">Netplay</a>
 
