@@ -4,6 +4,7 @@
     + [launchFight](Miscellaneous-Info/#arcs_functions_launchfight)
     + [launchStoryboard](Miscellaneous-Info/#arcs_functions_launchstoryboard)
 - [Attract mode](Miscellaneous-Info/#attract)
+- [Character processing order](Miscellaneous-Info/#character_processing_order)
 - [Command line arguments](Miscellaneous-Info/#cmd)
 - [Common files (air, cmd, const, fx, states)](Miscellaneous-Info/#common)
 - [Dizzy mechanics](Miscellaneous-Info/#dizzy)
@@ -328,7 +329,7 @@ Receiving credit during any of these screens (credit key is adjustable in *[Attr
 
 Refer to screenpack distributed with engine for a working example of fully functional attract mode.
 
-# <a name="states">Charatcer processing order</a>
+# <a name="character_processing_order">Character processing order</a>
 
 Individual characters have a specific order in which they are processed in relation to one another, determined by their MoveType or ID. Characters are processed as follows:
 
