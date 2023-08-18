@@ -333,12 +333,12 @@ Refer to screenpack distributed with engine for a working example of fully funct
 
 Individual characters have a specific order in which they are processed in relation to one another, determined by their MoveType or ID. Characters are processed as follows:
 
-1 - Players in MoveType A
-2 - Helpers in MoveType A
-3 - Players in MoveType I
-4 - Players in MoveType H
-5 - Helpers in MoveType I
-6 - Helpers in MoveType H
+1. Players in MoveType A
+2. Helpers in MoveType A
+3. Players in MoveType I
+4. Players in MoveType H
+5. Helpers in MoveType I
+6. Helpers in MoveType H
 
 If two characters are in the same tier, they will be processed according to their ID, with characters with a lower ID being processed first.
 
