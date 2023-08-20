@@ -10,6 +10,7 @@
 - [Dizzy mechanics](Miscellaneous-Info/#dizzy)
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
+- [Guard mechanics](Miscellaneous-Info/#guardmechanics)
 - [Movelists](Miscellaneous-Info/#movelists)
 - [MIDI playback](Miscellaneous-Info/#midi)
 - [New buttons](Miscellaneous-Info/#buttons)
@@ -519,6 +520,14 @@ State numbers reserved by Ikemen GO Guard Break implementation, as defined in [c
 StateGuardBreakHit = 5400
 StateGuardBreakRecover = 5401
 ```
+
+# <a name="guardmechanic">Guard mechanic</a>
+
+In Mugen, characters will check if they should start guarding before processing their states. This makes it so that a character is unable to guard in the same frame where they return to an idle state, and wrongly makes them able to guard in the first frame of an attack.
+
+In Ikemen GO, a character's states will be processed before checking if the character should start guarding. This allows a character to guard in the same frame that they return to an idle state. This is similar to most fighting games, but the opposite of what Mugen did.
+
+Because of this change and to maintain retrocompatibility, Mugen characters inflict +1 "hittime" in every Hitdef.
 
 # <a name="movelists">Movelists</a>
 
