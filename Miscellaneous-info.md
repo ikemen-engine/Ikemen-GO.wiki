@@ -10,7 +10,7 @@
 - [Dizzy mechanics](Miscellaneous-Info/#dizzy)
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
-- [Guard mechanics](Miscellaneous-Info/#guardmechanics)
+- [Guard mechanic](Miscellaneous-Info/#guardmechanic)
 - [Movelists](Miscellaneous-Info/#movelists)
 - [MIDI playback](Miscellaneous-Info/#midi)
 - [New buttons](Miscellaneous-Info/#buttons)
