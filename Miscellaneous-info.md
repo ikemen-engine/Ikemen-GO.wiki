@@ -527,7 +527,7 @@ In Mugen, characters will check if they should start guarding before processing 
 
 In Ikemen GO, a character's states will be processed before checking if the character should start guarding. This allows a character to guard in the same frame that they return to an idle state. This is similar to most fighting games, but the opposite of what Mugen did.
 
-Because of this change and to maintain retrocompatibility, Mugen characters inflict +1 "hittime" in every Hitdef.
+Because of this change and to maintain retrocompatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
 
 # <a name="movelists">Movelists</a>
 
