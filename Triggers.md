@@ -59,9 +59,9 @@
   * [ScoreTotal](Triggers/#new_scoretotal)
   * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
   * [SprPriority](Triggers/#new_sprpriority)
-  * [StageBackEdge](Triggers/#new_stagebackedge)
+  * [StageBackEdgeDist](Triggers/#new_stagebackedgedist)
   * [StageConst](Triggers/#new_stageconst)
-  * [StageFrontEdge](Triggers/#new_stagefrontedge)
+  * [StageFrontEdgeDist](Triggers/#new_stagefrontedgedist)
   * [StageTime](Triggers/#new_stagetime)
   * [Standby](Triggers/#new_standby)
   * [TeamLeader](Triggers/#new_teamleader)
@@ -1184,12 +1184,12 @@ Returns the player's/helper's current SprPriority value.
 trigger1 = SprPriority > 0
 ```
 
-## <a name="new_stagebackedge">StageBackEdge</a>
+## <a name="new_stagebackedgedist">StageBackEdgeDist</a>
 
-Returns the distance to the stage edge behind the player.
+Returns the distance to the stage edge (corner) behind the player.
 
 >Format:  
->StageBackEdge  
+>StageBackEdgeDist  
 >  
 >Arguments:  
 >none  
@@ -1198,7 +1198,7 @@ Returns the distance to the stage edge behind the player.
 >int  
 
 ```ini
-trigger1 = StageBackEdge < 100
+trigger1 = StageBackEdgeDist < 100
 ```
 
 ## <a name="new_stageconst">StageConst</a>
@@ -1219,12 +1219,12 @@ Returns the value of one of the stage's constants. Stage constant variables can 
 trigger1 = StageConst(WaterGround) = 1
 ```
 
-## <a name="new_stagefrontedge">StageFrontEdge</a>
+## <a name="new_stagefrontedgedist">StageFrontEdgeDist</a>
 
-Returns the distance to the stage edge in front of the player.
+Returns the distance to the stage edge (corner) in front of the player.
 
 >Format:  
->StageFrontEdge  
+>StageFrontEdgeDist  
 >  
 >Arguments:  
 >none  
@@ -1233,7 +1233,7 @@ Returns the distance to the stage edge in front of the player.
 >int  
 
 ```ini
-trigger1 = StageFrontEdge < 100
+trigger1 = StageFrontEdgeDist < 100
 ```
 
 ## <a name="new_stagetime">StageTime</a>
