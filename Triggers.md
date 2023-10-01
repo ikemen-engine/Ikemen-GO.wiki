@@ -110,8 +110,10 @@
 
 Redirects the trigger to the helper entity by index.
 
+Each helper is assigned an index according to their position among the total number of helpers a player has. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.
+
 ```ini
-trigger1 = HelperIndex(1), MoveType = A
+trigger1 = HelperIndex(2), MoveType = A
 ```
 
 ## <a name="redirection_p2">P2</a>
