@@ -43,6 +43,8 @@
   * [All states](State-controllers/#changed_all)
     + [fightfx actions](State-controllers/#changed_all_fightfx)
     + [RedirectID](State-controllers/#changed_all_redirectid)
+  * [AllPalFx parameters](State-controllers/#changed_allpalfx)
+    + [invertblend](State-controllers/#changed_allpalfx_invertblend)
   * [AppendToClipboard, DisplayToClipboard](State-controllers/#changed_clipboard)
   * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
     + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
@@ -117,6 +119,7 @@
     + [space](State-controllers/#changed_modifyexplod_space)
     + [under](State-controllers/#changed_modifyexplod_under)
   * [PalFx parameters](State-controllers/#changed_palfx)
+    + [invertblend](State-controllers/#changed_palfx_invertblend)
     + [sinmul](State-controllers/#changed_palfx_sinmul)
     + [sincolor](State-controllers/#changed_palfx_sincolor)
   * [PlaySnd parameters](State-controllers/#changed_playsnd)
@@ -923,6 +926,20 @@ RedirectID = GetPlayerID(TeamSide)
 Some state controllers does not work for RedirectID because they are only active in the frame they are executed.
 TODO: list of sctrls that can't be redirected.
 
+## <a name="changed_allpalfx">AllPalFx parameters</a>
+
+### <a name="changed_allpalfx_invertblend">invertblend</a>
+
+>invertblend = *blend_mode* (int)  
+
+Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
+
+For AllPalFx it accepts 2 values:
+* 0 = Disabled (mugen 1.0 blending behavior)
+* 1 = Enabled (mugen 1.0 blending behavior)
+
+Defaults to 0 im ommited. If 1 it inverts blending on chars "layer".
+
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
@@ -1291,6 +1308,20 @@ Modifies the `space` parameter of an existing Explod.
 Modifies the `under` parameter of an existing Explod.
 
 ## <a name="changed_palfx">PalFx parameters</a>
+
+### <a name="changed_palfx_invertblend">invertblend</a>
+
+>invertblend = *blend_mode* (int)  
+
+Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
+
+For PalFx it accepts 4 values:
+* 0 = Disabled (mugen 1.0 blending behavior)
+* 1 = Enabled (mugen 1.0 blending behavior)
+* -1 = Disabled (mugen 1.1 blending behavior)
+* 2 = Enabled (mugen 1.1 blending behavior)
+
+If character mugenversion is 1.1 and invertall = 1 and if invertblend param is ommited it inverts blend by default. For all other mugenversion invertblend = 0 if ommitted.
 
 ### <a name="changed_palfx_sinmul">sinmul</a>
 
