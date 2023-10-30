@@ -463,11 +463,11 @@ Dizzy Points can be optionally visualized by meter, via lifebar [[StunBar]](Life
 State numbers reserved by Ikemen GO Dizzy implementation, as defined in [common.const](Miscellaneous-Info/#CommonConst):
 ```ini
 ; dizzy.zss states
-StateDizzy = 5300
-StateDizzyFallDown_standCrouch = 5301
-StateDizzyFallDown_air = 5302
-StateDizzyLyingDown = 5303
-StateDizzyBirdsHelper = 5310
+StateDizzy = 6565300
+StateDizzyFallDown_standCrouch = 6565301
+StateDizzyFallDown_air = 6565302
+StateDizzyLyingDown = 6565303
+StateDizzyBirdsHelper = 6565310
 ```
 
 # <a name="modes">Game Modes</a>
@@ -517,8 +517,8 @@ Guard Points can be optionally visualized by meter, via lifebar [[GuardBar]](Lif
 State numbers reserved by Ikemen GO Guard Break implementation, as defined in [common.const](Miscellaneous-Info/#CommonConst):
 ```ini
 ; guardbreak.zss states
-StateGuardBreakHit = 5400
-StateGuardBreakRecover = 5401
+StateGuardBreakHit = 6565400
+StateGuardBreakRecover = 6565401
 ```
 
 # <a name="guardmechanic">Guard mechanic</a>
@@ -804,11 +804,11 @@ If you're using some other tag system, default zss file assignment in [CommonSta
 State numbers reserved by Ikemen GO tag implementation, as defined in [common.const](Miscellaneous-Info/#CommonConst):
 ```ini
 ; tag.zss states
-StateTagEnteringScreen = 5600
-StateTagLeavingScreen = 5610
-StateTagWaitingOutside = 5611
-StateTagJumpingIn = 5620
-StateTagLanding = 5621
+StateTagEnteringScreen = 6565600
+StateTagLeavingScreen = 6565610
+StateTagWaitingOutside = 6565611
+StateTagJumpingIn = 6565620
+StateTagLanding = 6565621
 ```
 
 # <a name="zss">ZSS file format</a>
