@@ -514,6 +514,7 @@ Returns the ID of the player with the specified [playerno](Triggers/#new_playern
 
 ```ini
 trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
+trigger2 = PlayerID(GetPlayerID(5)), ID = Player(5), ID
 ```
 
 ## <a name="new_groundangle">GroundAngle</a>
