@@ -1,6 +1,7 @@
 - [New state controllers](State-controllers/#new)
   * [AssertInput](State-controllers/#new_assertinput)
   * [Dialogue](State-controllers/#new_dialogue)
+  * [Camera](State-controllers/#new_camera)
   * [DizzySet](State-controllers/#new_dizzyset)
   * [DizzyPointsAdd](State-controllers/#new_dizzypointsadd)
   * [DizzyPointsSet](State-controllers/#new_dizzypointsset)
@@ -157,6 +158,21 @@ This controller allows you to assert up to three input flags simultaneously via 
 >Details:  
 >The flag name can be one of the following input keys (case sensitive):  
 >U, D, L, R, a, b, c, x, y, z, s, d, w, m  
+
+## <a name="new_camera">Camera</a>
+
+Changes the camera position and the way players interact with screen and stage edges. Still experimental and subject to possible changes.
+
+>Required parameters:  
+>view = "*map_name*" (string)  
+>Specifies the type of view to implement. 
+>  View: Can be "Fighting", "Follow" or "Free". Fighting works like common MUGEN camera, Follow anchors the camera to a specific player/helper and 
+>  follows it, and Free is not bound to anything other than own camera limitations.
+>  Pos: X (float), Y (float). This should be used during Free view, as this lets a character directly control the camera position values.
+>  FollowID: ID (int). When in Follow view and a player/helper ID is specified in this parameter, camera will start following that player/helper.
+
+>  When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by 
+>  Screenbound/Movecamera from the player being followed (this might change in the future).
 
 ## <a name="new_dialogue">Dialogue</a>
 
