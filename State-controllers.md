@@ -161,7 +161,7 @@ This controller allows you to assert up to three input flags simultaneously via 
 
 ## <a name="new_camera">Camera</a>
 
-Changes the camera position and the way players interact with screen and stage edges. Still experimental and subject to possible changes.
+Changes the camera position and the way players interact with screen and stage edges. **This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**
 
 >Required parameters:  
 >view = "*map_name*" (string)  
