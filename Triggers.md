@@ -1558,6 +1558,8 @@ StageVar now accepts all stage parameters that [ModifyStageVar](State-controller
 
 Now TeamMode can also return "Tag".
 
+Note that TeamMode returns "Turns" during Ratio mode.
+
 ```ini
 trigger1 = TeamMode = Tag
 ```
