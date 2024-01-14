@@ -146,7 +146,7 @@ Now you should have a new folder called `bin` inside the `Ikemen_GO` folder you 
 
 # <a name="building_notes">Building Notes</a>
 
-To to run the engine you need the `external` and `font` folders and a screenpack.  
+To to run the engine you need the `data`, `external` and `font` folders and a screenpack.  
 You can to download the screenpack files at this [repo](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack),
 they need to be extracted at the `bin` directory, next to the created exe.
 
