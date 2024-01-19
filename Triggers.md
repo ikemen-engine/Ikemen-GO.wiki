@@ -95,6 +95,8 @@
     + [dizzypoints](Triggers/#changed_gethitvar_dizzypoints)
     + [fall.envshake.mul](Triggers/#changed_gethitvar_fallenvshakemul)
     + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
+    + [guardpower](Triggers/#changed_gethitvar_guardpower)
+    + [hitpower](Triggers/#changed_gethitvar_hitpower)
     + [id](Triggers/#changed_gethitvar_id)
     + [kill](Triggers/#changed_gethitvar_kill)
     + [playerno](Triggers/#changed_gethitvar_playerno)
@@ -1525,6 +1527,14 @@ Returns last HitDef `fall.envshake.mul` value. (float)
 ### <a name="changed_gethitvar_guardpoints">guardpoints</a>
 
 Returns last HitDef `guardpoints` value. (int)
+
+### <a name="changed_gethitvar_guardpower">guardpower</a>
+
+Returns the second value of the last HitDef's `givepower` parameter. In other words, the power received when guarding. (int)
+
+### <a name="changed_gethitvar_hitpower">hitpower</a>
+
+Returns the first value of the last HitDef's `givepower` parameter. In other words, the power received when getting hit. (int)
 
 ### <a name="changed_gethitvar_id">id</a>
 
