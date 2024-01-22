@@ -106,6 +106,7 @@
   * [HitDef parameters](State-controllers/#changed_hitdef)
     + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
     + [envshake.mul](State-controllers/#changed_hitdef_envshakemul)
+    + [forcecrouch](State-controllers/#changed_hitdef_forcecrouch) (nightly build only)
     + [fall.envshake.mul](State-controllers/#changed_hitdef_fallenvshakemul)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
     + [guard.sparkangle](State-controllers/#changed_hitdef_guardsparkangle)
@@ -305,7 +306,6 @@ type = Height
 trigger1 = P2StateType = L
 value = 0, -30
 ```
-
 ## <a name="new_hitscaleset">HitScaleSet</a>
 
 Configures the damage scales based on the parameters provided.
@@ -1273,6 +1273,12 @@ For every envshake cycle, the envshake.ampl is multiplied by this value. Default
 >fall.envshake.mul = *fall_envshake_mul* (float) 
 
 For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this value. Defaults to 1.
+
+### <a name="changed_hitdef_forcecrouch">forcecrouch</a> (nightly build only)
+
+>forcecrouch = *bvalue* (boolean int)
+
+Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults to 0.
 
 ### <a name="changed_hitdef_guardpoints">GuardPoints</a>
 
