@@ -34,6 +34,7 @@
   * [InDialogue](Triggers/#new_indialogue)
   * [IsAsserted](Triggers/#new_isasserted)
   * [IsHost](Triggers/#new_ishost)
+  * [LastPlayerID](Triggers/#new_lastplayerid) (nightly build only)
   * [LocalScale](Triggers/#new_localscale)
   * [MajorVersion](Triggers/#new_majorversion)
   * [Map](Triggers/#new_map)
@@ -47,6 +48,7 @@
   * [PlayerNo](Triggers/#new_playerno)
   * [PrevAnim](Triggers/#new_prevanim)
   * [PrevMoveType](Triggers/#new_prevmovetype)
+  * [PrevStateType](Triggers/#new_prevstatetype) (nightly build only)
   * [RandomRange (math)](Triggers/#new_rand)
   * [RatioLevel](Triggers/#new_ratiolevel)
   * [ReceivedHits](Triggers/#new_receivedhits)
@@ -100,6 +102,7 @@
     + [id](Triggers/#changed_gethitvar_id)
     + [kill](Triggers/#changed_gethitvar_kill)
     + [playerno](Triggers/#changed_gethitvar_playerno)
+    + [priority](Triggers/#changed_gethitvar_priority)(nightly build only)
     + [redlife](Triggers/#changed_gethitvar_redlife)
     + [score](Triggers/#changed_gethitvar_score)
   * [RoundState = -1](Triggers/#changed_roundstate)
@@ -115,6 +118,7 @@ Redirects the trigger to the helper entity by index.
 Each helper is assigned an index according to their position among the total number of helpers a player has. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.
 
 ```ini
+trigger1 = NumHelper >= 2
 trigger1 = HelperIndex(2), MoveType = A
 ```
 
@@ -694,6 +698,23 @@ Returns if the player is host in online match.
 trigger1 = IsHost
 ```
 
+## <a name="new_lastplayerid">LastPlayerID</a> (nightly build only)
+
+Returns the ID number of the last spawned player or helper.
+
+>Format:  
+>LastPlayerID
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
+```
+
 ## <a name="new_localscale">LocalScale</a>
 
 Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
@@ -922,7 +943,7 @@ trigger1 = PrevAnim = 200
 
 ## <a name="new_prevmovetype">PrevMoveType</a>
 
-Returns the number of the MoveType that the player was last in.
+Returns the MoveType that the player was last in.
 
 Example:
 
@@ -941,6 +962,29 @@ Example:
 
 ```ini
 trigger1 = PrevMoveType = H
+```
+
+## <a name="new_prevstatetype">PrevStateType</a> (nightly build only)
+
+Returns the StateType that the player was last in.
+
+Example:
+
+>Format:  
+>PrevStateType  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>state_type (char)  
+>state_type to compare against: S, C, A, L (Stand, Crouch, Air and Liedown respectively)
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = PrevStateType = C
 ```
 
 ## <a name="new_reversaldefattr">ReversalDefAttr</a>
@@ -1547,6 +1591,10 @@ Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
 ### <a name="changed_gethitvar_playerno">playerno</a>
 
 Returns [PlayerNo](Triggers/#new_playerno) of the last attacker that applied HitDef. (int)
+
+### <a name="changed_gethitvar_priority">priority</a> (nightly build only)
+
+Returns the numerical value of the attack priority of the last HitDef. (int)
 
 ### <a name="changed_gethitvar_redlife">redlife</a>
 
