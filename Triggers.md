@@ -53,8 +53,8 @@
   * [PrevStateType](Triggers/#new_prevstatetype) (nightly build only)
   * [RandomRange (math)](Triggers/#new_rand)
   * [RatioLevel](Triggers/#new_ratiolevel)
-  * [ReceivedHits](Triggers/#new_receivedhits)
   * [ReceivedDamage](Triggers/#new_receiveddamage)
+  * [ReceivedHits](Triggers/#new_receivedhits)
   * [RedLife](Triggers/#new_redlife)
   * [ReversalDefAttr](Triggers/#new_reversaldefattr)
   * [Round (math)](Triggers/#new_round)
@@ -1109,23 +1109,6 @@ Returns the character's ratio level: from 1 to 4, if the level is set, otherwise
 trigger1 = RatioLevel > 0
 ```
 
-## <a name="new_receivedhits">ReceivedHits</a>
-
-Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. Unlike GetHitVar(hitcount), it takes into account all hits, including those applied by HitAdd. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
-
->Format:  
->ReceivedHits  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = ReceivedHits > 10
-```
-
 ## <a name="new_receiveddamage">ReceivedDamage</a>
 
 Returns the total damage dealt by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
@@ -1141,6 +1124,23 @@ Returns the total damage dealt by the opposite team to this character, in the cu
 
 ```ini
 trigger1 = ReceivedDamage > (LifeMax / 10)
+```
+
+## <a name="new_receivedhits">ReceivedHits</a>
+
+Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. Unlike GetHitVar(hitcount), it takes into account all hits, including those applied by HitAdd. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
+
+>Format:  
+>ReceivedHits  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ReceivedHits > 10
 ```
 
 ## <a name="new_redlife">RedLife</a>
