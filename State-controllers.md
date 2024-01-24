@@ -16,6 +16,7 @@
   * [MapSet](State-controllers/#new_mapset)
   * [MatchRestart](State-controllers/#new_matchrestart)
   * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
+  * [ModifyChar](State-controllers/#new_modifychar) (nightly build only)
   * [ModifyStageVar](State-controllers/#new_modifystagevar)
   * [ParentMapAdd](State-controllers/#new_parentmapadd)
   * [ParentMapSet](State-controllers/#new_parentmapset)
@@ -116,6 +117,8 @@
     + [Score](State-controllers/#changed_hitdef_score)
     + [sparkangle](State-controllers/#changed_hitdef_sparkangle)
     + [TeamSide](State-controllers/#changed_hitdef_teamside)
+  * [HitOverride parameters](State-controllers/#changed_hitoverride)
+    + [KeepState](State-controllers/#changed_hitoverride_keepstate)
   * [ModifyExplod parameters](State-controllers/#changed_modifyexplod)
     + [anim](State-controllers/#changed_modifyexplod_anim)
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
@@ -470,6 +473,45 @@ trigger1 = 1
 type = ModifyBGCtrl
 sctrlID = 1
 value = 0
+```
+
+## <a name="new_modifychar">ModifyChar</a> (nightly build only)
+
+Allows changing some character parameters that are otherwise out of reach. This state controller should be used with care.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>  
+>displayname = *name*(string)  
+>Changes the character's displayname.  
+>  
+>lifebarname = *name* (string)  
+>Changes the character's lifebarname.  
+>  
+>lifemax = *points* (int)  
+>Changes the character's maximum life points.  
+>  
+>powermax = *points* (int)  
+>Changes the character's maximum life points.  
+>  
+>dizzypointsmax = *points* (int)  
+>Changes the character's maximum dizzy points.  
+>  
+>guardpointsmax = *points* (int)  
+>Changes the character's maximum guardpoints.  
+>  
+>teamside = *side* (int)  
+>Changes the character's team side.  
+
+```ini
+[State Test]
+type = ModifyChar
+trigger1 = time = 0
+name = "Suave Dude"
+lifemax = 2000
+teamside = 2
 ```
 
 ## <a name="new_modifystagevar">ModifyStageVar</a>
@@ -1325,6 +1367,12 @@ Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
 ### <a name="changed_hitdef_teamside">TeamSide</a>
 
 Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
+
+## <a name="changed_hitoverride">HitOverride parameters</a>
+
+### <a name="changed_hitoverride_keepstate">KeepState</a>
+
+If set to 1, the character will override a hit without changing states at all.
 
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
 
