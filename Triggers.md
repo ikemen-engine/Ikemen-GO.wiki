@@ -217,8 +217,8 @@ Returns information about the player's current animation frame as defined in the
 AnimFrame(Time) is equivalent to AnimElemLength, so the latter might be deprecated in the future.
 
 ```ini
-trigger1 = Time = AnimFrame(Group) = 200
-trigger1 = Time = AnimFrame(NumClsn1) > 0
+trigger1 = AnimFrame(Group) = 200
+trigger1 = AnimFrame(NumClsn1) > 0
 ```
 
 ## <a name="new_attack">Attack</a>
