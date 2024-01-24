@@ -34,6 +34,7 @@
   * [InDialogue](Triggers/#new_indialogue)
   * [IsAsserted](Triggers/#new_isasserted)
   * [IsHost](Triggers/#new_ishost)
+  * [JugglePoints](Triggers/#new_jugglepoints) (nightly build only)
   * [LastPlayerID](Triggers/#new_lastplayerid) (nightly build only)
   * [LocalScale](Triggers/#new_localscale)
   * [MajorVersion](Triggers/#new_majorversion)
@@ -696,6 +697,23 @@ Returns if the player is host in online match.
 
 ```ini
 trigger1 = IsHost
+```
+## <a name="new_jugglepoints">JugglePoints</a> (nightly build only)
+
+Returns the remaining juggle points between the player and another player with the specified ID. If the specified ID is not yet a target of the first player, the trigger will simply return the maximum juggle points.
+
+>Format:  
+>JugglePoints(exprn)
+>  
+>Arguments:  
+>exprn
+>An expression evaluating to a player ID number (int).
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = JugglePoints(EnemyNear, ID) < 10
 ```
 
 ## <a name="new_lastplayerid">LastPlayerID</a> (nightly build only)
