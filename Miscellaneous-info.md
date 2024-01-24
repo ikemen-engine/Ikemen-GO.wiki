@@ -11,6 +11,9 @@
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
 - [Guard mechanic](Miscellaneous-Info/#guardmechanic)
+- [Input options](Miscellaneous-Info/#inputoptions) (nightly build only)
+    + [Button Assist](Miscellaneous-Info/#inputoptions_buttonassist)
+    + [SOCD Resolution](Miscellaneous-Info/#inputoptions_socdresolution)
 - [Movelists](Miscellaneous-Info/#movelists)
 - [MIDI playback](Miscellaneous-Info/#midi)
 - [New buttons](Miscellaneous-Info/#buttons)
@@ -519,6 +522,43 @@ State numbers reserved by Ikemen GO Guard Break implementation, as defined in [c
 ; guardbreak.zss states
 StateGuardBreakHit = 6565400
 StateGuardBreakRecover = 6565401
+```
+# <a name="inputoptions">Input Options</a> (nightly build only)
+
+The config.json file allows setting some extra input options.
+
+## <a name="inputoptions_buttonassist">Button Assist</a>
+
+Mugen's input parser can be erratic when it comes to input delay. This delay, however, can make pressing two buttons simultaneously easier to do than in a classic arcade fighting game.
+Because many players are used to this extra leniency, Ikemen GO offers the option to delay button presses by a single frame to make simultaneous button presses easy to perform as in Mugen.
+
+```ini
+"InputButtonAssist": true,
+```
+
+## <a name="inputoptions_socdresolution">SOCD Resolution</a>
+
+This setting allows defining how you want SOCD (simultaneous opposing cardinal directions) to be resolved by the engine. In other words, you can define what should happen if a player presses forward and back or up and down simultaenously.
+
+>0 = No resolution  
+>Allows pressing both directions at the same time. Mugen behavior.  
+>  
+>1 = Last input priority  
+>Only the last direction is registered.  
+>  
+>2 = Absolute priority  
+>F has priority over B. U has priority over D. Default behavior.
+>  
+>3 = First direction priority  
+>Only the first direction is registered.  
+>  
+>4 = Deny either direction  
+>Nothing happens. Ikemen behavior up until version 0.99.  
+
+Currently, type 2 is enforced during netplay.
+
+```ini
+"InputSOCDResolution": 2,
 ```
 
 # <a name="guardmechanic">Guard mechanic</a>
