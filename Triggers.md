@@ -7,6 +7,7 @@
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AirJumpCount](Triggers/#new_airjumpcount)
   * [AnimElemLength](Triggers/#new_animelemlength)
+  * [AnimFrame](Triggers/#new_animframe) (nightly build only)
   * [AnimLength](Triggers/#new_animlength)
   * [Attack](Triggers/#new_attack)
   * [BgmLength](Triggers/#new_bgmlength)
@@ -199,6 +200,25 @@ Returns total length of the P1 current animation element.
 
 ```ini
 trigger1 = Time = AnimElemLength
+```
+
+## <a name="new_animframe">AnimFrame</a> (nightly build only)
+
+Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
+
+>Format:  
+>AnimFrame(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the parameter to check. Valid values are:  
+>AlphaDest, AlphaSource, Angle, Group, HFlip, Image, NumClsn1, NumClsn2, Time, VFlip, XOffset, XScale, YOffset, YScale  
+
+AnimFrame(Time) is equivalent to AnimElemLength, so the latter might be deprecated in the future.
+
+```ini
+trigger1 = Time = AnimFrame(Group) = 200
+trigger1 = Time = AnimFrame(NumClsn1) > 0
 ```
 
 ## <a name="new_attack">Attack</a>
