@@ -57,6 +57,7 @@
     + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
     + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
     + [GlobalNoKo](State-controllers/#changed_assertspecial_globalnoko)
+    + [IgnoreClsn2Push](State-controllers/#changed_assertspecial_ignoreclsn2push) (nightly build only)
     + [Immovable](State-controllers/#changed_assertspecial_immovable) (nightly build only)
     + [NoAiLevel](State-controllers/#changed_assertspecial_noailevel)
     + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
@@ -1078,6 +1079,10 @@ While asserted, makes the player guard automatically, without need to press back
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
 While asserted all players won't die from taking damage.
+
+### <a name="changed_assertspecial_ignoreclsn2push">IgnoreClsn2Push</a> (nightly build only)
+
+In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Cln2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
 
 ### <a name="changed_assertspecial_immovable">Immovable</a> (nightly build only)
 
