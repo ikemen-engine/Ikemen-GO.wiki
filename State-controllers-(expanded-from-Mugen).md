@@ -182,6 +182,26 @@ value = 100
 back = 50
 ```
 
+## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
+
+Allows to scale the damage that the char receives or the defense stat of the character.  
+This scaling happens before fallDefence and superDefence buffs.
+
+### New Ikemen parameters
+### <a name="changed_defencemulset_multype">MulType</a>
+- **mulType** `int` `limit: >=0, <=1` `default: 0`  
+If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
+If 1, it multiplies the defence by mulType.  
+
+**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
+
+### <a name="changed_defencemulset_onhit">OnHit</a>
+- **onHit** `bool` `default: true`  
+If false, defenceMulSet works without delay.   
+If true, defenceMulSet effect is only active if the char is already in `moveType = H`. (Mugen default behaviour)  
+
+**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
+
 ## <a name="changed_envshake">EnvShake parameters</a>
 
 ### <a name="changed_envshake_mul">Mul</a>
@@ -236,6 +256,8 @@ In this case, when explod spawns its animation will start from the 3'rd frame.
 
 ### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
 
+[TODO] Update as AnimElemFreeze
+
 >animelemlooped = *bvalue* (boolean int)  
 
 Makes explod animation frame being looped to itself (animation freezing). Defaults to 0.
@@ -277,6 +299,10 @@ Focal Length of the projection. Does nothing when `projection` is not perspectiv
 This value is fixed in Mugen 1.1, the explods will look differently under different different resolution/loaclcoord/camera zoom.
 In Ikemen, this value scales internally like xy scales so that the explods will always look the same.
 Default value is 2048.
+
+### <a name="changed_explod_interpolation">Interpolation</a>
+
+[TODO]
 
 ### <a name="changed_explod_palfx">PalFx</a>
 
@@ -526,23 +552,3 @@ TODO
 ### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
 
 This parameter lets a character get into the animation (including sprites) from another character.
-
-## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
-
-Allows to scale the damage that the char receives or the defense stat of the character.  
-This scaling happens before fallDefence and superDefence buffs.
-
-### New Ikemen parameters
-### <a name="changed_defencemulset_multype">MulType</a>
-- **mulType** `int` `limit: >=0, <=1` `default: 0`  
-If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
-If 1, it multiplies the defence by mulType.  
-
-**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
-
-### <a name="changed_defencemulset_onhit">OnHit</a>
-- **onHit** `bool` `default: true`  
-If false, defenceMulSet works without delay.   
-If true, defenceMulSet effect is only active if the char is already in `moveType = H`. (Mugen default behaviour)  
-
-**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
