@@ -76,6 +76,14 @@ Returns the number of (conventional) air jumps the P1 has performed.
 >Return type:  
 >int  
 
+## <a name="new_alpha">Alpha</a> (nightly build only)
+
+[TODO]
+
+## <a name="new_angle">Angle</a> (nightly build only)
+
+[TODO]
+
 ## <a name="new_animelemlength">AnimElemLength</a>
 
 Returns total length of the P1 current animation element.
@@ -147,6 +155,10 @@ trigger1 = Time = AnimTime - AnimLength
 trigger1 = Time = GetHitVar(hittime) - AnimLength
 ```
 
+## <a name="new_atan2">Atan2 (Math)</a> (nightly build only)
+
+[TODO]
+
 ## <a name="new_bgmlength">BgmLength</a>
 
 Returns total duration in samples of the currently playing track.
@@ -181,6 +193,10 @@ Returns current track position in samples.
 trigger1 = BgmLength - BgmPosition < 100
 ```
 
+## <a name="new_clamp">Clamp (Math)</a> (nightly build only)
+
+[TODO]
+
 ## <a name="new_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
@@ -214,6 +230,10 @@ Returns number of matches won consecutively by this team side. The counter incre
 ```ini
 trigger1 = ConsecutiveWins > 0
 ```
+
+## <a name="new_deg">Deg (Math)</a> (nightly build only)
+
+[TODO]
 
 ## <a name="new_defence">Defence</a>
 
@@ -679,6 +699,11 @@ Returns the ID number of the last spawned player or helper.
 trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
 ```
 
+## <a name="new_lerp">Lerp (Math)</a> (nightly build only)
+
+[TODO]  
+(Linear interpolation)
+
 ## <a name="new_localscale">LocalScale</a>
 
 Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
@@ -844,6 +869,10 @@ MugenVersion >= 1.0 is equivalent to MajorVersion.
 ```ini
 trigger1 = MugenVersion = 1.1
 ```
+
+## <a name="new_offset">Offset</a> (nightly build only)
+
+[TODO]
 
 ## <a name="new_pxname">P5Name, P6Name, P7Name, P8Name</a>
 
@@ -1035,6 +1064,10 @@ trigger1 = ReversalDefAttr = SC, NA, SA
   and 2. player will reverse with either a normal attack or a special attack
 ```
 
+## <a name="new_rad">Rad (Math)</a> (nightly build only)
+
+[TODO]
+
 ## <a name="new_rand">RandomRange(math), formerly Rand </a>
 
 Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller. This is now named RandomRange as of I.K.E.M.E.N. Go .99 RC1, Rand will still work but is deprecated. 
@@ -1165,7 +1198,7 @@ Returns 3 during final round (the match will be over regardless of which team wi
 trigger1 = RoundType != 0
 ```
 
-## <a name="new_selfcommand">SelfCommand</a> (nightly build only)
+## <a name="new_scale">Scale</a> (nightly build only)
 
 [TODO]
 
@@ -1203,6 +1236,10 @@ Returns the total score points value. Takes into account all team members, previ
 trigger1 = ScoreTotal > 1000000
 ```
 
+## <a name="new_selfcommand">SelfCommand</a> (nightly build only)
+
+[TODO]
+
 ## <a name="new_selfstatenoexist">SelfStatenoExist</a>
 
 Works like stateNoExist, except that this only checks P1's state numbers, even when P1 is custom stated by a hit. Returns 1 if there is a statedef with the specified number. Otherwise it returns 0. Use the statedef number you want to recognize in parentheses.
@@ -1221,6 +1258,10 @@ Works like stateNoExist, except that this only checks P1's state numbers, even w
 trigger1 = !SelfStatenoExist(200)
   ;Triggers if the player is missing state 200.
 ```
+
+## <a name="new_sign">Sign (Math)</a> (nightly build only)
+
+[TODO]
 
 ## <a name="new_sprpriority">SprPriority</a>
 
