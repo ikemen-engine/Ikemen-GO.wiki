@@ -557,7 +557,7 @@ This trigger returns true only during the same frame where the player got hit by
 
 ```ini
 trigger1 = MoveType = H && GetHitFrame
-``
+```
 
 ## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
 
