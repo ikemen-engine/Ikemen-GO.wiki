@@ -1767,6 +1767,10 @@ Returns last HitDef `redlife` value. (int)
 
 Returns last HitDef `score` value. (float)
 
+### <a name="changed_gethitvar_type">type</a>
+
+Returns the value of either groundtype or airtype, depending on the character's StateType upon being hit. Such a trigger was documented in Mugen but did not work.
+
 ## <a name="changed_roundstate">RoundState = -1</a>
 
 RoundState returns -1 during victory, win/results and continue screens.
@@ -1784,7 +1788,3 @@ Note that TeamMode returns "Turns" during Ratio mode.
 ```ini
 trigger1 = TeamMode = Tag
 ```
-
-### <a name="changed_gethitvar_type">type</a>
-
-Returns the value of either groundtype or airtype, depending on the character's StateType upon being hit. Such a trigger was documented in Mugen but did not work.
