@@ -1560,7 +1560,7 @@ trigger1 = !WinSpecial
 
 ## <a name="changed_const">Const</a>
 
-The Const trigger can now also read the [new constants](Character-features/#cns_constants).
+The Const trigger can now also read the [new constants](../Character-features/#cns_constants).
 
 ### <a name="changed_const_constants">Const(constants)</a>
 
