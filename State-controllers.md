@@ -1,4 +1,5 @@
 - [New state controllers](State-controllers/#new)
+  * [AssertCommand](State-controllers/#new_assertcommand) (nightly build only)
   * [AssertInput](State-controllers/#new_assertinput)
   * [Dialogue](State-controllers/#new_dialogue)
   * [Camera](State-controllers/#new_camera)
@@ -145,6 +146,26 @@
     + [Time](State-controllers/#changed_zoom_time)
 
 # <a name="new">New state controllers</a>
+
+## <a name="new_assertcommand">AssertCommand</a> (nightly build only)
+
+This controller allows (de)activating the player's commands without any button presses. If the player has multiple commands with the same name, the controller will affect all of them.
+
+>Required parameters:  
+>name = *command_name* (string)  
+>String specifying the command to assert.  
+>  
+>Optional parameters:  
+>buffertime = *time* (int)  
+>How long the command will be active for.  
+
+```ini
+[State Test]
+type = AssertCommand
+trigger1 = time = 10
+name = "QCF_x"
+buffertime = 5
+```
 
 ## <a name="new_assertinput">AssertInput</a>
 
