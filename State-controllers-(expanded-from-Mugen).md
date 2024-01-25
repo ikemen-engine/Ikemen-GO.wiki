@@ -37,7 +37,7 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ## <a name="changed_assertspecial">AssertSpecial parameters</a>
 
-### <a name="changed_assertspecial_animatehitpause">AnimateHitpause</a>
+### <a name="changed_assertspecial_animatehitpause">AnimateHitpause</a> (nightly build only)
 
 While asserted, this flag makes the player's animation advance normally even during a hitpause.
 
@@ -131,9 +131,9 @@ Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=
 
 ### <a name="changed_assertspecial_noko">NoKo</a>
 
-While asserted, player won't die from taking damage
+While asserted, the player won't die from taking damage.
 
-**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag
+**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag.
 
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
@@ -193,7 +193,6 @@ This parameter lets a character get into the animation (including sprites) from 
 Allows to scale the damage that the char receives or the defense stat of the character.  
 This scaling happens before fallDefence and superDefence buffs.
 
-### New Ikemen parameters
 ### <a name="changed_defencemulset_multype">MulType</a>
 - **mulType** `int` `limit: >=0, <=1` `default: 0`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
@@ -224,7 +223,7 @@ ampl = 5
 freq = 180
 mul = 0.9
 ```
-In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
+In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on. Cycle duration is determined by frequency, with a frequency of 180 needing two frames to complete one cycle.
 
 ## <a name="changed_explod">Explod parameters</a>
 
@@ -306,7 +305,7 @@ This value is fixed in Mugen 1.1, the explods will look differently under differ
 In Ikemen, this value scales internally like xy scales so that the explods will always look the same.
 Default value is 2048.
 
-### <a name="changed_explod_interpolation">Interpolation</a>
+### <a name="changed_explod_interpolation">Interpolation</a> (nightly build only)
 
 [TODO]
 
@@ -453,7 +452,7 @@ Makes the HitDef be treated as an attack from the TeamSide you specify (similar 
 
 ## <a name="changed_hitoverride">HitOverride parameters</a>
 
-### <a name="changed_hitoverride_keepstate">KeepState</a>
+### <a name="changed_hitoverride_keepstate">KeepState</a> (nightly build only)
 
 If set to 1, the character will override a hit without changing states at all.
 
