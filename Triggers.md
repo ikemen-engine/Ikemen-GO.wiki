@@ -33,6 +33,7 @@
   * [GetPlayerID [DEPRECATED]](Triggers/#new_getplayerid)
   * [GroundAngle](Triggers/#new_groundangle)
   * [GuardBreak](Triggers/#new_guardbreak)
+  * [GuardCount](Triggers/#new_guardcount) (nightly build only)
   * [GuardPoints](Triggers/#new_guardpoints)
   * [GuardPointsMax](Triggers/#new_guardpointsmax)
   * [HelperName](Triggers/#new_helpername)
@@ -116,13 +117,15 @@
     + [attr](Triggers/#changed_gethitvar_attr)
     + [dizzypoints](Triggers/#changed_gethitvar_dizzypoints)
     + [fall.envshake.mul](Triggers/#changed_gethitvar_fallenvshakemul)
+    + [guardcount](Triggers/#changed_gethitvar_guardcount) (nightly build only)
     + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
     + [guardpower](Triggers/#changed_gethitvar_guardpower)
     + [hitpower](Triggers/#changed_gethitvar_hitpower)
     + [id](Triggers/#changed_gethitvar_id)
     + [kill](Triggers/#changed_gethitvar_kill)
     + [playerno](Triggers/#changed_gethitvar_playerno)
-    + [priority](Triggers/#changed_gethitvar_priority)(nightly build only)
+    + [power](Triggers/#changed_gethitvar_power) (nightly build only)
+    + [priority](Triggers/#changed_gethitvar_priority) (nightly build only)
     + [redlife](Triggers/#changed_gethitvar_redlife)
     + [score](Triggers/#changed_gethitvar_score)
   * [RoundState = -1](Triggers/#changed_roundstate)
@@ -612,6 +615,23 @@ Returns 1 if character is under [guard break](Miscellaneous-Info/#guardbreak) (a
 
 ```ini
 trigger1 = !GuardBreak
+```
+
+## <a name="new_guardcount">GuardCount</a>
+
+Returns how many hits of the current attack were guarded. Similar to Hitcount.
+
+>Format:  
+>GuardCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = GuardCount >= 2
 ```
 
 ## <a name="new_guardpoints">GuardPoints</a>
@@ -1706,6 +1726,10 @@ Returns last HitDef `fall.envshake.mul` value. (float)
 
 Returns last HitDef `guardpoints` value. (int)
 
+### <a name="changed_gethitvar_guardcount">guardcount</a> (nightly build only)
+
+Returns how many hits the player has guarded without a chance to fight back. (int)
+
 ### <a name="changed_gethitvar_guardpower">guardpower</a>
 
 Returns the second value of the last HitDef's `givepower` parameter. In other words, the power received when guarding. (int)
@@ -1725,6 +1749,10 @@ Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
 ### <a name="changed_gethitvar_playerno">playerno</a>
 
 Returns [PlayerNo](Triggers/#new_playerno) of the last attacker that applied HitDef. (int)
+
+### <a name="changed_gethitvar_power">power</a> (nightly build only)
+
+Returns how much power the player received from the last hit, regardless of getting hit or guarding. (int)
 
 ### <a name="changed_gethitvar_priority">priority</a> (nightly build only)
 
