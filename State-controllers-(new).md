@@ -32,7 +32,8 @@ Example of increasing a team leader's map, regardless of who is running it, if l
 ```ini
 [State Test]
 type = MapAdd
-trigger1 = Player(TeamLeader), Map(someMapName) < 10
+trigger1 = Player(TeamLeader), Map(SomeLeaderMap) < 10
+Map = "SomeLeaderMap"
 value = 1
 RedirectID = Player(TeamLeader), ID
 ```
