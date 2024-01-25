@@ -97,6 +97,10 @@
     + [data.guardpoints](Triggers/#changed_const_dataguardpoints)
     + [data.guardsound.channel](Triggers/#changed_const_dataguardsoundchannel)
     + [data.hitsound.channel](Triggers/#changed_const_datahitsoundchannel)
+    + [size.height.crouch](Triggers/#changed_const_size_height_crouch)
+    + [size.height.air.top](Triggers/#changed_const_size_height_air_top)
+    + [size.height.air.bottom](Triggers/#changed_const_size_height_air_bottom)
+    + [size.height.down](Triggers/#changed_const_size_height_down)
     + [size.z.enable](Triggers/#changed_const_sizezenable)
     + [size.z.width](Triggers/#changed_const_sizezwidth)
     + [size.attack.z.width](Triggers/#changed_const_sizeattackzwidth)
@@ -1556,6 +1560,8 @@ trigger1 = !WinSpecial
 
 ## <a name="changed_const">Const</a>
 
+The Const trigger can now also read the [new constants](Character-features/#cns_constants).
+
 ### <a name="changed_const_constants">Const(constants)</a>
 
 Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [[Constants]](Character-features/#cns_constants) section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
@@ -1592,6 +1598,22 @@ Returns the value of the player's [Data] [guardsound.channel](Character-features
 ### <a name="changed_const_datahitsoundchannel">data.hitsound.channel</a>
 
 Returns the value of the player's [Data] [hitsound.channel](Character-features/#cns_data_hitsoundchannel) constant.
+
+### <a name="changed_const_size_height_crouch">size.height.crouch</a>
+
+Returns the value of the player's [Size] [height.crouch](Character-features/#cns_size_height_crouch) constant.
+
+### <a name="changed_const_size_height_air_top">size.height.air.top</a>
+
+Returns the first value of the player's [Size] [height.air](Character-features/#cns_size_height_air) constant.
+
+### <a name="changed_const_size_height_air_bottom">size.height.air.bottom</a>
+
+Returns the second value of the player's [Size] [height.air](Character-features/#cns_size_height_air) constant.
+
+### <a name="changed_const_size_height_down">size.height.down</a>
+
+Returns the value of the player's [Size] [height.down](Character-features/#cns_size_height_down) constant.
 
 ### <a name="changed_const_sizezenable">size.z.enable</a>
 
