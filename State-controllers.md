@@ -53,6 +53,7 @@
     + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
     + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
     + [GlobalNoKo](State-controllers/#changed_assertspecial_globalnoko)
+    + [Immovable](State-controllers/#changed_assertspecial_immovable) (nightly build only)
     + [NoAiLevel](State-controllers/#changed_assertspecial_noailevel)
     + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
     + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
@@ -1030,6 +1031,10 @@ While asserted, makes the player guard automatically, without need to press back
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
 While asserted all players won't die from taking damage.
+
+### <a name="changed_assertspecial_immovable">Immovable</a> (nightly build only)
+
+While asserted it will prevent the character from being moved when other characters push against it. If two characters with this flag move against each other, they will push each other normally.
 
 ### <a name="changed_assertspecial_noailevel">NoAiLevel</a>
 
