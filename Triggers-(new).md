@@ -254,7 +254,7 @@ trigger1 = Defence = 100
 
 ## <a name="new_dizzy">Dizzy</a>
 
-Returns 1 if character is under [dizzy effect](Miscellaneous-Info/#dizzy) (assigned by [DizzySet](State-controllers/#new_dizzyset) sctrl).
+Returns 1 if character is under [dizzy effect](Miscellaneous-Info/#dizzy) (assigned by [DizzySet](State-controllers-new/#new_dizzyset) sctrl).
 
 >Format:  
 >Dizzy  
@@ -475,7 +475,7 @@ trigger2 = PlayerID(GetPlayerID(5)), ID = Player(5), ID
 
 ## <a name="new_groundangle">GroundAngle</a>
 
-TODO: ? Related to undocumented [PlatformAngle](State-controllers/#changed_projectile_platformangle) projectile parameter.
+TODO: ? Related to undocumented [PlatformAngle](State-controllers-changed/#changed_projectile_platformangle) projectile parameter.
 
 >Format:  
 >GroundAngle  
@@ -492,7 +492,7 @@ trigger1 = GroundAngle != 0
 
 ## <a name="new_guardbreak">GuardBreak</a>
 
-Returns 1 if character is under [guard break](Miscellaneous-Info/#guardbreak) (assigned by [GuardBreakSet](State-controllers/#new_guardbreakset) sctrl).
+Returns 1 if character is under [guard break](Miscellaneous-Info/#guardbreak) (assigned by [GuardBreakSet](State-controllers-new/#new_guardbreakset) sctrl).
 
 >Format:  
 >GuardBreak  
@@ -615,7 +615,7 @@ trigger1 = InCustomState
 
 ## <a name="new_indialogue">InDialogue</a>
 
-Returns 1 during ongoing dialogue initiated by [Dialogue](State-controllers/#new_dialogue) state controller.
+Returns 1 during ongoing dialogue initiated by [Dialogue](State-controllers-new/#new_dialogue) state controller.
 
 >Format:  
 >InDialogue  
@@ -1349,7 +1349,7 @@ trigger1 = StageTime > 600
 
 ## <a name="new_standby">Standby</a>
 
-Returns 1 if character is under standby effect (assigned by [TagOut](State-controllers/#new_tagout) sctrl).
+Returns 1 if character is under standby effect (assigned by [TagOut](State-controllers-new/#new_tagout) sctrl).
 
 >Format:  
 >Standby  
@@ -1366,7 +1366,7 @@ trigger1 = !Standby
 
 ## <a name="new_teamleader">TeamLeader</a>
 
-Returns [playerno](Triggers/#new_playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamically adjusted via optional [TagIn](State-controllers/#new_tagin) sctrl *leader* parameter.
+Returns [playerno](Triggers/#new_playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamically adjusted via optional [TagIn](State-controllers-new/#new_tagin) sctrl *leader* parameter.
 
 Manually swapping leader changes lifebar elements assignment - leader always uses P1 (or P2, depending on team side) lifebar elements, remaining players positions are moved accordingly, in ascending players order.
 
