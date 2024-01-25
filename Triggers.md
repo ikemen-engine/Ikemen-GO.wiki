@@ -128,6 +128,7 @@
     + [priority](Triggers/#changed_gethitvar_priority) (nightly build only)
     + [redlife](Triggers/#changed_gethitvar_redlife)
     + [score](Triggers/#changed_gethitvar_score)
+    + [type](Triggers/#changed_gethitvar_type)
   * [RoundState = -1](Triggers/#changed_roundstate)
   * [StageVar](Triggers/#changed_stagevar)
   * [TeamMode = Tag](Triggers/#changed_teammode)
@@ -1783,3 +1784,7 @@ Note that TeamMode returns "Turns" during Ratio mode.
 ```ini
 trigger1 = TeamMode = Tag
 ```
+
+### <a name="changed_gethitvar_type">type</a>
+
+Returns the value of either groundtype or airtype, depending on the character's StateType upon being hit. Such a trigger was documented in Mugen but did not work.
