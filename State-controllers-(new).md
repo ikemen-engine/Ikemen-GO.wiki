@@ -27,14 +27,14 @@ kill = 0
 RedirectID = <Enemy id here>
 ```
 
-Example of increasing team leader's (P1 or P2) map, regardless of who is running it, if leader's map is < 10.
+Example of increasing a team leader's map, regardless of who is running it, if leader's map is < 10.
 
 ```ini
 [State Test]
 type = MapAdd
-trigger1 = PlayerID(GetPlayerID(TeamSide)), Map(someMapName) < 10
+trigger1 = Player(TeamLeader), Map(someMapName) < 10
 value = 1
-RedirectID = GetPlayerID(TeamSide)
+RedirectID = Player(TeamLeader), ID
 ```
 
 Some state controllers may not work with RedirectID, usually because of the order characters are processed in.  
