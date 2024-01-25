@@ -1,8 +1,10 @@
 # <a name="cns">Character Constants</a>
 
+The character's Constants file (referenced to as `cns` in the character's DEF file) has the following new features.  
+
 ## <a name="cns_constants">[Constants]</a>
 
-Ikemen GO allows you to set an unlimited amount of new float type constant variables that are detectable by the [Const](Triggers/#changed_const) trigger. These can be declared in the character's CNS (file referenced as `cns` in the character's DEF file), under the optional [Constants] section. Character's constant variables will overwrite the default constant variables assigned via the `data/common.const` file. Constant variable names should not contain spaces or brackets.
+Ikemen GO allows you to set an unlimited amount of new float type constant variables that are detectable by the [Const](Triggers/#changed_const) trigger. These can be declared in the character's constants, under the optional [Constants] section. Character's constant variables will overwrite the default constant variables assigned via the `data/common.const` file. Constant variable names should not contain spaces or brackets.
 
 ```ini
 [Constants]
@@ -89,6 +91,8 @@ Minimum y-velocity for a non-falling KOed character on the ground. Defaults to -
 
 # <a name="def">Character Definition</a>
 
+The character's Definition file (the `DEF` file itself) supports the following new features.  
+
 ## <a name="def_files">[Files]</a>
 
 All parameters in the [Files] section of the character definition file are now optional. This update is particularly beneficial for AttachedChars that do not intend to utilize sprites, sounds or commands, but solely character state code. In such cases, they can simply declare st files and proceed accordingly without the need for additional parameters.
@@ -107,6 +111,11 @@ font2.height = 36
 ### <a name="def_files_movelist">Movelist</a>
 
 The Ikemen GO Pause menu allows you to view a character's commands during the game. The command data must be assigned via the character's DEF file, under the *Files* section, using the new `movelist` file type (recommended file extension: `dat`).
+
+```ini
+[Files]
+movelist = movelist.dat
+```
 
 ## <a name="def_info">[Info]</a>
 
