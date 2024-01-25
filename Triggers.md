@@ -119,7 +119,9 @@
     + [fall.envshake.mul](Triggers/#changed_gethitvar_fallenvshakemul)
     + [guardcount](Triggers/#changed_gethitvar_guardcount) (nightly build only)
     + [guardpoints](Triggers/#changed_gethitvar_guardpoints)
+    + [guarddamage](Triggers/#changed_gethitvar_guarddamage)
     + [guardpower](Triggers/#changed_gethitvar_guardpower)
+    + [hitdamage](Triggers/#changed_gethitvar_hitdamage)
     + [hitpower](Triggers/#changed_gethitvar_hitpower)
     + [id](Triggers/#changed_gethitvar_id)
     + [kill](Triggers/#changed_gethitvar_kill)
@@ -1731,6 +1733,10 @@ Returns last HitDef `guardpoints` value. (int)
 
 Returns how many hits the player has guarded without a chance to fight back. (int)
 
+### <a name="changed_gethitvar_guarddamage">guarddamage</a>
+
+Returns the second value of the last HitDef's `damage` parameter. (int)
+
 ### <a name="changed_gethitvar_guardpower">guardpower</a>
 
 Returns the second value of the last HitDef's `givepower` parameter. In other words, the power received when guarding. (int)
@@ -1738,6 +1744,10 @@ Returns the second value of the last HitDef's `givepower` parameter. In other wo
 ### <a name="changed_gethitvar_hitpower">hitpower</a>
 
 Returns the first value of the last HitDef's `givepower` parameter. In other words, the power received when getting hit. (int)
+
+### <a name="changed_gethitvar_hitdamage">hitdamage</a>
+
+Returns the first value of the last HitDef's `damage` parameter. (int)
 
 ### <a name="changed_gethitvar_id">id</a>
 
