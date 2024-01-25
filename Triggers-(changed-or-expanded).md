@@ -1,4 +1,6 @@
-The triggers in this page already existed in Mugen, but were adjusted or received new features in Ikemen GO.
+The triggers in this page already existed in Mugen, but were adjusted or received new features in Ikemen GO.  
+
+Refer to the sidebar for quicker navigation.
 
 ## <a name="changed_const">Const</a>
 
