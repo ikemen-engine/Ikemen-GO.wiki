@@ -467,6 +467,9 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >shadow.fade.range = *end* (int), *begin* (int)  
 >shadow.xshear = *xshear* (float)  
 >reflection.intensity = *intensity* (int)  
+>
+>Details:  
+>camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
