@@ -6,15 +6,20 @@
 - [New triggers](Triggers/#new)
   * [AiLevelF](Triggers/#new_ailevelf)
   * [AirJumpCount](Triggers/#new_airjumpcount)
+  * [Alpha](Triggers/#new_alpha) (nightly build only) [TODO]
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimFrame](Triggers/#new_animframe) (nightly build only)
   * [AnimLength](Triggers/#new_animlength)
+  * [Angle](Triggers/#new_angle) (nightly build only) [TODO]
+  * [Atan2 (math)](Triggers/#new_atan2) (nightly build only) [TODO]
   * [Attack](Triggers/#new_attack)
   * [BgmLength](Triggers/#new_bgmlength)
   * [BgmPosition](Triggers/#new_bgmposition)
+  * [Clamp (math)](Triggers/#new_clamp) (nightly build only) [TODO]
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
   * [Defence](Triggers/#new_defence)
+  * [Deg (math)](Triggers/#new_deg) (nightly build only) [TODO]
   * [Dizzy](Triggers/#new_dizzy)
   * [DizzyPoints](Triggers/#new_dizzypoints)
   * [DizzyPointsMax](Triggers/#new_dizzypointsmax)
@@ -38,6 +43,7 @@
   * [IsHost](Triggers/#new_ishost)
   * [JugglePoints](Triggers/#new_jugglepoints) (nightly build only)
   * [LastPlayerID](Triggers/#new_lastplayerid) (nightly build only)
+  * [Lerp (math)](Triggers/#new_lerp) (nightly build only) [TODO]
   * [LocalScale](Triggers/#new_localscale)
   * [MajorVersion](Triggers/#new_majorversion)
   * [Map](Triggers/#new_map)
@@ -47,6 +53,7 @@
   * [MoveContactFrame](Triggers/#new_movecontactframe) (nightly build only)
   * [MoveCountered](Triggers/#new_movecountered)
   * [MugenVersion](Triggers/#new_mugenversion) (nightly build only)
+  * [Offset](Triggers/#new_offset) (nightly build only) [TODO]
   * [P5Name, P6Name, P7Name, P8Name](Triggers/#new_pxname)
   * [PauseTime](Triggers/#new_pausetime)
   * [Physics](Triggers/#new_physics)
@@ -54,6 +61,7 @@
   * [PrevAnim](Triggers/#new_prevanim)
   * [PrevMoveType](Triggers/#new_prevmovetype)
   * [PrevStateType](Triggers/#new_prevstatetype) (nightly build only)
+  * [Rad (math)](Triggers/#new_rad) (nightly build only) [TODO]
   * [RandomRange (math)](Triggers/#new_rand)
   * [RatioLevel](Triggers/#new_ratiolevel)
   * [ReceivedDamage](Triggers/#new_receiveddamage)
@@ -62,9 +70,12 @@
   * [ReversalDefAttr](Triggers/#new_reversaldefattr)
   * [Round (math)](Triggers/#new_round)
   * [RoundType](Triggers/#new_roundtype)
+  * [Scale](Triggers/#new_scale) (nightly build only) [TODO]
+  * [SelfCommand](Triggers/#new_selfcommand) (nightly build only)
   * [Score](Triggers/#new_score)
   * [ScoreTotal](Triggers/#new_scoretotal)
   * [SelfStatenoExist](Triggers/#new_selfstatenoexist)
+  * [Sign (math)](Triggers/#new_sign) (nightly build only) [TODO]
   * [SprPriority](Triggers/#new_sprpriority)
   * [StageBackEdgeDist](Triggers/#new_stagebackedgedist)
   * [StageConst](Triggers/#new_stageconst)
@@ -1259,6 +1270,10 @@ Returns 3 during final round (the match will be over regardless of which team wi
 ```ini
 trigger1 = RoundType != 0
 ```
+
+## <a name="new_selfcommand">SelfCommand</a> (nightly build only)
+
+[TODO]
 
 ## <a name="new_score">Score</a>
 
