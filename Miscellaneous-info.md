@@ -16,6 +16,7 @@
     + [SOCD Resolution](Miscellaneous-Info/#inputoptions_socdresolution)
 - [Movelists](Miscellaneous-Info/#movelists)
 - [MIDI playback](Miscellaneous-Info/#midi)
+- [Mugen Compatibility Indicator](Miscellaneous-Info/#mugencompatibilityindicator) (nightly build only)
 - [New buttons](Miscellaneous-Info/#buttons)
 - [Global states](Miscellaneous-Info/#states)
 - [Netplay](Miscellaneous-Info/#netplay)
@@ -567,7 +568,7 @@ In Mugen, characters will check if they should start guarding before processing 
 
 In Ikemen GO, a character's states will be processed before checking if the character should start guarding. This allows a character to guard in the same frame that they return to an idle state. This is similar to most fighting games, but the opposite of what Mugen did.
 
-Because of this change and to maintain retrocompatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
+Because of this change and to maintain backward compatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
 
 # <a name="movelists">Movelists</a>
 
@@ -691,6 +692,10 @@ List of all glyphs assigned by default
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097025-7929e580-166c-11eb-8b58-2bbdf717be18.png"</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097030-7af3a900-166c-11eb-80d2-7ed42184f666.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
 </table>
+
+# <a name="mugencompatibilityindicator">Mugen Compatibility Indicator</a> (nightly build only)
+
+When a Mugen character is loaded, the clipboard will print a message indicating which compatibility mode the character is using (WinMugen, 1.0 or 1.1). This is important because the behavior of some state controllers may change according to it.
 
 # <a name="midi">MIDI playback</a>
 
