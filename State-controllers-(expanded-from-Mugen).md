@@ -182,6 +182,12 @@ value = 100
 back = 50
 ```
 
+## <a name="changed_changeanim">ChangeAnim Parameters</a>
+
+### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
+
+This parameter lets a character get into the animation (including sprites) from another character.
+
 ## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
 
 Allows to scale the damage that the char receives or the defense stat of the character.  
@@ -535,6 +541,8 @@ If set to 1, enables dmg to dizzy points conversion support using `Default.LifeT
 
 ## <a name="changed_zoom">Zoom parameters</a>
 
+Zoom was a beta feature in Mugen 1.1. It is a fully functional state controller in Ikemen GO.  
+
 ### <a name="changed_zoom_camerabound">CameraBound</a>
 
 TODO
@@ -546,9 +554,3 @@ TODO
 ### <a name="changed_zoom_time">Time</a>
 
 TODO
-
-## <a name="changed_changeanim">ChangeAnim Parameters</a>
-
-### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
-
-This parameter lets a character get into the animation (including sprites) from another character.
