@@ -49,8 +49,11 @@
     + [RedirectID](State-controllers/#changed_all_redirectid)
   * [AllPalFx parameters](State-controllers/#changed_allpalfx)
     + [invertblend](State-controllers/#changed_allpalfx_invertblend)
+  * [AngleDraw parameters](State-controllers/#changed_angledraw)
+    + [RescaleClsn](State-controllers/#changed_angledraw_rescaleclsn) (nightly build only)
   * [AppendToClipboard, DisplayToClipboard](State-controllers/#changed_clipboard)
   * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
+    + [AnimateHitpause](State-controllers/#changed_assertspecial_animatehitpause) (nightly build only)
     + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
     + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
     + [GlobalNoKo](State-controllers/#changed_assertspecial_globalnoko)
@@ -136,6 +139,7 @@
   * [PlaySnd parameters](State-controllers/#changed_playsnd)
     + [Priority](State-controllers/#changed_playsnd_priority)
   * [Projectile parameters](State-controllers/#changed_projectile)
+    + [ProjRescaleClsn](State-controllers/#changed_projectile_projrescaleclsn) (nightly build only)
     + [ProjAngle](State-controllers/#changed_projectile_projangle)
   * [ScreenBound parameters](State-controllers/#changed_screenbound)
     + [StageBound](State-controllers/#changed_screenbound_stagebound)
@@ -1038,11 +1042,30 @@ For AllPalFx it accepts 2 values:
 
 Defaults to 0 im ommited. If 1 it inverts blending on chars "layer".
 
+## <a name="changed_angledraw">AngleDraw Parameters</a>
+
+### <a name="changed_angledraw_rescaleclsn">RescaleClsn</a> (nightly build only)
+
+This optional parameter makes the player's collision boxes be rescaled along with the player's sprites.
+
+Example:
+```ini
+[State Test]
+type = AngleDraw
+trigger1 = 1
+Scale = 0.5, 0.5
+RescaleClsn = 1
+```
+
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
 
 ## <a name="changed_assertspecial">AssertSpecial parameters</a>
+
+### <a name="changed_assertspecial_animatehitpause">AnimateHitpause</a>
+
+While asserted, this flag makes the player's animation advance normally even during a hitpause.
 
 ### <a name="changed_assertspecial_animfreeze">AnimFreeze</a>
 
@@ -1479,6 +1502,10 @@ Similliar to "sinadd" parameter but instead it creates effect related to "color"
 Sets the priority of the sound. Does nothing when channel is not specified. A sound with higher priority will not be interrupted by sounds with lower priority. Defaults to 0.
 
 ## <a name="changed_projectile">Projectile parameters</a>
+
+### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
+
+This parameter makes the projectile's collision boxes match its scale.
 
 ### <a name="changed_projectile_projangle">ProjAngle</a>
 
