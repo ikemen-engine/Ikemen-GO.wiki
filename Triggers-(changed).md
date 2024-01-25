@@ -180,7 +180,7 @@ Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
 
 ### <a name="changed_gethitvar_playerno">playerno</a>
 
-Returns [PlayerNo](Triggers/#new_playerno) of the last attacker that applied HitDef. (int)
+Returns [PlayerNo](Triggers-(new)/#new_playerno) of the last attacker that applied HitDef. (int)
 
 ### <a name="changed_gethitvar_power">power</a> (nightly build only)
 
@@ -208,7 +208,7 @@ RoundState returns -1 during victory, win/results and continue screens.
 
 ## <a name="changed_stagevar">StageVar</a>
 
-StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers/#new_modifystagevar) state controller can change.
+StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers-(new)/#new_modifystagevar) state controller can change.
 
 ## <a name="changed_teammode">TeamMode = Tag</a>
 
