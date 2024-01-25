@@ -7,6 +7,7 @@
 - [Character processing order](Miscellaneous-Info/#character_processing_order)
 - [Command line arguments](Miscellaneous-Info/#cmd)
 - [Common files (air, cmd, const, fx, states)](Miscellaneous-Info/#common)
+- [Corner Push](Miscellaneous-Info/#cornerpush) (nightly build only)
 - [Dizzy mechanics](Miscellaneous-Info/#dizzy)
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
@@ -447,6 +448,12 @@ snd = mk.snd
 ```
 
 * <a name="CommonStates">`CommonStates`</a>: Common states.
+
+# <a name="dizzy">Corner Push</a> (nightly build only)
+
+Ikemen's corner push slightly differs from Mugen's. Instead of only being checked at the moment a hit connects, the velocity offset is now saved and will only be applied when the target reaches the corner. This means hitting an opponent that's a bit away from the corner can still inflict corner push on the player, unlike Mugen. This change should in theory not break any Mugen characters, so it skips backward compatibility checks.  
+
+In addition, if the character has IkemenVersion, the corner push friction will depend on what the target is doing (standing, crouching, etc) like a regular hit would, instead of using a fixed, arbitrary value.
 
 # <a name="dizzy">Dizzy mechanics</a>
 
