@@ -81,6 +81,8 @@
     + [PostRoundInput](State-controllers/#changed_assertspecial_postroundinput)
     + [RoundFreeze](State-controllers/#changed_assertspecial_roundfreeze)
     + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
+  * [AttackDist parameters](State-controllers/#changed_attackdist)
+    + [back](State-controllers/#changed_attackdist_back) (nightly build only)
   * [ChangeAnim parameters](State-controllers/#changed_changeanim)
     + [ReadPlayerID](State-controllers/#changed_changeanim_readplayerid)
   * [DefenceMulSet parameters](State-controllers/#changed_defencemulset)
@@ -112,6 +114,7 @@
     + [forcecrouch](State-controllers/#changed_hitdef_forcecrouch) (nightly build only)
     + [fall.envshake.mul](State-controllers/#changed_hitdef_fallenvshakemul)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
+    + [guard.dist.back](State-controllers/#changed_hitdef_guard_dist_back) (nightly build only)
     + [guard.sparkangle](State-controllers/#changed_hitdef_guardsparkangle)
     + [guardsound.channel](State-controllers/#changed_hitdef_guardsoundchannel)
     + [hitsound.channel](State-controllers/#changed_hitdef_hitsoundchannel)
@@ -1163,6 +1166,21 @@ While asserted, round related lifebar actions and internal timers are frozen (al
 
 Disables intro and victory pose skipping via button press
 
+## <a name="changed_attackdist">AttackDist Parameters</a>
+
+### <a name="changed_attackdist_back">Back</a> (nightly build only)
+
+This optional parameter sets the distance that a player can attack behind the enemy and still allow them to enter proximity guard.
+
+Example:
+```ini
+[State Test]
+type = AttackDist
+trigger1 = 1
+value = 100
+back = 50
+```
+
 ## <a name="changed_envshake">EnvShake parameters</a>
 
 ### <a name="changed_envshake_mul">Mul</a>
@@ -1353,6 +1371,12 @@ Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults t
 >guardpoints = *hit_value* (float)  
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+
+### <a name="changed_hitdef_guard_dist_back">guard.dist.back</a> (nightly build only)
+
+>guard.dist.back = *x_dist* (int)  
+
+Specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. Defaults to 0.
 
 ### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
 
