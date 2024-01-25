@@ -1,4 +1,4 @@
-# <a name="cns">Character CNS</a>
+# <a name="cns">Character Constants</a>
 
 ## <a name="cns_constants">[Constants]</a>
 
@@ -34,27 +34,28 @@ The default channel for guardsounds. Defaults to -1, meaning the sound will play
 
 The default channel for hitsounds. Defaults to -1, meaning the sound will play on any free channel.
 
-## <a name="cns_remappreset">[RemapPreset X]</a>
-
-Ikemen GO allows you to remap your character's sprites using the [RemapSprite](State-controllers/#new_remapsprite) state controller. You can use the *[RemapPreset X]* sections, declared in your character's CNS (referenced as `cns` in the character's DEF file), alongside other constant groups, to prepare multiple sprite remaps in advance and use them all at once. There can be multiple *[RemapPreset X]* sections in the cns file; `X` is the name of the preset.
-
-```ini
-[RemapPreset Claw]
-5000,0 = 5000,100
-5071,10 = 5071,110
-5071,20 = 5071,120
-
-[RemapPreset ClawAndMask]
-5000,0 = 5000,200
-5071,10 = 5071,210
-5071,20 = 5071,220
-```
 
 ## <a name="cns_size">[Size]</a>
 
-### <a name="cns_size_zenable">z.enable</a>
+### <a name="cns_size_attack_dist_back">attack.dist.back</a> (nightly build only)
 
-The full support for z-axis is currently a work in progress. Complete documentation will be made available once the development of z-axis functionality has been completed.
+Sets the default distance that a player can attack behind the enemy and still allow them to enter proximity guard.
+
+### <a name="cns_size_height_crouch">height.crouch</a> (nightly build only)
+
+Sets the character's height value while crouching.
+
+### <a name="cns_size_height_crouch">height.air</a> (nightly build only)
+
+Sets the character's height value while in the air. Takes two parameters: top and bottom.
+
+### <a name="cns_size_height_crouch">height.down</a> (nightly build only)
+
+Sets the character's height value while lying down.
+
+### <a name="cns_size_proj_attack_dist_back">proj.attack.dist.back</a> (nightly build only)
+
+Sets the default distance that a player's projectile can be behind the enemy and still allow them to enter proximity guard.
 
 ### <a name="cns_size_zwidth">z.width</a>
 
@@ -165,3 +166,19 @@ Ansatsuken = 1
 ```
 
 This map can be recognized by a [Map](Triggers/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers/#new_mapset) and [MapAdd](State-controllers/#new_mapadd) state controllers. Note that spaces cannot be used in map names.
+
+## <a name="cns_remappreset">[RemapPreset X]</a>
+
+Ikemen GO allows you to remap your character's sprites using the [RemapSprite](State-controllers/#new_remapsprite) state controller. You can use the *[RemapPreset X]* sections, declared in your character's CNS (referenced as `cns` in the character's DEF file), alongside other constant groups, to prepare multiple sprite remaps in advance and use them all at once. There can be multiple *[RemapPreset X]* sections in the cns file; `X` is the name of the preset.
+
+```ini
+[RemapPreset Claw]
+5000,0 = 5000,100
+5071,10 = 5071,110
+5071,20 = 5071,120
+
+[RemapPreset ClawAndMask]
+5000,0 = 5000,200
+5071,10 = 5071,210
+5071,20 = 5071,220
+```
