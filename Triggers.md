@@ -44,6 +44,7 @@
   * [MemberNo](Triggers/#new_memberno)
   * [Min (math)](Triggers/#new_min)
   * [MoveCountered](Triggers/#new_movecountered)
+  * [MugenVersion](Triggers/#new_mugenversion) (nightly build only)
   * [P5Name, P6Name, P7Name, P8Name](Triggers/#new_pxname)
   * [PauseTime](Triggers/#new_pausetime)
   * [Physics](Triggers/#new_physics)
@@ -879,6 +880,27 @@ This trigger is valid only when the player is in an attack state. MoveCountered 
 
 ```ini
 trigger1 = MoveCountered = 1
+```
+
+## <a name="new_majorversion">MugenVersion</a> (nightly build only)
+
+Returns the characer's Mugen version as a float.  
+Returns 1.1 for characters with an Ikemen version, regardless of what's specified in the def file.  
+Currently returns 0.5 for WinMugen characters, but checking if version is < 1.0 is better advised.  
+
+MugenVersion >= 1.0 is equivalent to MajorVersion.
+
+>Format:  
+>MugenVersion  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = MugenVersion = 1.1
 ```
 
 ## <a name="new_pxname">P5Name, P6Name, P7Name, P8Name</a>
