@@ -24,6 +24,7 @@
   * [Float (math)](Triggers/#new_float)
   * [FramesPerCount](Triggers/#new_framespercount)
   * [GameMode](Triggers/#new_gamemode)
+  * [GetHitFrame](Triggers/#new_gethitframe) (nightly build only)
   * [GetPlayerID [DEPRECATED]](Triggers/#new_getplayerid)
   * [GroundAngle](Triggers/#new_groundangle)
   * [GuardBreak](Triggers/#new_guardbreak)
@@ -43,6 +44,7 @@
   * [Max (math)](Triggers/#new_max)
   * [MemberNo](Triggers/#new_memberno)
   * [Min (math)](Triggers/#new_min)
+  * [MoveContactFrame](Triggers/#new_movecontactframe) (nightly build only)
   * [MoveCountered](Triggers/#new_movecountered)
   * [MugenVersion](Triggers/#new_mugenversion) (nightly build only)
   * [P5Name, P6Name, P7Name, P8Name](Triggers/#new_pxname)
@@ -524,6 +526,24 @@ The following game modes are detectable by default:
 
 The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
 
+
+## <a name="new_gethitframe">GetHitFrame</a> (nightly build only)
+
+This trigger returns true only during the same frame where the player got hit by an attack.
+
+>Format:  
+>GetHitFrame
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)
+
+```ini
+trigger1 = MoveType = H && GetHitFrame
+``
+
 ## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
 
 DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [player redirecton](Triggers/#redirection_player) instead.
@@ -863,6 +883,23 @@ Takes two arguments, and returns the lowest-valued number.
 
 ```ini
 trigger1 = Min(var(3), 10)
+```
+
+## <a name="new_movecontactframe">MoveContactFrame</a> (nightly build only)
+
+This trigger returns true only during the same frame where one of the player's attacks connected with an enemy, regardless of the hitpause time.
+
+>Format:  
+>MoveContactFrame
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)
+
+```ini
+trigger1 = MoveHit && MoveContactFrame
 ```
 
 ## <a name="new_movecountered">MoveCountered</a>
