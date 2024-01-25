@@ -1,157 +1,44 @@
-- [New state controllers](State-controllers/#new)
-  * [AssertCommand](State-controllers/#new_assertcommand) (nightly build only)
-  * [AssertInput](State-controllers/#new_assertinput)
-  * [Dialogue](State-controllers/#new_dialogue)
-  * [Camera](State-controllers/#new_camera)
-  * [DizzySet](State-controllers/#new_dizzyset)
-  * [DizzyPointsAdd](State-controllers/#new_dizzypointsadd)
-  * [DizzyPointsSet](State-controllers/#new_dizzypointsset)
-  * [GuardBreakSet](State-controllers/#new_guardbreakset)
-  * [GuardPointsAdd](State-controllers/#new_guardpointsadd)
-  * [GuardPointsSet](State-controllers/#new_guardpointsset)
-  * [Height](State-controllers/#new_height) (nightly build only)
-  * [HitScaleSet](State-controllers/#new_hitscaleset)
-  * [LifebarAction](State-controllers/#new_lifebaraction)
-  * [LoadFile](State-controllers/#new_loadfile)
-  * [MapAdd](State-controllers/#new_mapadd)
-  * [MapSet](State-controllers/#new_mapset)
-  * [MatchRestart](State-controllers/#new_matchrestart)
-  * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
-  * [ModifyChar](State-controllers/#new_modifychar) (nightly build only)
-  * [ModifyStageVar](State-controllers/#new_modifystagevar)
-  * [ParentMapAdd](State-controllers/#new_parentmapadd)
-  * [ParentMapSet](State-controllers/#new_parentmapset)
-  * [PlayBgm](State-controllers/#new_playbgm)
-  * [PrintToConsole](State-controllers/#new_printtoconsole)
-  * [RedLifeAdd](State-controllers/#new_redlifeadd)
-  * [RedLifeSet](State-controllers/#new_redlifeset)
-  * [RemapSprite](State-controllers/#new_remapsprite)
-  * [RootMapAdd](State-controllers/#new_rootmapadd)
-  * [RootMapSet](State-controllers/#new_rootmapset)
-  * [RootVarAdd](State-controllers/#new_rootvaradd)
-  * [RootVarSet](State-controllers/#new_rootvarset)
-  * [RoundTimeAdd](State-controllers/#new_roundtimeadd)
-  * [RoundTimeSet](State-controllers/#new_roundtimeset)
-  * [SaveFile](State-controllers/#new_savefile)
-  * [ScoreAdd](State-controllers/#new_scoreadd)
-  * [TagIn](State-controllers/#new_tagin)
-  * [TagOut](State-controllers/#new_tagout)
-  * [TargetDizzyPointsAdd](State-controllers/#new_targetdizzypointsadd)
-  * [TargetGuardPointsAdd](State-controllers/#new_targetguardpointsadd)
-  * [TargetRedLifeAdd](State-controllers/#new_targetredlifeadd)
-  * [TargetScoreAdd](State-controllers/#new_targetscoreadd)
-  * [TeamMapAdd](State-controllers/#new_teammapadd)
-  * [TeamMapSet](State-controllers/#new_teammapset)
-  * [Text](State-controllers/#new_textrender)
-- [Changes to state controllers](State-controllers/#changed)
-  * [All states](State-controllers/#changed_all)
-    + [fightfx actions](State-controllers/#changed_all_fightfx)
-    + [RedirectID](State-controllers/#changed_all_redirectid)
-  * [AllPalFx parameters](State-controllers/#changed_allpalfx)
-    + [invertblend](State-controllers/#changed_allpalfx_invertblend)
-  * [AngleDraw parameters](State-controllers/#changed_angledraw)
-    + [RescaleClsn](State-controllers/#changed_angledraw_rescaleclsn) (nightly build only)
-  * [AppendToClipboard, DisplayToClipboard](State-controllers/#changed_clipboard)
-  * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
-    + [AnimateHitpause](State-controllers/#changed_assertspecial_animatehitpause) (nightly build only)
-    + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
-    + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
-    + [GlobalNoKo](State-controllers/#changed_assertspecial_globalnoko)
-    + [IgnoreClsn2Push](State-controllers/#changed_assertspecial_ignoreclsn2push) (nightly build only)
-    + [Immovable](State-controllers/#changed_assertspecial_immovable) (nightly build only)
-    + [NoAiLevel](State-controllers/#changed_assertspecial_noailevel)
-    + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
-    + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
-    + [NoCrouch](State-controllers/#changed_assertspecial_nocrouch)
-    + [NoDizzyPointsDamage](State-controllers/#changed_assertspecial_nodizzypointsdamage)
-    + [NoFastRecoverFromLieDown](State-controllers/#changed_assertspecial_nofastrecoverfromliedown)
-    + [NoFallCount](State-controllers/#changed_assertspecial_nofallcount)
-    + [NoFallDefenceUp](State-controllers/#changed_assertspecial_nofalldefenceup)
-    + [NoGetUpFromLieDown](State-controllers/#changed_assertspecial_nogetupfromliedown)
-    + [NoGuardKo](State-controllers/#changed_assertspecial_noguardko)
-    + [NoGuardDamage](State-controllers/#changed_assertspecial_noguarddamage)
-    + [NoGuardPointsDamage](State-controllers/#changed_assertspecial_noguardpointsdamage)
-    + [NoHardcodedKeys](State-controllers/#changed_assertspecial_nohardcodedkeys)
-    + [NoHitDamage](State-controllers/#changed_assertspecial_nohitdamage)
-    + [NoInput](State-controllers/#changed_assertspecial_noinput)
-    + [NoIntroReset](State-controllers/#changed_assertspecial_nointroreset)
-    + [NoJump](State-controllers/#changed_assertspecial_nojump)
-    + [NoKo](State-controllers/#changed_assertspecial_noko)
-    + [NoKoVelocity](State-controllers/#changed_assertspecial_nokovelocity)
-    + [NoMakeDust](State-controllers/#changed_assertspecial_nomakedust)
-    + [NoPowerBarDisplay](State-controllers/#changed_assertspecial_nopowerbardisplay)
-    + [NoStand](State-controllers/#changed_assertspecial_nostand)
-    + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
-    + [PostRoundInput](State-controllers/#changed_assertspecial_postroundinput)
-    + [RoundFreeze](State-controllers/#changed_assertspecial_roundfreeze)
-    + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
-  * [AttackDist parameters](State-controllers/#changed_attackdist)
-    + [back](State-controllers/#changed_attackdist_back) (nightly build only)
-  * [ChangeAnim parameters](State-controllers/#changed_changeanim)
-    + [ReadPlayerID](State-controllers/#changed_changeanim_readplayerid)
-  * [DefenceMulSet parameters](State-controllers/#changed_defencemulset)
-    + [MulType](State-controllers/#changed_defencemulset_multype)
-    + [OnHit](State-controllers/#changed_defencemulset_onhit)
-  * [EnvShake parameters](State-controllers/#changed_envshake)
-    + [Mul](State-controllers/#changed_envshake_mul)
-  * [Explod parameters](State-controllers/#changed_explod)
-    + [AnimElem](State-controllers/#changed_explod_animelem)
-    + [AnimElemLooped](State-controllers/#changed_explod_animelemlooped)
-    + [FocalLength](State-controllers/#changed_explod_focallength)
-    + [PalFx](State-controllers/#changed_explod_palfx)
-    + [Projection](State-controllers/#changed_explod_projection)
-    + [RemoveOnChangeState](State-controllers/#changed_explod_removeonchangestate)
-    + [under](State-controllers/#changed_explod_under)
-    + [window](State-controllers/#changed_explod_window)
-  * [Helper parameters](State-controllers/#changed_helper)
-    + [ExtendsMap](State-controllers/#changed_helper_extendsmap)
-    + [Immortal](State-controllers/#changed_helper_immortal)
-    + [InheritChannels](State-controllers/#changed_helper_inheritchannels)
-    + [InheritJuggle](State-controllers/#changed_helper_inheritjuggle)
-    + [keyctrl](State-controllers/#changed_helper_keyctrl)
-    + [KOVelocity](State-controllers/#changed_helper_kovelocity)
-    + [Preserve](State-controllers/#changed_helper_preserve)
-    + [Standby](State-controllers/#changed_helper_standby)
-  * [HitDef parameters](State-controllers/#changed_hitdef)
-    + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
-    + [envshake.mul](State-controllers/#changed_hitdef_envshakemul)
-    + [forcecrouch](State-controllers/#changed_hitdef_forcecrouch) (nightly build only)
-    + [fall.envshake.mul](State-controllers/#changed_hitdef_fallenvshakemul)
-    + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
-    + [guard.dist.back](State-controllers/#changed_hitdef_guard_dist_back) (nightly build only)
-    + [guard.sparkangle](State-controllers/#changed_hitdef_guardsparkangle)
-    + [guardsound.channel](State-controllers/#changed_hitdef_guardsoundchannel)
-    + [hitsound.channel](State-controllers/#changed_hitdef_hitsoundchannel)
-    + [RedLife](State-controllers/#changed_hitdef_redlife)
-    + [Score](State-controllers/#changed_hitdef_score)
-    + [sparkangle](State-controllers/#changed_hitdef_sparkangle)
-    + [TeamSide](State-controllers/#changed_hitdef_teamside)
-  * [HitOverride parameters](State-controllers/#changed_hitoverride)
-    + [KeepState](State-controllers/#changed_hitoverride_keepstate)
-  * [ModifyExplod parameters](State-controllers/#changed_modifyexplod)
-    + [anim](State-controllers/#changed_modifyexplod_anim)
-    + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
-    + [space](State-controllers/#changed_modifyexplod_space)
-    + [under](State-controllers/#changed_modifyexplod_under)
-  * [PalFx parameters](State-controllers/#changed_palfx)
-    + [invertblend](State-controllers/#changed_palfx_invertblend)
-    + [sinmul](State-controllers/#changed_palfx_sinmul)
-    + [sincolor](State-controllers/#changed_palfx_sincolor)
-  * [PlaySnd parameters](State-controllers/#changed_playsnd)
-    + [Priority](State-controllers/#changed_playsnd_priority)
-  * [Projectile parameters](State-controllers/#changed_projectile)
-    + [ProjRescaleClsn](State-controllers/#changed_projectile_projrescaleclsn) (nightly build only)
-    + [ProjAngle](State-controllers/#changed_projectile_projangle)
-  * [ScreenBound parameters](State-controllers/#changed_screenbound)
-    + [StageBound](State-controllers/#changed_screenbound_stagebound)
-  * [SelfState parameters](State-controllers/#changed_selfstate)
-    + [ReadPlayerID](State-controllers/#changed_selfstate_readplayerid)
-  * [TargetLifeAdd parameters](State-controllers/#changed_targetlifeadd)
-    + [Dizzy](State-controllers/#changed_targetlifeadd_dizzy)
-  * [Zoom parameters](State-controllers/#changed_zoom)
-    + [CameraBound](State-controllers/#changed_zoom_camerabound)
-    + [StageBound](State-controllers/#changed_zoom_stagebound)
-    + [Time](State-controllers/#changed_zoom_time)
+The state controller features in this page are completely new to Ikemen GO.  
+
+Use the sidebar for quick navigation.  
+
+## <a name="changed_all">New state controller features</a>
+
+Both new and old state controllers can now take advantage of some global new features.
+
+### <a name="changed_all_fightfx">fightfx actions</a>
+
+All the remaining CNS parameters used to assign character actions that didn't support the `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from `fightfx.air`. The implementation is the same as in the *Explod* anim parameter.
+
+### <a name="changed_all_redirectid">RedirectID</a>
+
+This feature can be utilized with all state controllers. It includes an optional parameter that enables the modification of the executor of the statedef to a designated PlayerID character. Unlike Custom States this parameter allows for interference with the target without taking over the target. This makes it feasible to conveniently implement the behavior of a persistent target.
+
+For state controllers that normally stop state execution (ChangeState/SelfState), redirecting to an ID different from the owner will keep the execution of the current state code.
+
+Example of a poison effect that reduces life, applied without touching the opponent:
+
+```ini
+[State -2, Poison]
+type = LifeAdd
+trigger1 = <Is the enemy posioned? trigger>
+value = -1
+kill = 0
+RedirectID = <Enemy id here>
+```
+
+Example of increasing team leader's (P1 or P2) map, regardless of who is running it, if leader's map is < 10.
+
+```ini
+[State Test]
+type = MapAdd
+trigger1 = PlayerID(GetPlayerID(TeamSide)), Map(someMapName) < 10
+value = 1
+RedirectID = GetPlayerID(TeamSide)
+```
+
+Some state controllers may not work with RedirectID, usually because of the order characters are processed in.  
+TODO: list of sctrls that can't be redirected.
 
 # <a name="new">New state controllers</a>
 
