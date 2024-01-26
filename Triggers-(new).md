@@ -721,7 +721,9 @@ Character's scale ratio in relation to screen apsect ratio and state owner coord
 trigger1 = floor(screenWidth * localScale) = 426
 ```
 
-## <a name="new_majorversion">MajorVersion</a>
+## <a name="new_majorversion">MajorVersion [DEPRECATED]</a>
+
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [MugenVersion](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers/#new_mugenversion) instead.
 
 Returns 1 if mugenversion in the def file is 1.0 or higher.
 
@@ -849,7 +851,7 @@ This trigger is valid only when the player is in an attack state. MoveCountered 
 trigger1 = MoveCountered = 1
 ```
 
-## <a name="new_majorversion">MugenVersion</a> (nightly build only)
+## <a name="new_mugenversion">MugenVersion</a> (nightly build only)
 
 Returns the characer's Mugen version as a float.  
 Returns 1.1 for characters with an Ikemen version, regardless of what's specified in the def file.  
