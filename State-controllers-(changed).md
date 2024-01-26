@@ -11,10 +11,10 @@ Use the sidebar for quick navigation.
 Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
 
 For AllPalFx it accepts 2 values:
-* 0 = Disabled (mugen 1.0 blending behavior)
-* 1 = Enabled (mugen 1.0 blending behavior)
+* 0 = Disabled (Mugen 1.0 blending behavior)
+* 1 = Enabled (Mugen 1.1 blending behavior)
 
-Defaults to 0 im ommited. If 1 it inverts blending on chars "layer".
+Defaults to 0 if omitted. If 1 it inverts blending on chars "layer".
 
 ## <a name="changed_angledraw">AngleDraw Parameters</a>
 
@@ -55,7 +55,7 @@ While asserted all players won't die from taking damage.
 
 ### <a name="changed_assertspecial_ignoreclsn2push">IgnoreClsn2Push</a> (nightly build only)
 
-In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Cln2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
+In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Clsn2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
 
 ### <a name="changed_assertspecial_immovable">Immovable</a> (nightly build only)
 
@@ -75,51 +75,51 @@ Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command
 
 ### <a name="changed_assertspecial_nocrouch">NoCrouch</a>
 
-Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`
+Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`.
 
 ### <a name="changed_assertspecial_nodizzypointsdamage">NoDizzyPointsDamage</a>
 
-While asserted, player won't be affected by HitDef dizzypoints
+While asserted, player won't be affected by a HitDef's dizzypoints parameter.
 
 ### <a name="changed_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
-Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`
+Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`.
 
 ### <a name="changed_assertspecial_nofallcount">NoFallCount</a>
 
-Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`
+Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`.
 
 ### <a name="changed_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
 
-Disables the hard-coded defence-up when `StateNo=5070 || StateNo=5100`
+Disables the hard-coded defence increase when `StateNo=5070 || StateNo=5100`.
 
 ### <a name="changed_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
 
-Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`
+Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`.
 
 ### <a name="changed_assertspecial_noguardko">NoGuardKo</a>
 
-While asserted player won't die from taking cheap damage
+While asserted player won't die from taking chip damage.
 
 ### <a name="changed_assertspecial_noguarddamage">NoGuardDamage</a>
 
-While asserted, player won't be affected by HitDef damage *guard_damage*
+While asserted, player won't be affected by HitDef damage *guard_damage*.
 
 ### <a name="changed_assertspecial_noguardpointsdamage">NoGuardPointsDamage</a>
 
-While asserted, player won't be affected by HitDef guardpoints
+While asserted, player won't be affected by HitDef guardpoints.
 
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
-Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`)
+Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`).
 
 ### <a name="changed_assertspecial_nohitdamage">NoHitDamage</a>
 
-While asserted, player won't be affected by HitDef damage *hit_damage*
+While asserted, player won't be affected by HitDef damage *hit_damage*.
 
 ### <a name="changed_assertspecial_noinput">NoInput</a>
 
-While asserted, makes the player ignore any player/cpu inputs
+While asserted, makes the player ignore any player/CPU inputs.
 
 ### <a name="changed_assertspecial_nointroreset">NoIntroReset</a>
 
@@ -137,27 +137,27 @@ While asserted, the player won't die from taking damage.
 
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
-While asserted, player won't be affected by HitDef velocity adjustments upon KO
+While asserted, player won't be affected by HitDef velocity adjustments upon KO.
 
 ### <a name="changed_assertspecial_nomakedust">NoMakeDust</a>
 
-While asserted, player is not generating hardcoded dust
+While asserted, the player does not generate hardcoded dust effects.
 
 ### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
 
-While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team)
+While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team).
 
 ### <a name="changed_assertspecial_nostand">NoStand</a>
 
-Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`
+Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
 
 ### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
 
-While asserted, keeps the opponent from automatically turning to face the player
+While asserted, keeps the opponent from automatically turning to face the player.
 
 ### <a name="changed_assertspecial_postroundinput">PostRoundInput</a>
 
-While asserted, player's inputs are not disabled post-match (`RoundState>2 || RoundState=-1`)
+While asserted, player's inputs are not disabled post-match (`RoundState>2 || RoundState=-1`).
 
 ### <a name="changed_assertspecial_roundfreeze">RoundFreeze</a>
 
@@ -165,7 +165,7 @@ While asserted, round related lifebar actions and internal timers are frozen (al
 
 ### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
 
-Disables intro and victory pose skipping via button press
+Disables intro and victory pose skipping via button press.
 
 ## <a name="changed_attackdist">AttackDist Parameters</a>
 
@@ -211,7 +211,7 @@ If true, defenceMulSet effect is only active if the char is already in `moveType
 
 ### <a name="changed_envshake_mul">Mul</a>
 
-For every EnvShake cycle, the amplitude is multiplied by this value. Defaults to 1.
+For every EnvShake cycle, the amplitude is multiplied by this value. Defaults to 1. Cycle duration is determined by frequency, with a frequency of 180 needing two frames to complete one cycle.
 
 Example:
 ```ini
@@ -223,7 +223,7 @@ ampl = 5
 freq = 180
 mul = 0.9
 ```
-In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on. Cycle duration is determined by frequency, with a frequency of 180 needing two frames to complete one cycle.
+In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
 
 ## <a name="changed_explod">Explod parameters</a>
 
@@ -316,8 +316,8 @@ Apply palette effects on explods. The parameters are the same as in the HitDef c
 ### <a name="changed_explod_projection">Projection</a>
 
 Affect how the explod is drawn when `xangle` or `yangle` is not zero. 
-- orthographic: The default value when mugen version is not 1.1 or ikemen version is not 0. The explod is drawn using orthographic projection.
-- perspective: The default value when mugen version is 1.1 and ikemen version is 0. The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
+- orthographic: The default value when Mugen version is not 1.1 or Ikemen version is not 0. The explod is drawn using orthographic projection.
+- perspective: The default value when Mugen version is 1.1 and Ikemen version is 0. The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
 - perspective2: The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
 
 ### <a name="changed_explod_removeonchangestate">RemoveOnChangeState</a>
@@ -332,7 +332,7 @@ If set to 1, the explod will be drawn under lifebar and below character shadows 
 
 >window = *x1*, *y1*, *x2*, *y2* (float)  
 
-This parameter takes four numbers in the format of clsn which forms a rectangle where pixels beyond the rectangle are not rendered.
+This parameter takes four numbers (similar to the format of a Clsn box) which forms a rectangle outside of which the pixels will not be rendered.
 
 ## <a name="changed_helper">Helper parameters</a>
 
@@ -354,7 +354,7 @@ If set to 1, helper's attacks also update parent's target list and add to the pa
 
 ### <a name="changed_helper_keyctrl">keyctrl</a>
 
-In mugen this parameter accepts a single bollean int value that makes the helper being able to read command input and inherit its root's State -1. In Ikemen GO, on top of this functionality, the parameter optionally accepts more values that enable additional root's negative state inheritage (2 means that helper inherit its root's State -2 and so forth). 
+In Mugen this parameter accepts a single boolean int value that makes the helper being able to read command input and inherit its root's State -1. In Ikemen GO, on top of this functionality, the parameter optionally accepts more values that enable additional root's negative state inheritance (2 means that helper inherit its root's State -2 and so forth). 
 
 ```ini
 keyctrl = 1, 3
@@ -414,7 +414,7 @@ Specifies the distance that a player can attack behind the enemy and still allow
 
 >guard.sparkangle = *angle_value* (float)  
 
-Specifies the guard hitspark rotation directly from a Hitdef. Defaults to 0.
+Specifies the guard spark rotation directly from a Hitdef. Defaults to 0.
 
 ### <a name="changed_hitdef_guardsoundchannel">guardsound.channel</a>
 
@@ -432,7 +432,7 @@ Specifies which of the player's sound channels the hitsound should play on. If o
 
 >redlife = *hit_value*, *guard_value* (int)  
 
-Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary. Additional second value is optional and assigns an ammout of guard red life to P2.
+Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary. Additional second value is optional and assigns an amount of guard red life to P2.
 
 ### <a name="changed_hitdef_score">Score</a>
 
@@ -483,12 +483,12 @@ Modifies the `under` parameter of an existing Explod.
 Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
 
 For PalFx it accepts 4 values:
-* 0 = Disabled (mugen 1.0 blending behavior)
-* 1 = Enabled (mugen 1.0 blending behavior)
-* -1 = Disabled (mugen 1.1 blending behavior)
-* 2 = Enabled (mugen 1.1 blending behavior)
+* 0 = Disabled (Mugen 1.0 blending behavior)
+* 1 = Enabled (Mugen 1.0 blending behavior)
+* -1 = Disabled (Mugen 1.1 blending behavior)
+* 2 = Enabled (Mugen 1.1 blending behavior)
 
-If character mugenversion is 1.1 and invertall = 1 and if invertblend param is ommited it inverts blend by default. For all other mugenversion invertblend = 0 if ommitted.
+If character MugenVersion is 1.1 and invertall = 1 and if invertblend param is omitted, it inverts blend by default. For all other MugenVersion invertblend is 0 if omitted.
 
 ### <a name="changed_palfx_sinmul">sinmul</a>
 
@@ -536,7 +536,7 @@ Change to the state of the character with the specified Player ID. If successful
 
 ### <a name="changed_targetlifeadd_dizzy">Dizzy</a>
 
-If set to 1, enables dmg to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
+If set to 1, enables life to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
 
 ## <a name="changed_zoom">Zoom parameters</a>
 
