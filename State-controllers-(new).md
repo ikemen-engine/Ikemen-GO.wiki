@@ -82,10 +82,10 @@ This controller allows you to assert up to three input flags simultaneously via 
 >The flag name can be one of the following input keys (case sensitive):  
 >U, D, L, R, a, b, c, x, y, z, s, d, w, m  
 
-## <a name="new_camera">Camera</a>
+## <a name="new_camera">Camera</a> [EXPERIMENTAL]
 
 **This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**  
-
+  
 Changes the camera position and the way players interact with screen and stage edges.  
 
 >Required parameters:  
