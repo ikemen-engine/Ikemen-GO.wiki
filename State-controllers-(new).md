@@ -1,4 +1,4 @@
-The state controller features in this page are completely new to Ikemen GO.  
+The state controller featured in this page are completely new to Ikemen GO.  
 
 Use the sidebar for quick navigation.  
 
@@ -84,22 +84,25 @@ This controller allows you to assert up to three input flags simultaneously via 
 
 ## <a name="new_camera">Camera</a>
 
-Changes the camera position and the way players interact with screen and stage edges. **This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**
+**This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**  
+
+Changes the camera position and the way players interact with screen and stage edges.  
 
 >Required parameters:  
->view = "*map_name*" (string)  
->Specifies the type of view to implement. 
->  View: Can be "Fighting", "Follow" or "Free". Fighting works like common MUGEN camera, Follow anchors the camera to a specific player/helper and 
->  follows it, and Free is not bound to anything other than own camera limitations.
->  Pos: X (float), Y (float). This should be used during Free view, as this lets a character directly control the camera position values.
->  FollowID: ID (int). When in Follow view and a player/helper ID is specified in this parameter, camera will start following that player/helper.
-
->  When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by 
->  Screenbound/Movecamera from the player being followed (this might change in the future).
+>view = "*view_type*" (string)  
+>Specifies the type of view to implement.  
+>Valid values are "Fighting", "Follow" or "Free". Fighting works like common MUGEN camera. Follow anchors the camera to a specific player/helper and follows it. Free is not bound to anything other than the own camera's limitations.  
+>  
+>Optional parameters:  
+>Pos: X (float), Y (float). This should be used during Free view, as it lets a character directly control the camera position values.  
+>FollowID: ID (int). When in Follow view and a player/helper ID is specified in this parameter, camera will start following that player/helper.  
+>  
+>Details:  
+>When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
 
 ## <a name="new_dialogue">Dialogue</a>
 
-Assigns a dialogue data to be displayed either right before lifebar calls fight during first round (last frame of  RoundState = 1) or at the last active frame of the final round (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
+Assigns dialogue data to be displayed either right before the lifebar calls the fight during first round (last frame of  RoundState = 1) or at the last active frame of the final round (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
 
 >Required parameters:  
 >textX = "*dialogue_info*" (string)  
