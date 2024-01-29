@@ -183,7 +183,25 @@ trigger1 = Time = GetHitVar(hittime) - AnimLength
 
 ## <a name="new_atan2">Atan2 (Math)</a> (nightly build only)
 
-[TODO]
+Takes two arguments, and returns the arc tangent of the two specified arguments.
+
+>Format:  
+>Atan2(exp1,exp2)  
+>  
+>Arguments:  
+>exp1  
+>Expression 1  
+>  
+>exp2  
+>Expression 2  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
+```
+
 
 ## <a name="new_bgmlength">BgmLength</a>
 
@@ -221,7 +239,27 @@ trigger1 = BgmLength - BgmPosition < 100
 
 ## <a name="new_clamp">Clamp (Math)</a> (nightly build only)
 
-[TODO]
+Takes three arguments, returns a value clamped to an inclusive range of two specified arguments.
+>Format:  
+>Clamp(value,min,max)  
+>  
+>Arguments:  
+>value  
+>Expression 1  
+>  
+>min  
+>Expression 2  
+>  
+>max  
+>Expression 3  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Clamp(var(3),10 100)
+```
+
 
 ## <a name="new_combocount">ComboCount</a>
 
@@ -259,7 +297,21 @@ trigger1 = ConsecutiveWins > 0
 
 ## <a name="new_deg">Deg (Math)</a> (nightly build only)
 
-[TODO]
+Converts an argument value from radians to degrees.
+
+>Format:  
+>Deg(exp)  
+>  
+>Arguments:  
+>exp  
+>Expression  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Deg(pi/2)
+```
 
 ## <a name="new_defence">Defence</a>
 
@@ -727,8 +779,27 @@ trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
 
 ## <a name="new_lerp">Lerp (Math)</a> (nightly build only)
 
-[TODO]  
-(Linear interpolation)
+Linear interpolation. Takes three arguments, and returns a number between two numbers at a specific increment. 
+
+>Format:  
+>Lerp(a,b,amount)  
+>  
+>Arguments:  
+>a  
+>Expression 1  
+>  
+>b  
+>Expression 2  
+>  
+>amount(Avaiable range 0-1)  
+>Expression 3  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Lerp(0, 100, 0.5)
+```
 
 ## <a name="new_localscale">LocalScale</a>
 
@@ -1062,7 +1133,21 @@ trigger1 = PrevStateType = C
 
 ## <a name="new_rad">Rad (Math)</a> (nightly build only)
 
-[TODO]
+Converts an argument value from degree to radians.
+
+>Format:  
+>Rad(exp)  
+>  
+>Arguments:  
+>exp  
+>Expression  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Rad(Angle) > pi*0.5
+```
 
 ## <a name="new_rand">RandomRange(math), formerly Rand </a>
 
@@ -1314,7 +1399,21 @@ trigger1 = !SelfStatenoExist(200)
 
 ## <a name="new_sign">Sign (Math)</a> (nightly build only)
 
-[TODO]
+Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. if value > 0 return 1.
+
+>Format:  
+>Sign(exp)
+>  
+>Arguments:  
+>exp  
+>Expression  
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = var(0)*Sign(vel x)
+```
 
 ## <a name="new_sprpriority">SprPriority</a>
 
