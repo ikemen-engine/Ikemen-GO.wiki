@@ -78,11 +78,37 @@ Returns the number of (conventional) air jumps the P1 has performed.
 
 ## <a name="new_alpha">Alpha</a> (nightly build only)
 
-[TODO]
+Returns the value of the player's source/dest alpha applied with Trans sctrl.
+
+>Format:  
+>Alpha argument
+>  
+>Arguments:  
+>source, dest
+>  
+>Return type:
+>int
+
+```ini
+trigger1 = Alpha source >= 128 && Alpha dest >= 128
+```
 
 ## <a name="new_angle">Angle</a> (nightly build only)
 
-[TODO]
+Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
+
+>Format:  
+>Angle
+>  
+>Arguments:  
+>none  
+>  
+>Return type:
+>float
+
+```ini
+trigger1 = Angle >= 90
+```
 
 ## <a name="new_animelemlength">AnimElemLength</a>
 
@@ -874,7 +900,21 @@ trigger1 = MugenVersion = 1.1
 
 ## <a name="new_offset">Offset</a> (nightly build only)
 
-[TODO]
+
+Returns the value of the player's x,y offset applied with OffSet sctrl.
+
+>Format:  
+>OffSet argument
+>  
+>Arguments:  
+>x, y
+>  
+>Return type:
+>float
+
+```ini
+trigger1 = OffSet x > 100 && OffSet y > 50
+```
 
 ## <a name="new_pxname">P5Name, P6Name, P7Name, P8Name</a>
 
@@ -1200,7 +1240,20 @@ trigger1 = RoundType != 0
 
 ## <a name="new_scale">Scale</a> (nightly build only)
 
-[TODO]
+Returns the value of the player's x,y scale applied with AngleDraw sctrl.
+
+>Format:  
+>Scale argument
+>  
+>Arguments:  
+>x, y
+>  
+>Return type:
+>float
+
+```ini
+trigger1 = Scale x > 2 && Scale y > 1
+```
 
 ## <a name="new_score">Score</a>
 
