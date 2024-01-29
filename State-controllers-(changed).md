@@ -2,6 +2,23 @@ The state controllers listed in this page already existed in Mugen, but were adj
 
 Use the sidebar for quick navigation.  
 
+
+## <a name="changed_afterimage">AfterImage</a>
+
+### <a name="changed_afterimage_invertblend">palinvertblend </a>
+
+>palinvertblend = *blend_mode* (int)  
+
+Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
+
+For PalFx it accepts 4 values:
+* 0 = Disabled (Mugen 1.0 blending behavior)
+* 1 = Enabled (Mugen 1.0 blending behavior)
+* -1 = Disabled (Mugen 1.1 blending behavior)
+* 2 = Enabled (Mugen 1.1 blending behavior)
+
+If character MugenVersion is 1.1 and invertall = 1 and if invertblend param is omitted, it inverts blend by default. For all other MugenVersion invertblend is 0 if omitted.
+
 ## <a name="changed_allpalfx">AllPalFx parameters</a>
 
 ### <a name="changed_allpalfx_invertblend">invertblend</a>
