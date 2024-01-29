@@ -779,7 +779,7 @@ trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
 
 ## <a name="new_lerp">Lerp (Math)</a> (nightly build only)
 
-Linear interpolation. Takes three arguments, and returns a number between two numbers at a specific increment. 
+Linear interpolation. Takes three arguments, and returns a number between two specified arguments at a specific increment. 
 
 >Format:  
 >Lerp(a,b,amount)  
