@@ -199,7 +199,7 @@ Takes two arguments, and returns the arc tangent of the two specified arguments.
 >float  
 
 ```ini
-trigger1 = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
+fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 ```
 
 
@@ -257,7 +257,7 @@ Takes three arguments, returns a value clamped to an inclusive range of two spec
 >float  
 
 ```ini
-trigger1 = Clamp(var(3),10 100)
+fvar(10) = Clamp(fvar(10),10 100)
 ```
 
 
@@ -310,7 +310,7 @@ Converts an argument value from radians to degrees.
 >float  
 
 ```ini
-trigger1 = Deg(pi/2)
+trigger1 = Deg(pi/2) = 90
 ```
 
 ## <a name="new_defence">Defence</a>
@@ -798,7 +798,7 @@ Linear interpolation. Takes three arguments, and returns a number between two sp
 >float  
 
 ```ini
-trigger1 = Lerp(0, 100, 0.5)
+trigger1 = Lerp(0, 100, 0.5) = 50
 ```
 
 ## <a name="new_localscale">LocalScale</a>
