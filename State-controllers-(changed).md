@@ -3,7 +3,7 @@ The state controllers listed in this page already existed in Mugen, but were adj
 Use the sidebar for quick navigation.  
 
 
-## <a name="changed_afterimage">AfterImage</a>
+## <a name="changed_afterimage">AfterImage parameters</a>
 
 ### <a name="changed_afterimage_invertblend">palinvertblend </a>
 
