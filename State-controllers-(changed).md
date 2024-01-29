@@ -261,7 +261,7 @@ In this case, when explod spawns its animation will start from the 3'rd frame.
 
 ### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
 
-[TODO] Update as AnimElemFreeze
+[TODO] Update as AnimFreeze
 
 >animelemlooped = *bvalue* (boolean int)  
 
@@ -490,6 +490,12 @@ For PalFx it accepts 4 values:
 
 If character MugenVersion is 1.1 and invertall = 1 and if invertblend param is omitted, it inverts blend by default. For all other MugenVersion invertblend is 0 if omitted.
 
+### <a name="changed_palfx_hue">hue</a> (nightly build only)
+
+>hue = *value* (int)
+
+This affects the hue level of the palette. Avaiable range is -256 to 256.
+
 ### <a name="changed_palfx_sinmul">sinmul</a>
 
 >sinmul = *ampl_r*, *ampl_g*, *ampl_b*, *period* (int)  
@@ -501,6 +507,12 @@ Similliar to "sinadd" parameter but instead it creates effect related to "mul" p
 >sincolor= *ampl*, *period* (int)  
 
 Similliar to "sinadd" parameter but instead it creates effect related to "color" parameter.
+
+### <a name="changed_palfx_sinhue">sinhue</a> (nightly build only)
+
+>sinhue= *ampl*, *period* (int)  
+
+Similliar to "sinadd" parameter but instead it creates effect related to "hue" parameter.
 
 ## <a name="changed_playsnd">PlaySnd parameters</a>
 
