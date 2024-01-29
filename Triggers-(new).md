@@ -1412,7 +1412,7 @@ Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. 
 >int
 
 ```ini
-trigger1 = var(0)*Sign(vel x)
+var(0) = var(0)*Sign(vel x)
 ```
 
 ## <a name="new_sprpriority">SprPriority</a>
