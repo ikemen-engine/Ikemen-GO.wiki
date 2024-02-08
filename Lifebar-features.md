@@ -213,7 +213,7 @@ For example, for p1 to display animation 6 when the bar is between 20% and 1% (i
 ```ini
 p1.warn.range = 20,1
 p1.warn.anim = 6
-p1.warn.offfset = 0,0
+p1.warn.offset = 0,0
 p1.warn.layerno = 0
 p1.warn.facing = 1
 p1.warn.vfacing = 1
