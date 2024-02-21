@@ -260,7 +260,6 @@ Takes three arguments, returns a value clamped to an inclusive range of two spec
 fvar(10) = Clamp(fvar(10),10 100)
 ```
 
-
 ## <a name="new_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
@@ -328,6 +327,27 @@ Returns the player's current defence value. This value accounts for all defence 
 
 ```ini
 trigger1 = Defence = 100
+```
+
+## <a name="new_displayname">DisplayName</a>
+
+Returns the player's displayed name. Note that the lifebar name is not necessarily the same.
+
+>Format:  
+>DisplayName [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = EnemyNear, DisplayName = "Gopher"
 ```
 
 ## <a name="new_dizzy">Dizzy</a>
