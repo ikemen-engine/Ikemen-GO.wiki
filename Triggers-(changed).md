@@ -142,6 +142,10 @@ Hint: All of these values are present in `data/common.const` as constant varaiab
 
 Returns last HitDef `dizzypoints` value. (int)
 
+### <a name="changed_gethitvar_facing">facing</a> (nightly build only)
+
+Returns last HitDef `p2facing` value. (int)
+
 ### <a name="changed_gethitvar_fallenvshakemul">fall.envshake.mul</a>
 
 Returns last HitDef `fall.envshake.mul` value. (float)
