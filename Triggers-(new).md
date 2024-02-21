@@ -294,7 +294,7 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
-## <a name="new_const1080p">Const1080p</a>
+## <a name="new_const1080p">Const1080p</a> (nightly build only)
 
 Converts a value from the 1080p coordinate space to the player's coordinate space. The conversion ratio between coordinate spaces is the ratio of their widths.
 
@@ -351,7 +351,7 @@ Returns the player's current defence value. This value accounts for all defence 
 trigger1 = Defence = 100
 ```
 
-## <a name="new_displayname">DisplayName</a>
+## <a name="new_displayname">DisplayName</a> (nightly build only)
 
 Returns the player's displayed name. Note that the lifebar name is not necessarily the same.
 
