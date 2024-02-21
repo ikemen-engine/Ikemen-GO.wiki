@@ -294,6 +294,28 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
+## <a name="new_const1080p">Const1080p</a>
+
+Converts a value from the 1080p coordinate space to the player's coordinate space. The conversion ratio between coordinate spaces is the ratio of their widths.
+
+>Format:  
+>Const1080p(exprn)  
+>  
+>Arguments:  
+>exprn  
+>Expression containing the value to convert. (float)  
+>  
+>Return type:  
+>float  
+
+```ini
+value = Const1080p(12)
+  Sets value 2 if the player has a coordinate space of 320x240 (240p).
+  Sets value 4 if the player has a coordinate space of 640x480 (480p).
+  Sets value 8 if the player has a coordinate space of 1280x720 (720p).
+  Sets value 12 if the player has a coordinate space of 1920x1080 (1080p).
+```
+
 ## <a name="new_deg">Deg (Math)</a> (nightly build only)
 
 Converts an argument value from radians to degrees.
