@@ -726,6 +726,15 @@ Ikemen GO also offers 2 new global states:
 
 States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`, `+1`
 
+**Code Execution quick refrence**
+State | Pause | Custom State | Helper States
+--- | :---: | :---:| :---:
+-4 | ✔️ | ✔️ | ✔️ 
+-3 | ❌ | ❌ | ❌
+-2 | ❌ | ✔️ | ❌
+-1 | ❌ | ❌ | ❌
++1 | ✔️ | ✔️ | ✔️
+
 # <a name="netplay">Netplay</a>
 
 ## <a name="netplay_general">General information</a>
