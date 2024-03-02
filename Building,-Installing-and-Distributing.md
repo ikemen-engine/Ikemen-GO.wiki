@@ -74,7 +74,7 @@ Updating to new version (if you use content that follows guidance present in thi
 On Linux it can be compiled executing the following commands on a terminal:
 
 Install golang, git, [GLFW](https://github.com/go-gl/glfw) dependencies, and OpenAL:  
-`sudo apt install golang-go git libgl1-mesa-dev xorg-dev`
+`sudo apt install golang-go git libgl1-mesa-dev xorg-dev libgtk-3-dev libasound2-dev`
 
 Download Ikemen GO repository:  
 `git clone https://github.com/ikemen-engine/Ikemen-GO.git`
