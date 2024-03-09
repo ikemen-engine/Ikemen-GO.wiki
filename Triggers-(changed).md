@@ -99,6 +99,22 @@ If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#
 
 ## <a name="changed_gethitvar">GetHitVar</a>
 
+### <a name="changed_gethitvar_air_velocity_x">air.velocity.x</a> (nightly build only)
+
+Returns the first value of the last HitDef's `air.velocity.x` parameter, even if the player was not hit in the air. (float)
+
+### <a name="changed_gethitvar_air_velocity_y">air.velocity.y</a> (nightly build only)
+
+Returns the first value of the last HitDef's `air.velocity.y` parameter, even if the player was not hit in the air. (float)
+
+### <a name="changed_gethitvar_airguard_velocity_x">airguard.velocity.x</a> (nightly build only)
+
+Returns the first value of the last HitDef's `airguard.velocity.x` parameter, even if the player did not guard in the air. (float)
+
+### <a name="changed_gethitvar_airguard_velocity_y">airguard.velocity.y</a> (nightly build only)
+
+Returns the first value of the last HitDef's `airguard.velocity.y` parameter, even if the player did not guard in the air. (float)
+
 ### <a name="changed_gethitvar_animtype">air.animtype, fall.animtype, ground.animtype</a>
 
 Returns the literal value specified in the HitDef.
@@ -142,6 +158,14 @@ Hint: All of these values are present in `data/common.const` as constant varaiab
 
 Returns last HitDef `dizzypoints` value. (int)
 
+### <a name="changed_gethitvar_down_velocity_x">down.velocity.x</a> (nightly build only)
+
+Returns the first value of the last HitDef's `down.velocity.x` parameter, even if the player was not hit while down. (float)
+
+### <a name="changed_gethitvar_down_velocity_y">down.velocity.y</a> (nightly build only)
+
+Returns the first value of the last HitDef's `down.velocity.y` parameter, even if the player was not hit while down. (float)
+
 ### <a name="changed_gethitvar_facing">facing</a> (nightly build only)
 
 Returns last HitDef `p2facing` value. (int)
@@ -149,6 +173,19 @@ Returns last HitDef `p2facing` value. (int)
 ### <a name="changed_gethitvar_fallenvshakemul">fall.envshake.mul</a>
 
 Returns last HitDef `fall.envshake.mul` value. (float)
+
+### <a name="changed_gethitvar_ground_velocity_x">ground.velocity.x</a> (nightly build only)
+
+Returns the first value of the last HitDef's `ground.velocity.x` parameter, even if the player was not hit on the ground. (float)
+
+### <a name="changed_gethitvar_ground_velocity_y">ground.velocity.y</a> (nightly build only)
+
+Returns the first value of the last HitDef's `ground.velocity.y` parameter, even if the player was not hit on the ground. (float)
+
+### <a name="changed_gethitvar_guard_velocity_x">guard.velocity.x</a> (nightly build only)
+
+Returns the first value of the last HitDef's `guard.velocity` parameter, even if the player did not guard. (float)  
+Note: Hitdefs currently do not accept a Y component for `guard.velocity`, so this trigger only uses `x` for consistency.
 
 ### <a name="changed_gethitvar_guardpoints">guardpoints</a>
 
