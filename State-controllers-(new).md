@@ -193,6 +193,16 @@ Sets the amount of dizzy points that the player has.
 >value = *set_amt* (int)  
 >*set_amt* is the new value to set the player's dizzy points to.  
 
+
+## <a name="new_grthitvarset">GetHitVarSet</a> (nightly build only)
+
+[TODO]  
+
+Changes a player's `GetHitVar` directly, without requiring a hit.  
+  
+Supported parameters: airtype, animtype, attr, chainid, ctrltime, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guarded, hitshaketime, hittime, ID, playerno, recovertime, slidetime, xvel, yaccel, yvel
+
+
 ## <a name="new_guardbreakset">GuardBreakSet</a>
 
 Sets the player's Guard Break flag.
@@ -208,6 +218,7 @@ Adds the specified amount to the player's guard points.
 >Required parameters:  
 >value = *add_amt* (int)  
 >*add_amt* is the number to add to the player's guard points.  
+
 
 ## <a name="new_guardpointsset">GuardPointsSet</a>
 
