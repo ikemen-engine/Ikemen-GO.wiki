@@ -12,9 +12,9 @@ All the remaining CNS parameters used to assign character actions that didn't su
 
 ### <a name="changed_all_redirectid">RedirectID</a>
 
-This feature can be utilized with all state controllers. It includes an optional parameter that enables the modification of the executor of the statedef to a designated PlayerID character. Unlike Custom States this parameter allows for interference with the target without taking over the target. This makes it feasible to conveniently implement the behavior of a persistent target.
+This feature can be utilized with all state controllers, including legacy ones. It is an optional parameter that sends the execution of the state controller to the player with the designated PlayerID. Unlike custom states, this parameter allows interfering with a player's behavior without putting them in another player's states.
 
-For state controllers that normally stop state execution (ChangeState/SelfState), redirecting to an ID different from the owner will keep the execution of the current state code.
+For state controllers that normally stop state execution (ChangeState and SelfState), redirecting to an ID different from the owner will not stop the execution of the current state code.
 
 Example of a poison effect that reduces life, applied without touching the opponent:
 
@@ -38,7 +38,7 @@ value = 1
 RedirectID = Player(TeamLeader), ID
 ```
 
-Some state controllers may not work with RedirectID, usually because of the order characters are processed in.  
+Due to limitations in how some logic must be handled, certain state controllers may not work with RedirectID. Usually because of the order the players are processed in.  
 TODO: list of sctrls that can't be redirected.
 
 # <a name="new">New state controllers</a>
