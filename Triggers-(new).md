@@ -1,8 +1,10 @@
 The triggers listed in this page are completely new to Ikemen GO.  
 
-Refer to the sidebar for quicker naviagtion.
+Refer to the sidebar for quicker navigation.
+
 
 # <a name="redirection">New trigger redirections</a>
+
 
 ## <a name="redirection_helperindex">HelperIndex</a>
 
@@ -14,6 +16,7 @@ Each helper is assigned an index according to their position among the total num
 trigger1 = NumHelper >= 2
 trigger1 = HelperIndex(2), MoveType = A
 ```
+
 
 ## <a name="redirection_p2">P2</a>
 
@@ -27,6 +30,7 @@ This redirection should not be mistaken for "Player(2)".
 trigger1 = P2, DizzyPoints <= 100
 ```
 
+
 ## <a name="redirection_player">Player(n)</a>
 
 Redirects a trigger to the character with the specified PlayerNo.
@@ -35,6 +39,12 @@ Redirects a trigger to the character with the specified PlayerNo.
 trigger1 = Player(1), AILevel
 trigger2 = Player(TeamLeader), MoveType = A
 ```
+
+
+## <a name="redirection_playerindex">PlayerIndex</a> (nightly build only)
+
+[TODO]
+
 
 ## <a name="redirection_stateowner">StateOwner</a>
 
@@ -555,23 +565,6 @@ The following game modes are detectable by default:
 The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
 
 
-## <a name="new_gethitframe">GetHitFrame</a> (nightly build only)
-
-This trigger returns true only during the same frame where the player got hit by an attack.
-
->Format:  
->GetHitFrame
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)
-
-```ini
-trigger1 = MoveType = H && GetHitFrame
-```
-
 ## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
 
 DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [player redirecton](Triggers/#redirection_player) instead.
@@ -678,6 +671,31 @@ Returns the maximum amount of [guard points](Character-features/#guardpoints) th
 trigger1 = GuardPoints < GuardPointsMax / 2
 ```
 
+
+## <a name="new_helperid">HelperID</a> (nightly build only)
+
+Returns the helper's ID (assigned via `Helper` ID parameter).  
+Not to be confused with plain `ID`.
+
+>Format:  
+>HelperID  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = HelperID = 1005
+```
+
+
+## <a name="new_helperindexexist">HelperIndexExist</a> (nightly build only)
+
+[TODO]
+
+
 ## <a name="new_helpername">HelperName</a>
 
 Returns the helper's name (assigned via helper's name parameter, which defaults to "\<parent\>'s helper" if a unique name is not assigned).
@@ -696,8 +714,9 @@ Returns the helper's name (assigned via helper's name parameter, which defaults 
 >boolean int (1 or 0)  
 
 ```ini
-trigger1 = HelperName = "Parry Detection"
+trigger1 = HelperName = "Fireball"
 ```
+
 
 ## <a name="new_hitoverridden">HitOverridden</a>
 
@@ -956,22 +975,6 @@ Takes two arguments, and returns the lowest-valued number.
 trigger1 = Min(var(3), 10)
 ```
 
-## <a name="new_movecontactframe">MoveContactFrame</a> (nightly build only)
-
-This trigger returns true only during the same frame where one of the player's attacks connected with an enemy, regardless of the hitpause time.
-
->Format:  
->MoveContactFrame
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)
-
-```ini
-trigger1 = MoveHit && MoveContactFrame
-```
 
 ## <a name="new_movecountered">MoveCountered</a>
 
@@ -988,6 +991,43 @@ This trigger is valid only when the player is in an attack state. MoveCountered 
 
 ```ini
 trigger1 = MoveCountered = 1
+```
+
+
+## <a name="new_movehitvar">MoveHitVar</a> (nightly build only)
+
+Similarly to `GetHitVar`, this trigger allows retrieving information about the last hit the player inflicted.  
+This trigger works even if that hit acquired no `target`.
+
+### <a name="new_movehitvar_contact">contact</a> (nightly build only)
+
+Returns true only during the same frame where the player connected an attack. (bool)  
+Unlike `MoveHit`, this trigger updates during a hitpause.
+
+### <a name="new_movehitvar_id">id</a> (nightly build only)
+
+Returns ID of the last player hit by the HitDef. (int)
+
+### <a name="new_movehitvar_playerno">playerno</a> (nightly build only)
+
+Returns the player number of the last player hit by the HitDef. (int)
+
+### <a name="new_movehitvar_sparkx">sparkx</a> (nightly build only)
+
+Returns the horizontal offset of the hitsparks created by the Hitdef. (float)  
+
+### <a name="new_movehitvar_sparky">sparky</a> (nightly build only)
+
+Returns the vertical offset of the hitsparks created by the Hitdef. (float)  
+
+
+```ini
+[State FX]
+type = explod
+trigger1 = MoveHit = 1
+trigger1 = MoveHitVar(Contact) = 1
+postype = p1
+pos = MoveHitVar(SparkX), MoveHitVar(SparkY)
 ```
 
 ## <a name="new_mugenversion">MugenVersion</a> (nightly build only)
@@ -1010,6 +1050,12 @@ MugenVersion >= 1.0 is equivalent to MajorVersion.
 ```ini
 trigger1 = MugenVersion = 1.1
 ```
+
+
+## <a name="new_numplayer">NumPlayer</a> (nightly build only)
+
+[TODO]
+
 
 ## <a name="new_offset">Offset</a> (nightly build only)
 
@@ -1090,6 +1136,17 @@ Returns the player's physics-type. Refer to the section on StateDef in the CNS d
 ```ini
 trigger1 = Physics != A
 ```
+
+
+## <a name="new_playercount">PlayerCount</a> (nightly build only)
+
+[TODO]
+
+
+## <a name="new_playerindexexist">PlayerIndexExist</a> (nightly build only)
+
+[TODO]
+
 
 ## <a name="new_playerno">PlayerNo</a>
 
@@ -1191,7 +1248,7 @@ Converts an argument value from degree to radians.
 trigger1 = Rad(Angle) > pi*0.5
 ```
 
-## <a name="new_rand">RandomRange(math), formerly Rand </a>
+## <a name="new_rand">RandomRange(math), formerly Rand</a>
 
 Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller. This is now named RandomRange as of I.K.E.M.E.N. Go .99 RC1, Rand will still work but is deprecated. 
 
