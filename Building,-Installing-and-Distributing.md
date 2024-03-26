@@ -159,7 +159,7 @@ Linux distro compatibility as of 2021-06-08
 - Fedora - Supported
 - Tiny Core - Unsupported
 - Puppy - Requires GlibC/Mesa/OpenAL installed/updated
-- Batocera - ?
+- Batocera - Supported
 - Solus - ?
 - Kali - Requires GlibC/Mesa/OpenAL installed/updated  
 - Alpine - Requires building against MUSL
