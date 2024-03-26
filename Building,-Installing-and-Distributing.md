@@ -150,7 +150,7 @@ To to run the executable, you need the `data`, `external` and `font` folders and
 
 # <a name="linux_compatibility">Linux Distro Compatibility</a>
 
-Linux distro compatibility as of 2021-06-08
+Linux distro compatibility as of 2024-03-26
 
 - Ubuntu/Debian - Supported
 - Arch/Artix - Requires GlibC/Mesa/OpenAL installed/updated
@@ -159,7 +159,7 @@ Linux distro compatibility as of 2021-06-08
 - Fedora - Supported
 - Tiny Core - Unsupported
 - Puppy - Requires GlibC/Mesa/OpenAL installed/updated
-- Batocera - Supported
+- Batocera - [Supported](https://wiki.batocera.org/systems:ikemen)
 - Solus - ?
 - Kali - Requires GlibC/Mesa/OpenAL installed/updated  
 - Alpine - Requires building against MUSL
