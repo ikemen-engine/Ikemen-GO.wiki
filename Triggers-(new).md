@@ -1004,9 +1004,17 @@ This trigger works even if that hit acquired no `target`.
 Returns true only during the same frame where the player connected an attack. (bool)  
 Unlike `MoveHit`, this trigger updates during a hitpause.
 
+### <a name="new_movehitvar_cornerpush">cornerpush</a> (nightly build only)
+
+Returns the velocity offset inflicted by cornerpush. (float)
+
 ### <a name="new_movehitvar_id">id</a> (nightly build only)
 
 Returns ID of the last player hit by the HitDef. (int)
+
+### <a name="new_movehitvar_overridden">overridden</a> (nightly build only)
+
+Returns true if the last hit encountered a HitOverride. (bool)
 
 ### <a name="new_movehitvar_playerno">playerno</a> (nightly build only)
 
@@ -1019,6 +1027,10 @@ Returns the horizontal offset of the hitsparks created by the Hitdef. (float)
 ### <a name="new_movehitvar_sparky">sparky</a> (nightly build only)
 
 Returns the vertical offset of the hitsparks created by the Hitdef. (float)  
+
+### <a name="new_movehitvar_uniqhit">uniqhit</a> (nightly build only)
+
+Returns the number of players the last hit connected against. (int)
 
 
 ```ini
