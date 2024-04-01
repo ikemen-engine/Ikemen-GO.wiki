@@ -862,7 +862,9 @@ Linear interpolation. Takes three arguments, and returns a number between two sp
 trigger1 = Lerp(0, 100, 0.5) = 50
 ```
 
-## <a name="new_localscale">LocalScale</a>
+## <a name="new_localscale">LocalScale [DEPRECATED]</a>
+
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [Localcoord](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)/#localcoord) instead.
 
 Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
 
