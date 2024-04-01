@@ -507,7 +507,7 @@ fvar(10) = Float(Life) / LifeMax
 
 ## <a name="new_framespercount">FramesPerCount</a>
 
-Returns the `framespercount` value set under lifebar fight.def [Time] group. Can be divided by [TimeRemaining](Triggers/#new_timeremaining), [TimeTotal](Triggers/#new_timetotal), or [TimeElapsed ](Triggers/#new_timeelapsed) to get the representative value of the lifebar timer.
+Returns the `framespercount` value set under lifebar fight.def [Time] group. Can be divided by [TimeRemaining](Triggers-(new)/#timeremaining), [TimeTotal](Triggers-(new)/#timetotal), or [TimeElapsed ](Triggers-(new)/#timeelapsed) to get the representative value of the lifebar timer.
 
 >Format:  
 >FramesPerCount  
@@ -567,9 +567,9 @@ The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arc
 
 ## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
 
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [player redirecton](Triggers/#redirection_player) instead.
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [player redirecton](Triggers-(new)/#redirection_player) instead.
 
-Returns the ID of the player with the specified [playerno](Triggers/#new_playerno). Returns 0 if the player doesn't exist.
+Returns the ID of the player with the specified [playerno](Triggers-(new)/#playerno). Returns 0 if the player doesn't exist.
 
 >Format:  
 >GetPlayerID(player_number)  
@@ -881,7 +881,7 @@ trigger1 = floor(screenWidth * localScale) = 426
 
 ## <a name="new_majorversion">MajorVersion [DEPRECATED]</a>
 
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [MugenVersion](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers/#new_mugenversion) instead.
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [MugenVersion](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)/#mugenversion) instead.
 
 Returns 1 if mugenversion in the def file is 1.0 or higher.
 
@@ -1631,7 +1631,7 @@ trigger1 = !Standby
 
 ## <a name="new_teamleader">TeamLeader</a>
 
-Returns [playerno](Triggers/#new_playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamically adjusted via optional [TagIn](State-controllers-(new)/#new_tagin) sctrl *leader* parameter.
+Returns [playerno](Triggers-(new)/#playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamically adjusted via optional [TagIn](State-controllers-(new)/#new_tagin) sctrl *leader* parameter.
 
 Manually swapping leader changes lifebar elements assignment - leader always uses P1 (or P2, depending on team side) lifebar elements, remaining players positions are moved accordingly, in ascending players order.
 
