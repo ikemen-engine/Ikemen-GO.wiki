@@ -390,7 +390,8 @@ General/Debug Options:
 * `-windowed`: Disables fullscreen
 * `-setport`: Overrides port number
 
-# <a name="common">Common files (air, cmd, const, fx, states))</a>
+
+# <a name="common">Common files (air, cmd, const, fx, states)</a>
 
 Common files can be defined in dedicated *save/config.json* arrays. Files path lookup priority: character def directory, screenpack directory, lifebar directory, main ikemen directory, data directory.
 
@@ -413,7 +414,20 @@ air = mk.air
 snd = mk.snd
 ```
 
-* <a name="CommonStates">`CommonStates`</a>: Common states.
+* <a name="CommonStates">`CommonStates`</a>: Common states. These are similar to `common1.cns`, except they will be loaded regardless of the character's `DEF` file.  
+  
+```ini
+  "CommonStates": [
+    "data/functions.zss",
+    "data/action.zss",
+    "data/dizzy.zss",
+    "data/guardbreak.zss",
+    "data/score.zss",
+    "data/tag.zss",
+    "data/training.zss"
+  ],
+```
+
 
 # <a name="dizzy">Corner Push</a> (nightly build only)
 
