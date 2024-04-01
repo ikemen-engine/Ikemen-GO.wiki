@@ -1,37 +1,3 @@
-- [Arcade Paths / Story Mode](Miscellaneous-Info/#arcs)
-  * [Basics](Miscellaneous-Info/#arcs_basics)
-  * [Functions](Miscellaneous-Info/#arcs_functions)
-    + [launchFight](Miscellaneous-Info/#arcs_functions_launchfight)
-    + [launchStoryboard](Miscellaneous-Info/#arcs_functions_launchstoryboard)
-- [Attract mode](Miscellaneous-Info/#attract)
-- [Character processing order](Miscellaneous-Info/#character_processing_order)
-- [Command line arguments](Miscellaneous-Info/#cmd)
-- [Common files (air, cmd, const, fx, states)](Miscellaneous-Info/#common)
-- [Corner Push](Miscellaneous-Info/#cornerpush) (nightly build only)
-- [Dizzy mechanics](Miscellaneous-Info/#dizzy)
-- [Game Modes](Miscellaneous-Info/#modes)
-- [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
-- [Guard mechanic](Miscellaneous-Info/#guardmechanic)
-- [Input options](Miscellaneous-Info/#inputoptions) (nightly build only)
-    + [Button Assist](Miscellaneous-Info/#inputoptions_buttonassist)
-    + [SOCD Resolution](Miscellaneous-Info/#inputoptions_socdresolution)
-- [Movelists](Miscellaneous-Info/#movelists)
-- [MIDI playback](Miscellaneous-Info/#midi)
-- [Mugen Compatibility Indicator](Miscellaneous-Info/#mugencompatibilityindicator) (nightly build only)
-- [New buttons](Miscellaneous-Info/#buttons)
-- [Global states](Miscellaneous-Info/#states)
-- [Netplay](Miscellaneous-Info/#netplay)
-  * [General information](Miscellaneous-Info/#netplay_general)
-  * [Hamachi LAN](Miscellaneous-Info/#netplay_hamachi)
-- [Order Select](Miscellaneous-Info/#orderselect)
-- [Rankings](Miscellaneous-Info/#rankings)
-- [Ratio Team mode](Miscellaneous-Info/#ratio)
-- [Red Life mechanics](Miscellaneous-Info/#redlife)
-- [Save files](Miscellaneous-Info/#save)
-- [Score system](Miscellaneous-Info/#score)
-- [Tag Team mode](Miscellaneous-Info/#tag)
-- [ZSS file format](Miscellaneous-Info/#zss)
-
 # <a name="arcs">Arcade Paths / Story Mode</a>
 
 By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
@@ -509,6 +475,40 @@ By default Ikemen GO supports following game modes:
 
 Which modes are selectable in-game and how they are orginized is [adjustable](Screenpack-features/#submenus) via screenpack.
 
+
+
+# <a name="states">Global states</a>
+
+In MUGEN, each character has access to three special, global states, numbered -1, -2, and -3. These states are constantly executed without the character having to be in them.
+
+State -1 generally contains state controllers that determine state transition rules based on user input (commands) or CPU instructions (AI).  
+State -2 contains other state controllers that need to be checked every tick.  
+State -3 contains state controllers which should be checked every tick unless the player is temporarily using another player's state data (for instance, when the player is being thrown).  
+  
+Once declared in one file, these states can't be assigned again in different file.  
+  
+If the character is a "helper", i.e. spawned by the `Helper` state controller, it will not have access to states -2 and -3. The helper will not access state -1 either, unless it has `keyctrl` parameter enabled.
+
+Ikemen GO works similarly, but allows for more flexibility. Each negative state can have multiple `Statedef` declarations across multiple files, appending each on top of existing ones. This allows, for example, using the `common1.cns` file for global code that affects all characters that reference it.  
+  
+Ikemen GO also allows helpers to access states -2 and -3 through the [keyctrl](State-controllers/#changed_helper_keyctrl) parameter.
+
+Most notably, Ikemen GO also offers 2 new global states:
+* StateDef -4: This state functions like State -2, except that is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0).  
+* StateDef +1: This state functions like State -4, except that it is processed after the character's current state. This allows some checks that are not possible in negative states.
+
+States in Ikemen GO are processed in this order: `-4`, `-3`, `-2`, `-1`, `normal states`, `+1`
+
+**Global state execution quick reference**
+State | Pause | Custom State | Helper States
+--- | :---: | :---:| :---:
+-4 | ✔️ | ✔️ | ✔️ 
+-3 | ❌ | ❌ | ❌
+-2 | ❌ | ✔️ | ❌
+-1 | ❌ | ❌ | ❌
++1 | ✔️ | ✔️ | ✔️
+
+
 # <a name="guardbreak">Guard Break mechanics</a>
 
 Ikemen GO offers common solution for Guard Break (Guard Crush) mechanics, often found in commercial games.
@@ -711,29 +711,6 @@ Ikemen GO supports playback of MIDI files with use of a soundfont (.sf2) file. T
 # <a name="buttons">New buttons</a>
 
 Ikemen GO supports 2 more button assignments: `d` and `w`. By default they're declared in common.cmd file and are used by common tag  code (tag.zss) to switch tag team players.
-
-# <a name="states">Global states</a>
-
-In MUGEN each character has three special, global states, numbered -1, -2, and -3, constantly monitored without the character having to be in them. Once declared in one file they can't be assigned again in different file.
-
-State -1 generally contains state controllers that determine state transition rules based on user input (commands). State -2 contains other state controllers that need to be checked every tick. State -3 contains state controllers which are checked every tick unless the player is temporarily using another player's state data (for instance, when the player is being thrown). If the character is a "helper" character, i.e., spawned by the Helper state controller, that character will not have the special states -3 and -2. The helper character will not have the special state -1 either, unless it has keyctrl parameter enabled.
-
-Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file).
-
-Ikemen GO also offers 2 new global states:
-* StateDef -4: This state functions like State -2, except that is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](State-controllers/#changed_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
-* StateDef +1: This state functions like State -4, except that it is processed after the character's current state. This allows some checks that are not possible in negative states.
-
-States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`, `+1`
-
-**Code Execution quick refrence**
-State | Pause | Custom State | Helper States
---- | :---: | :---:| :---:
--4 | ✔️ | ✔️ | ✔️ 
--3 | ❌ | ❌ | ❌
--2 | ❌ | ✔️ | ❌
--1 | ❌ | ❌ | ❌
-+1 | ✔️ | ✔️ | ✔️
 
 # <a name="netplay">Netplay</a>
 
