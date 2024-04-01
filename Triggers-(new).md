@@ -884,7 +884,7 @@ trigger1 = LocalCoord X < Enemy, LocalCoord Y
 
 ## <a name="new_localscale">LocalScale [DEPRECATED]</a>
 
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [Localcoord](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)/#localcoord) instead.
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [Localcoord](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)/#new_localcoord) instead.
 
 Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
 
