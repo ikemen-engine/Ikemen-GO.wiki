@@ -2,6 +2,7 @@ The state controller featured in this page are completely new to Ikemen GO.
 
 Use the sidebar for quick navigation.  
 
+
 ## <a name="changed_all">New state controller features</a>
 
 Both new and old state controllers can now take advantage of some global new features.
@@ -41,7 +42,9 @@ RedirectID = Player(TeamLeader), ID
 Due to limitations in how some logic must be handled, certain state controllers may not work with RedirectID. Usually because of the order the players are processed in.  
 TODO: list of sctrls that can't be redirected.
 
+
 # <a name="new">New state controllers</a>
+
 
 ## <a name="new_assertcommand">AssertCommand</a> (nightly build only)
 
@@ -63,6 +66,7 @@ name = "QCF_x"
 buffertime = 5
 ```
 
+
 ## <a name="new_assertinput">AssertInput</a>
 
 This controller allows you to assert up to three input flags simultaneously via single sctrl. Similarly to AssertSpecial, there is no limit how many times this controller is called. Each flag will be automatically "de-asserted" at every game tick, so you must assert a flag for each tick that you want it to be active. Ikemen interprets input flags the same was as if corresponding input keys were pressed.
@@ -82,6 +86,7 @@ This controller allows you to assert up to three input flags simultaneously via 
 >The flag name can be one of the following input keys (case sensitive):  
 >U, D, L, R, a, b, c, x, y, z, s, d, w, m  
 
+
 ## <a name="new_camera">Camera</a> [EXPERIMENTAL]
 
 **This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**  
@@ -99,6 +104,7 @@ Changes the camera position and the way players interact with screen and stage e
 >  
 >Details:  
 >When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
+
 
 ## <a name="new_dialogue">Dialogue</a>
 
@@ -125,7 +131,7 @@ Tokens prefixed with *pX* (where X is 1 or 2) refers to screenpack `[Dialogue In
 
 Following redirection are supported:
 - `self`: redirects to player that called the sctrl
-- `playerno(X)`: redirects to [playerno](Triggers/#new_playerno) X
+- `playerno(X)`: redirects to [playerno](Triggers-(new)/#new_playerno) X
 - `enemy(X)`: redirects to enemy X of the player that called the sctrl (defaults to 0, the first enemy, if bracket is ommiteed)
 - `partner(X)`: redirects to partner X of the player that called the sctrl (defaults to 0, the first partner, if bracket is ommiteed)
 - `enemyname(name)`: redirects to the enemy with matching name (the internal `name` parameter specified in .DEF file)
@@ -169,6 +175,7 @@ text2 = "<p1><p1face=self,9100,3><sound=self,9200,0><displayname=enemy>, you hav
 text3 = "<p2><p2face=enemy,9100,0><sound=enemy,9200,1>Ah...<wait=90> sarcasm.<p1face=self,9100,5><wait=40><state=self,186>"
 ```
 
+
 ## <a name="new_dizzyset">DizzySet</a>
 
 Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
@@ -177,6 +184,7 @@ Sets the player's Dizzy flag. For the duration that this flag is set, combo hit 
 >value = *dizzy_flag* (int)  
 >Set to nonzero to add Dizzy flag, or 0 to remove it.  
 
+
 ## <a name="new_dizzypointsadd">DizzyPointsAdd</a>
 
 Adds the specified amount to the player's dizzy points.
@@ -184,6 +192,7 @@ Adds the specified amount to the player's dizzy points.
 >Required parameters:  
 >value = *add_amt* (int)  
 >*add_amt* is the number to add to the player's dizzy points.  
+
 
 ## <a name="new_dizzypointsset">DizzyPointsSet</a>
 
@@ -211,6 +220,7 @@ Sets the player's Guard Break flag.
 >value = *break_flag* (int)  
 >Set to nonzero to add Guard Break flag, or 0 to remove it.  
 
+
 ## <a name="new_guardpointsadd">GuardPointsAdd</a>
 
 Adds the specified amount to the player's guard points.
@@ -227,6 +237,7 @@ Sets the amount of guard points that the player has.
 >Required parameters:  
 >value = *set_amt* (int)  
 >*set_amt* is the new value to set the player's guard points to.  
+
 
 ## <a name="new_height">Height</a> (nightly build only)
 
@@ -276,6 +287,7 @@ The damage scale gets reset once the enemy char leaves hit state.
 
 - **force** `bool` Apiles the damage scaling without waiting for the enemy to be hit.
 
+
 ## <a name="new_lifebaraction">LifebarAction</a>
 
 Displays text/sprites/anims synchronized with each other, using [lifebar data](Lifebar-features/#new_action). The intended use case is implementation of messages, often found in commercial fighting games.
@@ -307,6 +319,7 @@ Displays text/sprites/anims synchronized with each other, using [lifebar data](L
 
 Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
 
+
 ## <a name="new_loadfile">LoadFile</a>
 
 Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
@@ -326,6 +339,7 @@ savedata = var
 path = "kfm.gob"
 ```
 
+
 ## <a name="new_mapadd">MapAdd</a>
 
 Adds value to player's map.
@@ -337,6 +351,7 @@ Adds value to player's map.
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
+
 ## <a name="new_mapset">MapSet</a>
 
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
@@ -347,6 +362,7 @@ Sets value to player's map. This state controller can be used to change a number
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
+
 
 ## <a name="new_matchrestart">MatchRestart</a>
 
@@ -374,6 +390,7 @@ p2def = "../suavedude/suavedude.def"
 stagedef = "stages/stage0.def"
 reload = 1, 1
 ```
+
 
 ## <a name="new_modifybgctrl">ModifyBGCtrl</a>
 
@@ -406,6 +423,7 @@ type = ModifyBGCtrl
 sctrlID = 1
 value = 0
 ```
+
 
 ## <a name="new_modifychar">ModifyChar</a> (nightly build only)
 
@@ -445,6 +463,7 @@ name = "Suave Dude"
 lifemax = 2000
 teamside = 2
 ```
+
 
 ## <a name="new_modifystagevar">ModifyStageVar</a>
 
@@ -486,6 +505,7 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >Details:  
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
+
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
@@ -497,6 +517,7 @@ If the player is a helper, adds value to parent's map. If the player is not a he
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
+
 ## <a name="new_parentmapset">ParentMapSet</a>
 
 If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
@@ -507,6 +528,7 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
+
 
 ## <a name="new_playbgm">PlayBgm</a>
 
@@ -533,6 +555,7 @@ Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*.
 >  
 >startposition = *sample_point* (int)  
 >Sample point where the music should start playing.  
+
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
 
@@ -563,6 +586,7 @@ params = var(17):=1,var(17)/.230
 ;	--Kiwi.
 ```
 
+
 ## <a name="new_redlifeadd">RedLifeAdd</a>
 
 Adds the specified amount to the player's red life, scaled by the player's defense multiplier if necessary.
@@ -575,6 +599,7 @@ Adds the specified amount to the player's red life, scaled by the player's defen
 >absolute = *abs_flag* (int)  
 >If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
 
+
 ## <a name="new_redlifeset">RedLifeSet</a>
 
 Sets the amount of red life that the player has.
@@ -582,6 +607,7 @@ Sets the amount of red life that the player has.
 >Required parameters:  
 >value = *set_amt* (int)  
 >*set_amt* is the new value to set the player's red life to.  
+
 
 ## <a name="new_remapsprite">RemapSprite</a>
 
@@ -611,6 +637,7 @@ preset = "MyTransformation"
 reset = 1
 ```
 
+
 ## <a name="new_rootmapadd">RootMapAdd</a>
 
 If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
@@ -622,6 +649,7 @@ If the player is a helper, adds value to root's map. If the player is not a help
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
+
 ## <a name="new_rootmapset">RootMapSet</a>
 
 If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
@@ -632,6 +660,7 @@ If the player is a helper, sets value root's map. If the player is not a helper,
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
+
 
 ## <a name="new_rootvaradd">RootVarAdd</a>
 
@@ -655,6 +684,7 @@ If the player is a helper, adds value to root's working variables. Either a floa
 >var(var_no) = *int_expr* (int version)  
 >fvar(var_no) = *float_expr* (float version)  
 
+
 ## <a name="new_rootvarset">RootVarSet</a>
 
 If the player is a helper, sets value root's working variables. Either a float variable or an int variable can be set by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
@@ -677,6 +707,7 @@ If the player is a helper, sets value root's working variables. Either a float v
 >var(var_no) = *int_expr* (int version)  
 >fvar(var_no) = *float_expr* (float version)  
 
+
 ## <a name="new_roundtimeadd">RoundTimeAdd</a>
 
 Add specified amount of ticks into round time.
@@ -685,6 +716,7 @@ Add specified amount of ticks into round time.
 >value = *add_ticks* (int)  
 >add_ticks specifies the number of ticks that should be added to round time.  
 
+
 ## <a name="new_roundtimeset">RoundTimeSet</a>
 
 Set round time to specified amount of ticks.
@@ -692,6 +724,7 @@ Set round time to specified amount of ticks.
 >Required parameters:  
 >value = *set_ticks* (int)  
 >set_ticks specifies the number of ticks that should be set as a current round time.  
+
 
 ## <a name="new_savefile">SaveFile</a>
 
@@ -712,6 +745,7 @@ savedata = var
 path = "kfm.gob"
 ```
 
+
 ## <a name="new_scoreadd">ScoreAdd</a>
 
 Adds the specified amount of points to P1 current score counter.
@@ -726,6 +760,7 @@ type = ScoreAdd
 trigger1 = AnimElem = 21
 value = 100
 ```
+
 
 ## <a name="new_tagin">TagIn</a>
 
@@ -754,6 +789,7 @@ leader = PlayerNo
 stateno = 5600
 ```
 
+
 ## <a name="new_tagout">TagOut</a>
 
 Makes the P1 and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
@@ -781,6 +817,7 @@ type = TagOut
 trigger1 = Time = 0
 ```
 
+
 ## <a name="new_targetdizzypointsadd">TargetDizzyPointsAdd</a>
 
 Adds the specified amount to all targets' dizzy points.
@@ -793,6 +830,7 @@ Adds the specified amount to all targets' dizzy points.
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
+
 ## <a name="new_targetguardpointsadd">TargetGuardPointsAdd</a>
 
 Adds the specified amount to all targets' guard points.
@@ -804,6 +842,7 @@ Adds the specified amount to all targets' guard points.
 >Optional parameters:  
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
 
 ## <a name="new_targetredlifeadd">TargetRedLifeAdd</a>
 
@@ -833,6 +872,7 @@ Adds the specified amount of points to targets' current score counter.
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
+
 ## <a name="new_teammapadd">TeamMapAdd</a>
 
 Adds value to all team members maps.
@@ -844,6 +884,7 @@ Adds value to all team members maps.
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
+
 ## <a name="new_teammapset">TeamMapSet</a>
 
 Sets value to all team members maps.
@@ -854,6 +895,7 @@ Sets value to all team members maps.
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
+
 
 ## <a name="new_textrender">Text</a>
 
