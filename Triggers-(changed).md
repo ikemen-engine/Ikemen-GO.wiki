@@ -247,6 +247,12 @@ Returns last HitDef `score` value. (float)
 
 Returns the value of either groundtype or airtype, depending on the character's StateType upon being hit. Such a trigger was documented in Mugen but did not work.
 
+
+## <a name="changed_p2bodydisty">P2BodyDist Y</a> (nightly build only)
+
+In Mugen, this trigger merely does the same as `P2Dist Y`. If a character has `ikemenversion`, it will instead return the distance between the size boxes of the two players.
+
+
 ## <a name="changed_roundstate">RoundState = -1</a>
 
 RoundState returns -1 during victory, win/results and continue screens.
