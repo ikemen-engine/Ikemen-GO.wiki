@@ -166,6 +166,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `frontedgebodydist()`
 - `frontedgedist()`
 - `fvar()`
+- `gamefps()`
 - `gameheight()`
 - `gamemode()`
 - `gametime()`
