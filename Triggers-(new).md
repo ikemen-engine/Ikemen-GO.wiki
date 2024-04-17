@@ -522,6 +522,24 @@ Returns the `framespercount` value set under lifebar fight.def [Time] group. Can
 trigger1 = (TimeRemaining / FramesPerCount) + 1 = 300
 ```
 
+## <a name="new_gamefps">GameFPS (nightly build only)</a>
+
+Returns the average frames per second of the running game engine. NOTE: The I.K.E.M.E.N-Go renderer targets 60 frames per second, so 60 is the ideal "target" FPS one should use when doing calculations with GameFPS.
+
+>Format:  
+>GameFPS  
+>  
+>Arguments:  
+>none
+>
+>Return type:  
+>float  
+
+```ini
+trigger1 = Time = floor(1.5 * (GameFPS/60) * TicksPerSecond) ; triggers every 1.5 seconds regardless of
+                                                             ; game speed or frame drops
+```
+
 ## <a name="new_gamemode">GameMode</a>
 
 Returns the current game mode.
