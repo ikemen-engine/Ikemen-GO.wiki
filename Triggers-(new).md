@@ -881,6 +881,26 @@ trigger1 = Lerp(0, 100, 0.5) = 50
 ```
 
 
+## <a name="new_lifebarvare">LifebarVar</a> (nightly build only)
+
+Returns information about the lifebars.
+
+>Format:  
+>LifebarVar(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the parameter to check. Valid values are:  
+>info.author, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime  
+
+Refer to lifebar documentation and examples for the function of each argument.
+
+```ini
+trigger1 = LifebarVar(Info.Name) = "Some lifebar"
+trigger1 = Time > LifebarVar(Round.Ctrl.Time)
+```
+
+
 ## <a name="new_localcoord">LocalCoord</a> (nightly build only)
 
 Returns the character's `localcoord` as a float. This trigger returns a constant value even when the player is in a custom state.
