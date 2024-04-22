@@ -1,106 +1,3 @@
-- [Changes to existing sections](Lifebar-features/#existing)
-  * [*(all sections)*](Lifebar-features/#existing_all)
-    + [layerno = -1](Lifebar-features/#existing_all_layerno)
-    + [PalFX](Lifebar-features/#existing_all_palfx)
-    + [Top layer](Lifebar-features/#existing_all_top)
-    + [window setting](Lifebar-features/#existing_all_window)
-  * [[Combo]](Lifebar-features/#existing_combo)
-    + [Damage and percentage value](Lifebar-features/#existing_combo_value)
-    + [Unhardcoded counter shake intensity](Lifebar-features/#existing_combo_shake)
-    + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
-  * [[Face] *(all variants)*](Lifebar-features/#existing_face)
-    + [KO overlay](Lifebar-features/#existing_face_ko)
-    + [Palette share](Lifebar-features/#existing_face_palshare)
-    + [PalFX share](Lifebar-features/#existing_face_palfxshare)
-  * [[Files]](Lifebar-features/#existing_files)
-    + [CommonFX](Lifebar-features/#existing_files_commonfx)
-  * [[Info]](Lifebar-features/#existing_info)
-    + [doubleres](Lifebar-features/#existing_info_doubleres)
-    + [localcoord](Lifebar-features/#existing_info_localcoord)
-  * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
-    + [Front / mid element shifting](Lifebar-features/#existing_lifebar_shift)
-    + [Warning range / element](Lifebar-features/#existing_lifebar_warn)
-    + [Life value](Lifebar-features/#existing_lifebar_value)
-    + [Multiple front elements](Lifebar-features/#existing_lifebar_front)
-    + [Red Life](Lifebar-features/#existing_lifebar_redlife)
-    + [Unhardcoded Life depleting behavior](Lifebar-features/#existing_lifebar_depleting)
-  * [[Powerbar] *(all variants)*](Lifebar-features/#existing_powerbar)
-    + [Counter text](Lifebar-features/#existing_powerbar_counter)
-    + [Front / mid element shifting](Lifebar-features/#existing_powerbar_shift)
-    + [Warning range / element](Lifebar-features/#existing_powerbar_warn)
-    + [Multiple front elements](Lifebar-features/#existing_powerbar_front)
-    + [Power value](Lifebar-features/#existing_powerbar_value)
-    + [Separate bar for each power level](Lifebar-features/#existing_powerbar_levelbars)
-  * [[Round]](Lifebar-features/#existing_round)
-    + [Default sound for round start](Lifebar-features/#existing_round_defaultsound)
-    + [Final round element](Lifebar-features/#existing_round_final)
-    + [Background and top layers for all round animations](Lifebar-features/#existing_bg_top_layers_roundanims)
-    + [Powerbar sound assignment for each player](Lifebar-features/#existing_round_powerbarsound)
-    + [Unhardcoded KO slowdown](Lifebar-features/#existing_round_slowdown)
-    + [Unhardcoded match fade](Lifebar-features/#existing_round_fade)
-    + [Unhardcoded time before fight is called](Lifebar-features/#existing_round_callfight)
-    + [Win and drawn elements sound support](Lifebar-features/#existing_round_winsound)
-    + [Win element team side variants](Lifebar-features/#existing_round_winside)
-    + [Win element team size variants](Lifebar-features/#existing_round_winsize)
-    + [Win type events](Lifebar-features/#existing_round_wintype)
-  * [[Simul Face]](Lifebar-features/#existing_simulface)
-    + [Up to 8 faces for simul mode](Lifebar-features/#existing_simulface_8)
-  * [[Simul Name]](Lifebar-features/#existing_simulname)
-    + [Up to 8 names for simul mode](Lifebar-features/#existing_simulname_8)
-  * [[Time]](Lifebar-features/#existing_time)
-    + [Multiple fonts](Lifebar-features/#existing_time_fonts)
-  * [[Turns Name]](Lifebar-features/#existing_turnsname)
-    + [Teammates names](Lifebar-features/#existing_turnsname_teammates)
-  * [[WinIcon]](Lifebar-features/#existing_winicon)
-    + [Counter text](Lifebar-features/#existing_winicon_counter)
-- [New lifebar DEF file sections](Lifebar-features/#new)
-  * [[Action]](Lifebar-features/#new_action)
-  * [[AILevel]](Lifebar-features/#new_ailevel)
-  * [[Guardbar]](Lifebar-features/#new_guardbar)
-  * [[Match]](Lifebar-features/#new_match)
-  * [[Mode]](Lifebar-features/#new_mode)
-  * [[Ratio]](Lifebar-features/#new_ratio)
-  * [[Score]](Lifebar-features/#new_score)
-  * [[Simul_3P Face]](Lifebar-features/#new_simul3pface)
-  * [[Simul_4P Face]](Lifebar-features/#new_simul4pface)
-  * [[Simul_3P Lifebar]](Lifebar-features/#new_simul3plifebar)
-  * [[Simul_4P Lifebar]](Lifebar-features/#new_simul4plifebar)
-  * [[Simul_3P Name]](Lifebar-features/#new_simul3pname)
-  * [[Simul_4P Name]](Lifebar-features/#new_simul4pname)
-  * [[Simul Powerbar]](Lifebar-features/#new_simulpowerbar)
-  * [[Simul_3P Powerbar]](Lifebar-features/#new_simul3ppowerbar)
-  * [[Simul_4P Powerbar]](Lifebar-features/#new_simul4ppowerbar)
-  * [[Simul Guardbar]](Lifebar-features/#new_simulguardbar)
-  * [[Simul_3P Guardbar]](Lifebar-features/#new_simul3pguardbar)
-  * [[Simul_4P Guardbar]](Lifebar-features/#new_simul4pguardbar)
-  * [[Simul Stunbar]](Lifebar-features/#new_simulstunbar)
-  * [[Simul_3P Stunbar]](Lifebar-features/#new_simul3pstunbar)
-  * [[Simul_4P Stunbar]](Lifebar-features/#new_simul4pstunbar)
-  * [[Stunbar]](Lifebar-features/#new_stunbar)
-  * [[Tag Face]](Lifebar-features/#new_tagface)
-  * [[Tag_3P Face]](Lifebar-features/#new_tag3pface)
-  * [[Tag_4P Face]](Lifebar-features/#new_tag4pface)
-  * [[Tag Lifebar]](Lifebar-features/#new_taglifebar)
-  * [[Tag_3P Lifebar]](Lifebar-features/#new_tag3plifebar)
-  * [[Tag_4P Lifebar]](Lifebar-features/#new_tag4plifebar)
-  * [[Tag Name]](Lifebar-features/#new_tagname)
-  * [[Tag_3P Name]](Lifebar-features/#new_tag3pname)
-  * [[Tag_4P Name]](Lifebar-features/#new_tag4pname)
-  * [[Tag Powerbar]](Lifebar-features/#new_tagpowerbar)
-  * [[Tag_3P Powerbar]](Lifebar-features/#new_tag3ppowerbar)
-  * [[Tag_4P Powerbar]](Lifebar-features/#new_tag4ppowerbar)
-  * [[Tag Guardbar]](Lifebar-features/#new_tagguardbar)
-  * [[Tag_3P Guardbar]](Lifebar-features/#new_tag3pguardbar)
-  * [[Tag_4P Guardbar]](Lifebar-features/#new_tag4pguardbar)
-  * [[Tag Stunbar]](Lifebar-features/#new_tagstunbar)
-  * [[Tag_3P Stunbar]](Lifebar-features/#new_tag3pstunbar)
-  * [[Tag_4P Stunbar]](Lifebar-features/#new_tag4pstunbar)
-  * [[Turns Powerbar]](Lifebar-features/#new_turnspowerbar)
-  * [[Turns Guardbar]](Lifebar-features/#new_turnsguardbar)
-  * [[Turns Stunbar]](Lifebar-features/#new_turnsstunbar)
-  * [[Timer]](Lifebar-features/#new_timer)
-  * [[WinCount]](Lifebar-features/#new_wincount)
-
 # <a name="existing">Changes to existing sections</a>
 
 ## <a name="existing_all">*(all sections)*</a>
@@ -176,13 +73,20 @@ Works just like turns mode pX.teammate.ko, with an overlay rendered on top of th
 
 `pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behavior)
 
-## <a name="existing_files">[Info]</a>
+## <a name="existing_files">[Files]</a>
 
 ### <a name="existing_files_commonfx">CommonFx</a>
 
 `fx1 / fx2 / fx3`: common fx file declaration. These parameters work like [CommonFX from config.json](Miscellaneous-Info/#CommonFX).
 
+
 ## <a name="existing_info">[Info]</a>
+
+
+### <a name="existing_info_name">author</a> (nightly build only)
+
+Lifebars now accept an author name parameter like characters and stages. It allows characters to identify them with the `LifebarVar` trigger.
+
 
 ### <a name="existing_info_doubleres">doubleres</a>
 
@@ -191,6 +95,12 @@ Some "D4" (high-resolution) lifebars made for the 2002 version of MUGEN require 
 ### <a name="existing_info_localcoord">localcoord</a>
 
 `localcoord` sets the width and height of the local coordinate space, which is the same as the screenpack's localcoord by default. In MUGEN, lifebars always use the same localcoord as the screenpack. This parameter allows you to set a coordinate space for the lifebar that is independent of the screenpack.
+
+
+### <a name="existing_info_name">name</a> (nightly build only)
+
+Lifebars now accept a name parameter like characters and stages. It allows characters to identify them with the `LifebarVar` trigger.
+
 
 ## <a name="existing_lifebar">[Lifebar] *(all variants)*</a>
 
