@@ -85,7 +85,7 @@ Works just like turns mode pX.teammate.ko, with an overlay rendered on top of th
 
 ### <a name="existing_info_name">author</a> (nightly build only)
 
-Lifebars now accept an author name parameter like characters and stages. It allows characters to identify them with the `LifebarVar` trigger.
+Lifebars now accept an author name parameter like characters and stages. It allows characters to identify them with the `FightScreenVar` trigger.
 
 
 ### <a name="existing_info_doubleres">doubleres</a>
@@ -99,7 +99,7 @@ Some "D4" (high-resolution) lifebars made for the 2002 version of MUGEN require 
 
 ### <a name="existing_info_name">name</a> (nightly build only)
 
-Lifebars now accept a name parameter like characters and stages. It allows characters to identify them with the `LifebarVar` trigger.
+Lifebars now accept a name parameter like characters and stages. It allows characters to identify them with the `FightScreenVar` trigger.
 
 
 ## <a name="existing_lifebar">[Lifebar] *(all variants)*</a>
