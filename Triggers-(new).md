@@ -453,6 +453,27 @@ trigger2 = EnvShakeVar(freq) = 60
 trigger3 = EnvShakeVar(ampl) = -4
 ```
 
+
+## <a name="new_fightscreenvar">FightScreenVar</a> (nightly build only)
+
+Returns information about the fight screen (commonly referred to as "lifebars").
+
+>Format:  
+>FightScreenVar(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the parameter to check. Valid values are:  
+>info.author, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime  
+
+Refer to lifebar documentation and examples for the function of each argument.
+
+```ini
+trigger1 = FightScreenVar(Info.Name) = "Some lifebar"
+trigger1 = Time > FightScreenVar(Round.Ctrl.Time)
+```
+
+
 ## <a name="new_fighttime">FightTime</a>
 
 Returns the amount of ticks since the start of the actual fight.
@@ -878,26 +899,6 @@ Linear interpolation. Takes three arguments, and returns a number between two sp
 
 ```ini
 trigger1 = Lerp(0, 100, 0.5) = 50
-```
-
-
-## <a name="new_lifebarvare">LifebarVar</a> (nightly build only)
-
-Returns information about the lifebars.
-
->Format:  
->LifebarVar(param_name)  
->  
->Arguments:  
->param_name  
->The name of the parameter to check. Valid values are:  
->info.author, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime  
-
-Refer to lifebar documentation and examples for the function of each argument.
-
-```ini
-trigger1 = LifebarVar(Info.Name) = "Some lifebar"
-trigger1 = Time > LifebarVar(Round.Ctrl.Time)
 ```
 
 
