@@ -465,6 +465,46 @@ teamside = 2
 ```
 
 
+## <a name="new_modifysnd">ModifySnd</a> (nightly build only)
+
+Modifies the following sound parameters on-the-fly. This cannot modify the `loop` or `lowpriority` parameters. If you need your sound to loop or be low priority, call PlaySnd with the respective parameters set.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>  
+>channel = *channelNo* (int)  
+>The sound channel to modify. Use -1 to modify all sound channels on the entity.  
+>  
+>volume = *volume* (int)  
+>Changes the volume of the specified sound channel.
+>  
+>volumescale = *scale* (int)  
+>Changes the volume scale of the specified sound channel.  
+>  
+>freqmul = *freqmul* (float)  
+>Changes the sound channel's frequency multiplier. 
+>  
+>pan = *pan* (float)  
+>Changes the sound channel's pan.  
+>  
+>abspan = *abspan* (float)  
+>Changes the sound channel's absolute pan.  
+>  
+>priority = *priority* (int)  
+>Changes the sound channel's priority.  
+
+```ini
+[State Test]
+type = ModifySnd
+trigger1 = FightTime
+channel = 5
+volumescale = floor(50*(1 + cos(pi*fightTime/256)))
+freqmul = 1 + cos(pi*fightTime/256)
+```
+
+
 ## <a name="new_modifystagevar">ModifyStageVar</a>
 
 This SCTRL lets a character modify basic stage parameters or "stage vars", as declared in the stage .def file. Not all parameters are modifable for now, but the SCTRL could be expanded in the future to allow it.
