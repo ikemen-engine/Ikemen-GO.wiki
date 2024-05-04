@@ -808,6 +808,28 @@ Returns 1 during ongoing dialogue initiated by [Dialogue](State-controllers-(new
 trigger1 = InDialogue
 ```
 
+
+## <a name="new_inputtime">InputTime</a> (nightly build only)
+
+Returns number of frames since a given button was pressed or released. This time advances regardless of the player being paused.
+
+>Format:  
+>InputTime(button)  
+>  
+>Arguments:  
+>button  
+>The button to check. Valid values are:  
+>B, F, D, U, a, b, c, x, y, z, s, d, w, m  
+
+```ini
+trigger1 = InputTime(F) > 0; forward is being held
+trigger2 = InputTime(U) < 0; up is not being held
+trigger3 = InputTime(a) = 1; a was just pressed
+trigger4 = InputTime(b) = 30; b has been held for 30 frames
+trigger5 = InputTime(c) = -40; c was released 40 frames ago
+```
+
+
 ## <a name="new_isasserted">IsAsserted</a>
 
 Returns 1 if the character has specified AssertSpecial state controller flag asserted. Flags that affect all characters at once don't have to be asserted directly by character to be detectable.
