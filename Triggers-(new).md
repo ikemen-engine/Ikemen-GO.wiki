@@ -811,7 +811,9 @@ trigger1 = InDialogue
 
 ## <a name="new_inputtime">InputTime</a> (nightly build only)
 
-Returns number of frames since a given button was pressed or released. This time advances regardless of the player being paused.
+Returns number of frames since a given button was pressed or released. A positive number means the button is being held, while a negative number means it has been released. For players without `keyctrl`, it returns 0.  
+
+This time advances regardless of the player being paused.  
 
 >Format:  
 >InputTime(button)  
