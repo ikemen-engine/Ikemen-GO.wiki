@@ -2,7 +2,18 @@
 
 Some stage parameters are carried over from MUGEN, but with their functionality altered.  
 
-## <a name="changed_bgctrl">[BGCtrl] (Background controllers)</a>
+
+## <a name="changed_bg">[BG] (elements)</a>
+
+### <a name="changed_bg_zoomdelta">zoomdelta</a>
+
+>zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
+>Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
+
+The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
+
+
+## <a name="changed_bgctrl">[BGCtrl] (controllers)</a>
 
 ### <a name="changed_bgctrl_sinxy">SinX and SinY</a>
 
@@ -15,21 +26,12 @@ MUGEN 1.1 has a bug that `SinX` and `SinY` of a `BGctrl` ignore the `BGCtrlDef` 
 The lack of boundhigh zoomout correction is the intended behavior. Reasoning:
 In MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected varies per stage, so it can't be done automatically due to the varying zoomdelta of the background layer that determines the boundhigh of the stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to zoomout is constant. For boundhigh, the zoomdelta of the layer is set to 0.2 or 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh. In MUGEN 1.1, there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state, and in some cases, boundhigh is set according to this. Also, some creators set boundhigh ignoring the zoomout bug of 1.1. 
 
-## <a name="changed_bg">[BG] (Background Elements)</a>
-
-### <a name="changed_bg_zoomdelta">zoomdelta</a>
-
->zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
->Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
-
-The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
-
 
 # <a name="new_bg">New Stage Parameters</a>
 
 Below are new parameters exclusive to Ikemen GO.  
 
-## <a name="new_bg">[BG] (Background Elements)</a>
+## <a name="new_bg">[BG] (elements)</a>
 
 
 ### <a name="new_bg_autoresizeparallax">AutoResizeParallax</a>
@@ -46,6 +48,7 @@ A parameter for the BG layer. Specifies whether to automatically adjust the size
 
 This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom surface becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax (this behavior is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#background_autoresizeparallax) is set to 1.
 
+
 ### <a name="new_bg_zoomscaledelta">ZoomScaleDelta</a>
 
 >ZoomScaleDelta = zscale_dx, zscale_dy (float, float)  
@@ -54,7 +57,7 @@ This BG layer parameter is meant to be used as a counter measure against phenome
 A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Mainly used to correct the distortion of the image ratio when zooming out. Reads two values for x and y, and it is also possible to apply the inverse correction only to one side by omitting one.
 
 
-## <a name="new_bgctrl">[BGCtrl] (background controllers)</a>
+## <a name="new_bgctrl">[BGCtrl] (controllers)</a>
 
 ### <a name="new_bgctrl_palfx">PalFX</a>
 
@@ -85,7 +88,7 @@ dest = 2,5
 Specifies an ID number to refer to this background controller element by. This is used to allow a character's [ModifyBGCtrl](State-controllers-(new)#modifybgctrl) state controller to specify which of the stage's background controller should be affected. Different background controller elements can share the same ID number if necessary.  
 
 
-## <a name="new_bgdef">[BGDef] (background definition)</a>
+## <a name="new_bgdef">[BGDef] (definition)</a>
 
 ### <a name="new_bgdef_roundpos">RoundPos</a>
 
