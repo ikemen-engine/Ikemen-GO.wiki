@@ -39,14 +39,15 @@ Below are new parameters exclusive to Ikemen GO.
 >AutoResizeParallax = resize_flag (boolean)  
 >Set to 1 to auto correct the parallax size when zooming out. Defaults to 0.  
 
-A parameter for the BG layer. Specifies whether to automatically adjust the size of the parallax when zooming out. Omitted by default. By setting this to 0 and specifying *ZoomDelta*, you can reproduce the same behavior as when the parallax zooms out in MUGEN 1.1.
+Specifies whether to automatically adjust the size of the `parallax` when zooming out. Omitted by default. By setting this to 0 and specifying *ZoomDelta*, you can reproduce the same behavior as when the `parallax` zooms out in MUGEN 1.1.
+
 
 ### <a name="new_bg_xbottomzoomdelta">XBottomZoomDelta</a>
 
 >XBottomZoomDelta = xzoom (float)  
 >Specifies the X scale reduction rate of the bottom edge of the image when zooming out. Omitted by default.  
 
-This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom surface becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax (this behavior is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#background_autoresizeparallax) is set to 1.
+This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom surface becomes abnormally small and freezes when it is severely zoomed out on a stage using `parallax` (this behavior is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#new_bg_autoresizeparallax) is set to 1.
 
 
 ### <a name="new_bg_zoomscaledelta">ZoomScaleDelta</a>
@@ -85,7 +86,7 @@ dest = 2,5
 
 >sctrlid = *ID* (int)  
 
-Specifies an ID number to refer to this background controller element by. This is used to allow a character's [ModifyBGCtrl](State-controllers-(new)#modifybgctrl) state controller to specify which of the stage's background controller should be affected. Different background controller elements can share the same ID number if necessary.  
+Specifies an ID number to refer to this background controller block by. This is used to allow a character's [ModifyBGCtrl](State-controllers-(new)#modifybgctrl) state controller to specify which of the stage's background controller should be affected. Different background controller elements can share the same ID number if necessary.  
 
 
 ## <a name="new_bgdef">[BGDef] (definition)</a>
@@ -131,6 +132,7 @@ WaterGround = 1
 
 ## <a name="new_info">[Info]</a>
 
+
 ### <a name="new_info_attachedchar">AttachedChar</a>
 
 The character with the specified path appears as the character on the stage side. The main use is to allow stages to realize functions that cannot be implemented with stage DEF file alone, such as stage interactivity.
@@ -144,6 +146,11 @@ Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisibl
 ```ini
 AttachedChar = stages/myStage/stageInteraction.def
 ```
+
+
+### <a name="new_info_ikemenversion">IkemenVersion</a>
+
+Identifies which engine version the stage was made for. May alter behavior of certain features.  
 
 
 ### <a name="new_info_roundxdef">RoundXDef</a>
@@ -203,6 +210,7 @@ Optional adjustments:
 * `bgmloopstart.victory`
 * `bgmloopend.victory`
 * `bgmvolume.victory`
+
 
 ## <a name="new_playerinfo">[PlayerInfo]</a>
 
