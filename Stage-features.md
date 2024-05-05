@@ -81,7 +81,8 @@ dest = 2,5
 ### <a name="new_bgctrl_sctrlid">SctrlId</a>
 
 >sctrlid = *ID* (int)  
->Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.  
+
+Specifies an ID number to refer to this background controller element by. This is used to allow a character's [ModifyBGCtrl](State-controllers-(new)#modifybgctrl) state controller to specify which of the stage's background controller should be affected. Different background controller elements can share the same ID number if necessary.  
 
 
 ## <a name="new_bgdef">[BGDef] (background definition)</a>
