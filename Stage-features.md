@@ -2,20 +2,20 @@
 
 Some stage parameters are carried over from MUGEN, but with their functionality altered.  
 
-## <a name="changed_bgctrl">BGCtrl (Background controllers)</a>
+## <a name="changed_bgctrl">[BGCtrl] (Background controllers)</a>
 
 ### <a name="changed_bgctrl_sinxy">SinX and SinY</a>
 
 MUGEN 1.1 has a bug that `SinX` and `SinY` of a `BGctrl` ignore the `BGCtrlDef` looptime. Therefore, in Ikemen GO, the movement of SinX and SinY of a stage created with MUGEN 1.1 in mind may look strange. This can be solved by matching the looptime of BGCtrlDef and the two items (period) of the value of SinX and SinY.
 
-## <a name="changed_camera">Camera</a>
+## <a name="changed_camera">[Camera]</a>
 
 ### <a name="changed_camera_boundhigh">Skipped zoomout processing of boundhigh</a>
 
 The lack of boundhigh zoomout correction is the intended behavior. Reasoning:
 In MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected varies per stage, so it can't be done automatically due to the varying zoomdelta of the background layer that determines the boundhigh of the stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to zoomout is constant. For boundhigh, the zoomdelta of the layer is set to 0.2 or 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh. In MUGEN 1.1, there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state, and in some cases, boundhigh is set according to this. Also, some creators set boundhigh ignoring the zoomout bug of 1.1. 
 
-## <a name="changed_bg">BG (Background Elements)</a>
+## <a name="changed_bg">[BG] (Background Elements)</a>
 
 ### <a name="changed_bg_zoomdelta">zoomdelta</a>
 
@@ -29,7 +29,7 @@ The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed 
 
 Below are new parameters exclusive to Ikemen GO.  
 
-## <a name="new_bg">BG (Background Elements)</a>
+## <a name="new_bg">[BG] (Background Elements)</a>
 
 
 ### <a name="new_bg_autoresizeparallax">AutoResizeParallax</a>
@@ -54,7 +54,7 @@ This BG layer parameter is meant to be used as a counter measure against phenome
 A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Mainly used to correct the distortion of the image ratio when zooming out. Reads two values for x and y, and it is also possible to apply the inverse correction only to one side by omitting one.
 
 
-## <a name="new_bgctrl">BGCtrl (background controllers)</a>
+## <a name="new_bgctrl">[BGCtrl] (background controllers)</a>
 
 ### <a name="new_bgctrl_palfx">PalFX</a>
 
