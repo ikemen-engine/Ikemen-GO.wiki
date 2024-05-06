@@ -425,7 +425,7 @@ value = 0
 ```
 
 
-## <a name="new_modifybgm">ModifyBgm</a>
+## <a name="new_modifybgm">ModifyBgm</a> (nightly build only)
 
 Modifies currently playing music.
 
