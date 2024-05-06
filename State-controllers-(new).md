@@ -444,6 +444,9 @@ Modifies currently playing music.
 >  
 >position = *sample_point* (int)  
 >Sample point to where the music should seek.  
+>  
+>freqmul = *freqmul* (float)  
+>Frequency multiplier of the BGM (control pitch & tempo).  
 
 
 ## <a name="new_modifychar">ModifyChar</a> (nightly build only)
@@ -616,6 +619,9 @@ Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*.
 >  
 >startposition = *sample_point* (int)  
 >Sample point where the music should start playing.  
+>  
+>freqmul = *freqmul* (float)  
+>Frequency multiplier of the BGM (control pitch & tempo).  
 
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
