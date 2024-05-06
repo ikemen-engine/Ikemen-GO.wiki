@@ -425,7 +425,7 @@ value = 0
 ```
 
 
-## <a name="new_modifybgm">PlayBgm</a>
+## <a name="new_modifybgm">ModifyBgm</a>
 
 Modifies currently playing music.
 
