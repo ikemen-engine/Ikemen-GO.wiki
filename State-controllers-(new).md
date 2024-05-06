@@ -425,6 +425,27 @@ value = 0
 ```
 
 
+## <a name="new_modifybgm">PlayBgm</a>
+
+Modifies currently playing music.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>volume = *volume_scale* (int)  
+>*volume_scale* alters volume for currently playing bgm.  
+>  
+>loopstart = *start_sample* (int)  
+>Loop start position sample number.  
+>  
+>loopend = *end_sample* (int)  
+>Loop end position sample number.  
+>  
+>position = *sample_point* (int)  
+>Sample point to where the music should seek.  
+
+
 ## <a name="new_modifychar">ModifyChar</a> (nightly build only)
 
 Allows changing some character parameters that are otherwise out of reach. This state controller should be used with care.
