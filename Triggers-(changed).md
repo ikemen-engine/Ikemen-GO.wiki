@@ -154,10 +154,6 @@ Possible values:
 
 Hint: All of these values are present in `data/common.const` as constant varaiables that can be used with Const trigger.
 
-### <a name="changed_gethitvar_contact">contact</a> (nightly build only)
-
-Returns true only during the same frame where the player got hit by an attack. (bool)
-
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
 
 Returns last HitDef `dizzypoints` value. (int)
@@ -177,6 +173,10 @@ Returns last HitDef `p2facing` value. (int)
 ### <a name="changed_gethitvar_fallenvshakemul">fall.envshake.mul</a>
 
 Returns last HitDef `fall.envshake.mul` value. (float)
+
+### <a name="changed_gethitvar_frame">frame</a> (nightly build only)
+
+Returns true only during the same frame where the player got hit by an attack. (bool)
 
 ### <a name="changed_gethitvar_ground_velocity_x">ground.velocity.x</a> (nightly build only)
 
