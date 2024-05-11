@@ -199,11 +199,21 @@ value = 100
 back = 50
 ```
 
+
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
 
 ### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
 
 This parameter lets a character get into the animation (including sprites) from another character.
+
+
+## <a name="changed_changestate">ChangeState parameters</a>
+
+### <a name="changed_changestate_continue">Continue</a> (nightly build only)
+
+Due to the way State -1 is normally used to read inputs and change states, Mugen had it so that using a `ChangeState` in a negative state would stop the execution of the rest of the code in that state. Setting `Continue` to 1 will disable this behavior.  
+When a `ChangeState` is redirected, `Continue` will default to 1.
+
 
 ## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
 
@@ -559,7 +569,9 @@ Lets a character bypass leftbound and rightbound from stage.
 
 ### <a name="changed_selfstate_readplayerid">ReadPlayerID</a>
 
-Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
+Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.  
+  
+See also [ChangeState](State-controllers-changed/#changed_changestate).
 
 ## <a name="changed_targetlifeadd">TargetLifeAdd parameters</a>
 
