@@ -571,7 +571,7 @@ Lets a character bypass leftbound and rightbound from stage.
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.  
   
-See also [ChangeState](State-controllers-changed/#changed_changestate).
+See also [ChangeState](State-controllers-(changed)/#changed_changestate).
 
 ## <a name="changed_targetlifeadd">TargetLifeAdd parameters</a>
 
