@@ -1084,14 +1084,14 @@ trigger1 = MoveCountered = 1
 Similarly to `GetHitVar`, this trigger allows retrieving information about the last hit the player inflicted.  
 This trigger works even if that hit acquired no `target`.
 
-### <a name="new_movehitvar_contact">contact</a> (nightly build only)
-
-Returns true only during the same frame where the player connected an attack. (bool)  
-Unlike `MoveHit`, this trigger updates during a hitpause.
-
 ### <a name="new_movehitvar_cornerpush">cornerpush</a> (nightly build only)
 
 Returns the velocity offset inflicted by cornerpush. (float)
+
+### <a name="new_movehitvar_frame">frame</a> (nightly build only)
+
+Returns true only during the same frame where the player connected an attack. (bool)  
+Unlike `MoveHit`, this trigger updates during a hitpause.
 
 ### <a name="new_movehitvar_id">id</a> (nightly build only)
 
