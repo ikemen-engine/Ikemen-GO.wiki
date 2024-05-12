@@ -111,11 +111,44 @@ This parameter can also be used in an individual background element (`[BG]` bloc
 ## <a name="new_camera">[Camera]</a>
 
 
+### <a name="new_camera_autocenter">AutoCenter</a> (nightly build only)
+
+[TODO] Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
+
+
+### <a name="new_camera_boundhighdelta">BoundHighDelta</a> (nightly build only)
+
+[TODO] Related to how camera worked before Ikemen GO 1.0.   
+
+Automatically adjusts `boundhigh` when camera zoom is not at minimum, allowing more of the stage to be seen.  
+Default value is 0 (constant bound high), values closer to 0 means greater difference.
+
+
+### <a name="new_camera_far">Far</a> (nightly build only)
+
+[TODO] Related to 3D models.  
+
+
+### <a name="new_camera_lowestcap">LowestCap</a> (nightly build only)
+
+[TODO] Related to how camera worked before Ikemen GO 1.0.   
+
+
+### <a name="new_camera_near">Near</a> (nightly build only)
+
+[TODO] Related to 3D models.  
+
+
 ### <a name="new_camera_tensiovel">TensionVel</a>
 
 Sets default `tension` correction speed, or how fast the camera will track the players horizontally. Differences can be noticed when a character teleports from one side of the screen to another in the x-axis. Defaults to 1.  
   
 This parameter also affects how fast the stage camera will zoom.
+
+
+### <a name="new_camera_yshift">YShift</a> (nightly build only)
+
+[TODO] Related to 3D models.  
 
 
 ### <a name="new_camera_ytensionenable">YTensionEnable</a>
@@ -126,6 +159,11 @@ Toggles `tensionhigh` and `tensionlow` functionality on or off. Defaults to 1.
 ### <a name="new_camera_zoomanchor">ZoomAnchor</a>
 
 This parameter brings back previous zoom out behavior from Ikemen GO 0.98.2. When the `ZoomAnchor` paramater is set to `bottom`, an "anchor" is placed in the bottom side of the screen, preventing the zoom to go beyond that. Any other parameter will default to `center` (Mugen 1.1 behavior).
+
+
+### <a name="new_camera_zoomindelay">ZoomInDelay</a> (nightly build only)
+
+[TODO] Makes the camera wait the specified number of frames before zooming in.  
 
 
 ## <a name="new_constants">[Constants]</a>
@@ -178,6 +216,14 @@ round3def = stages/kfm_night.def
 ### <a name="new_info_roundloop">RoundLoop</a>
 
 If set to 1, main stage, as well as stages loaded via [RoundXDef](Stage-features/#info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
+
+
+## <a name="music">[Model]</a> (nightly build only)
+
+[TODO]
+
+Allows the stage to load a 3D model.
+
 
 ## <a name="music">[Music]</a>
 
