@@ -821,7 +821,8 @@ This time advances regardless of the player being paused.
 >Arguments:  
 >button  
 >The button to check. Valid values are:  
->B, F, D, U, a, b, c, x, y, z, s, d, w, m  
+>B, F, D, U, a, b, c, x, y, z, s, d, w, m, L, R  
+>These are the four cardinal directional inputs (B, F, D, U); the six attack buttons (a, b, c, x, y, z); start (s); the two new attack/tag buttons (d, w); the select/back/menu button (m); and absolute left/right directional inputs (L, R).  
 
 ```ini
 trigger1 = InputTime(F) > 0; forward is being held
