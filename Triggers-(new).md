@@ -1108,11 +1108,11 @@ Returns the player number of the last player hit by the HitDef. (int)
 
 ### <a name="new_movehitvar_sparkx">sparkx</a> (nightly build only)
 
-Returns the horizontal offset of the hitsparks created by the Hitdef. (float)  
+Returns the horizontal offset of the hitsparks created by the Hitdef, in relation to the attacking player's position. (float)  
 
 ### <a name="new_movehitvar_sparky">sparky</a> (nightly build only)
 
-Returns the vertical offset of the hitsparks created by the Hitdef. (float)  
+Returns the vertical offset of the hitsparks created by the Hitdef, in relation to the attacking player's position. (float)  
 
 ### <a name="new_movehitvar_uniqhit">uniqhit</a> (nightly build only)
 
