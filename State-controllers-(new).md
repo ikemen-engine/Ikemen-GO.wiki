@@ -241,7 +241,7 @@ Sets the amount of guard points that the player has.
 
 ## <a name="new_height">Height</a> (nightly build only)
 
-Temporarily changes the vertical size of the player's "push box" for 1 frame. Similar to Width in function. A positive value will make the box larger, and a negative one will make it smaller.
+Temporarily changes the vertical size of the player's "push box" for 1 frame. Similar to Width in function: the values are added to the height, as defined in the player's constants file—they do not override them. A positive value will make the box larger, and a negative one will make it smaller.
 
 >Required parameters:  
 >value = *top_extra_size, bottom_extra_size* (int)
