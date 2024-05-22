@@ -483,7 +483,10 @@ Makes the HitDef be treated as an attack from the TeamSide you specify (similar 
 
 If set to 1, the character will override a hit without changing states at all.
 
+
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
+
+If a character has `ikemenversion`, modifying an explod timer such as `bindtime` or `removetime` will use the current frame as the reference time. For example, if `removetime` is modified to 10, the explod will be removed 10 frames later, regardless of what the original time was. (nightly build only)
 
 ### <a name="changed_modifyexplod_anim">anim</a>
 
@@ -500,6 +503,7 @@ Modifies the `space` parameter of an existing Explod.
 ### <a name="changed_modifyexplod_under">under</a>
 
 Modifies the `under` parameter of an existing Explod.
+
 
 ## <a name="changed_palfx">PalFx parameters</a>
 
