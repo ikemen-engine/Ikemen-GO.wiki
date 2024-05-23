@@ -353,7 +353,7 @@ Interpolation between **AnimElem** and **Interpolation.AnimElem.** if **AnimElem
 
 >Alpha = alpha_source, alpha_dest (int, int) 
 
-Interpolation between **Alpha** values and **Interpolation.Alpha.** if **Alpha** is omitted, trans is not affected. **Sub** and **Add1** are not supported.
+Interpolation between **Alpha** values and **Interpolation.Alpha.** **Sub** and **Add1** are not supported.
 
 >Angle = angle, xangle, yangle (float, float, float) 
 
