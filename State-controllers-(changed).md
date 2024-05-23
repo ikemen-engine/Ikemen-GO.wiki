@@ -349,7 +349,7 @@ Specifies the time period of the animation (if omitted, defaults to 0).
 
 >AnimElem = elem_no (int) 
 
-Interpolation the number of frames between **AnimElem** and **Interpolation.AnimElem.** if **AnimElem** is omitted, defaults to 1. **AnimFreeze** will stop the animation from going further than **Interpolation.AnimElem** if **Interpolation.Time** exceeds RemoveTime.  
+Interpolation the number of frames between **AnimElem** and **Interpolation.AnimElem.** if **AnimElem** is omitted, defaults to 1. **AnimFreeze** will stop the animation from going further than **Interpolation.AnimElem**.  
 
 >Alpha = alpha_source, alpha_dest (int, int) 
 
