@@ -16,7 +16,7 @@ Each helper is assigned an index according to their position among the total num
 trigger1 = NumHelper >= 2
 trigger1 = HelperIndex(2), MoveType = A
 ```
-Nigthly build:
+Nightly build:
 ```ini
 trigger1 = HelperIndexExist(2)
 trigger1 = HelperIndex(2), MoveType = A
