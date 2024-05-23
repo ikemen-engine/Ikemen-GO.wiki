@@ -334,7 +334,90 @@ Default value is 2048.
 
 ### <a name="changed_explod_interpolation">Interpolation</a> (nightly build only)
 
-[TODO]
+Interpolation works just as the .air counterpart, interpolating linearly between 2 values.
+
+The syntax is as follows:
+**Interpolation.**
+Where is one of: **time, animElem, scale, alpha, angle, offset, focallenght**
+
+
+**Interpolation.Time** is required for any of the parameters to work.
+
+* **Time = duration (int)** Specifies the time period of the animation (if omitted, defaults to 0).
+
+
+* **AnimElem = elem_no (int)** Interpolation the number of frames between **AnimElem** and **Interpolation.AnimElem.** if **AnimElem** is omitted, defaults to 1. **AnimFreeze** will stop the animation from going further than **Interpolation.AnimElem** if **Interpolation.Time** exceeds RemoveTime.  
+
+
+* **Alpha = alpha_source, alpha_dest (int, int)** Interpolation between **Alpha** values and **Interpolation.Alpha.** if **Alpha** is omitted, defaults to **AS256D0.** **Sub** and **Add1** are not supported.
+
+
+* **Angle = angle, xangle, yangle (float, float, float)** Interpolation between **Angle** / **XAngle** / **YAngle** and **Interpolation.Angle.**
+
+
+* **Offset = offset_x, offset_y (float, float)** Interpolation between **Pos** and **Interpolation.Offset.**
+
+
+* **Scale= scale_x, scale_y (float, float)** Interpolation between **Scale** and **Interpolation.Scale.**
+
+
+* **FocalLenght = value(float)** Interpolation between **FocalLenght** and **Interpolation.FocalLenght.**
+
+
+
+Palfx is also compatible with the syntax:
+
+**Interpolation.PalFx.(type)**
+
+where (type) is one of: mul, add, hue, color
+
+**PalFx.Time** and **OwnPal = 1** is required for any of the parameters to work.
+
+* **Mul = mul_r, mul_g, mul_b (int, int, int)** Interpolation between **PalFx.Mul** values and **Interpolation.PalFx.Mul**. If **PalFx.Mul** is omitted, defaults to 256, 256, 256.
+
+* **Add = add_r, add_g, add_b (int, int, int)** Interpolation between **PalFx.Add** values and **Interpolation.PalFx.Add**. If **PalFx.Add** is omitted, defaults to 0, 0, 0.
+
+* **Hue = value (int)** Interpolation between **PalFx.Hue** value and **Interpolation.PalFx.Hue**. If **PalFx.Hue** is omitted, defaults to 0.
+
+* **Color = value (int)** Interpolation. between **PalFx.Color** value and **Interpolation.PalFx.Color**. If **PalFx.Color** is omitted, defaults to 256.
+	
+
+These parameters can be used interchangeably.
+
+Examples:
+
+* Spinning object doing a full circle in a period of 60 ticks:
+```ini
+Angle = 0;
+XAngle = 0;
+YAngle = 0;
+Interpolation.Time = 60;
+Interpolation.Angle = 360, 0, 0;
+```
+
+* Moving object from 0, 0 to 50, 0 in a period of 100 ticks:
+```ini
+Pos = 0, 0;
+Interpolation.Time = 100;
+Interpolation.OffSet = 50, 0;
+```
+
+
+* Object fading out in 30 ticks:
+```ini
+Trans = AddAlpha;
+Alpha = 256, 0;
+Interpolation.Time = 30;
+Interpolation.Alpha = 0, 256;
+```
+
+* Object Changing from Blue to Red in 50 ticks:
+```ini
+PalFx.Time = 50;
+PalFx.Mul = 0, 0, 256;
+Interpolation.Time = 50;
+Interpolation.PalFx.Mul = 256, 0, 0;
+```
 
 ### <a name="changed_explod_palfx">PalFx</a>
 
