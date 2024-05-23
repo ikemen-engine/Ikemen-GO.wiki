@@ -6,7 +6,7 @@ Refer to the sidebar for quicker navigation.
 # <a name="redirection">New trigger redirections</a>
 
 
-## <a name="redirection_helperindex">HelperIndex</a>
+## <a name="redirection_helperindex">HelperIndex(n)</a>
 
 Redirects the trigger to the helper entity by index.
 
@@ -14,6 +14,11 @@ Each helper is assigned an index according to their position among the total num
 
 ```ini
 trigger1 = NumHelper >= 2
+trigger1 = HelperIndex(2), MoveType = A
+```
+Nigthly build:
+```ini
+trigger1 = HelperIndexExist(2)
 trigger1 = HelperIndex(2), MoveType = A
 ```
 
@@ -41,9 +46,14 @@ trigger2 = Player(TeamLeader), MoveType = A
 ```
 
 
-## <a name="redirection_playerindex">PlayerIndex</a> (nightly build only)
+## <a name="redirection_playerindex">PlayerIndex(n)</a> (nightly build only)
 
-[TODO]
+Redirects a trigger to the player(helpers included) with the specified index.
+
+```ini
+trigger1 = PlayerIndexExist(1)
+trigger1 = PlayerIndex(1), id = 56
+```
 
 
 ## <a name="redirection_stateowner">StateOwner</a>
@@ -730,10 +740,14 @@ trigger1 = HelperID = 1005
 ```
 
 
-## <a name="new_helperindexexist">HelperIndexExist</a> (nightly build only)
+## <a name="new_helperindexexist">HelperIndexExist(n)</a> (nightly build only)
 
-[TODO]
+Returns 1 if a player's helper with the specified index number exists, 0 otherwise.
 
+```ini
+trigger1 = HelperIndexExist(5)
+trigger1 = HelperIndex(5),time > 0
+```
 
 ## <a name="new_helpername">HelperName</a>
 
@@ -1152,7 +1166,11 @@ trigger1 = MugenVersion = 1.1
 
 ## <a name="new_numplayer">NumPlayer</a> (nightly build only)
 
-[TODO]
+Returns main players count in scene (Attached char is ignored).
+
+```ini
+trigger1 = NumPlayer >= 2
+```
 
 
 ## <a name="new_offset">Offset</a> (nightly build only)
@@ -1238,13 +1256,19 @@ trigger1 = Physics != A
 
 ## <a name="new_playercount">PlayerCount</a> (nightly build only)
 
-[TODO]
+Returns total players/helpers count in scene.
 
+```ini
+trigger1 = PlayerCount > 5
+```
 
-## <a name="new_playerindexexist">PlayerIndexExist</a> (nightly build only)
+## <a name="new_playerindexexist">PlayerIndexExist(n)</a> (nightly build only)
 
-[TODO]
+Returns 1 if a player with the specified index number exists, 0 otherwise.
 
+```ini
+trigger1 = PlayerIndexExist(2)
+```
 
 ## <a name="new_playerno">PlayerNo</a>
 
