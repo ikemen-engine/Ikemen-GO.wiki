@@ -805,6 +805,12 @@ Returns 1 if the character is in a custom state (sent into another player's stat
 trigger1 = InCustomState
 ```
 
+
+## <a name="new_index">Index</a>
+
+[TODO] Returns player index as an integer.
+
+
 ## <a name="new_indialogue">InDialogue</a>
 
 Returns 1 during ongoing dialogue initiated by [Dialogue](State-controllers-(new)/#new_dialogue) state controller.
@@ -1211,6 +1217,25 @@ Same as P1Name-P4Name, except that these return the name of other team members, 
 ```ini
 trigger1 = P5Name = "Kumquat"
 ```
+
+
+## <a name="new_palfxvar">PalFXVar</a>
+
+[TODO] Returns information about the player, background or global ("all") PalFX. Accepted parameters:
+
+time  
+addr, addg, addb  
+mulr, mulg, mulb  
+color, hue, invertall, invertblend  
+bg.time  
+bg.addr, bg.addg, bg.addb  
+bg.mulr, bg.mulg, bg.mulb  
+bg.color, bg.hue, bg.invertall  
+all.time  
+all.addr, all.addg, all.addb  
+all.mulr, all.mulg, all.mulb  
+all.color, all.hue, all.invertall, all.invertblend  
+
 
 ## <a name="new_pausetime">PauseTime</a>
 
