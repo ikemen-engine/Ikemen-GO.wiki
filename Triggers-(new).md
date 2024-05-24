@@ -806,7 +806,7 @@ trigger1 = InCustomState
 ```
 
 
-## <a name="new_index">Index</a>
+## <a name="new_index">Index</a> (nightly build only)
 
 [TODO] Returns player index as an integer.
 
@@ -1219,7 +1219,7 @@ trigger1 = P5Name = "Kumquat"
 ```
 
 
-## <a name="new_palfxvar">PalFXVar</a>
+## <a name="new_palfxvar">PalFXVar</a> (nightly build only)
 
 [TODO] Returns information about the player, background or global ("all") PalFX. Accepted parameters:
 
@@ -1568,6 +1568,12 @@ Returns 3 during final round (the match will be over regardless of which team wi
 ```ini
 trigger1 = RoundType != 0
 ```
+
+
+## <a name="new_runorder">RunOrder</a> (nightly build only)
+
+[TODO] Returns player processing order.
+
 
 ## <a name="new_scale">Scale</a> (nightly build only)
 
