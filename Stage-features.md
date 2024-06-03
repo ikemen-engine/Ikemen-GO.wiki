@@ -123,7 +123,7 @@ This parameter can also be used in an individual background element (`[BG]` bloc
 >BoundHighZoomDelta = _bg_y_delta_ (float)<br/>
 >Set to a value `>0` to extend the `BoundHigh` when the camera zooms in. Defaults to 0.
 
-Related to how camera worked in Ikemen GO v0.99.0 and older.
+Related to how camera worked in Ikemen GO `v0.99.0` and older.
 
 Automatically increases `BoundHigh` when the current camera zoom is not at minimum (`ZoomOut`), allowing more of the stage to be seen. Default value is 0 (constant bound high). For values above 0, a value closer to 0 means a greater difference, as this value can be interpreted as the horizontal (y) delta of a stage background (`BG`) that determines the appropriate `BoundHigh` for the stage, if the `ZoomDelta` of this  is equal to 1.
 
@@ -139,6 +139,12 @@ Then you need to set:
 
     [Camera]
     BoundHighZoomDelta = 0.7
+
+For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (y) delta the appropriate value needs to be adjusted manually. Some example follow, but you may still need different for different stages:
+
+  - `ZoomDelta = 0.7` => `BoundHighZoomDelta = 1.95`,
+  - `ZoomDelta = 0.4` => `BoundHighZoomDelta = 4.7`,
+  - `ZoomDelta = 0.7`, `Delta=?, 0.7` => `BoundHighZoomDelta = 1.375`.
 
 
 ### <a name="new_camera_far">Far</a> (nightly build only)
