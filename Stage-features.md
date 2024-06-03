@@ -118,12 +118,27 @@ This parameter can also be used in an individual background element (`[BG]` bloc
 [TODO] Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
 
 
-### <a name="new_camera_boundhighdelta">BoundHighDelta</a> (nightly build only)
+### <a name="new_camera_boundhighzoomdelta">BoundHighZoomDelta</a> (nightly build only)
 
-[TODO] Related to how camera worked before Ikemen GO 1.0.   
+>BoundHighZoomDelta = _bg_y_delta_ (float)<br/>
+>Set to a value `>0` to extend the `BoundHigh` when the camera zooms in. Defaults to 0.
 
-Automatically adjusts `boundhigh` when camera zoom is not at minimum, allowing more of the stage to be seen.  
-Default value is 0 (constant bound high), values closer to 0 means greater difference.
+Related to how camera worked in Ikemen GO v0.99.0 and older.
+
+Automatically increases `BoundHigh` when the current camera zoom is not at minimum (`ZoomOut`), allowing more of the stage to be seen. Default value is 0 (constant bound high). For values above 0, a value closer to 0 means a greater difference, as this value can be interpreted as the horizontal (y) delta of a stage background (`BG`) that determines the appropriate `BoundHigh` for the stage, if the `ZoomDelta` of this  is equal to 1.
+
+For example, if a background that determines the `BoundHigh` uses **only**  vertical (y) delta and does not specify `ZoomDelta`, then you only need to set `BoundHighZoomDelta` to the exact value of the vertical (y) delta of the background. If the background has:
+
+    [BG Sky]
+    Type = normal
+    SpriteNo = 0, 0
+    Start = 0, 0
+    Delta = 0.5, 0.7
+
+Then you need to set:
+
+    [Camera]
+    BoundHighZoomDelta = 0.7
 
 
 ### <a name="new_camera_far">Far</a> (nightly build only)
