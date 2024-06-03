@@ -24,8 +24,10 @@ MUGEN 1.1 has a bug that `SinX` and `SinY` of a `BGctrl` ignore the `BGCtrlDef` 
 
 ### <a name="changed_camera_boundhigh">Skipped zoomout processing of boundhigh</a>
 
-The lack of boundhigh zoomout correction is the intended behavior. Reasoning:
-In MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected varies per stage, so it can't be done automatically due to the varying zoomdelta of the background layer that determines the boundhigh of the stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to zoomout is constant. For boundhigh, the zoomdelta of the layer is set to 0.2 or 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh. In MUGEN 1.1, there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state, and in some cases, boundhigh is set according to this. Also, some creators set boundhigh ignoring the zoomout bug of 1.1. 
+:warning: **Removed in nigthly.** Nigthly build matches MUGEN 1.1 behavior and the _<q>Skipped zoomout processing of boundhigh</q>_ described in this section below no longer applies. Use the new `boundhighzoomdelta` nightly camera parameter to bring back this behaviour in a parametrized manner.
+
+Ikemen `v0.99.0` and below: the lack of boundhigh zoomout correction is the intended behavior. Reasoning:
+in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected varies per stage, so it can't be done automatically due to the varying zoomdelta of the background layer that determines the boundhigh of the stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to zoomout is constant. For boundhigh, the zoomdelta of the layer is set to 0.2 or 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh. In MUGEN 1.1, there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state, and in some cases, boundhigh is set according to this. Also, some creators set boundhigh ignoring the zoomout bug of 1.1. 
 
 
 ## <a name="changed_shadow">[Shadow]</a>
