@@ -125,7 +125,7 @@ This parameter can also be used in an individual background element (`[BG]` bloc
 
 Related to how camera worked in Ikemen GO `v0.99.0` and older.
 
-Automatically increases `BoundHigh` when the current camera zoom is not at minimum (`ZoomOut`), allowing more of the stage to be seen. Default value is 0 (constant bound high). For values above 0, a value closer to 0 means a greater difference, as this value can be interpreted as the horizontal (y) delta of a stage background (`BG`) that determines the appropriate `BoundHigh` for the stage, if the `ZoomDelta` of this  is equal to 1.
+Automatically increases `BoundHigh` when the current camera zoom is not at minimum (`ZoomOut`), allowing more of the stage to be seen. Default value is 0 (constant `BoundHigh`). For values above 0, a value closer to 0 means a greater difference, as this value can be interpreted as the horizontal (y) delta of a stage background (`BG`) that determines the appropriate `BoundHigh` for the stage, if the `ZoomDelta` of this  is equal to 1.
 
 For example, if a background that determines the `BoundHigh` uses **only**  vertical (y) delta and does not specify `ZoomDelta`, then you only need to set `BoundHighZoomDelta` to the exact value of the vertical (y) delta of the background. If the background has:
 
@@ -149,6 +149,14 @@ For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (
   - `ZoomDelta = 0.7` => `BoundHighZoomDelta = 1.95`,
   - `ZoomDelta = 0.4` => `BoundHighZoomDelta = 4.7`,
   - `ZoomDelta = 0.7`, `Delta=?, 0.7` => `BoundHighZoomDelta = 1.375`.
+
+
+### <a name="new_camera_verticalfollowzoomdelta">VerticalFollowZoomDelta</a> (nightly build only)
+
+>VerticalFollowZoomDelta = _vf_zoom_delta_ (float)<br/>
+>Set to a value `>0` to increase the `VerticalFollow` when the camera zooms in. Defaults to 0.
+
+Automatically increases `VerticalFollow` when the current camera zoom is not at minimum (`ZoomOut`). Default value is 0 (constant `VerticalFollow`). For values above 0, the value of `VerticalFollow` is increased by the amount of _`current_zoom_in * vf_zoom_delta`_, where _`current_zoom_in`_ is the difference between current value of camera zoom and the minimum camera zoom (`ZoomOut`).
 
 
 ### <a name="new_camera_far">Far</a> (nightly build only)
