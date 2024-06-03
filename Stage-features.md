@@ -129,16 +129,20 @@ Automatically increases `BoundHigh` when the current camera zoom is not at minim
 
 For example, if a background that determines the `BoundHigh` uses **only**  vertical (y) delta and does not specify `ZoomDelta`, then you only need to set `BoundHighZoomDelta` to the exact value of the vertical (y) delta of the background. If the background has:
 
-    [BG Sky]
-    Type = normal
-    SpriteNo = 0, 0
-    Start = 0, 0
-    Delta = 0.5, 0.7
+```ini
+[BG Sky]
+Type = normal
+SpriteNo = 0, 0
+Start = 0, 0
+Delta = 0.5, 0.7
+```
 
 Then you need to set:
 
-    [Camera]
-    BoundHighZoomDelta = 0.7
+```ini
+[Camera]
+BoundHighZoomDelta = 0.7
+```
 
 For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (y) delta the appropriate value needs to be adjusted manually. Some example follow, but you may still need different for different stages:
 
