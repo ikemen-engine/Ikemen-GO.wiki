@@ -174,7 +174,7 @@ Automatically increases `VerticalFollow` when the current camera zoom is not at 
 [TODO] Related to 3D models.  
 
 
-### <a name="new_camera_tensiovel">TensionVel</a>
+### <a name="new_camera_tensionvel">TensionVel</a>
 
 Sets default `tension` correction speed, or how fast the camera will track the players horizontally. Differences can be noticed when a character teleports from one side of the screen to another in the x-axis. Defaults to 1.  
   
