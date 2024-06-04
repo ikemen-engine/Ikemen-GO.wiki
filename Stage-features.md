@@ -191,6 +191,16 @@ This parameter also affects how fast the stage camera will zoom.
 Toggles `tensionhigh` and `tensionlow` functionality on or off. Defaults to 1.
 
 
+### <a name="new_camera_yscrollspeed">YScrollSpeed</a> (nightly build only)
+
+>YScrollSpeed = _speed_factor_ (float)<br/>
+>Set to a value `<1` to slow down the speed at which the camera scrolls vertically. Defaults to 1.
+
+This parameter can be used to unconditionally slow down the speed at which the camera scrolls vertically. The rate of change of the camera's y position is simply multiplied by the set _`speed_factor`_ at each frame. The default value is 1, which is the fastest speed, matching MUGEN 1.1.
+
+This can be applied e.g. to slow down vertical scrolling when the camera is in the _<q>Y Tension</q>_ mode (when `TensionLow` and `TensionHigh` are set), as the value of `VerticalFollow` is not applied in this case, especially if a zoom slowdown was also applied using parameters such as [`TensionVel`](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_camera_tensionvel) or [`ZoomOutSpeed`](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_camera_zoomoutspeed).
+
+
 ### <a name="new_camera_zoomanchor">ZoomAnchor</a>
 
 This parameter brings back previous zoom out behavior from Ikemen GO 0.98.2. When the `ZoomAnchor` paramater is set to `bottom`, an "anchor" is placed in the bottom side of the screen, preventing the zoom to go beyond that. Any other parameter will default to `center` (Mugen 1.1 behavior).
