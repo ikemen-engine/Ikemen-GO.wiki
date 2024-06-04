@@ -156,7 +156,7 @@ For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (
 >VerticalFollowZoomDelta = _vf_zoom_delta_ (float)<br/>
 >Set to a value `>0` to increase the `VerticalFollow` when the camera zooms in. Defaults to 0.
 
-Automatically increases `VerticalFollow` when the current camera zoom is not at minimum (`ZoomOut`). Default value is 0 (constant `VerticalFollow`). For values above 0, the value of `VerticalFollow` is increased by the amount of _`current_zoom_in * vf_zoom_delta`_, where _`current_zoom_in`_ is the difference between current value of camera zoom and the minimum camera zoom (`ZoomOut`).
+Automatically increases `VerticalFollow` when the current camera zoom is not at minimum (`ZoomOut`). Default value is 0 (constant `VerticalFollow`). For values above 0, the value of `VerticalFollow` is increased by the amount of _`current_zoom_in`_ multiplied by _`vf_zoom_delta`_, where _`current_zoom_in`_ is the difference between the _current_ camera zoom value and the _minimum_ camera zoom (as set by `ZoomOut`).
 
 
 ### <a name="new_camera_far">Far</a> (nightly build only)
