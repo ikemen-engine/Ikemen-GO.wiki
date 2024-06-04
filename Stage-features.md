@@ -201,6 +201,24 @@ This parameter brings back previous zoom out behavior from Ikemen GO 0.98.2. Whe
 [TODO] Makes the camera wait the specified number of frames before zooming in.  
 
 
+### <a name="new_camera_zoominspeed">ZoomInSpeed</a> (nightly build only)
+
+>ZoomInSpeed = _speed_factor_ (float)<br/>
+>Set to a value `<1` to slow down the speed at which the camera zooms in. Defaults to 1.
+
+This parameter can be used to unconditionally slow down the speed at which the camera zooms in. The rate of change of zoom is simply multiplied by the set _`speed_factor`_ at each frame. The default value is 1, which is the fastest zoom speed, matching MUGEN 1.1.
+
+
+### <a name="new_camera_zoomoutspeed">ZoomOutSpeed</a> (nightly build only)
+
+>ZoomOutSpeed = _speed_factor_ (float)<br/>
+>Set to a value `<1` to slow down the speed at which the camera zooms out. Defaults to 1.
+
+This parameter can be used to unconditionally slow down the speed at which the camera zooms out. The rate of change of zoom is simply multiplied by the set _`speed_factor`_ at each frame. The default value is 1, which is the fastest zoom speed, matching MUGEN 1.1.
+
+As opposed to [`TensionVel`](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_camera_tensionvel), this will forcibly keep the zoom out slow, so setting it too low can cause fast moving characters to be blocked by the screen edge before the camera fully zooms out.
+
+
 ## <a name="new_constants">[Constants]</a>
 
 Stages in Ikemen GO can have float type constant variables set under stage's DEF *[Constants]* section. In-game these constant variables are detectable by all characters via [StageConst](Triggers/#new_stageconst) trigger. Constant variable names should not have spaces and brackets.
