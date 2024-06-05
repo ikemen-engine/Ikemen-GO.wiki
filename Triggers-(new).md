@@ -1143,7 +1143,7 @@ Returns the number of players the last hit connected against. (int)
 [State FX]
 type = explod
 trigger1 = MoveHit = 1
-trigger1 = MoveHitVar(Contact) = 1
+trigger1 = MoveHitVar(Frame) = 1
 postype = p1
 pos = MoveHitVar(SparkX), MoveHitVar(SparkY)
 ```
