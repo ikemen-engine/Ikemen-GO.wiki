@@ -261,6 +261,31 @@ Returns current track position in samples.
 trigger1 = BgmLength - BgmPosition < 100
 ```
 
+## <a name="new_bgmvar">BgmVar</a> (nightly build only)
+
+Allows checking the length, loopstart, loopend, position, startposition, volume, and filename of the currently playing BGM.
+
+>Format:  
+>BGMVar  
+>  
+>Arguments:  
+>param_name  
+>The name of the variable to check. Valid values are:  
+>length, loopstart. loopend, position, startposition, volume, filename  
+>  
+>Return type:  
+>variable
+
+```ini
+trigger1 = BGMVar(position) = 32768
+trigger2 = BGMVar(startPosition) = 0
+trigger3 = BGMVar(loopstart) = 1741
+trigger4 = BGMVar(loopend) = 65536
+trigger5 = BGMVar(volume) = 98
+trigger6 = BGMVar(filename) = "sound/test.mp3"
+trigger7 = BGMVar(length) = 65536
+```
+
 ## <a name="new_clamp">Clamp (Math)</a> (nightly build only)
 
 Takes three arguments, returns a value clamped to an inclusive range of two specified arguments.
@@ -617,6 +642,24 @@ The following game modes are detectable by default:
 
 The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
 
+## <a name="new_gameoption">GameOption</a> (nightly build only)
+
+Allows checking the various game options as defined in config.ini (TBD)
+
+>Format:  
+>GameOption  
+>  
+>Arguments:  
+>param_name  
+>The name of the variable to check. Valid values are:  
+>sound.bgmvolume, sound.mastervolume, sound.maxvolume, sound.panningrange, sound.wavchannels, sound.wavvolume  
+>  
+>Return type:  
+>variable
+
+```ini
+trigger1 = GameOption(sound.wavchannels) = 32
+```
 
 ## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
 
