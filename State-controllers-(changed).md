@@ -653,6 +653,24 @@ Similliar to "sinadd" parameter but instead it creates effect related to "hue" p
 
 Sets the priority of the sound. Does nothing when channel is not specified. A sound with higher priority will not be interrupted by sounds with lower priority. Defaults to 0.
 
+### <a name="changed_playsnd_loopstart">LoopStart</a> (nightly build only)
+
+>loopstart = *loop_start_sample* (int)  
+
+Sets the sample to begin looping from.
+
+### <a name="changed_playsnd_loopend">LoopEnd</a> (nightly build only)
+
+>loopend = *loop_end_sample* (int)  
+
+Sets the sample to end looping at.
+
+### <a name="changed_playsnd_startposition">StartPosition</a> (nightly build only)
+
+>startposition = *start_sample* (int)  
+
+Sets the sample to begin playing from.
+
 ## <a name="changed_projectile">Projectile parameters</a>
 
 ### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
