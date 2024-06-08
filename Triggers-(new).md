@@ -223,7 +223,9 @@ fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 ```
 
 
-## <a name="new_bgmlength">BgmLength</a>
+## <a name="new_bgmlength">BgmLength [DEPRECATED]</a>
+
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use BGMVar instead.
 
 Returns total duration in samples of the currently playing track.
 
@@ -240,7 +242,9 @@ Returns total duration in samples of the currently playing track.
 trigger1 = BgmLength - BgmPosition < 100
 ```
 
-## <a name="new_bgmposition">BgmPosition</a>
+## <a name="new_bgmposition">BgmPosition [DEPRECATED]</a>
+
+DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use BGMVar instead.
 
 Returns current track position in samples.
 
