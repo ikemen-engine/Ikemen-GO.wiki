@@ -518,6 +518,16 @@ Modifies the following sound parameters on-the-fly. This cannot modify the `loop
 >  
 >priority = *priority* (int)  
 >Changes the sound channel's priority.  
+>
+>loopstart = *loop_start_sample* (int)  
+>Changes the sound's loop start point.  
+>
+>loopend = *loop_end_sample* (int)  
+>Changes the sound's loop end point.  
+>
+>position = *new_position_sample*  
+>Changes the position of the currently playing sound. Behavior is undefined when the channel is unspecified (-1).
+
 
 ```ini
 [State Test]
