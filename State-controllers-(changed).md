@@ -677,6 +677,18 @@ Sets the sample to begin playing from.
 
 If set, will play the sound *loop_count* number of times before stopping. Nonzero values take precedence over the `loop` parameter.
 
+### <a name="changed_playsnd_stopongethit">StopOnGetHit</a> (nightly build only)
+
+>stopongethit = *stop*  (bool)
+
+This parameter makes the sound be interrupted if the player gets hit. Defaults to 1 if channel is set to 0.
+
+### <a name="changed_playsnd_stoponchangestate">StopOnChangeState</a> (nightly build only)
+
+>stoponchangestate = *stop*  (bool)
+
+This parameter makes the sound be interrupted if the player changes states.
+
 ## <a name="changed_projectile">Projectile parameters</a>
 
 ### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
