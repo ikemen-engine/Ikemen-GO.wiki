@@ -671,6 +671,12 @@ Sets the sample to end looping at.
 
 Sets the sample to begin playing from.
 
+### <a name="changed_playsnd_loopcount">LoopCount</a> (nightly build only)
+
+>loopcount = *loop_count*  
+
+If set, will play the sound *loop_count* number of times before stopping. Nonzero values take precedence over the `loop` parameter.
+
 ## <a name="changed_projectile">Projectile parameters</a>
 
 ### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
