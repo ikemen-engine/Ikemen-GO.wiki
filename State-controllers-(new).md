@@ -491,7 +491,7 @@ teamside = 2
 
 ## <a name="new_modifysnd">ModifySnd</a> (nightly build only)
 
-Modifies the following sound parameters on-the-fly. This cannot modify the `loop` or `lowpriority` parameters. If you need your sound to loop or be low priority, call PlaySnd with the respective parameters set.
+Modifies the following sound parameters on-the-fly. This cannot modify the `lowpriority` parameter. If you need your sound to be low priority, call PlaySnd with the respective parameter set.
 
 >Required parameters:  
 >none  
@@ -527,7 +527,12 @@ Modifies the following sound parameters on-the-fly. This cannot modify the `loop
 >
 >position = *new_position_sample*  
 >Changes the position of the currently playing sound. Behavior is undefined when the channel is unspecified (-1).
-
+>
+>loop = *new_loop_value*  
+>Changes whether or not this sound should loop forever (nonzero) or not at all (0). This parameter is ignored if `loopcount` is nonzero.
+>
+>loopcount = *new_loop_count*
+>Changes the number of times this sound should loop.
 
 ```ini
 [State Test]
