@@ -401,7 +401,7 @@ Common files can be defined in dedicated *save/config.json* arrays. Files path l
 
 * <a name="CommonConst">`CommonConst`</a>: Common constants. Common constant variable declaration (constant variables assigned via character's CNS [[Constants]](Character-features/#cns_constants) section have priority over values assigned in these files.
 
-* <a name="CommonFX">`CommonFX`</a>: CommonFx is a pack of fightfx effects defined in an .def file that can be obtained during match to display graphical or sound effects by using a prefix, much like 'F' for lifebar's fightfx. They can be used in all places where lifebar's FightFx can be used. Sample CommonFx .def file:
+* <a name="CommonFX">`CommonFX`</a>: CommonFx are packs of graphic and/or sound effects defined in a .def file that can be called during the match by using a specific prefix before animation and sound numbers, much like 'F' for the lifebar's fightfx. They can be used in all places where lifebar's FightFx can be used. Sample CommonFx .def file:
 
 ```ini
 [Info]
@@ -413,6 +413,8 @@ sff = mk.sff
 air = mk.air
 snd = mk.snd
 ```
+
+Note: the letters "F" and "S" are currently reserved and should not be used for your own prefixes.  
 
 * <a name="CommonStates">`CommonStates`</a>: Common states. These are similar to `common1.cns`, except they will be loaded regardless of the character's `DEF` file.  
   
