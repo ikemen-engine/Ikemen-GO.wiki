@@ -10,7 +10,7 @@ Refer to the sidebar for quicker navigation.
 
 Redirects the trigger to the helper entity by index.
 
-Each helper is assigned an index according to their position among the total number of helpers a player has. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.
+Each helper is assigned an index according to their position among the total number of helpers a player has. These indexes begin at 1, with index 0 being a special case that represents the `root` player. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.  
 
 ```ini
 trigger1 = NumHelper >= 2
@@ -48,8 +48,10 @@ trigger2 = Player(TeamLeader), MoveType = A
 
 ## <a name="redirection_playerindex">PlayerIndex(n)</a> (nightly build only)
 
-Redirects a trigger to the player(helpers included) with the specified index.
-
+Each player is assigned a specific index in the internal player list. `PlayerIndex` will redirect a trigger to the player (helpers included) with the specified index. The first index is 1. If there are 20 players on screen, valid indexes will be 1 through 20.  
+  
+Like all "index" triggers, this is especially useful for `for` or `while` loops.  
+  
 ```ini
 trigger1 = PlayerIndexExist(1)
 trigger1 = PlayerIndex(1), id = 56
@@ -795,12 +797,13 @@ trigger1 = HelperID = 1005
 
 ## <a name="new_helperindexexist">HelperIndexExist(n)</a> (nightly build only)
 
-Returns 1 if a player's helper with the specified index number exists, 0 otherwise.
+Returns 1 if a player's helper with the specified index number exists, or 0 otherwise.
 
 ```ini
 trigger1 = HelperIndexExist(5)
 trigger1 = HelperIndex(5),time > 0
 ```
+
 
 ## <a name="new_helpername">HelperName</a>
 
@@ -861,7 +864,7 @@ trigger1 = InCustomState
 
 ## <a name="new_index">Index</a> (nightly build only)
 
-[TODO] Returns player index as an integer.
+Returns the player's index as an integer. See [PlayerIndex](Triggers-(new)/#redirection_playerindex).
 
 
 ## <a name="new_indialogue">InDialogue</a>
@@ -1137,7 +1140,7 @@ trigger1 = Min(var(3), 10)
 
 ## <a name="new_movecountered">MoveCountered</a>
 
-This trigger is valid only when the player is in an attack state. MoveCountered returns 1 on attack contact, at the exact frame that p1 interrupts p2 attack (true for 1 frame, even if both P1 and P2 countered each other's moves). After contact, MoveCountered's return value will increase by 1 for each game tick that P1 is not paused. It gives 0 otherwise. See Details section of vanilla MoveContact trigger for more information.
+This trigger is valid only when the player is in an attack state. MoveCountered returns 1 on attack contact, at the exact frame that p1 interrupts p2 attack (true for 1 frame, even if both P1 and P2 countered each other's moves). After contact, MoveCountered's return value will increase by 1 for each game tick that P1 is not paused. It gives 0 otherwise. See Details section of Mugen's `MoveContact` trigger for more information.
 
 >Format:  
 >CounterCount  
@@ -1225,7 +1228,7 @@ trigger1 = MugenVersion = 1.1
 
 ## <a name="new_numplayer">NumPlayer</a> (nightly build only)
 
-Returns main players count in scene (Attached char is ignored).
+Returns the number of main players in the game (helpers, attached chars, etc are ignored).
 
 ```ini
 trigger1 = NumPlayer >= 2
@@ -1334,19 +1337,21 @@ trigger1 = Physics != A
 
 ## <a name="new_playercount">PlayerCount</a> (nightly build only)
 
-Returns total players/helpers count in scene.
+Returns total number of players (including helpers, attached chars, etc) existing ingame.
 
 ```ini
 trigger1 = PlayerCount > 5
 ```
 
+
 ## <a name="new_playerindexexist">PlayerIndexExist(n)</a> (nightly build only)
 
-Returns 1 if a player with the specified index number exists, 0 otherwise.
+Returns 1 if a player with the specified index number exists, 0 otherwise. See [PlayerIndex](Triggers-(new)/#redirection_playerindex).
 
 ```ini
 trigger1 = PlayerIndexExist(2)
 ```
+
 
 ## <a name="new_playerno">PlayerNo</a>
 
