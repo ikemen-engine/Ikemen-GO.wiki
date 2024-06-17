@@ -53,8 +53,14 @@ Redirects a trigger to the player(helpers included) with the specified index.
 ```ini
 trigger1 = PlayerIndexExist(1)
 trigger1 = PlayerIndex(1), id = 56
-```
 
+# Count all explods on screen
+for i = 1; PlayerCount; 1 {
+	if PlayerIndexExist($i) {
+		let totalExplod = $totalExplod + PlayerIndex($i), NumExplod;
+	}
+}
+```
 
 ## <a name="redirection_stateowner">StateOwner</a>
 
