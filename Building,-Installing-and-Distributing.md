@@ -118,21 +118,10 @@ And now, Ikemen can be opened double clicking `Ikemen_GO.command`, or with the t
 
 ### Part 1: Setting up the compiler
 
-Step 1: Download the Release version of MinGW-w64 and extract it.
-http://winlibs.com/
+Step 1: Install MinGW-w64 toolchain. Follow the step called "Installing the MinGW-w64 toolchain" in [this guide](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingww64-toolchain).
 
 -----------------------------------------------------------------------------------------
-Step 2: Add the `/mingw64/bin` folder to your PATH variable in Windows.
-https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/
-
-For 32-bit versions of Windows/MinGW, the folder is called `/mingw32/bin` instead.
-
------------------------------------------------------------------------------------------
-Step 3: Install Git:
-https://git-scm.com/
-
------------------------------------------------------------------------------------------
-Step 4: Install Go. The latest version is recommended.
+Step 2: Install Go. The latest version is recommended.
 https://golang.org/
 
 -----------------------------------------------------------------------------------------
