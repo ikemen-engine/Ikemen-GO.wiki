@@ -346,3 +346,7 @@ Specifies the display scale of the portrait for screenpack rendering. This value
 ```ini
 portraitscale = 1.0
 ```
+
+## <a name="new_stageportrait">Stage Portraits</a>
+
+Similarly to how characters can have a portrait, stages can have a portrait displayed on the select screen. Stage portraits are stored in the SFF file of the stage in question, using the index `9000, 1` and a default resolution of 240x100. The index used can be changed in `system.def` if desired.
