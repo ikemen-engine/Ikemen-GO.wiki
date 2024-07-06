@@ -707,6 +707,21 @@ TODO: ? Related to undocumented [PlatformAngle](State-controllers-(changed)/#cha
 trigger1 = GroundAngle != 0
 ```
 
+
+## <a name="new_groundlevel">GroundLevel</a> (nightly build only)
+
+Returns the character's ground level, which is normally 0 but can be changed via [GroundLevelOffset](State-controllers-(new)/#new_groundleveloffset).  
+  
+>Format:  
+>GroundLevel
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+
 ## <a name="new_guardbreak">GuardBreak</a>
 
 Returns 1 if character is under [guard break](Miscellaneous-Info/#guardbreak) (assigned by [GuardBreakSet](State-controllers-(new)/#new_guardbreakset) sctrl).
