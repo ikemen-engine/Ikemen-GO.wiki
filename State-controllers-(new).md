@@ -214,7 +214,7 @@ Supported parameters: airtype, animtype, attr, chainid, ctrltime, fall, fall.dam
 
 ## <a name="new_groundleveloffset">GroundLevelOffset</a> (nightly build only)
 
-Applies an offset to the player's ground level, which is otherwise 0. This makes the player treat a different position as `pos y = 0`, and therefore allows coding features such as platforms.
+Applies a temporary offset to the player's ground level, which is otherwise 0. This makes the player treat a different position as `pos y = 0`, and therefore allows coding features such as platforms.
 
 >Required parameters:  
 >value = offset (float)  
