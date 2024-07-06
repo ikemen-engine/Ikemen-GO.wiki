@@ -223,7 +223,7 @@ Applies a temporary offset to the player's ground level, which is otherwise 0. T
 [State Test]
 type = GroundLevelOffset
 trigger1 = Pos X + CameraPos X = [-160, 0]
-trigger1 = Pos Y + GroundLevel < -60
+trigger1 = Pos Y + GroundLevel <= -60
 value = -60
 ```
 
