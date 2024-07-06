@@ -212,6 +212,22 @@ Changes a player's `GetHitVar` directly, without requiring a hit.
 Supported parameters: airtype, animtype, attr, chainid, ctrltime, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guarded, hitshaketime, hittime, ID, playerno, recovertime, slidetime, xvel, yaccel, yvel
 
 
+## <a name="new_groundleveloffset">GroundLevelOffset</a> (nightly build only)
+
+Applies an offset to the player's ground level, which is otherwise 0. This makes the player treat a different position as `pos y = 0`, and therefore allows coding features such as platforms.
+
+>Required parameters:  
+>value = offset (float)  
+
+```ini
+[State Test]
+type = GroundLevelOffset
+trigger1 = Pos X + CameraPos X = [-160, 0]
+trigger1 = Pos Y + GroundLevel < -60
+value = -60
+```
+
+
 ## <a name="new_guardbreakset">GuardBreakSet</a>
 
 Sets the player's Guard Break flag.
@@ -252,6 +268,8 @@ type = Height
 trigger1 = P2StateType = L
 value = 0, -30
 ```
+
+
 ## <a name="new_hitscaleset">HitScaleSet</a>
 
 Configures the damage scales based on the parameters provided.
