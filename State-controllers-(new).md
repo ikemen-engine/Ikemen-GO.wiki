@@ -584,9 +584,12 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >camera.zoomout = *zoom_in* (float)  
 >camera.zoomin = *zoom_out* (float)  
 >camera.zoomindelay (nightly build only)
+>camera.zoominspeed (nightly build only)
+>camera.zoomoutspeed (nightly build only)
 >camera.tensionvel (nightly build only)
 >camera.cuthigh (nightly build only)
 >camera.cutlow (nightly build only)
+>camera.yscrollspeed (nightly build only)
 >camera.ytension.enable (nightly build only)
 >camera.autocenter (nightly build only)
 >playerinfo.leftbound = *left_bound* (float)  
@@ -926,7 +929,7 @@ trigger1 = Time = 0
 
 ## <a name="new_targetadd">TargetAdd</a> (nightly build only)
 
-Adds the player with the specified (player) ID to the original player's target list.  
+Adds the player with the specified ID to the original player's target list.  
 Do not confuse this player ID with a target ID. Target ID can be assigned with `chainID` parameter of [GetHitVarSet](State-controllers-(new)/#new_gethitvarset).  
 
 >Required parameters:  
