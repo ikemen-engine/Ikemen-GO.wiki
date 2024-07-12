@@ -898,7 +898,7 @@ stateno = 5600
 
 ## <a name="new_tagout">TagOut</a>
 
-Makes the P1 and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
+Makes the the player and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
 
 >Required parameters:  
 >none  
@@ -922,6 +922,16 @@ Makes the P1 and/or the specified partner enter Standby state. If no parameters 
 type = TagOut
 trigger1 = Time = 0
 ```
+
+
+## <a name="new_targetadd">TargetAdd</a> (nightly build only)
+
+Adds the player with the specified (player) ID to the original player's target list.  
+Do not confuse this player ID with a target ID. Target ID can be assigned with `chainID` parameter of [GetHitVarSet](State-controllers-(new)/#new_gethitvarset).  
+
+>Required parameters:  
+>ID = *player_ID* (int)  
+>Player ID of player to be added.
 
 
 ## <a name="new_targetdizzypointsadd">TargetDizzyPointsAdd</a>
