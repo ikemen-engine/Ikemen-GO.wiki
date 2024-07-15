@@ -1295,18 +1295,22 @@ trigger1 = P5Name = "Kumquat"
 [TODO] Returns information about the player, background or global ("all") PalFX. Accepted parameters:
 
 time  
-addr, addg, addb  
-mulr, mulg, mulb  
+add.r, add.g, add.b  
+mul.r, mul.g, mul.b  
 color, hue, invertall, invertblend  
 bg.time  
-bg.addr, bg.addg, bg.addb  
-bg.mulr, bg.mulg, bg.mulb  
+bg.add.r, bg.add.g, bg.add.b  
+bg.mul.r, bg.mul.g, bg.mul.b  
 bg.color, bg.hue, bg.invertall  
 all.time  
-all.addr, all.addg, all.addb  
-all.mulr, all.mulg, all.mulb  
+all.add.r, all.add.g, all.add.b  
+all.mul.r, all.mul.g, all.mul.b  
 all.color, all.hue, all.invertall, all.invertblend  
 
+```ini
+trigger1 = PalFXVar(add.r) != 0
+  ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
+```
 
 ## <a name="new_pausetime">PauseTime</a>
 
