@@ -1309,7 +1309,7 @@ all.color, all.hue, all.invertall, all.invertblend
 
 ```ini
 trigger1 = PalFXVar(add.r) != 0
-  ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
+  ;triggers when red has been added to the player via PalFX
 ```
 
 ## <a name="new_pausetime">PauseTime</a>
