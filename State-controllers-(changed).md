@@ -60,11 +60,16 @@ While asserted, this flag makes the player's animation advance normally even dur
 
 ### <a name="changed_assertspecial_animfreeze">AnimFreeze</a>
 
-While asserted, the player's animation will be frozen on the current frame
+While asserted, the player's animation will be frozen on the current frame.
 
 ### <a name="changed_assertspecial_autoguard">AutoGuard</a>
 
-While asserted, makes the player guard automatically, without need to press back direction
+While asserted, makes the player guard automatically, without need to press back direction. The player will also switch automatically between standing and crouching guard.
+
+### <a name="changed_assertspecial_cornerpriority">CornerPriority</a> (nightly build only)
+
+While asserted, makes the player have priority to push the enemy out of the stage's corners when their `Pos X` is the same.  
+If two players have this flag asserted, priority is handled as if neither of them had it.
 
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
