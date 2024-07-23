@@ -933,8 +933,8 @@ Adds the player with the specified ID to the original player's target list.
 Do not confuse this player ID with a target ID. Target ID can be assigned with `chainID` parameter of [GetHitVarSet](State-controllers-(new)/#new_gethitvarset).  
 
 >Required parameters:  
->ID = *player_ID* (int)  
->Player ID of player to be added.
+>PlayerID = *ID* (int)  
+>ID of player to be added.
 
 
 ## <a name="new_targetdizzypointsadd">TargetDizzyPointsAdd</a>
