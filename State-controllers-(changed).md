@@ -472,6 +472,13 @@ This parameter takes four numbers (similar to the format of a Clsn box) which fo
 
 If set to 1, the parent map is inherited by helper. Defaults to 0.
 
+### <a name="changed_helper_helpertype_projectile">HelperType = Projectile</a> (nightly build only)
+
+`HelperType` parameter now also accepts `Projectile`. This will give them projectile properties that normal helpers do not have.  
+Currently, helpers of this type will collide with each other and other projectiles when their `Clsn2` overlap.  
+
+If set to 1, the helper's life can't be reduced to 0. Defaults to 0.
+
 ### <a name="changed_helper_immortal">Immortal</a>
 
 If set to 1, the helper's life can't be reduced to 0. Defaults to 0.
@@ -503,6 +510,55 @@ If set to 1, the helper won't be destroyed after skipping round 1 intro and will
 ### <a name="changed_helper_standby">Standby</a>
 
 Helpers inherit standby flag from root characters. By using this parameter, a character can force a specific standby for its helper, regardless of the standby value of the character itself.
+
+
+## <a name="changed_hitby">HitBy</a>
+
+
+### <a name="changed_hitby_stack">Stack</a> (nightly build only)
+
+>stack = *value* (bool)  
+
+Using this parameter makes a vulnerability slot stack with other slots. This allows setting vulnerability combinations not previously possible in Mugen.  
+
+Example, make a player vulnerable to Standing Attacks and Air Projectiles:
+```ini
+[State -2, Test]
+type = hitby
+trigger1 = 1
+value = S, AA
+time = 1
+stack = 1
+
+[State -2, Test]
+type = hitby
+trigger1 = 1
+value2 = A, AP
+time = 1
+stack = 1
+```
+
+
+### <a name="changed_hitby_playerno">PlayerNo</a> (nightly build only)
+
+>playerno = *player_number* (int)  
+
+Using this parameter limits vulnerability to a specific player number.
+
+
+### <a name="changed_hitby_playerid">PlayerID</a> (nightly build only)
+
+>playerid = *player_id* (int)  
+
+Using this parameter limits vulnerability to a specific player ID.
+
+
+### <a name="changed_hitby_value">Value</a> (nightly build only)
+
+>value3 = *attr* (attr_string)  
+
+In addition to `value` and `value2`, `value3` to `value8` can now also be used. This gives each player 8 vulnerability slots.  
+
 
 ## <a name="changed_hitdef">HitDef parameters</a>
 
@@ -560,6 +616,24 @@ Specifies which of the player's sound channels the guardsound should play on. If
 
 Specifies which of the player's sound channels the hitsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
+
+### <a name="changed_hitdef_p2clsncheck">P2ClsnCheck</a> (nightly build only)
+
+>p2clsncheck= *clsn_type* (string)  
+
+This parameter makes a hit be checked against a specific type of collision box. Valid parameters are `Clsn1`, `Clsn2`, `Size` and `None`.  
+Traditionally, fighting games check throws with the `Size` box.  
+
+
+### <a name="changed_hitdef_p2clsnrequire">P2ClsnRequire</a> (nightly build only)
+
+>p2clsnrequire= *clsn_type* (string)  
+
+This parameter prevents a hit from happening if the enemy lacks a particular type of collision box, regardless of them overlapping or not with the player.  
+  
+Note: All Mugen characters were created on the assumption that lacking `Clsn2` makes them invulnerable. Therefore, if a character is designed for compatibility with other Mugen characters, this parameter should be used when checking hits against other types of collision boxes.  
+
+
 ### <a name="changed_hitdef_redlife">RedLife</a>
 
 >redlife = *hit_value*, *guard_value* (int)  
@@ -608,6 +682,11 @@ Modifies the `space` parameter of an existing Explod.
 ### <a name="changed_modifyexplod_under">under</a>
 
 Modifies the `under` parameter of an existing Explod.
+
+
+## <a name="changed_nothitby">NotHitBy</a>
+
+See HitBy.
 
 
 ## <a name="changed_palfx">PalFx parameters</a>
