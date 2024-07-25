@@ -1661,7 +1661,7 @@ trigger1 = RoundType != 0
 
 ## <a name="new_runorder">RunOrder</a> (nightly build only)
 
-[TODO] Returns player processing order.
+At the start of each frame, players are sorted into a list for code processing based on their current actions (see [character processing order](Miscellaneous-info#character-processing-order)). `RunOrder` returns their position in this list as an integer.
 
 
 ## <a name="new_scale">Scale</a> (nightly build only)
