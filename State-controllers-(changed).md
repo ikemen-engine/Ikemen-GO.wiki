@@ -66,10 +66,22 @@ While asserted, the player's animation will be frozen on the current frame.
 
 While asserted, makes the player guard automatically, without need to press back direction. The player will also switch automatically between standing and crouching guard.
 
+
 ### <a name="changed_assertspecial_cornerpriority">CornerPriority</a> (nightly build only)
 
 While asserted, makes the player have priority to push the enemy out of the stage's corners when their `Pos X` is the same.  
 If two players have this flag asserted, priority is handled as if neither of them had it.
+
+
+### <a name="changed_assertspecial_drawontop">DrawOnTop</a> (nightly build only)
+
+While asserted, makes the player sprites be drawn with the same properties of Explod `ontop` parameter.
+
+
+### <a name="changed_assertspecial_under">DrawUnder</a> (nightly build only)
+
+While asserted, makes the player sprites be drawn with the same properties of Explod `under` parameter.
+
 
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
@@ -188,6 +200,17 @@ While asserted, round related lifebar actions and internal timers are frozen (al
 ### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
 
 Disables intro and victory pose skipping via button press.
+
+
+### <a name="changed_assertspecial_runfirst">RunFirst</a> (nightly build only)
+
+While asserted, makes the player code be processed before that of any other players.
+
+
+### <a name="changed_assertspecial_runlast">RunLast</a> (nightly build only)
+
+While asserted, makes the player code be processed after all other players.
+
 
 ## <a name="changed_attackdist">AttackDist Parameters</a>
 
