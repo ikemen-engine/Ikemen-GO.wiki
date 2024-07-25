@@ -2,7 +2,7 @@
 
 The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
 
-## <a name="cmd_lrinputs">L and R inputs</a>
+## <a name="cmd_lrinputs">L and R inputs</a> (nightly build only)
 
 In addition to B and F, characters can now use L (left) and R (right) absolute directions when defining commands.  
 
