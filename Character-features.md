@@ -1,3 +1,18 @@
+# <a name="cmd">Character Commands</a>
+
+The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
+
+## <a name="cmd_lrinputs">L and R inputs</a>
+
+In addition to B and F, characters can now use L (left) and R (right) absolute directions when defining commands.  
+
+Example:
+```ini
+[Command]
+name = "QCR_x"
+command = ~D, DR, R, x
+```
+
 # <a name="cns">Character Constants</a>
 
 The character's Constants file (referenced to as `cns` in the character's DEF file) has the following new features.  
