@@ -128,10 +128,14 @@ https://golang.org/
 ### Part 2: Building the code
 
 Step 1: Download the repository.
-Step 2: Open the Build folder inside the `Ikemen_GO` folder.  
+
+Step 2: Open the Build folder inside the `Ikemen_GO` folder.
+
 Step 3: Run the `build.cmd` file.
 
-Now you should have a new folder called `bin` inside the `Ikemen_GO` folder, containing the compiled executable.
+You may need to run the command `go mod download` first in the root of the repository (the folder that contains `go.mod`) if this is your first time building. Note that as of this writing, `get.cmd` is currently in the process of being phased out and is generally not recommended.
+
+If done correctly, you should have a new folder called `bin` inside the `Ikemen_GO` folder, containing the compiled executable.
 
 # <a name="building_notes">Building Notes</a>
 
