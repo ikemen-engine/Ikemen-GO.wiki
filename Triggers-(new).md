@@ -57,6 +57,7 @@ trigger1 = PlayerIndexExist(1)
 trigger1 = PlayerIndex(1), id = 56
 
 # Count all explods on screen
+let totalExplod = 0;
 for i = 1; PlayerCount; 1 {
 	if PlayerIndexExist($i) {
 		let totalExplod = $totalExplod + PlayerIndex($i), NumExplod;
