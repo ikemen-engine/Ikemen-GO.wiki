@@ -25,11 +25,13 @@ trigger1 = HelperIndex(2), MoveType = A
 
 ## <a name="redirection_p2">P2</a>
 
-Redirects the trigger to the nearest alive opponent. Using this redirection refers to the same character as the "P2" family of triggers (P2StateNo, etc).
+Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). If that player is in State 5150 (KO) it will be skipped.  
 
-To avoid erratic behavior during team modes, the character "P2" refers to only changes when another opponent is at least 30 pixels closer to the player.
+To avoid erratic behavior during team modes, the character "P2" refers to only changes when another opponent is at least 30 pixels closer to the player.  
 
-This redirection should not be mistaken for "Player(2)".
+These properties make `P2` the optimal enemy redirection in most cases.  
+
+This redirection should not be mistaken for "Player(2)".  
 
 ```ini
 trigger1 = P2, DizzyPoints <= 100
