@@ -25,13 +25,16 @@ trigger1 = HelperIndex(2), MoveType = A
 
 ## <a name="redirection_p2">P2</a>
 
-Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). So, for instance, `P2, StateNo` is equivalent to `P2StateNo`. Note that players in state 5150 (KO) are skipped.  
+Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). So, for instance, `P2, StateNo` is equivalent to `P2StateNo`.  
 
-To avoid erratic behavior during team modes, the character "P2" refers to only changes when another opponent is at least 30 pixels closer to the player.  
+The "P2" enemy has some notable properties:  
+- If it is in state 5150 (KO), it will be ignored  
+- Is the one the character will always be facing automatically (`facep2`, etc)  
+- Only changes when another enemy is at least 30 pixels closer to the player, making it less erratic during team modes  
 
-These properties make `P2` the optimal enemy redirection in most cases.  
+All of these properties make `P2` the optimal enemy redirection in most cases.  
 
-This redirection should not be mistaken for "Player(2)".  
+Note: This redirection should not be mistaken for "Player(2)", which is always player number 2.  
 
 ```ini
 trigger1 = P2, DizzyPoints <= 100
