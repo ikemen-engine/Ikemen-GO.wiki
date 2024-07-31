@@ -25,7 +25,7 @@ trigger1 = HelperIndex(2), MoveType = A
 
 ## <a name="redirection_p2">P2</a>
 
-Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). If that player is in State 5150 (KO) it will be skipped.  
+Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). Note that players in state 5150 (KO) are skipped.  
 
 To avoid erratic behavior during team modes, the character "P2" refers to only changes when another opponent is at least 30 pixels closer to the player.  
 
