@@ -232,7 +232,14 @@ back = 50
 
 ### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
 
-This parameter lets a character get into the animation (including sprites) from another character.
+This parameter lets a character use the specified animation from another character, including their sprites.
+
+
+## <a name="changed_changeanim2">ChangeAnim2 Parameters</a> (nightly build only)
+
+### <a name="changed_changeanim2_readplayerid">ReadPlayerID</a>
+
+This parameter lets a character use the specified animation from another character, but maintaining their own sprites.
 
 
 ## <a name="changed_changestate">ChangeState parameters</a>
@@ -537,6 +544,27 @@ Helpers inherit standby flag from root characters. By using this parameter, a ch
 
 ## <a name="changed_hitby">HitBy</a>
 
+### <a name="changed_hitby_stack">New syntax</a> (nightly build only)
+
+`HitBy` (and `NotHitBy`) now also accepts a syntax similar to `HitOverride`, using `attr` and `slot` instead of `value`. Every player has access to 8 individual slots (numbered 0 to 7).  
+This new syntax is required to use the new features.  
+
+Example of equivalent code in old and new syntax:
+```ini
+[State -3, Old Syntax]
+type = hitby
+trigger1 = 1
+value = SC, AP
+time = 1
+
+[State -3, New Syntax]
+type = hitby
+trigger1 = 1
+attr = SC, AP
+slot = 0
+time = 1
+```
+
 
 ### <a name="changed_hitby_stack">Stack</a> (nightly build only)
 
@@ -576,13 +604,6 @@ Using this parameter limits vulnerability to a specific player number.
 Using this parameter limits vulnerability to a specific player ID.
 
 
-### <a name="changed_hitby_value">Value</a> (nightly build only)
-
->value3 = *attr* (attr_string)  
-
-In addition to `value` and `value2`, `value3` to `value8` can now also be used. This gives each player 8 vulnerability slots.  
-
-
 ## <a name="changed_hitdef">HitDef parameters</a>
 
 ### <a name="changed_hitdef_dizzypoints">DizzyPoints</a>
@@ -590,6 +611,21 @@ In addition to `value` and `value2`, `value3` to `value8` can now also be used. 
 >dizzypoints = *hit_value* (int)  
 
 Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+
+
+### <a name="changed_hitdef_downrecover">Down.Recover</a> (Nightly build only)
+
+>down.recover = *recover_flag* (bool)  
+
+This parameter controls the enemy's ability to use "fast recovery from lie down" after being hit.  
+
+
+### <a name="changed_hitdef_downrecovertime">Down.RecoverTime</a> (Nightly build only)
+
+>down.recovertime = *recover_time* (int)  
+
+This parameter determines how long the enemy will stay down (in state 5110) after being knocked down. Defaults to the enemy's `data.liedown.time` constant. Together with `down.recover`, this allows one to effectively apply "hard knockdown" states on the enemy.
+
 
 ### <a name="changed_hitdef_envshakemul">envshake.mul</a>
 
