@@ -507,6 +507,67 @@ teamside = 2
 ```
 
 
+## <a name="new_modifyhitdef">ModifyHitDef</a> (nightly build only)
+
+Using this state controller will update the specified parameters of the player's currently active `HitDef`. Has no effect if no `HitDef` is active.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>same as HitDef  
+
+```ini
+[State Test]
+type = ModifyHitdef
+trigger1 = AnimElem = 5
+hitFlag = MA
+damage = 100, 25
+```
+
+
+## <a name="new_modifyprojectile">ModifyProjectile</a> (nightly build only)
+
+Using this state controller will update the specified parameters for the projectiles with the specified `ID`.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>ID = projectile_ID (int)  
+>The ID of the projectiles to modify. Defaults to -1 (all the player's projectiles)  
+>  
+>Also same parameters as Projectile  
+
+```ini
+[State Test]
+type = ModifyProjectile
+trigger1 = AnimElem = 4
+ID = 1005     ; Modify all projectiles with this ID
+projID = 1010 ; Replace their ID with this one
+accel = -0.1, -0.1
+```
+
+
+## <a name="new_modifyreversaldef">ModifyReversalDef</a> (nightly build only)
+
+Using this state controller will update the specified parameters of the player's currently active `ReversalDef`. Has no effect if no `ReversalDef` is active.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>same as ReversalDef  
+
+```ini
+[State Test]
+type = ModifyReversalDef
+trigger1 = AnimElem = 4
+reversal.attr = S, AA
+fall = 0
+```
+
+
 ## <a name="new_modifysnd">ModifySnd</a> (nightly build only)
 
 Modifies the following sound parameters on-the-fly. This cannot modify the `lowpriority` parameter. If you need your sound to be low priority, call PlaySnd with the respective parameter set.
