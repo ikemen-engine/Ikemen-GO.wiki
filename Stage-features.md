@@ -22,6 +22,8 @@ The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed 
 In addition to 0 and 1, this parameter now also accepts -1.  
 Elements in layer -1 will be drawn behind layer 0. While this does not alter stage functionality itself, it can allow characters to be drawn between the elements in those two layers.  
 
+Note: For the sake of backwards compatibility, currently this feature only works in stages with `ikemenversion`.
+
 
 ## <a name="changed_bgctrl">[BGCtrl] (controllers)</a>
 
