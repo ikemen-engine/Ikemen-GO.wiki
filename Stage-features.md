@@ -14,7 +14,7 @@ Some stage parameters are carried over from MUGEN, but with their functionality 
 The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
 
 
-### <a name="changed_bg_layerno">layerno</a>
+### <a name="changed_bg_layerno">layerno</a> (nightly build only)
 
 >layerno = *layer_number* (int)  
 >Specifies the stage layer on which the element will be drawn  
