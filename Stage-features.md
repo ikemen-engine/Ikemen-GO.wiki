@@ -40,6 +40,16 @@ Ikemen `v0.99.0` and below: the lack of boundhigh zoomout correction is the inte
 in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected varies per stage, so it can't be done automatically due to the varying zoomdelta of the background layer that determines the boundhigh of the stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to zoomout is constant. For boundhigh, the zoomdelta of the layer is set to 0.2 or 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh. In MUGEN 1.1, there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state, and in some cases, boundhigh is set according to this. Also, some creators set boundhigh ignoring the zoomout bug of 1.1. 
 
 
+## <a name="changed_reflection">[Reflection]</a>
+
+### <a name="changed_reflection_layerno">layerno</a> (nightly build only)
+
+>layerno = *layer_number* (int)  
+>Specifies the stage layer on which the reflection will be drawn  
+
+Stage reflections can now use `layerno = -1` in order to draw the reflections behind layer 0. This allows reflection effects such as watter puddles.  
+
+
 ## <a name="changed_shadow">[Shadow]</a>
 
 ### <a name="changed_shadow_color">Color</a>
