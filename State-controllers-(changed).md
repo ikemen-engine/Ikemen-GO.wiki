@@ -469,7 +469,8 @@ Interpolation.PalFx.Mul = 256, 0, 0;
 
 ### <a name="changed_explod_layerno">LayerNo</a> (nightly build only)
 
-Specify on which layer the explod should be drawn. Defaults to same layer as the player.
+Specify on which layer the explod should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.  
+Layer number 1 is effectively the same as the legacy `ontop` parameter.  
 
 
 ### <a name="changed_explod_palfx">PalFx</a>
@@ -487,9 +488,13 @@ Affect how the explod is drawn when `xangle` or `yangle` is not zero.
 
 If set to 1, the Explod will be removed if the character changes state. Defaults to 0.
 
+
 ### <a name="changed_explod_under">under</a>
 
 If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
+
+Note: In the nightly build, under was adjusted to be more accurate to Mugen, so this is currently no longer true.
+
 
 ### <a name="changed_explod_window">window</a>
 
@@ -839,7 +844,7 @@ This parameter makes the sound be interrupted if the player changes states.
 
 ### <a name="changed_projectile_layerno">LayerNo</a> (nightly build only)
 
-Specify on which layer the projectileshould be drawn. Defaults to same layer as the player.
+Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
 
 
 ### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
