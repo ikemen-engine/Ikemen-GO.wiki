@@ -976,6 +976,8 @@ Returns if the player is host in online match.
 ```ini
 trigger1 = IsHost
 ```
+
+
 ## <a name="new_jugglepoints">JugglePoints</a> (nightly build only)
 
 Returns the remaining juggle points between the player and another player with the specified ID. If the specified ID is not yet a target of the first player, the trigger will simply return the maximum juggle points.
@@ -994,6 +996,7 @@ Returns the remaining juggle points between the player and another player with t
 trigger1 = JugglePoints(EnemyNear, ID) < 10
 ```
 
+
 ## <a name="new_lastplayerid">LastPlayerID</a> (nightly build only)
 
 Returns the ID number of the last spawned player or helper.
@@ -1010,6 +1013,25 @@ Returns the ID number of the last spawned player or helper.
 ```ini
 trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
 ```
+
+
+## <a name="new_layerno">LayerNo</a> (nightly build only)
+
+Returns the layer number on which the character is currently being drawn on.
+
+>Format:  
+>LayerNo
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = LayerNo = -1
+```
+
 
 ## <a name="new_lerp">Lerp (Math)</a> (nightly build only)
 
