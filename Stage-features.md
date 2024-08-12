@@ -5,12 +5,22 @@ Some stage parameters are carried over from MUGEN, but with their functionality 
 
 ## <a name="changed_bg">[BG] (elements)</a>
 
+
 ### <a name="changed_bg_zoomdelta">zoomdelta</a>
 
 >zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
 >Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
 
 The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
+
+
+### <a name="changed_bg_layerno">layerno</a>
+
+>layerno = *layer_number* (int)  
+>Specifies the stage layer on which the element will be drawn  
+
+In addition to 0 and 1, this parameter now also accepts -1.  
+Elements in layer -1 will be drawn behind layer 0. While this does not alter stage functionality itself, it can allow characters to be drawn between the elements in those two layers.  
 
 
 ## <a name="changed_bgctrl">[BGCtrl] (controllers)</a>
@@ -40,6 +50,7 @@ The `color` parameter will be disabled if the stage's `mugenversion` is 1.1 and 
 # <a name="new_bg">New Stage Parameters</a>
 
 Below are new parameters exclusive to Ikemen GO.  
+
 
 ## <a name="new_bg">[BG] (elements)</a>
 
