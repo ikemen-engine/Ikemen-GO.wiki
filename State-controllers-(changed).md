@@ -73,23 +73,9 @@ While asserted, makes the player have priority to push the enemy out of the stag
 If two players have this flag asserted, priority is handled as if neither of them had it.
 
 
-### <a name="changed_assertspecial_drawontop">DrawOnTop</a> (nightly build only)
-
-While asserted, makes the player sprites be drawn with the same properties of Explod `ontop` parameter.
-
-
-### <a name="changed_assertspecial_under">DrawUnder</a> (nightly build only)
-
-While asserted, makes the player sprites be drawn with the same properties of Explod `under` parameter.
-
-
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
 While asserted all players won't die from taking damage.
-
-### <a name="changed_assertspecial_ignoreclsn2push">IgnoreClsn2Push</a> (nightly build only)
-
-In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Clsn2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
 
 ### <a name="changed_assertspecial_immovable">Immovable</a> (nightly build only)
 
@@ -212,6 +198,11 @@ While asserted, makes the player code be processed before that of any other play
 While asserted, makes the player code be processed after all other players.
 
 
+### <a name="changed_assertspecial_sizepushonly">SizePushOnly</a> (nightly build only)
+
+In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Clsn2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
+
+
 ## <a name="changed_attackdist">AttackDist Parameters</a>
 
 ### <a name="changed_attackdist_back">Back</a> (nightly build only)
@@ -287,7 +278,9 @@ mul = 0.9
 ```
 In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
 
+
 ## <a name="changed_explod">Explod parameters</a>
+
 
 ### <a name="changed_explod_animelem">AnimElem</a>
 
@@ -320,6 +313,7 @@ removeongethit = 0
 ignorehitpause = 1
 ```
 In this case, when explod spawns its animation will start from the 3'rd frame.
+
 
 ### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
 
@@ -366,6 +360,7 @@ Focal Length of the projection. Does nothing when `projection` is not perspectiv
 This value is fixed in Mugen 1.1, the explods will look differently under different different resolution/loaclcoord/camera zoom.
 In Ikemen, this value scales internally like xy scales so that the explods will always look the same.
 Default value is 2048.
+
 
 ### <a name="changed_explod_interpolation">Interpolation</a> (nightly build only)
 
@@ -470,6 +465,12 @@ PalFx.Mul = 0, 0, 256;
 Interpolation.Time = 50;
 Interpolation.PalFx.Mul = 256, 0, 0;
 ```
+
+
+### <a name="changed_explod_layerno">LayerNo</a> (nightly build only)
+
+Specify on which layer the explod should be drawn. Defaults to same layer as the player.
+
 
 ### <a name="changed_explod_palfx">PalFx</a>
 
@@ -832,21 +833,31 @@ This parameter makes the sound be interrupted if the player gets hit. Defaults t
 
 This parameter makes the sound be interrupted if the player changes states.
 
+
 ## <a name="changed_projectile">Projectile parameters</a>
+
+
+### <a name="changed_projectile_layerno">LayerNo</a> (nightly build only)
+
+Specify on which layer the projectileshould be drawn. Defaults to same layer as the player.
+
 
 ### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
 
 This parameter makes the projectile's collision boxes match its scale.
 
+
 ### <a name="changed_projectile_projangle">ProjAngle</a>
 
 Specifies the angle to rotate the Projectile animation.
+
 
 ## <a name="changed_screenbound">ScreenBound parameters</a>
 
 ### <a name="changed_screenbound_stagebound">StageBound</a>
 
 Lets a character bypass leftbound and rightbound from stage.
+
 
 ## <a name="changed_selfstate">SelfState parameters</a>
 
@@ -856,11 +867,32 @@ Change to the state of the character with the specified Player ID. If successful
   
 See also [ChangeState](State-controllers-(changed)/#changed_changestate).
 
+
+## <a name="changed_sprpriority">SprPriority Parameters</a>
+
+### <a name="changed_sprpriority_layerno">LayerNo</a> (nightly build only)
+
+>layerno = *layer_number* (int)
+
+Change the layer number on which the player is drawn on. Valid values are -1, 0 and 1. Defaults to 0.  
+[TODO - Link to explanation on layer drawing order]
+
+Example:
+```ini
+[State Test]
+type = SprPriority
+trigger1 = Time = 0
+value = 5
+layerno = -1
+```
+
+
 ## <a name="changed_targetlifeadd">TargetLifeAdd parameters</a>
 
 ### <a name="changed_targetlifeadd_dizzy">Dizzy</a>
 
 If set to 1, enables life to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
+
 
 ## <a name="changed_zoom">Zoom parameters</a>
 
