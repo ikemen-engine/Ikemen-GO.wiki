@@ -55,15 +55,15 @@ This controller allows (de)activating the player's commands without any button p
 >String specifying the command to assert.  
 >  
 >Optional parameters:  
->buffertime = *time* (int)  
->How long the command will be active for.  
+>buffer.time = *time* (int)  
+>Number of ticks during which the command will be buffered. Defaults to 1.
 
 ```ini
 [State Test]
 type = AssertCommand
 trigger1 = time = 10
 name = "QCF_x"
-buffertime = 5
+buffer.time = 5
 ```
 
 
