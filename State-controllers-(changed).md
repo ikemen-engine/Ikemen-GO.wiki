@@ -48,19 +48,24 @@ Scale = 0.5, 0.5
 RescaleClsn = 1
 ```
 
+
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
 
+
 ## <a name="changed_assertspecial">AssertSpecial parameters</a>
+
 
 ### <a name="changed_assertspecial_animatehitpause">AnimateHitpause</a> (nightly build only)
 
 While asserted, this flag makes the player's animation advance normally even during a hitpause.
 
+
 ### <a name="changed_assertspecial_animfreeze">AnimFreeze</a>
 
 While asserted, the player's animation will be frozen on the current frame.
+
 
 ### <a name="changed_assertspecial_autoguard">AutoGuard</a>
 
@@ -73,81 +78,105 @@ While asserted, makes the player have priority to push the enemy out of the stag
 If two players have this flag asserted, priority is handled as if neither of them had it.
 
 
+### <a name="changed_assertspecial_drawunder">DrawUnder </a> (nightly build only)
+
+While asserted, makes the player sprites be drawn with the same properties of Explod `under` parameter. That is, if the player is on layer 0, it will always be drawn behind lifebars and character shadows.
+
+
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
 While asserted all players won't die from taking damage.
+
 
 ### <a name="changed_assertspecial_immovable">Immovable</a> (nightly build only)
 
 While asserted it will prevent the character from being moved when other characters push against it. If two characters with this flag move against each other, they will push each other normally.
 
+
 ### <a name="changed_assertspecial_noailevel">NoAiLevel</a>
 
 While asserted, makes the player AILevel and AILevelF triggers return 0
+
 
 ### <a name="changed_assertspecial_noairjump">NoAirJump</a>
 
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
 
+
 ### <a name="changed_assertspecial_nobrake">NoBrake</a>
 
 Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
+
 
 ### <a name="changed_assertspecial_nocrouch">NoCrouch</a>
 
 Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`.
 
+
 ### <a name="changed_assertspecial_nodizzypointsdamage">NoDizzyPointsDamage</a>
 
 While asserted, player won't be affected by a HitDef's dizzypoints parameter.
+
 
 ### <a name="changed_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
 Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`.
 
+
 ### <a name="changed_assertspecial_nofallcount">NoFallCount</a>
 
 Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`.
+
 
 ### <a name="changed_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
 
 Disables the hard-coded defence increase when `StateNo=5070 || StateNo=5100`.
 
+
 ### <a name="changed_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
 
 Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`.
+
 
 ### <a name="changed_assertspecial_noguardko">NoGuardKo</a>
 
 While asserted player won't die from taking chip damage.
 
+
 ### <a name="changed_assertspecial_noguarddamage">NoGuardDamage</a>
 
 While asserted, player won't be affected by HitDef damage *guard_damage*.
+
 
 ### <a name="changed_assertspecial_noguardpointsdamage">NoGuardPointsDamage</a>
 
 While asserted, player won't be affected by HitDef guardpoints.
 
+
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`).
+
 
 ### <a name="changed_assertspecial_nohitdamage">NoHitDamage</a>
 
 While asserted, player won't be affected by HitDef damage *hit_damage*.
 
+
 ### <a name="changed_assertspecial_noinput">NoInput</a>
 
 While asserted, makes the player ignore any player/CPU inputs.
+
 
 ### <a name="changed_assertspecial_nointroreset">NoIntroReset</a>
 
 While asserted, prevents a player from being forced to their starting position after the round number announcement.
 
+
 ### <a name="changed_assertspecial_nojump">NoJump</a>
 
 Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
+
 
 ### <a name="changed_assertspecial_noko">NoKo</a>
 
@@ -155,29 +184,41 @@ While asserted, the player won't die from taking damage.
 
 **Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag.
 
+
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
 While asserted, player won't be affected by HitDef velocity adjustments upon KO.
+
 
 ### <a name="changed_assertspecial_nomakedust">NoMakeDust</a>
 
 While asserted, the player does not generate hardcoded dust effects.
 
+
 ### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
 
 While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team).
+
 
 ### <a name="changed_assertspecial_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
 
+
 ### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
 
 While asserted, keeps the opponent from automatically turning to face the player.
 
+
 ### <a name="changed_assertspecial_postroundinput">PostRoundInput</a>
 
 While asserted, player's inputs are not disabled post-match (`RoundState>2 || RoundState=-1`).
+
+
+### <a name="changed_assertspecial_projtypecollision">ProjTypeCollision</a> (nightly build only)
+
+While asserted, the player will clash with projectiles (and other players with the same flag) if their `Clsn2` boxes overlap. This allows helpers to easily replicate this kind of projectile clashing.
+
 
 ### <a name="changed_assertspecial_roundfreeze">RoundFreeze</a>
 
@@ -217,6 +258,33 @@ trigger1 = 1
 value = 100
 back = 50
 ```
+
+
+## <a name="changed_attackmulset">AttackMulSet Parameters</a>
+
+### <a name="changed_attackdist_damage">Damage</a> (nightly build only)
+
+Sets an attack multiplier for regular damage only.
+
+
+### <a name="changed_attackdist_dizzypoints">DizzyPoints</a> (nightly build only)
+
+Sets an attack multiplier for dizzy points only.
+
+
+### <a name="changed_attackdist_guardpoints">GuardPoints</a> (nightly build only)
+
+Sets an attack multiplier for guard points only.
+
+
+### <a name="changed_attackdist_redlife">RedLife</a> (nightly build only)
+
+Sets an attack multiplier for red life only.
+
+
+### <a name="changed_attackdist_value">Value</a>
+
+Sets the attack multiplier for all types of damage.
 
 
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
@@ -491,9 +559,7 @@ If set to 1, the Explod will be removed if the character changes state. Defaults
 
 ### <a name="changed_explod_under">under</a>
 
-If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
-
-Note: In the nightly build, under was adjusted to be more accurate to Mugen, so this is currently no longer true.
+If set to 1 and the explod is on layer 0, it will always be drawn behind lifebars and character shadows.
 
 
 ### <a name="changed_explod_window">window</a>
@@ -502,18 +568,12 @@ Note: In the nightly build, under was adjusted to be more accurate to Mugen, so 
 
 This parameter takes four numbers (similar to the format of a Clsn box) which forms a rectangle outside of which the pixels will not be rendered.
 
+
 ## <a name="changed_helper">Helper parameters</a>
 
 ### <a name="changed_helper_extendsmap">ExtendsMap</a>
 
 If set to 1, the parent map is inherited by helper. Defaults to 0.
-
-### <a name="changed_helper_helpertype_projectile">HelperType = Projectile</a> (nightly build only)
-
-`HelperType` parameter now also accepts `Projectile`. This will give them projectile properties that normal helpers do not have.  
-Currently, helpers of this type will collide with each other and other projectiles when their `Clsn2` overlap.  
-
-If set to 1, the helper's life can't be reduced to 0. Defaults to 0.
 
 ### <a name="changed_helper_immortal">Immortal</a>
 
