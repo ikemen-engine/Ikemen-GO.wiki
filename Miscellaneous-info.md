@@ -585,13 +585,17 @@ Currently, type 2 is enforced during netplay.
 "InputSOCDResolution": 2,
 ```
 
-# <a name="guardmechanic">Guard mechanic</a>
+
+# <a name="guarding_frameadvantage">Guarding and frame advantage</a>
 
 In Mugen, characters will check if they should start guarding before processing their states. This makes it so that a character is unable to guard in the same frame where they return to an idle state, and wrongly makes them able to guard in the first frame of an attack.
 
 In Ikemen GO, a character's states will be processed before checking if the character should start guarding. This allows a character to guard in the same frame that they return to an idle state. This is similar to most fighting games, but the opposite of what Mugen did.
 
 Because of this change and to maintain backward compatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
+
+**Note:** For these reasons, frame data scripts developed for Mugen may be off by 1 frame when used in Ikemen GO.
+
 
 # <a name="movelists">Movelists</a>
 
