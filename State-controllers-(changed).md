@@ -286,6 +286,16 @@ Sets an attack multiplier for red life only.
 
 Sets the attack multiplier for all types of damage.
 
+Example:
+```ini
+[State Test]
+type = AttackMulSet
+trigger1 = 1
+Damage = 0.50
+RedLife = 2.00
+DizzyPoints = 0.75
+GuardPoints = 0.00
+```
 
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
 
