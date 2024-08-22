@@ -1517,6 +1517,30 @@ Example:
 trigger1 = PrevStateType = C
 ```
 
+## <a name="new_projvar">ProjVar</a> (nightly build only)
+
+Returns the specified projectile parameter. Use -1 for ID to iterate over all projectiles.
+
+>Format:  
+>ProjVar(id,index,param)  
+>  
+>Arguments:  
+>id  
+>Expression 1  
+>  
+>index  
+>Expression 2  
+>  
+>param  
+>Valid values are projremove, projremovetime, shadow r, shadow g, shadow b, misstime, hits, priority, hitanim, remanim, cancelanim, vel x, vel y, velmul x, velmul y, remvelocity x, remvelocity y, accel x, accel y, scale x, scale y, angle, pos x, pos y, sprpriority, stagebound, edgebound, lowbound, highbound, anim, animelem, pausemovetime  
+>  
+>Return type:  
+>int or float  
+
+```ini
+fvar(0) = ProjVar(1000, 0, vel X)
+```
+
 ## <a name="new_rad">Rad (Math)</a> (nightly build only)
 
 Converts an argument value from degree to radians.
