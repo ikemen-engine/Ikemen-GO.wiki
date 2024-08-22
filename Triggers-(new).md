@@ -323,6 +323,29 @@ Takes three arguments, returns a value clamped to an inclusive range of two spec
 fvar(10) = Clamp(fvar(10),10 100)
 ```
 
+## <a name="new_clamp">ClsnVar</a> (nightly build only)
+
+Returns the specified CLSN coordinate from the specified CLSN index. Back always returns the back coordinate, and front always returns the front coordinate, even if they are reversed in the .AIR file. All coordinates are in the same coordinate space as .AIR and are scaled according to localcoord.
+>Format:  
+>ClsnVar(value_type,index,elem)  
+>  
+>Arguments:  
+>value_type  
+>Valid Values are clsn1, clsn2, and size  
+>  
+>min  
+>Expression  
+>  
+>elem  
+>Valid values are back, front, top, and bottom  
+>  
+>Return type:  
+>float  
+
+```ini
+fvar(0) = ClsnVar(Clsn2, 0, Back)
+```
+
 ## <a name="new_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
