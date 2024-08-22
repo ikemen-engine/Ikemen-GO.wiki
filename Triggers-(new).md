@@ -323,7 +323,7 @@ Takes three arguments, returns a value clamped to an inclusive range of two spec
 fvar(10) = Clamp(fvar(10),10 100)
 ```
 
-## <a name="new_clamp">ClsnVar</a> (nightly build only)
+## <a name="new_clsnvar">ClsnVar</a> (nightly build only)
 
 Returns the specified CLSN coordinate from the specified CLSN index. Back always returns the back coordinate, and front always returns the front coordinate, even if they are reversed in the .AIR file. All coordinates are in the same coordinate space as .AIR and are scaled according to localcoord.
 >Format:  
@@ -333,7 +333,7 @@ Returns the specified CLSN coordinate from the specified CLSN index. Back always
 >value_type  
 >Valid Values are clsn1, clsn2, and size  
 >  
->min  
+>index  
 >Expression  
 >  
 >elem  
