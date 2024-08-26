@@ -979,7 +979,7 @@ If set to 1, the zoom position is restricted to the current camera position. Def
 
 ### <a name="changed_zoom_lag">Lag</a>
 
-Controls the smoothing effect for camera position and scale transitions during zoom, with smaller values leading to quicker adjustments and larger values causing more gradual changes. Defaults to 0 (camera snaps instantly to the target zoom position and scale without)
+Controls the smoothing effect for camera position and scale transitions during zoom, with smaller values leading to quicker adjustments and larger values causing more gradual changes. Defaults to 0 (camera snaps instantly)
 
 ### <a name="changed_zoom_pos">Pos</a>
 
