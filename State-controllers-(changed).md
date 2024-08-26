@@ -983,11 +983,11 @@ TODO
 
 ### <a name="changed_zoom_pos">Pos</a>
 
-TODO
+The position on screen to bind the zoom, relative to the center of the screen. A value of Pos X, Pos Y will zoom in on P1.
 
 ### <a name="changed_zoom_scale">Scale</a>
 
-TODO
+The value by which to zoom in. A value of 1.0 or greater is required. A value of 2 will double the scale of all sprites.
 
 ### <a name="changed_zoom_stagebound">StageBound</a>
 
