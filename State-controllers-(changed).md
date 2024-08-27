@@ -133,6 +133,11 @@ Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`.
 Disables the hard-coded defence increase when `StateNo=5070 || StateNo=5100`.
 
 
+### <a name="changed_assertspecial_nofallhitflag">NoFallHitflag</a> (nightly build only)
+
+While asserted, every `HitDef` will act as if its `HitFlag` has no `F` parameter. In other words, the player becomes unable to hit falling enemies.
+
+
 ### <a name="changed_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
 
 Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`.
@@ -192,7 +197,7 @@ While asserted, player won't be affected by HitDef velocity adjustments upon KO.
 
 ### <a name="changed_assertspecial_nomakedust">NoMakeDust</a>
 
-While asserted, the player does not generate hardcoded dust effects.
+While asserted, the player does not generate hardcoded dust effects. The `MakeDust` state controller will also have no effect.
 
 
 ### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
