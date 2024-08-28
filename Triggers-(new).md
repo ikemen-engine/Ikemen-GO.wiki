@@ -530,6 +530,27 @@ trigger3 = EnvShakeVar(ampl) = -4
 ```
 
 
+## <a name="new_explodvar">ExplodVar</a> (nightly build only)
+
+Returns the specified explod parameter. Use -1 for ID to iterate over all explods.
+
+>Format:  
+>ExplodVar(id,index,param)  
+>  
+>Arguments:  
+>id  
+>Expression 1  
+>  
+>index  
+>Expression 2  
+>  
+>param  
+>Valid values are anim, animelem, pos x, pos y, scale x, scale y, vel x, vel y, accel x, accel y, angle, angle x, angle y, removetime, pausemovetime, sprpriority  
+>  
+>Return type:  
+>int or float  
+
+
 ## <a name="new_fightscreenvar">FightScreenVar</a> (nightly build only)
 
 Returns information about the fight screen (commonly referred to as "lifebars").
