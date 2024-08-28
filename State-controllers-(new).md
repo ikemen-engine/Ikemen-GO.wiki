@@ -667,7 +667,10 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >shadow.yscale = *yscale* (float)  
 >shadow.fade.range = *end* (int), *begin* (int)  
 >shadow.xshear = *xshear* (float)  
+>shadow.offset = *xoff* (float), *yoff* (float)  
 >reflection.intensity = *intensity* (int)  
+>reflection.yscale = *yscale* (float)  
+>reflection.offset = *xoff* (float), *yoff* (float)  
 >
 >Details:  
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
