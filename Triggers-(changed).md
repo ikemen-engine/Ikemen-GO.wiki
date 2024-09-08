@@ -248,6 +248,12 @@ Returns last HitDef `score` value. (float)
 Returns the value of either groundtype or airtype, depending on the character's StateType upon being hit. Such a trigger was documented in Mugen but did not work.
 
 
+### <a name="changed_gethitvar_xaccel">xaccel</a> (nightly build only)
+
+Returns the acceleration set by the hit. (float)  
+This value is not used in the default configuration of Ikemen GO, but can be called by the players.  
+
+
 ## <a name="changed_p2bodydisty">P2BodyDist Y</a> (nightly build only)
 
 In Mugen, this trigger merely does the same as `P2Dist Y`. If a character has `ikemenversion`, it will instead return the distance between the size boxes of the two players.
