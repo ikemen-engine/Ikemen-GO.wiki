@@ -796,18 +796,20 @@ Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
 
 Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
 
-## <a name="changed_hitoverride">HitOverride parameters</a>
-
-### <a name="changed_hitoverride_keepstate">KeepState</a> (nightly build only)
-
-If set to 1, the character will override a hit without changing states at all.
-
 
 ### <a name="changed_hitdef_xaccel">xaccel</a> (nightly build only)
 
 >xaccel = *accel* (float) 
 
-Specifies the x acceleration to impart to P2 if the hit connects. Defaults to 0. For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.
+Specifies the x acceleration to impart to P2 if the hit connects. Defaults to 0.  
+For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.  
+
+
+## <a name="changed_hitoverride">HitOverride parameters</a>
+
+### <a name="changed_hitoverride_keepstate">KeepState</a> (nightly build only)
+
+If set to 1, the character will override a hit without changing states at all.
 
 
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
