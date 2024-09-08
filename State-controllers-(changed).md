@@ -803,6 +803,13 @@ Makes the HitDef be treated as an attack from the TeamSide you specify (similar 
 If set to 1, the character will override a hit without changing states at all.
 
 
+### <a name="changed_hitdef_xaccel">xaccel</a> (nightly build only)
+
+>xaccel = *accel* (float) 
+
+Specifies the x acceleration to impart to P2 if the hit connects. Defaults to 0. For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.
+
+
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
 
 If a character has `ikemenversion`, modifying an explod timer such as `bindtime` or `removetime` will use the current frame as the reference time. For example, if `removetime` is modified to 10, the explod will be removed 10 frames later, regardless of what the original time was. (nightly build only)
