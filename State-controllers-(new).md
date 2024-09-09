@@ -528,16 +528,14 @@ damage = 100, 25
 
 ## <a name="new_modifyprojectile">ModifyProjectile</a> (nightly build only)
 
-Using this state controller will update the specified parameters for the projectiles with the specified `ID`.
+Using this state controller will update the specified parameters for the projectiles with the specified `ID`. Syntax is essentially the same as for `Projectile`.
 
 >Required parameters:  
 >none  
 >  
->Optional parameters:  
+>Optional parameters:   
 >ID = projectile_ID (int)  
 >The ID of the projectiles to modify. Defaults to -1 (all the player's projectiles)  
->  
->Also same parameters as Projectile  
 
 ```ini
 [State Test]
@@ -546,6 +544,7 @@ trigger1 = AnimElem = 4
 ID = 1005     ; Modify all projectiles with this ID
 projID = 1010 ; Replace their ID with this one
 accel = -0.1, -0.1
+teamside = 2
 ```
 
 
