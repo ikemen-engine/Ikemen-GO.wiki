@@ -1554,7 +1554,7 @@ Returns the specified projectile parameter. Use -1 for ID to iterate over all pr
 >Expression 2  
 >  
 >param  
->Valid values are projremove, projremovetime, shadow r, shadow g, shadow b, misstime, hits, priority, hitanim, remanim, cancelanim, vel x, vel y, velmul x, velmul y, remvelocity x, remvelocity y, accel x, accel y, scale x, scale y, angle, pos x, pos y, sprpriority, stagebound, edgebound, lowbound, highbound, anim, animelem, pausemovetime  
+>Valid values are projremove, projremovetime, shadow r, shadow g, shadow b, misstime, hits, priority, hitanim, remanim, cancelanim, vel x, vel y, velmul x, velmul y, remvelocity x, remvelocity y, accel x, accel y, scale x, scale y, angle, pos x, pos y, sprpriority, stagebound, edgebound, lowbound, highbound, anim, animelem, pausemovetime, projID, teamside  
 >  
 >Return type:  
 >int or float  
