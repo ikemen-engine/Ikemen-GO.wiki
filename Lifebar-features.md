@@ -209,9 +209,25 @@ Changes the rounding of `p#.value.text`.
 
 In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
 
-### <a name="existing_round_final">Final round element</a>
 
-If exists, `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
+### <a name="existing_round_single">Single round elements</a> (nightly build only)
+
+If it exists, the `round.single.` group will be used when the match consists of only 1 round.
+
+```ini
+round.single.offset = 640, 480
+round.single.font = 1, 0, 0
+round.single.text = "Get ready!"
+round.single.displaytime = 60
+round.single.scale = 1, 1
+round.single.snd = 0, 11
+```
+
+
+### <a name="existing_round_final">Final round elements</a>
+
+If it exists, the `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
+
 
 ### <a name="existing_bg_top_layers_roundanims">Background and top layers for all round animations</a>
 
