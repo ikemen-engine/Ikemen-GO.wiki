@@ -467,6 +467,25 @@ Modifies currently playing music.
 >Frequency multiplier of the BGM (control pitch & tempo).  
 
 
+## <a name="new_modifyhitdef">ModifyHitDef</a> (nightly build only)
+
+Using this state controller will update the specified parameters of the player's currently active `HitDef`. Has no effect if no `HitDef` is active.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>same as HitDef  
+
+```ini
+[State Test]
+type = ModifyHitdef
+trigger1 = AnimElem = 5
+hitFlag = MA
+damage = 100, 25
+```
+
+
 ## <a name="new_modifyplayer">ModifyPlayer</a> (nightly build only)
 
 Allows changing some character parameters that are otherwise out of reach. This state controller should be used with care.
@@ -509,25 +528,6 @@ trigger1 = time = 0
 name = "Suave Dude"
 lifemax = 2000
 teamside = 2
-```
-
-
-## <a name="new_modifyhitdef">ModifyHitDef</a> (nightly build only)
-
-Using this state controller will update the specified parameters of the player's currently active `HitDef`. Has no effect if no `HitDef` is active.
-
->Required parameters:  
->none  
->  
->Optional parameters:  
->same as HitDef  
-
-```ini
-[State Test]
-type = ModifyHitdef
-trigger1 = AnimElem = 5
-hitFlag = MA
-damage = 100, 25
 ```
 
 
