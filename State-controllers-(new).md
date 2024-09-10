@@ -467,9 +467,11 @@ Modifies currently playing music.
 >Frequency multiplier of the BGM (control pitch & tempo).  
 
 
-## <a name="new_modifychar">ModifyChar</a> (nightly build only)
+## <a name="new_modifyplayer">ModifyPlayer</a> (nightly build only)
 
 Allows changing some character parameters that are otherwise out of reach. This state controller should be used with care.
+
+Note: This state controller was briefly named `ModifyChar` during development.
 
 >Required parameters:  
 >none  
@@ -496,10 +498,13 @@ Allows changing some character parameters that are otherwise out of reach. This 
 >  
 >teamside = *side* (int)  
 >Changes the character's team side.  
+>  
+>helperID = *id* (int)  
+>Changes a helper's helper ID.
 
 ```ini
 [State Test]
-type = ModifyChar
+type = ModifyPlayer
 trigger1 = time = 0
 name = "Suave Dude"
 lifemax = 2000
