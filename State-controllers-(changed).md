@@ -33,6 +33,7 @@ For AllPalFx it accepts 2 values:
 
 Defaults to 0 if omitted. If 1 it inverts blending on chars "layer".
 
+
 ## <a name="changed_angledraw">AngleDraw Parameters</a>
 
 ### <a name="changed_angledraw_rescaleclsn">RescaleClsn</a> (nightly build only)
@@ -47,6 +48,11 @@ trigger1 = 1
 Scale = 0.5, 0.5
 RescaleClsn = 1
 ```
+
+
+### <a name="changed_angledraw_rotateclsn">RotateClsn</a> (nightly build only)
+
+[TODO] Makes Clsn boxes match the player's angle. Subject to change.
 
 
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
@@ -158,6 +164,11 @@ While asserted, player won't be affected by HitDef damage *guard_damage*.
 While asserted, player won't be affected by HitDef guardpoints.
 
 
+### <a name="changed_assertspecial_nofightdisplay">NoFightDisplay</a> (nightly build only)
+
+While asserted, the "fight" announcement on round start will be skipped.
+
+
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`).
@@ -190,6 +201,11 @@ While asserted, the player won't die from taking damage.
 **Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag.
 
 
+### <a name="changed_assertspecial_nokodisplay">NoKoDisplay</a> (nightly build only)
+
+While asserted, the KO announcement on round end will be skipped.
+
+
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
 While asserted, player won't be affected by HitDef velocity adjustments upon KO.
@@ -205,6 +221,11 @@ While asserted, the player does not generate hardcoded dust effects. The `MakeDu
 While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team).
 
 
+### <a name="changed_assertspecial_norounddisplay">NoRoundDisplay</a> (nightly build only)
+
+While asserted, the round number announcement on round start will be skipped.
+
+
 ### <a name="changed_assertspecial_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
@@ -213,6 +234,11 @@ Disables the hard-coded state transitions to State 12 when `StateType=C && Comma
 ### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
 
 While asserted, keeps the opponent from automatically turning to face the player.
+
+
+### <a name="changed_assertspecial_nowindisplay">NoWinDisplay</a> (nightly build only)
+
+While asserted, the winner announcement on round end will be skipped.
 
 
 ### <a name="changed_assertspecial_postroundinput">PostRoundInput</a>
