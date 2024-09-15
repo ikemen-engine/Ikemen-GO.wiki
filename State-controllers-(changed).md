@@ -812,15 +812,19 @@ Specifies the amount of red life to give P2 if this HitDef connects successfully
 
 Specifies the score value added to P1 and P2 score count.
 
+
 ### <a name="changed_hitdef_sparkangle">sparkangle</a>
 
 >sparkangle = *angle_value* (float)  
 
 Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
 
+
 ### <a name="changed_hitdef_teamside">TeamSide</a>
 
-Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
+Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).  
+
+When used with `Projectile`, setting a teamside different from the player's will allow the projectile to hit its owner and interact with other projectiles from the same player. (nightlly build only)  
 
 
 ### <a name="changed_hitdef_xaccel">xaccel</a> (nightly build only)
