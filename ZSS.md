@@ -419,6 +419,9 @@ while $i < 10 {
 }
 ```
 
+For safety and performance reasons, loops will be automatically broken after 2500 iterations. (nightly build only)
+
+
 ## Functions
 
 A function is a group of processes that allows you to call and execute the work you have written previously in a separate location.
