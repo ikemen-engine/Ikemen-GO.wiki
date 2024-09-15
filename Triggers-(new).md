@@ -545,7 +545,7 @@ Returns the specified explod parameter. Use -1 for ID to iterate over all explod
 >Expression 2  
 >  
 >param  
->Valid values are anim, animelem, pos x, pos y, scale x, scale y, vel x, vel y, accel x, accel y, angle, angle x, angle y, removetime, pausemovetime, sprpriority  
+>Valid values are anim, animelem, pos x, pos y, scale x, scale y, vel x, vel y, accel x, accel y, angle, angle x, angle y, removetime, pausemovetime, sprpriority, layerno, ID  
 >  
 >Return type:  
 >int or float  
