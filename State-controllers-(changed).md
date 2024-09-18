@@ -277,17 +277,16 @@ In Ikemen, like Mugen, characters will push each other when both their size boxe
 
 ## <a name="changed_attackdist">AttackDist Parameters</a>
 
-### <a name="changed_attackdist_back">Back</a> (nightly build only)
+### <a name="changed_attackdist_value">Value</a> (nightly build only)
 
-This optional parameter sets the distance that a player can attack behind the enemy and still allow them to enter proximity guard.
+The `value` parameter now takes a second number. This number sets the distance that a player can attack behind the enemy and still allow them to enter proximity guard.
 
 Example:
 ```ini
 [State Test]
 type = AttackDist
 trigger1 = 1
-value = 100
-back = 50
+value = 100, 50
 ```
 
 
@@ -758,11 +757,13 @@ Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults t
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
-### <a name="changed_hitdef_guard_dist_back">guard.dist.back</a> (nightly build only)
 
->guard.dist.back = *x_dist* (int)  
+### <a name="changed_hitdef_guard_dist">guard.dist</a> (nightly build only)
 
-Specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. Defaults to 0.
+>guard.dist = *x_dist_front, x_dist_back* (int, int)
+
+This parameter now takes a second value. It specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. Defaults to 0.
+
 
 ### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
 
@@ -961,9 +962,14 @@ This parameter makes the sound be interrupted if the player changes states.
 Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
 
 
-### <a name="changed_projectile_projrescaleclsn">ProjRescaleClsn</a> (nightly build only)
+### <a name="changed_projectile_projclsnangle">ProjClsnAngle</a> (nightly build only)
 
-This parameter makes the projectile's collision boxes match its scale.
+Defines the angle for the projectile's collision boxes. In degrees.
+
+
+### <a name="changed_projectile_projclsnscale">ProjClsnScale</a> (nightly build only)
+
+Defines the collision box scale for the projectile.
 
 
 ### <a name="changed_projectile_projangle">ProjAngle</a>
