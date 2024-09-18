@@ -519,7 +519,10 @@ Note: This state controller was briefly named `ModifyChar` during development.
 >Changes the character's team side.  
 >  
 >helperID = *id* (int)  
->Changes a helper's helper ID.
+>Changes a helper's helper ID.  
+>  
+>helpername = *id* (int)  
+>Changes a helper's name.  
 
 ```ini
 [State Test]
@@ -1124,3 +1127,18 @@ Text controller is used for displaying text on screen.
 >  
 >color = *r, g, b* (int, int, int)  
 >Color adjustment values for the font. Defaults to 256,256,256 (no color adjustment).  
+
+
+## <a name="new_transformclsn">TransformClsn</a>
+
+Changes the geometry or certain properties of the player's collision boxes.  
+
+>Required parameters:  
+>At least one of the optional parameters  
+>  
+>Optional parameters:  
+>scale = *x_scale, y_scale* (float, float)  
+>Applies a scale multiplier to the boxes  
+>  
+>angle = *angle* (float)  
+>Changes the angle of the boxes. In degrees  
