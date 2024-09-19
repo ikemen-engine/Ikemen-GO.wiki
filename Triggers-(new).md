@@ -509,6 +509,12 @@ Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) th
 trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
 
+
+## <a name="new_drawpalno">DrawPalNo</a>
+
+[TODO] Undocumented trigger.
+
+
 ## <a name="new_envshakevar">EnvShakeVar</a>
 
 Allows checking the (remaining) time, frequency and amplitude of the current EnvShake.
