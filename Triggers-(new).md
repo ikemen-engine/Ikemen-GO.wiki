@@ -180,6 +180,26 @@ trigger1 = AnimFrame(Group) = 200
 trigger1 = AnimFrame(NumClsn1) > 0
 ```
 
+
+## <a name="new_animplayerno">AnimPlayerNo</a> (nightly build only)
+
+Returns the player number of the owner of the player's current animation.  
+Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that animation.  
+
+>Format:  
+>AnimPlayerNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = Player(AnimPlayerNo), SelfAnimExist(1234)
+```
+
+
 ## <a name="new_attack">Attack</a>
 
 Returns P1 current attack value.
@@ -915,6 +935,44 @@ Returns 1 during frame in which player has overridden default gethit behavior vi
 ```ini
 trigger1 = HitOverridden
 ```
+
+
+## <a name="new_ikemenversion">IkemenVersion</a> (nightly build only)
+
+Returns the character's Ikemen version as a float.  
+For example, a character with `ikemenversion = 0.98.2` in its DEF file will have `IkemenVersion` return `0.982000`.  
+
+>Format:  
+>IkemenVersion  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = P2, IkemenVersion < 0.99
+```
+
+
+## <a name="new_incustomanim">InCustomAnim</a> (nightly build only)
+
+Returns 1 if the character is in a custom animation, such as when `ChangeAnim2` is used in a custom state.  
+
+>Format:  
+>InCustomAnim  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = InCustomAnim
+```
+
 
 ## <a name="new_incustomstate">InCustomState</a>
 
