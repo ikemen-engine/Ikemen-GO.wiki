@@ -639,6 +639,12 @@ keyctrl = 1, 3
 
 If set to 1, the helper will be affected by increased KO Velocity (defeated character flying across the screen), just like normal player. Defaults to 0.
 
+
+### <a name="changed_helper_ownclsnscale">OwnClsnScale</a> (nightly build only)
+
+A helper with this parameter will have its collision box scale be based on its own `size.xscale` and `size.yscale` constants rather than its root's.
+
+
 ### <a name="changed_helper_preserve">Preserve</a>
 
 If set to 1, the helper won't be destroyed after skipping round 1 intro and will move over to the next round, just like normal player. Defaults to 0.
