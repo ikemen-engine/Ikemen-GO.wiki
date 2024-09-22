@@ -857,6 +857,10 @@ If a character has `ikemenversion`, modifying an explod timer such as `bindtime`
 
 Modifies the `anim` parameter of an existing Explod.
 
+### <a name="changed_modifyexplod_animelem">anim</a> (nightly build only)
+
+Modifies the `animelem` parameter of an existing Explod.
+
 ### <a name="changed_modifyexplod_ignorehitpause">ignorehitpause</a>
 
 Modifies the `ignorehitpause` parameter of an existing Explod.
