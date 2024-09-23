@@ -19,7 +19,9 @@ The character's Constants file (referenced to as `cns` in the character's DEF fi
 
 ## <a name="cns_constants">[Constants]</a>
 
-Ikemen GO allows you to set an unlimited amount of new float type constant variables that are detectable by the [Const](Triggers/#changed_const) trigger. These can be declared in the character's constants, under the optional [Constants] section. Character's constant variables will overwrite the default constant variables assigned via the `data/common.const` file. Constant variable names should not contain spaces or brackets.
+Defining a `[Constants]` block in Ikemen GO allows you to set an unlimited amount of your own custom float type constants. These will be detectable by the [Const](Triggers/#changed_const) trigger.  
+A character's constants will overwrite the default constants assigned via the `data/common.const` file.  
+Constant names should not contain spaces or brackets.
 
 ```ini
 [Constants]
@@ -73,6 +75,17 @@ Sets the character's height value while lying down.
 ### <a name="cns_size_proj_attack_dist_back">proj.attack.dist.back</a> (nightly build only)
 
 Sets the default distance that a player's projectile can be behind the enemy and still allow them to enter proximity guard.
+
+
+### <a name="cns_size_pushfactor">PushFactor</a> (nightly build only)
+
+The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Default 1.0.
+
+
+### <a name="cns_size_weight">Weight</a> (nightly build only)
+
+The weight constant is factored into how much characters can push each other. If two players push each other with the same velocity, the player with the higher weight constant will win the struggle proportionally. Defaults to 100.
+
 
 ### <a name="cns_size_zwidth">z.width</a>
 
