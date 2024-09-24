@@ -17,6 +17,8 @@ trigger1 = NumHelper >= 2
 trigger1 = HelperIndex(2), MoveType = A
 ```
 Nightly build:
+
+In the nightly build, the trigger has been reworked, now it takes redirections into account, allowing the return of a helper's helpers. The old usage still works if the trigger is called from the **Root**. If you need the same result but the call comes from a helper, use: **Root, HelperIndex(1)**.
 ```ini
 trigger1 = HelperIndexExist(2)
 trigger1 = HelperIndex(2), MoveType = A
