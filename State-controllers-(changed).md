@@ -78,12 +78,6 @@ While asserted, the player's animation will be frozen on the current frame.
 While asserted, makes the player guard automatically, without need to press back direction. The player will also switch automatically between standing and crouching guard.
 
 
-### <a name="changed_assertspecial_cornerpriority">CornerPriority</a> (nightly build only)
-
-While asserted, makes the player have priority to push the enemy out of the stage's corners when their `Pos X` is the same.  
-If two players have this flag asserted, priority is handled as if neither of them had it.
-
-
 ### <a name="changed_assertspecial_drawunder">DrawUnder </a> (nightly build only)
 
 While asserted, makes the player sprites be drawn with the same properties of Explod `under` parameter. That is, if the player is on layer 0, it will always be drawn behind lifebars and character shadows.
@@ -92,11 +86,6 @@ While asserted, makes the player sprites be drawn with the same properties of Ex
 ### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
 
 While asserted all players won't die from taking damage.
-
-
-### <a name="changed_assertspecial_immovable">Immovable</a> (nightly build only)
-
-While asserted it will prevent the character from being moved when other characters push against it. If two characters with this flag move against each other, they will push each other normally.
 
 
 ### <a name="changed_assertspecial_noailevel">NoAiLevel</a>
@@ -918,6 +907,15 @@ Similliar to "sinadd" parameter but instead it creates effect related to "color"
 >sinhue= *ampl*, *period* (int)  
 
 Similliar to "sinadd" parameter but instead it creates effect related to "hue" parameter.
+
+
+
+## <a name="changed_playerpush">PlayerPush parameters</a>
+
+### <a name="changed_playerpush_priority">Priority</a>
+
+`PlayerPush` now accepts a `priority` parameter. A player with a higher priority can't be pushed by a player with a lower priority and will also push them out of a stage corner.  
+
 
 ## <a name="changed_playsnd">PlaySnd parameters</a>
 
