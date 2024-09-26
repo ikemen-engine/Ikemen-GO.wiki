@@ -345,6 +345,32 @@ Takes three arguments, returns a value clamped to an inclusive range of two spec
 fvar(10) = Clamp(fvar(10),10 100)
 ```
 
+## <a name="new_clsnoverlap">ClsnOverlap</a> (nightly build only)
+
+Returns true if the player's specifiec collision box type is overlapping another player's collision boxes.  
+Uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
+
+>Format:  
+>ClsnOverlap(box_type_1, playerID, box_type_2)  
+>  
+>Arguments:  
+>box_type_1  
+>The player's collision box type. Valid values are clsn1, clsn2, and size  
+>  
+>playerID  
+>The ID of the player against which to check the overlap  
+>  
+>box_type_2  
+>The target's collision box type. Valid values are clsn1, clsn2, and size  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = ClsnOverlap(clsn1, p2,ID, clsn2)
+```
+
+
 ## <a name="new_clsnvar">ClsnVar</a> (nightly build only)
 
 Returns the specified CLSN coordinate from the specified CLSN index. Back always returns the back coordinate, and front always returns the front coordinate, even if they are reversed in the .AIR file. All coordinates are in the same coordinate space as .AIR.
