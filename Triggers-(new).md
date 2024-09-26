@@ -347,8 +347,8 @@ fvar(10) = Clamp(fvar(10),10 100)
 
 ## <a name="new_clsnoverlap">ClsnOverlap</a> (nightly build only)
 
-Returns true if the player's specifiec collision box type is overlapping another player's collision boxes.  
-Uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
+Returns true if the player's specified collision box type is overlapping another player's collision boxes.  
+This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
 
 >Format:  
 >ClsnOverlap(box_type_1, playerID, box_type_2)  
