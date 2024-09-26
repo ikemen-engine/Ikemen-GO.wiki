@@ -914,7 +914,7 @@ Similliar to "sinadd" parameter but instead it creates effect related to "hue" p
 
 ### <a name="changed_playerpush_priority">Priority</a>
 
-`PlayerPush` now accepts a `priority` parameter. A player with a higher priority can't be pushed by a player with a lower priority and will also push them out of a stage corner.  
+`PlayerPush` now accepts a `priority` parameter. A player with a higher priority can't be pushed by a player with a lower priority and will also push them out of a stage corner. Priority is reset to 0 every frame.  
 
 
 ## <a name="changed_playsnd">PlaySnd parameters</a>
