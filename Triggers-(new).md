@@ -589,7 +589,7 @@ trigger3 = EnvShakeVar(ampl) = -4
 Returns the specified explod parameter. Use -1 for ID to iterate over all explods.
 
 >Format:  
->ExplodVar(id,index,param)  
+>ExplodVar(id, index, param)  
 >  
 >Arguments:  
 >id  
@@ -599,7 +599,7 @@ Returns the specified explod parameter. Use -1 for ID to iterate over all explod
 >Expression 2  
 >  
 >param  
->Valid values are anim, animelem, pos x, pos y, scale x, scale y, vel x, vel y, accel x, accel y, angle, angle x, angle y, removetime, pausemovetime, sprpriority, layerno, ID  
+>Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, bindtime, facing, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, sprpriority, vel x, vel y  
 >  
 >Return type:  
 >int or float  
@@ -944,6 +944,28 @@ Returns the helper's name (assigned via helper's name parameter, which defaults 
 
 ```ini
 trigger1 = HelperName = "Fireball"
+```
+
+
+## <a name="new_hitdefvar">HitDefVar</a>
+
+Returns information about the player's currently active HitDef or ReversalDef. The parameter format is the same as in the `HitDef` state controller.  
+
+>Format:  
+>HitDefVar(param)
+>  
+>Arguments:  
+>param  
+>
+>The parameter to check. Valid values are:  
+>guarddamage, guardflag, hitdamage, hitflag  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HitDefVar(hitdamage) >= 100
+trigger2 = P2, HitDefVar(guardflag) = L
 ```
 
 
@@ -1636,7 +1658,7 @@ trigger1 = PrevStateType = C
 Returns the specified projectile parameter. Use -1 for ID to iterate over all projectiles.
 
 >Format:  
->ProjVar(id,index,param)  
+>ProjVar(id, index, param)  
 >  
 >Arguments:  
 >id  
