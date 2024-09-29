@@ -957,8 +957,11 @@ Returns information about the player's currently active HitDef or ReversalDef. T
 >Arguments:  
 >param  
 >
->The parameter to check. Valid values are:  
->guarddamage, guardflag, hitdamage, hitflag  
+>The parameter to check. Valid values:  
+>guardflag (HLMAFDP+-)  
+>hitflag (HLMAFDP+-)  
+>guarddamage (int)  
+>hitdamage (int)  
 >  
 >Return type:  
 >boolean int (1 or 0)  
