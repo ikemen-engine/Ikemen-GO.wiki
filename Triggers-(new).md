@@ -158,8 +158,6 @@ Returns information about the player's current animation frame as defined in the
 >The name of the parameter to check. Valid values are:  
 >AlphaDest, AlphaSource, Angle, Group, HFlip, Image, NumClsn1, NumClsn2, Time, VFlip, XOffset, XScale, YOffset, YScale  
 
-AnimFrame(Time) is equivalent to AnimElemLength, so the latter might be deprecated in the future.
-
 ```ini
 trigger1 = AnimFrame(Group) = 200
 trigger1 = AnimFrame(NumClsn1) > 0
