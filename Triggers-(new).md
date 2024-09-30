@@ -1545,7 +1545,7 @@ Converts an argument value from degree to radians.
 trigger1 = Rad(Angle) > pi*0.5
 ```
 
-## <a name="new_rand">RandomRange(math), formerly Rand</a>
+## <a name="new_rand">RandomRange(math)</a>
 
 Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller.
 
