@@ -1547,7 +1547,7 @@ trigger1 = Rad(Angle) > pi*0.5
 
 ## <a name="new_rand">RandomRange(math), formerly Rand</a>
 
-Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller. This is now named RandomRange as of I.K.E.M.E.N. Go .99 RC1, Rand will still work but is deprecated. 
+Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller.
 
 >Format:  
 >RandomRange(lower,upper)  
