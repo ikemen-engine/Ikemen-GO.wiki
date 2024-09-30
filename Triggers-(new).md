@@ -146,23 +146,6 @@ Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd
 trigger1 = Angle >= 90
 ```
 
-## <a name="new_animelemlength">AnimElemLength</a>
-
-Returns total length of the P1 current animation element.
-
->Format:  
->AnimElemLength  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = Time = AnimElemLength
-```
-
 ## <a name="new_animframe">AnimFrame</a> (nightly build only)
 
 Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
@@ -256,45 +239,6 @@ Takes two arguments, and returns the arc tangent of the two specified arguments.
 
 ```ini
 fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
-```
-
-
-## <a name="new_bgmlength">BgmLength [DEPRECATED]</a>
-
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use BGMVar instead.
-
-Returns total duration in samples of the currently playing track.
-
->Format:  
->BgmLength  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = BgmLength - BgmPosition < 100
-```
-
-## <a name="new_bgmposition">BgmPosition [DEPRECATED]</a>
-
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use BGMVar instead.
-
-Returns current track position in samples.
-
->Format:  
->BgmPosition  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = BgmLength - BgmPosition < 100
 ```
 
 ## <a name="new_bgmvar">BgmVar</a> (nightly build only)
@@ -739,27 +683,6 @@ Allows checking the various game options as defined in config.ini (TBD)
 trigger1 = GameOption(sound.wavchannels) = 32
 ```
 
-## <a name="new_getplayerid">GetPlayerID [DEPRECATED]</a>
-
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [player redirecton](Triggers-(new)/#redirection_player) instead.
-
-Returns the ID of the player with the specified [playerno](Triggers-(new)/#playerno). Returns 0 if the player doesn't exist.
-
->Format:  
->GetPlayerID(player_number)  
->  
->Arguments:  
->player_number  
->Expression evaluating to player number (int) (P1 team members use odd values starting from 1, P2 team members use even values)  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
-trigger2 = PlayerID(GetPlayerID(5)), ID = Player(5), ID
-```
-
 ## <a name="new_groundangle">GroundAngle</a>
 
 TODO: ? Related to undocumented [PlatformAngle](State-controllers-(changed)/#changed_projectile_platformangle) projectile parameter.
@@ -1201,45 +1124,6 @@ Returns the character's `localcoord` as a float. This trigger returns a constant
 
 ```ini
 trigger1 = LocalCoord X < Enemy, LocalCoord Y
-```
-
-
-## <a name="new_localscale">LocalScale [DEPRECATED]</a>
-
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [Localcoord](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)/#new_localcoord) instead.
-
-Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
-
->Format:  
->LocalScale  
->  
->Arguments:  
->none  
->  
->Return type:  
->float  
-
-```ini
-trigger1 = floor(screenWidth * localScale) = 426
-```
-
-## <a name="new_majorversion">MajorVersion [DEPRECATED]</a>
-
-DEPRECATED: Use of this trigger is not encouraged, as support for it may be removed in future versions of the engine. Use [MugenVersion](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)/#mugenversion) instead.
-
-Returns 1 if mugenversion in the def file is 1.0 or higher.
-
->Format:  
->MajorVersion  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = !MajorVersion
 ```
 
 ## <a name="new_map">Map</a>
