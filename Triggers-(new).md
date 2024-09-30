@@ -615,7 +615,7 @@ Returns information about the fight screen (commonly referred to as "lifebars").
 >Arguments:  
 >param_name  
 >The name of the parameter to check. Valid values are:  
->info.author, info.localcoord.x, info.localcoord.y, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime  
+>info.author, info.localcoord.x, info.localcoord.y, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime, time.framespercount  
 
 Refer to lifebar documentation and examples for the function of each argument.
 
@@ -676,41 +676,6 @@ Converts argument evaluating to int type into float type.
 
 ```ini
 fvar(10) = Float(Life) / LifeMax
-```
-
-## <a name="new_framespercount">FramesPerCount</a>
-
-Returns the `framespercount` value set under lifebar fight.def [Time] group. Can be divided by [TimeRemaining](Triggers-(new)/#timeremaining), [TimeTotal](Triggers-(new)/#timetotal), or [TimeElapsed ](Triggers-(new)/#timeelapsed) to get the representative value of the lifebar timer.
-
->Format:  
->FramesPerCount  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = (TimeRemaining / FramesPerCount) + 1 = 300
-```
-
-## <a name="new_gamefps">GameFPS (nightly build only)</a>
-
-Returns the average frames per second of the running game engine. NOTE: The I.K.E.M.E.N-Go renderer targets 60 frames per second, so 60 is the ideal "target" FPS one should use when doing calculations with GameFPS. This trigger calculates and updates regardless of any internal pause activity, scripted or debug.
-
->Format:  
->GameFPS  
->  
->Arguments:  
->none
->
->Return type:  
->float  
-
-```ini
-trigger1 = Time = floor(1.5 * (GameFPS/60) * TicksPerSecond) ; triggers every 1.5 seconds regardless of
-                                                             ; game speed or frame drops
 ```
 
 ## <a name="new_gamemode">GameMode</a>
