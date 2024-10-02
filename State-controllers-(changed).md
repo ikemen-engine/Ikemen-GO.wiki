@@ -185,9 +185,9 @@ Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=
 
 ### <a name="changed_assertspecial_noko">NoKo</a>
 
-While asserted, the player won't die from taking damage.
+While asserted, the player won't die from taking damage.  
 
-**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default behaviour of this flag.
+If `ikemenversion` is not 0, the `NoKO` flag affects only the player that called it. Otherwise, the MUGEN behavior is replicated, and all players are affected. The new `GlobalNoKo` flag can be used to replicate the old MUGEN behavior.  
 
 
 ### <a name="changed_assertspecial_nokodisplay">NoKoDisplay</a> (nightly build only)
@@ -340,8 +340,11 @@ When a `ChangeState` is redirected, `Continue` will default to 1.
 
 ## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
 
-Allows to scale the damage that the char receives or the defense stat of the character.  
-This scaling happens before fallDefence and superDefence buffs.
+
+### <a name="changed_defencemulset_ikemenversion">IkemenVersion</a>
+
+In MUGEN, the `DefenceMulSet` state controller multiplies the amount of damage taken by the player's defense value. However, this is not the behavior stated in the documentation. Additionally, this state controller in MUGEN only starts working when the character is already in a hit state (typically from the second hit onward). To maintain backward compatibility with this behavior, Ikemen GO uses two new DefenceMulSet parameters: `mulType` and `onHit`. The default values of these parameters depend on the character's `ikemenversion`. When not 0, the state controller works as explained in the documentation (defense is multiplied instead of divided, and there is no delay before it takes effect). Otherwise, the MUGEN behavior is replicated.  
+
 
 ### <a name="changed_defencemulset_multype">MulType</a>
 - **mulType** `int` `limit: >=0, <=1` `default: 0`  
@@ -645,6 +648,11 @@ Helpers inherit standby flag from root characters. By using this parameter, a ch
 
 ## <a name="changed_hitby">HitBy</a>
 
+### <a name="changed_hitby_ikemenversion">IkemenVersion</a>
+
+In Mugen, the behavior of `HitBy` (and `NotHitBy`) is not as documented. The player's invincibility is compared to the enemy's actual statetype instead of their Hitdef's `SCA` flags. If a character has `ikemenversion`, it will work as documented. (nightly build only)  
+
+
 ### <a name="changed_hitby_stack">New syntax</a> (nightly build only)
 
 `HitBy` (and `NotHitBy`) now also accepts a syntax similar to `HitOverride`, using `attr` and `slot` instead of `value`. Every player has access to 8 individual slots (numbered 0 to 7).  
@@ -840,7 +848,11 @@ If set to 1, the character will override a hit without changing states at all.
 
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
 
-If a character has `ikemenversion`, modifying an explod timer such as `bindtime` or `removetime` will use the current frame as the reference time. For example, if `removetime` is modified to 10, the explod will be removed 10 frames later, regardless of what the original time was. (nightly build only)
+### <a name="changed_modifyexplod_ikemenversion">IkemenVersion</a>
+
+Ikemen GO exclusive `ModifyExplod` parameters that also existed in MUGEN for the `Explod` controller (`anim`, `space`, `ignorehitpause`) can also be modified if players have `ikemenversion`.  
+
+Additionally, if a character has `ikemenversion`, modifying an explod timer such as `bindtime` or `removetime` will use the current frame as the reference time. For example, if `removetime` is modified to 10, the explod will be removed 10 frames later, regardless of what the original time was. (nightly build only)
 
 ### <a name="changed_modifyexplod_anim">anim</a>
 
