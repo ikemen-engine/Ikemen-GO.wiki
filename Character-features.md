@@ -77,23 +77,28 @@ Sets the character's height value while lying down.
 Sets the default distance that a player's projectile can be behind the enemy and still allow them to enter proximity guard.
 
 
-### <a name="cns_size_pushfactor">PushFactor</a> (nightly build only)
+### <a name="cns_size_pushfactor">pushfactor</a> (nightly build only)
 
 The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Default 1.0.
 
 
-### <a name="cns_size_weight">Weight</a> (nightly build only)
+### <a name="cns_size_weight">weight</a> (nightly build only)
 
 The weight constant is factored into how much characters can push each other. If two players push each other with the same velocity, the player with the higher weight constant will win the struggle proportionally. Defaults to 100.
 
 
-### <a name="cns_size_zwidth">z.width</a>
+### <a name="cns_size_zwidth">z.width</a> (nightly build only)
 
-The full support for z-axis is currently a work in progress. Complete documentation will be made available once the development of z-axis functionality has been completed.
+Defines the player width in the Z axis. Accepts only one value, which is used for both front and back width.  
+Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
+Similar to `ground.front` and `ground.back` in the X axis.  
 
-### <a name="cns_size_attackzwidth">attack.z.width</a>
 
-The full support for z-axis is currently a work in progress. Complete documentation will be made available once the development of z-axis functionality has been completed.
+### <a name="cns_size_attackzwidth">attack.z.width</a> (nightly build only)
+
+The default Z width for every attack. In other words, the default `attack.width` when a character uses a `Hitdef`. Accepts two values: back and front.  
+Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
+
 
 ## <a name="cns_velocity">[Velocity]</a>
 
