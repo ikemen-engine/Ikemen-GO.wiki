@@ -149,9 +149,9 @@ movelist = movelist.dat
 
 ### <a name="def_info_ikemenversion">IkemenVersion</a>
 
-Similarly to `mugenversion`, the `ikemenversion` identifies the version of Ikemen GO that the content was developed for. The behavior of some triggers and state controllers will change when this parameter is defined. Refer to this wiki's respective sections to see what changes when `ikemenversion` is used.  
+Similarly to `mugenversion`, the `ikemenversion` identifies the version of Ikemen GO that the content was developed for. One of its purposes is to maintain backward compatibility with legacy content, so, in general, content without this parameter will work as it did in Mugen. To take full advantage of Ikemen GO's features one should use it, however. Defaults to 0.  
 
-One of its purposes is to maintain backward compatibility with legacy content, so, in general, content without this parameter will work as it did in Mugen. To take full advantage of Ikemen GO's features one should use it. Defaults to 0.  
+The behavior of some triggers and state controllers will change when this parameter is defined. Refer to this wiki's respective sections to see what changes when `ikemenversion` is used.  
 
 Some functionality affected by IkemenVersion:
 
