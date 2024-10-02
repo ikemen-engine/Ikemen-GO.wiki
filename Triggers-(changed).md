@@ -2,6 +2,12 @@ The triggers in this page already existed in Mugen, but were adjusted or receive
 
 Refer to the sidebar for quicker navigation.
 
+
+## <a name="changed_command">Command</a>
+
+If a character has `ikemenversion`, when the `Command` trigger is redirected to another player, the engine will first check if the other player is performing its own command with the same name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like Mugen.  
+
+
 ## <a name="changed_const">Const</a>
 
 The Const trigger can now also read the [new constants](../Character-features/#cns_constants).
