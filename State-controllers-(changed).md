@@ -977,6 +977,11 @@ This parameter makes the sound be interrupted if the player changes states.
 ## <a name="changed_projectile">Projectile parameters</a>
 
 
+### <a name="changed_projectile_ikemenversion">IkemenVersion</a>
+
+In MUGEN, contrary to its documentation, projectiles do not support the ChainID and NochainID parameters. This behavior has been replicated by default in Ikemen GO. However, when a character's `ikemenversion` is not 0, projectiles do take these parameters into account.  
+
+
 ### <a name="changed_projectile_layerno">LayerNo</a> (nightly build only)
 
 Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
