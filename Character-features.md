@@ -152,6 +152,8 @@ movelist = movelist.dat
 
 ## <a name="def_info">[Info]</a>
 
+The information section accepts the following new parameters.
+
 ### <a name="def_info_ikemenversion">IkemenVersion</a>
 
 Similarly to `mugenversion`, the `ikemenversion` identifies the version of Ikemen GO that the content was developed for. One of its purposes is to maintain backward compatibility with legacy content, so, in general, content without this parameter will work as it did in Mugen. To take full advantage of Ikemen GO's features one should use it, however. Defaults to 0.  
