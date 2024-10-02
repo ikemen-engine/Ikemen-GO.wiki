@@ -254,9 +254,30 @@ Returns the acceleration set by the hit. (float)
 This value is not used in the default configuration of Ikemen GO, but can be called by the players.  
 
 
-## <a name="changed_p2bodydisty">P2BodyDist Y</a> (nightly build only)
+## <a name="changed_p2bodydist">P2BodyDist</a> (nightly build only)
+
+### <a name="changed_p2bodydist_y">Y</a> (nightly build only)
 
 In Mugen, this trigger merely does the same as `P2Dist Y`. If a character has `ikemenversion`, it will instead return the distance between the size boxes of the two players.
+
+### <a name="changed_p2bodydist_y">Z</a> (nightly build only)
+
+P2BodyDist now also accepts a Z argument. When there is overlap between the players' Z width, it returns 0, otherwise returns the distance between their theoretical width boxes.  
+
+
+## <a name="changed_p2dist_z">P2Dist Z</a> (nightly build only)
+
+The `P2Dist` trigger now also accepts a `Z` argument. Returns the distance between the players in the Z axis.
+
+
+## <a name="changed_parentdist_z">ParentDist Z</a> (nightly build only)
+
+The `ParentDist` trigger now also accepts a `Z` argument. Returns the distance between the helper and its parent in the Z axis.
+
+
+## <a name="changed_rootdist_z">RootDist Z</a> (nightly build only)
+
+The `RootDist` trigger now also accepts a `Z` argument. Returns the distance between the helper and its root in the Z axis.
 
 
 ## <a name="changed_roundstate">RoundState = -1</a>
