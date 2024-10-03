@@ -715,21 +715,27 @@ Using this parameter limits vulnerability to a specific player ID.
 
 ## <a name="changed_hitdef">HitDef parameters</a>
 
-### <a name="changed_hitdef_dizzypoints">DizzyPoints</a>
+
+### <a name="changed_hitdef_airjuggle">air.juggle (changed)</a> (nightly build only)
+
+In Mugen, the `air.juggle` parameter is only used by the `Projectile` state controller. Characters with `ikemenversion` can now use this parameter in a `Hitdef` to update their juggle points. This allows a move with multiple hits to have different juggle properties in every hit, for instance.  
+
+
+### <a name="changed_hitdef_dizzypoints">dizzypoints</a>
 
 >dizzypoints = *hit_value* (int)  
 
 Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 
-### <a name="changed_hitdef_downrecover">Down.Recover</a> (Nightly build only)
+### <a name="changed_hitdef_downrecover">down.recover</a> (Nightly build only)
 
 >down.recover = *recover_flag* (bool)  
 
 This parameter controls the enemy's ability to use "fast recovery from lie down" after being hit.  
 
 
-### <a name="changed_hitdef_downrecovertime">Down.RecoverTime</a> (Nightly build only)
+### <a name="changed_hitdef_downrecovertime">down.recovertime</a> (Nightly build only)
 
 >down.recovertime = *recover_time* (int)  
 
@@ -742,11 +748,13 @@ This parameter determines how long the enemy will stay down (in state 5110) afte
 
 For every envshake cycle, the envshake.ampl is multiplied by this value. Defaults to 1.
 
+
 ### <a name="changed_hitdef_fallenvshakemul">fall.envshake.mul</a>
 
 >fall.envshake.mul = *fall_envshake_mul* (float) 
 
 For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this value. Defaults to 1.
+
 
 ### <a name="changed_hitdef_forcecrouch">forcecrouch</a> (nightly build only)
 
@@ -754,14 +762,15 @@ For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this valu
 
 Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults to 0.
 
-### <a name="changed_hitdef_guardpoints">GuardPoints</a>
+
+### <a name="changed_hitdef_guardpoints">guardpoints</a>
 
 >guardpoints = *hit_value* (float)  
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 
-### <a name="changed_hitdef_guard_dist">guard.dist</a> (nightly build only)
+### <a name="changed_hitdef_guard_dist">guard.dist (changed)</a> (nightly build only)
 
 >guard.dist = *x_dist_front, x_dist_back* (int, int)
 
@@ -774,11 +783,13 @@ This parameter now takes a second value. It specifies the distance that a player
 
 Specifies the guard spark rotation directly from a Hitdef. Defaults to 0.
 
+
 ### <a name="changed_hitdef_guardsoundchannel">guardsound.channel</a>
 
 >guardsound.channel = *channel_no* (int)
 
 Specifies which of the player's sound channels the guardsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
+
 
 ### <a name="changed_hitdef_hitsoundchannel">hitsound.channel</a>
 
@@ -787,7 +798,12 @@ Specifies which of the player's sound channels the guardsound should play on. If
 Specifies which of the player's sound channels the hitsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
 
-### <a name="changed_hitdef_p2clsncheck">P2ClsnCheck</a> (nightly build only)
+### <a name="changed_hitdef_nochainid">nochainID (changed)</a> (nightly build only)
+
+This parameter now accepts up to 8 values, up from 2. 
+
+
+### <a name="changed_hitdef_p2clsncheck">p2clsncheck</a> (nightly build only)
 
 >p2clsncheck= *clsn_type* (string)  
 
@@ -795,7 +811,7 @@ This parameter makes a hit be checked against a specific type of collision box. 
 Traditionally, fighting games check throws with the `Size` box.  
 
 
-### <a name="changed_hitdef_p2clsnrequire">P2ClsnRequire</a> (nightly build only)
+### <a name="changed_hitdef_p2clsnrequire">p2clsnrequire</a> (nightly build only)
 
 >p2clsnrequire= *clsn_type* (string)  
 
@@ -804,13 +820,14 @@ This parameter prevents a hit from happening if the enemy lacks a particular typ
 Note: All Mugen characters were created on the assumption that lacking `Clsn2` makes them invulnerable. Therefore, if a character is designed for compatibility with other Mugen characters, this parameter should be used when checking hits against other types of collision boxes.  
 
 
-### <a name="changed_hitdef_redlife">RedLife</a>
+### <a name="changed_hitdef_redlife">redlife</a>
 
 >redlife = *hit_value*, *guard_value* (int)  
 
 Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary. Additional second value is optional and assigns an amount of guard red life to P2.
 
-### <a name="changed_hitdef_score">Score</a>
+
+### <a name="changed_hitdef_score">score</a>
 
 >score = *p1_value*, *p2_value* (float)  
 
@@ -824,7 +841,7 @@ Specifies the score value added to P1 and P2 score count.
 Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
 
 
-### <a name="changed_hitdef_teamside">TeamSide</a>
+### <a name="changed_hitdef_teamside">teamside</a>
 
 Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).  
 
