@@ -74,7 +74,8 @@ for i = 1; PlayerCount; 1 {
 
 ## <a name="redirection_stateowner">StateOwner</a>
 
-Redirects a trigger to the owner of the current state the character is in. Useful when a custom stated target needs to redirect a trigger to the player.
+Redirects a trigger to the owner of the current state the character is in. Useful when a custom stated target needs to redirect a trigger to the player.  
+Note: states are owned by the root.  
 
 ```ini
 trigger1 = StateOwner,AILevel
