@@ -94,7 +94,7 @@ Ikemen GO reintroduces Z axis functionality, so this constant is brought back.
 Similar to `ground.front` and `ground.back` in the X axis.  
 
 
-### <a name="cns_size_attackzwidth">attack.z.width</a> (nightly build only)
+### <a name="cns_size_attackzwidth">attack.width</a> (nightly build only)
 
 The default Z width for every attack. In other words, the default `attack.width` when a character uses a `Hitdef`. Accepts two values: back and front.  
 Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
