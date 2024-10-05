@@ -87,17 +87,17 @@ The push factor constant determines how smoothly a player size box overlap is re
 The weight constant is factored into how much characters can push each other. If two players push each other with the same velocity, the player with the higher weight constant will win the struggle proportionally. Defaults to 100.
 
 
-### <a name="cns_size_zwidth">z.width</a> (nightly build only)
+### <a name="cns_size_depth">depth</a> (nightly build only)
 
 Defines the player width in the Z axis. Accepts only one value, which is used for both front and back width.  
-Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
+This constant was named `z.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 Similar to `ground.front` and `ground.back` in the X axis.  
 
 
-### <a name="cns_size_attackzwidth">attack.width</a> (nightly build only)
+### <a name="cns_size_attackdepth">attack.depth</a> (nightly build only)
 
-The default Z width for every attack. In other words, the default `attack.width` when a character uses a `Hitdef`. Accepts two values: back and front.  
-Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
+The default Z width for every attack. In other words, the default `attack.depth` when a character uses a `Hitdef`. Accepts two values: back and front.  
+This constant was named `attack.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 
 
 ## <a name="cns_velocity">[Velocity]</a>
