@@ -1728,13 +1728,13 @@ At the start of each frame, players are sorted into a list for code processing b
 
 ## <a name="new_scale">Scale</a> (nightly build only)
 
-Returns the value of the player's x,y scale applied with AngleDraw sctrl.
+Returns the value of the player's drawing scale. `Scale X` and `Scale Y` refer to the scale applied by `AngleDraw`. `Scale Z` refers to the rescaling that affects the player when moving in the Z space.  
 
 >Format:  
 >Scale argument
 >  
 >Arguments:  
->x, y
+>x, y, z
 >  
 >Return type:
 >float
