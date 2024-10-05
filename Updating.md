@@ -9,7 +9,8 @@ Some features may change during development of Ikemen GO, making content created
 `GetPlayerID` is removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
 
 ```ini
-trigger1 = PlayerID(GetPlayerID(5)), ID = Player(5), ID
+trigger1 = GetPlayerID(5) = Player(5), ID
+trigger2 = PlayerID(GetPlayerID(5)), ID = Player(5), ID
 ```
 
 
