@@ -999,9 +999,9 @@ This parameter makes the sound be interrupted if the player changes states.
 In MUGEN, contrary to its documentation, projectiles do not support the ChainID and NochainID parameters. This behavior has been replicated by default in Ikemen GO. However, when a character's `ikemenversion` is not 0, projectiles do take these parameters into account.  
 
 
-### <a name="changed_projectile_layerno">LayerNo</a> (nightly build only)
+### <a name="changed_projectile_projangle">ProjAngle</a>
 
-Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
+Specifies the angle to rotate the Projectile animation.
 
 
 ### <a name="changed_projectile_projclsnangle">ProjClsnAngle</a> (nightly build only)
@@ -1014,9 +1014,14 @@ Defines the angle for the projectile's collision boxes. In degrees.
 Defines the collision box scale for the projectile.
 
 
-### <a name="changed_projectile_projangle">ProjAngle</a>
+### <a name="changed_projectile_projdepthbound">ProjDepthBound</a> (nightly build only)
 
-Specifies the angle to rotate the Projectile animation.
+Like `projedgebound` but for the Z space. Determines how far out of the Z boundaries the projectile can travel before being removed.  
+
+
+### <a name="changed_projectile_projlayerno">ProjLayerNo</a> (nightly build only)
+
+Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
 
 
 ## <a name="changed_screenbound">ScreenBound parameters</a>
