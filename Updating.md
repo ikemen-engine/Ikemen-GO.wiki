@@ -8,7 +8,7 @@ Some features may change during development of Ikemen GO, making content created
 
 ### <a name="char_sctrl_hitscaleset">HitScaleSet</a>
 
-This state controller was dropped altogether. Numerous other methods are available to build your own scaling systems.
+This state controller was dropped altogether in Ikemen GO 1.0. Numerous other methods are available to build your own scaling systems.
 
 
 ## <a name="char_triggers">Triggers</a>
@@ -26,7 +26,7 @@ As a fight screen parameter, `FramesPerCount` is now included in the `FightScree
 
 ### <a name="char_triggers_getplayerid">GetPlayerID</a>
 
-`GetPlayerID` is removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
+`GetPlayerID` was removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
 
 ```ini
 trigger1 = GetPlayerID(5) = Player(5), ID
@@ -41,10 +41,11 @@ While not direct replacements, `LocalCoord` or `ConstXp` can be used instead in 
 
 ### <a name="char_triggers_majorversion">MajorVersion</a>
 
-`MajorVersion` is removed in Ikemen GO 1.0. It is equivalent to `MugenVersion >= 1.0`. You may also be interested in the `IkemenVersion` trigger.
+`MajorVersion` was removed in Ikemen GO 1.0. It is equivalent to `MugenVersion >= 1.0`. You may also be interested in the `IkemenVersion` trigger.
 
 
 [TODO]
 - BgmLength => BGMVar(length)
 - BgmPosition => BGMVar(position)
+- Notes about stage camera changing entirely
 - Others
