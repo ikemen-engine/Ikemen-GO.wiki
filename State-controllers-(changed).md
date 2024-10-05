@@ -721,6 +721,13 @@ Using this parameter limits vulnerability to a specific player ID.
 In Mugen, the `air.juggle` parameter is only used by the `Projectile` state controller. Characters with `ikemenversion` can now use this parameter in a `Hitdef` to update their juggle points. This allows a move with multiple hits to have different juggle properties in every hit, for instance.  
 
 
+### <a name="changed_hitdef_attackdepth">attack.depth</a> (nightly build only)
+
+>attack.depth = *z_dist_front, z_dist_back* (int, int)
+
+Specifies the range of the attack in the Z plane. An attack with more depth reaches further into or out of the Z plane. Defaults to the character's `attack.depth` size constant.  
+
+
 ### <a name="changed_hitdef_dizzypoints">dizzypoints</a>
 
 >dizzypoints = *hit_value* (int)  
