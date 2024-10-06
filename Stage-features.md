@@ -356,9 +356,9 @@ Optional adjustments:
 
 ## <a name="new_playerinfo">[PlayerInfo]</a>
 
-### <a name="new_playerinfo_p1p3dist">p1p3dist</a>
+### <a name="new_playerinfo_partnerspacing">partnerspacing</a>
 
-* `p1p3dist`: specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
+* `partnerspacing`: specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
 
 ## <a name="new_stageinfo">[StageInfo]</a>
 
