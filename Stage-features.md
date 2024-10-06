@@ -356,9 +356,13 @@ Optional adjustments:
 
 ## <a name="new_playerinfo">[PlayerInfo]</a>
 
-### <a name="new_playerinfo_partnerspacing">partnerspacing</a>
+### <a name="new_playerinfo_partnerspacing">PartnerSpacing</a>
 
-* `partnerspacing`: specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
+* Specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
+
+```ini
+partnerspacing = 15
+```
 
 ## <a name="new_stageinfo">[StageInfo]</a>
 
