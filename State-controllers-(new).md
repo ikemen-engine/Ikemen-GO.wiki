@@ -941,7 +941,7 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
-## <a name="new_shadowoffset">ShadowOffset</a>
+## <a name="new_shadowoffset">ShadowOffset</a> (nightly build only)
 
 Changes shadow or reflection position.
 
