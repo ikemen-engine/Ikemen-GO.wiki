@@ -22,9 +22,6 @@ As a property of the current bgm, `BgmPosition` is now included in the `BgmVar` 
 ### <a name="char_triggers_framespercount">FramesPerCount</a>
 As a fight screen parameter, `FramesPerCount` is now included in the `FightScreenVar` trigger, as `FightScreenVar(time.framespercount)`.
 
-### <a name="char_triggers_gamefps">GameFps</a>
-No direct replacement is available. The trigger is still accessible from within Lua, but not from CNS/ZSS code.
-
 ### <a name="char_triggers_getplayerid">GetPlayerID</a>
 `GetPlayerID` was removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
 
