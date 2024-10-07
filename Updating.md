@@ -27,7 +27,7 @@ As a fight screen parameter, `FramesPerCount` is now included in the `FightScree
 
 ```ini
 trigger1 = GetPlayerID(5) = Player(5), ID
-trigger2 = PlayerID(GetPlayerID(5)), ID = Player(5), ID
+trigger2 = PlayerID(GetPlayerID(5)), Life = Player(5), Life
 ```
 
 ### <a name="char_triggers_localscale">LocalScale</a>
@@ -41,6 +41,9 @@ The `Rand` trigger name, which was previously deprecated in version 0.98, has be
 
 ### <a name="char_triggers_timeleft">TimeLeft</a>
 The `TimeLeft` trigger name, which was previously deprecated in version 0.98, has been completely removed in favor of the existing `TimeRemaining` trigger name.
+
+
+# <a name="char">Stage Changes</a>
 
 [TODO]
 - Notes about stage camera changing entirely
