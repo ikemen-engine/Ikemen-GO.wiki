@@ -39,6 +39,12 @@ While not direct replacements, `LocalCoord` or `ConstXp` can be used instead in 
 ### <a name="char_triggers_majorversion">MajorVersion</a>
 `MajorVersion` was removed in Ikemen GO 1.0. It is equivalent to `MugenVersion >= 1.0`. You may also be interested in the `IkemenVersion` trigger.
 
+### <a name="char_triggers_rand">Rand</a>
+The `Rand` trigger name, which was previously deprecated in version 0.98, has been completely removed in favor of the existing `RandomRange` trigger name.
+
+### <a name="char_triggers_timeleft">TimeLeft</a>
+The `TimeLeft` trigger name, which was previously deprecated in version 0.98, has been completely removed in favor of the existing `TimeRemaining` trigger name.
+
 [TODO]
 - Notes about stage camera changing entirely
 - Others
