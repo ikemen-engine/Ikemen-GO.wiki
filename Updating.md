@@ -31,7 +31,7 @@ trigger2 = PlayerID(GetPlayerID(5)), Life = Player(5), Life
 ```
 
 ### <a name="char_triggers_localscale">LocalScale</a>
-While not direct replacements, `LocalCoord` or `ConstXp` can be used instead in your calculations.
+While not direct replacements, `LocalCoord` or `Const240p` (or another appropriate scale) can be used instead in your calculations.
 
 ### <a name="char_triggers_majorversion">MajorVersion</a>
 `MajorVersion` was removed in Ikemen GO 1.0. It is equivalent to `MugenVersion >= 1.0`. You may also be interested in the `IkemenVersion` trigger.
