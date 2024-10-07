@@ -941,6 +941,16 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
+## <a name="new_shadowoffset">ShadowOffset</a>
+
+Changes shadow or reflection position.
+
+>Optional parameters:  
+>x = (float)  
+>y = (float)  
+>z = (float)  
+>reflection = (bool)  
+>reflection moves the reflection instead of the shadow
 
 ## <a name="new_tagin">TagIn</a>
 
