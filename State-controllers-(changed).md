@@ -884,17 +884,21 @@ Additionally, if a character has `ikemenversion`, modifying an explod timer such
 
 Modifies the `anim` parameter of an existing Explod. Requires `ikemenversion`.
 
-### <a name="changed_modifyexplod_animelem">anim</a> (nightly build only)
+
+### <a name="changed_modifyexplod_animelem">animelem</a> (nightly build only)
 
 Modifies the `animelem` parameter of an existing Explod.
+
 
 ### <a name="changed_modifyexplod_ignorehitpause">ignorehitpause</a>
 
 Modifies the `ignorehitpause` parameter of an existing Explod. Requires `ikemenversion`.
 
+
 ### <a name="changed_modifyexplod_space">space</a>
 
 Modifies the `space` parameter of an existing Explod. Requires `ikemenversion`.
+
 
 ### <a name="changed_modifyexplod_under">under</a>
 
