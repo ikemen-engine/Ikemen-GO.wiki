@@ -872,15 +872,17 @@ If set to 1, the character will override a hit without changing states at all.
 
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
 
+
 ### <a name="changed_modifyexplod_ikemenversion">IkemenVersion</a>
 
-Ikemen GO exclusive `ModifyExplod` parameters that also existed in MUGEN for the `Explod` controller (`anim`, `space`, `ignorehitpause`) can also be modified if players have `ikemenversion`. In general, having it allows characters to modify their explods more freely.  
+In general, characters with `ikemenversion` are able to to modify their explods more freely.  
 
 Additionally, if a character has `ikemenversion`, modifying an explod timer such as `bindtime` or `removetime` will use the current frame as the reference time. For example, if `removetime` is modified to 10, the explod will be removed 10 frames later, regardless of what the original time was. (nightly build only)
 
+
 ### <a name="changed_modifyexplod_anim">anim</a>
 
-Modifies the `anim` parameter of an existing Explod.
+Modifies the `anim` parameter of an existing Explod. Requires `ikemenversion`.
 
 ### <a name="changed_modifyexplod_animelem">anim</a> (nightly build only)
 
@@ -888,11 +890,11 @@ Modifies the `animelem` parameter of an existing Explod.
 
 ### <a name="changed_modifyexplod_ignorehitpause">ignorehitpause</a>
 
-Modifies the `ignorehitpause` parameter of an existing Explod.
+Modifies the `ignorehitpause` parameter of an existing Explod. Requires `ikemenversion`.
 
 ### <a name="changed_modifyexplod_space">space</a>
 
-Modifies the `space` parameter of an existing Explod.
+Modifies the `space` parameter of an existing Explod. Requires `ikemenversion`.
 
 ### <a name="changed_modifyexplod_under">under</a>
 
