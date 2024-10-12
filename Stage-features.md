@@ -376,4 +376,21 @@ portraitscale = 1.0
 
 ## <a name="new_stageportrait">Stage Portraits</a>
 
-Similarly to how characters can have a portrait, stages can have a portrait displayed on the select screen. Stage portraits are stored in the SFF file of the stage in question, using the index `9000, 1` and a default resolution of 240x100. The index used can be changed in `system.def` if desired.
+Similarly to how characters can have a portrait, stages can have a portrait displayed on the select screen. Stage portraits are stored in the SFF file of the stage in question, using the index `9000, 1` and a default resolution of 240x100. The index used can be changed in `system.def` if desired.  
+
+
+## <a name="new_zaxis">Z Axis</a> (nightly build only)
+
+Returning all the way back from the beta versions of DOS Mugen, characters can move in the Z axis if a stage allows it. That means the following stage parameters are once again operational:
+
+```ini
+[PlayerInfo]
+topbound  =  -50    ;Top bound (z-movement)
+botbound  =  50     ;Bottom bound
+
+[Scaling]
+topz     = 0       ;Top z-coordinate for scaling
+botz     = 50      ;Bottom z-coordinate for scaling
+topscale = 1       ;Scale to use at top
+botscale = 1.2     ;Scale to use at bottom
+```
