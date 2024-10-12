@@ -269,43 +269,6 @@ trigger1 = P2StateType = L
 value = 0, -30
 ```
 
-
-## <a name="new_hitscaleset">HitScaleSet</a>
-
-Configures the damage scales based on the parameters provided.
-Hitscale effects stacks multiplicatively (being applied on each hit and the cumulative effect can be calculated by multiplying the effects together)
-If there is a HitScale for a specific ID it takes priority over the default one.
-
-The damage scale gets reset once the enemy char leaves hit state.
-
-**Required Parameters:**
-- **affects** `string array` Valid values are: "damage", "hitTime" and "pauseTime"
-
-(Only 1, `mul` or `add` is required, but both can be used)
-
-- **mul** `float` Damage multiplier. For example a **mul** of 0.5 halves the damage.
-
-- **add** `floar` Value to add to the damage.
-
-**Optional Parameters:**
-- **id** `int` Makes hitScale affect only the specified target.
-
-- **addType** `string` Specifies how **add** and **mul** interact. (Defaults to "MulFirst")
-  - `"AddFirst"` Applies **add** then multiplies the damage by **mul**.
-  - `"MulFirst"` Multiplies the damage by **mul** the adds **add**.
-
-- **min** `float` Minimum damage scale. (Percentage)
-
-- **max** `float` Maximum damage scale, takes into account both **mul** and 
-
-- **reset** `0|1|2`
-  - `0` Does nothing.
-  - `1` Ignores the active scale value for the next time a target is hit.
-  -  `2` Resets all the active damage scaling for your targets.
-
-- **force** `bool` Apiles the damage scaling without waiting for the enemy to be hit.
-
-
 ## <a name="new_lifebaraction">LifebarAction</a>
 
 Displays text/sprites/anims synchronized with each other, using [lifebar data](Lifebar-features/#new_action). The intended use case is implementation of messages, often found in commercial fighting games.
