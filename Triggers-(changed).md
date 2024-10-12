@@ -95,35 +95,34 @@ Returns the value of the player's [Velocity] [ground.gethit.ko.add](Character-fe
 
 Returns the value of the player's [Velocity] [ground.gethit.ko.ymin](Character-features/#cns_velocity_groundgethitkoymin) constant.
 
+
 ## <a name="changed_gameheight">GameHeight</a>
 
 If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#def_info) section, GameHeight returns the same value as ScreenHeight.
+
 
 ## <a name="changed_gamewidth">GameWidth</a>
 
 If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#def_info) section, GameWidth returns the same value as ScreenWidth.
 
+
 ## <a name="changed_gethitvar">GetHitVar</a>
 
-### <a name="changed_gethitvar_air_velocity_x">air.velocity.x</a> (nightly build only)
 
-Returns the first value of the last HitDef's `air.velocity.x` parameter, even if the player was not hit in the air. (float)
+### <a name="changed_gethitvar_air_velocity_x">air.velocity.x (y, z)</a> (nightly build only)
 
-### <a name="changed_gethitvar_air_velocity_y">air.velocity.y</a> (nightly build only)
+Returns the X, Y or Z component of the last HitDef's `air.velocity` parameter, even if the player was not hit in the air. (float)
 
-Returns the first value of the last HitDef's `air.velocity.y` parameter, even if the player was not hit in the air. (float)
 
-### <a name="changed_gethitvar_airguard_velocity_x">airguard.velocity.x</a> (nightly build only)
+### <a name="changed_gethitvar_airguard_velocity_x">airguard.velocity.x (y, z)</a> (nightly build only)
 
-Returns the first value of the last HitDef's `airguard.velocity.x` parameter, even if the player did not guard in the air. (float)
+Returns the X, Y or Z component of the last HitDef's `airguard.velocity` parameter, even if the player did not guard in the air. (float)
 
-### <a name="changed_gethitvar_airguard_velocity_y">airguard.velocity.y</a> (nightly build only)
-
-Returns the first value of the last HitDef's `airguard.velocity.y` parameter, even if the player did not guard in the air. (float)
 
 ### <a name="changed_gethitvar_animtype">air.animtype, fall.animtype, ground.animtype</a>
 
 Returns the literal value specified in the HitDef.
+
 
 ### <a name="changed_gethitvar_attr">attr</a>
 
@@ -160,94 +159,106 @@ Possible values:
 
 Hint: All of these values are present in `data/common.const` as constant varaiables that can be used with Const trigger.
 
+
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
 
 Returns last HitDef `dizzypoints` value. (int)
 
-### <a name="changed_gethitvar_down_velocity_x">down.velocity.x</a> (nightly build only)
 
-Returns the first value of the last HitDef's `down.velocity.x` parameter, even if the player was not hit while down. (float)
+### <a name="changed_gethitvar_down_velocity_x">down.velocity.x (y, z)</a> (nightly build only)
 
-### <a name="changed_gethitvar_down_velocity_y">down.velocity.y</a> (nightly build only)
+Returns the X, Y or Z component of the last HitDef's `down.velocity` parameter, even if the player was not hit while down. (float)
 
-Returns the first value of the last HitDef's `down.velocity.y` parameter, even if the player was not hit while down. (float)
 
 ### <a name="changed_gethitvar_facing">facing</a> (nightly build only)
 
 Returns last HitDef `p2facing` value. (int)
 
+
 ### <a name="changed_gethitvar_fallenvshakemul">fall.envshake.mul</a>
 
 Returns last HitDef `fall.envshake.mul` value. (float)
+
 
 ### <a name="changed_gethitvar_frame">frame</a> (nightly build only)
 
 Returns true only during the same frame where the player got hit by an attack. (bool)
 
-### <a name="changed_gethitvar_ground_velocity_x">ground.velocity.x</a> (nightly build only)
 
-Returns the first value of the last HitDef's `ground.velocity.x` parameter, even if the player was not hit on the ground. (float)
+### <a name="changed_gethitvar_ground_velocity_x">ground.velocity.x (y, z)</a> (nightly build only)
 
-### <a name="changed_gethitvar_ground_velocity_y">ground.velocity.y</a> (nightly build only)
+Returns the X, Y or Z component of the last HitDef's `ground.velocity` parameter, even if the player was not hit on the ground. (float)
 
-Returns the first value of the last HitDef's `ground.velocity.y` parameter, even if the player was not hit on the ground. (float)
 
-### <a name="changed_gethitvar_guard_velocity_x">guard.velocity.x</a> (nightly build only)
+### <a name="changed_gethitvar_guard_velocity_x">guard.velocity.x (y, z)</a> (nightly build only)
 
-Returns the first value of the last HitDef's `guard.velocity` parameter, even if the player did not guard. (float)  
-Note: Hitdefs currently do not accept a Y component for `guard.velocity`, so this trigger only uses `x` for consistency.
+Returns the X, Y or Z component of the last HitDef's `guard.velocity` parameter, even if the player did not guard on the ground. (float)  
+
 
 ### <a name="changed_gethitvar_guardpoints">guardpoints</a>
 
 Returns last HitDef `guardpoints` value. (int)
 
+
 ### <a name="changed_gethitvar_guardcount">guardcount</a> (nightly build only)
 
 Returns how many hits the player has guarded without a chance to fight back. (int)
+
 
 ### <a name="changed_gethitvar_guarddamage">guarddamage</a>
 
 Returns the second value of the last HitDef's `damage` parameter. (int)
 
+
 ### <a name="changed_gethitvar_guardpower">guardpower</a>
 
 Returns the second value of the last HitDef's `givepower` parameter. In other words, the power received when guarding. (int)
+
 
 ### <a name="changed_gethitvar_hitpower">hitpower</a>
 
 Returns the first value of the last HitDef's `givepower` parameter. In other words, the power received when getting hit. (int)
 
+
 ### <a name="changed_gethitvar_hitdamage">hitdamage</a>
 
 Returns the first value of the last HitDef's `damage` parameter. (int)
 
+
 ### <a name="changed_gethitvar_id">id</a>
 
-Returns ID of the last attacker that applied HitDef. (int)
+Returns the ID of the last character that hit the player. (int)
+
 
 ### <a name="changed_gethitvar_kill">kill</a>
 
 Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
 
+
 ### <a name="changed_gethitvar_playerno">playerno</a>
 
-Returns [PlayerNo](Triggers-(new)/#new_playerno) of the last attacker that applied HitDef. (int)
+Returns the [PlayerNo](Triggers-(new)/#new_playerno) of the last character that hit the player. (int)
+
 
 ### <a name="changed_gethitvar_power">power</a> (nightly build only)
 
 Returns how much power the player received from the last hit, regardless of getting hit or guarding. (int)
 
+
 ### <a name="changed_gethitvar_priority">priority</a> (nightly build only)
 
 Returns the numerical value of the attack priority of the last HitDef. (int)
+
 
 ### <a name="changed_gethitvar_redlife">redlife</a>
 
 Returns last HitDef `redlife` value. (int)
 
+
 ### <a name="changed_gethitvar_score">score</a>
 
 Returns last HitDef `score` value. (float)
+
 
 ### <a name="changed_gethitvar_type">type</a>
 
@@ -256,8 +267,14 @@ Returns the value of either groundtype or airtype, depending on the character's 
 
 ### <a name="changed_gethitvar_xaccel">xaccel</a> (nightly build only)
 
-Returns the acceleration set by the hit. (float)  
-This value is not used in the default configuration of Ikemen GO, but can be called by the players.  
+Returns the X acceleration set by the hit. (float)  
+NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.  
+
+
+### <a name="changed_gethitvar_zaccel">zaccel</a> (nightly build only)
+
+Returns the Z acceleration set by the hit. (float)  
+NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.  
 
 
 ## <a name="changed_p2bodydist">P2BodyDist</a> (nightly build only)
