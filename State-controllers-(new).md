@@ -507,12 +507,15 @@ Using this state controller will update the specified parameters for the project
 >Optional parameters:   
 >ID = projectile_ID (int)  
 >The ID of the projectiles to modify. Defaults to -1 (all the player's projectiles)  
+>index = projectile_index (int)  
+>The index of the projectile to modify. Defaults to -1 (all the player's projectiles)  
 
 ```ini
 [State Test]
 type = ModifyProjectile
 trigger1 = AnimElem = 4
-ID = 1005     ; Modify all projectiles with this ID
+ID = 1005     ; Modify the projectile with this ID
+index = 0     ; Modify the first instance of this projectile
 projID = 1010 ; Replace their ID with this one
 accel = -0.1, -0.1
 teamside = 2
