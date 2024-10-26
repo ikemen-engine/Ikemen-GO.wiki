@@ -507,6 +507,7 @@ Using this state controller will update the specified parameters for the project
 >Optional parameters:   
 >ID = projectile_ID (int)  
 >The ID of the projectiles to modify. Defaults to -1 (all the player's projectiles)  
+>
 >index = projectile_index (int)  
 >The index of the projectile to modify. Defaults to -1 (all the player's projectiles)  
 
