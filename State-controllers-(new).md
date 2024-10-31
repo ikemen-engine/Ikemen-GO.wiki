@@ -784,6 +784,23 @@ preset = "MyTransformation"
 reset = 1
 ```
 
+## <a name="new_removetext">RemoveText (nightly build only)</a>
+
+Removes all of a player's texts, or just the texts with a specified ID number.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>ID = remove_id (int)  
+>remove_id is the ID number of the texts to remove. If omitted, removes all texts owned by the player.
+
+```ini
+[State Test]
+type = RemoveText
+trigger1 = time = 30
+ID = 10
+```
 
 ## <a name="new_rootmapadd">RootMapAdd</a>
 
@@ -1105,7 +1122,9 @@ Text controller is used for displaying text on screen.
 >color = *r, g, b* (int, int, int)  
 >Color adjustment values for the font. Defaults to 256,256,256 (no color adjustment).  
 >
->  
+>id = *id_no* (int) (nightly build only)  
+>Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
+>
 >linepsacing = *y_spacing* (float) (nightly build only)  
 >Specify the spacing between lines, if \n is used to break lines.  
 >
