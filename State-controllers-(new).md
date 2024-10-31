@@ -1082,7 +1082,7 @@ Text controller is used for displaying text on screen.
 >Sets custom localcoord. If omitted, lifebar font defaults to the lifebar localcoord, character font and debug font defaults to the screen localcoord.  
 >  
 >text = *"format_string"* (string)  
->Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.  
+>Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines (nightly build only). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.  
 >  
 >params = *exp_1, exp_2, (...)*  
 >Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier.
@@ -1104,7 +1104,22 @@ Text controller is used for displaying text on screen.
 >  
 >color = *r, g, b* (int, int, int)  
 >Color adjustment values for the font. Defaults to 256,256,256 (no color adjustment).  
-
+>
+>  
+>linepsacing = *y_spacing* (float) (nightly build only)  
+>Specify the spacing between lines, if \n is used to break lines.  
+>
+>textdelay = *time* (float) (nightly build only)  
+>Adjusts the text typing time, the longer the time the longer the delay between each letter typed.  
+>
+>velocity = *vel_x, vel_y* (float, float) (nightly build only)  
+>Applies speed to text on the defined axis.  
+>
+>accel = *accel_x, accel_y* (float, float) (nightly build only)  
+>Applies acceleration to text on the defined axis.  
+>
+>friction = *friction_x, friction_y* (float, float) (nightly build only)  
+>Applies friction to text on the defined axis (Friction value example: 0.95).   
 
 ## <a name="new_transformclsn">TransformClsn</a>
 
