@@ -1299,6 +1299,25 @@ Returns the number of main players in the game (helpers, attached chars, etc are
 trigger1 = NumPlayer >= 2
 ```
 
+## <a name="new_numtext">NumText</a> (nightly build only)
+
+This trigger takes an ID number as an optional argument. If the ID number is omitted, NumText returns the number of texts owned by the player. If the ID number is included, then NumText returns the number of texts with that ID number that are owned by the player. The ID number must be greater than -1. An ID number of -1 or less will give the same behavior as if the ID number is omitted.
+
+>Format:  
+>1.NumText  
+>2.NumText(exprn)  
+>
+>Arguments:  
+>exprn  
+>Expression evaluating to an ID number (int)  
+>
+>Return type:  
+>int  
+
+```ini
+trigger1 = NumText >= 2
+trigger1 = NumText(1234) >= 2
+```
 
 ## <a name="new_offset">Offset</a> (nightly build only)
 
