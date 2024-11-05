@@ -428,7 +428,9 @@ Modifies currently playing music.
 >  
 >freqmul = *freqmul* (float)  
 >Frequency multiplier of the BGM (control pitch & tempo).  
-
+>  
+>loopcount = *loop_count* (int)  
+>Changes the number of times this BGM should loop.  
 
 ## <a name="new_modifyhitdef">ModifyHitDef</a> (nightly build only)
 
@@ -702,7 +704,9 @@ Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*.
 >  
 >freqmul = *freqmul* (float)  
 >Frequency multiplier of the BGM (control pitch & tempo).  
-
+>  
+>loopcount = *loop_count* (int)  
+>Changes the number of times this BGM should loop.  
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
 
