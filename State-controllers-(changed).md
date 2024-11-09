@@ -210,6 +210,11 @@ While asserted, the player does not generate hardcoded dust effects. The `MakeDu
 While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team).
 
 
+### <a name="changed_assertspecial_noredlifedamage">NoRedLifeDamage</a> (nightly build only)
+
+While asserted, player won't be affected by HitDef *redlife*.
+
+
 ### <a name="changed_assertspecial_norounddisplay">NoRoundDisplay</a> (nightly build only)
 
 While asserted, the round number announcement on round start will be skipped.
