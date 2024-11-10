@@ -345,25 +345,49 @@ When a `ChangeState` is redirected, `Continue` will default to 1.
 
 ## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
 
+In Mugen, `DefenceMulSet` changes the player's final defense multiplier. That means it will override any defense buffs such as those gained through the `fall.defence_up` constant or the `SuperPause` `p2defmul` parameter. In Ikemen GO, it is only another multiplier, meaning the other defense buffs will still work correctly.  
+
 
 ### <a name="changed_defencemulset_ikemenversion">IkemenVersion</a>
 
-In MUGEN, the `DefenceMulSet` state controller multiplies the amount of damage taken by the player's defense value. However, this is not the behavior stated in the documentation. Additionally, this state controller in MUGEN only starts working when the character is already in a hit state (typically from the second hit onward). To maintain backward compatibility with this behavior, Ikemen GO uses two new DefenceMulSet parameters: `mulType` and `onHit`. The default values of these parameters depend on the character's `ikemenversion`. When not 0, the state controller works as explained in the documentation (defense is multiplied instead of divided, and there is no delay before it takes effect). Otherwise, the MUGEN behavior is replicated.  
+Characters with `ikemenversion` will have `DefenceMulSet` work correctly and more intuitively by default. See `MulType` and `OnHit`.  
 
 
 ### <a name="changed_defencemulset_multype">MulType</a>
-- **mulType** `int` `limit: >=0, <=1` `default: 0`  
-If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
-If 1, it multiplies the defence by mulType.  
 
-**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
+>multype = *bvalue* (boolean int)  
+
+Defines how damage taken should be multiplied.  
+
+If 0, damage taken is multiplied by `value`.  
+If 1, defense is multiplied by `value` (therefore the damage is divided).  
+
+Defaults to 1 for characters with `ikemenversion`, and to 0 otherwise.  
+
 
 ### <a name="changed_defencemulset_onhit">OnHit</a>
-- **onHit** `bool` `default: true`  
-If false, defenceMulSet works without delay.   
-If true, defenceMulSet effect is only active if the char is already in `moveType = H`. (Mugen default behaviour)  
 
-**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
+>onHit = *bvalue* (boolean int)  
+
+Defines if the defense value should also apply outside of `moveType = H`.
+
+If 0, the defense value works without delay.  
+If 1, the defense value is only active if the char is already in `moveType = H`.  
+
+Defaults to 0 for characters with `ikemenversion`, and 1 otherwise.
+
+
+Example:
+```ini
+[State -2, Evil Ryu Defense]
+type = defencemulset
+trigger1 = map(evilryu) != 0
+value = 0.80
+onhit = 0
+multype = 1
+ignorehitpause = 1
+```
+
 
 ## <a name="changed_envshake">EnvShake parameters</a>
 
