@@ -983,12 +983,12 @@ trigger5 = InputTime(c) = -40; c was released 40 frames ago
 
 Adds a series of checks during the fight's intro.
 
->Return values:
->0: not applicable, or players have gained ctrl after "fight!"
->1: same as RoundState = 0
->2: at least one character is in an intro state, or dialogue is active
->3: "round <n>" has been called
->4: "fight!" has been called
+>Return values:  
+>0: not applicable, or players have gained ctrl after "fight!"  
+>1: same as RoundState = 0  
+>2: at least one character is in an intro state, or dialogue is active  
+>3: "round <n>" has been called  
+>4: "fight!" has been called  
 
 
 ## <a name="new_isasserted">IsAsserted</a>
