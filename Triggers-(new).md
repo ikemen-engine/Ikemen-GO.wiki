@@ -1658,32 +1658,32 @@ trigger1 = RedLife = 0
 
 Checks the attribute parameter of the player's currently-active ReversalDef. If the player does not currently have an active ReversalDef, then no parameters will match. Can be used for AI to detect a counter or to code something to happen if it exists.
 
-Note: ReversalDefAttr != value1, value2 is logically equivalent to !(ReversalDefAttr= value1, value2).
+Note: ReversalDefAttr != value1, value2 is logically equivalent to !(ReversalDefAttr = value1, value2).
 
-> Format:  
-> 	ReversalDefAttr [oper] value1, value2  
+>Format:  
+>	ReversalDefAttr [oper] value1, value2  
 >  
-> Arguments:  
-> 	[oper]  
-> =, !=  
+>Arguments:  
+>	[oper]  
+>=, !=  
 >  
-> 	value1  
-> A string that has at least one of the letters "S", "C" and "A" for standing, crouching and aerial attacks respectively. For example, "SA" is for standing and aerial attacks.  
+>	value1  
+>A string that has at least one of the letters "S", "C" and "A" for standing, crouching and aerial attacks respectively. For example, "SA" is for standing and aerial attacks.  
 >  
-> 	value2  
-> A set of 2-character strings, separated by commas. Each 2-character string must be of the form described: The first character is either "N" for "normal", "S" for "special", or "H" for "hyper". The second character must be either "A" for "attack" (a normal hit attack) or "T" for "throw". For example, "NA, ST" is for normal attacks and special throws.  
+>	value2  
+>A set of 2-character strings, separated by commas. Each 2-character string must be of the form described: The first character is either "N" for "normal", "S" for "special", or "H" for "hyper". The second character must be either "A" for "attack" (a normal hit attack) or "T" for "throw". For example, "NA, ST" is for normal attacks and special throws.  
 >  
-> Assuming the attribute of the player's ReversalDefAttr is in the form:  
+>Assuming the attribute of the player's ReversalDefAttr is in the form:  
 >  
-> arg1, arg2  
+>arg1, arg2  
 >  
-> then the trigger condition is determined to be true only if arg1 is a subset of value1, AND arg2 is a subset of value2.  
+>then the trigger condition is determined to be true only if arg1 is a subset of value1, AND arg2 is a subset of value2.  
 >  
-> Return type:  
-> 	boolean int (1 or 0)  
+>Return type:  
+>	boolean int (1 or 0)  
 >  
-> Error conditions:  
-> 	none  
+>Error conditions:  
+>	none  
 
 Example:
 
