@@ -1208,7 +1208,7 @@ trigger1 = Min(var(3), 10)
 This trigger is valid only when the player is in an attack state. MoveCountered returns 1 on attack contact, at the exact frame that p1 interrupts p2 attack (true for 1 frame, even if both P1 and P2 countered each other's moves). After contact, MoveCountered's return value will increase by 1 for each game tick that P1 is not paused. It gives 0 otherwise. See Details section of Mugen's `MoveContact` trigger for more information.
 
 >Format:  
->CounterCount  
+>MoveCountered  
 >  
 >Arguments:  
 >none  
