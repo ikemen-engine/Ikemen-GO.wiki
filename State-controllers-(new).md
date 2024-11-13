@@ -579,15 +579,15 @@ Modifies the following sound parameters on-the-fly. This cannot modify the `lowp
 >
 >loopend = *loop_end_sample* (int)  
 >Changes the sound's loop end point.  
->
->position = *new_position_sample*  
->Changes the position of the currently playing sound. Behavior is undefined when the channel is unspecified (-1).
->
->loop = *new_loop_value*  
->Changes whether or not this sound should loop forever (nonzero) or not at all (0). This parameter is ignored if `loopcount` is nonzero.
->
->loopcount = *new_loop_count*
->Changes the number of times this sound should loop.
+>  
+>position = *new_position_sample* (int)  
+>Changes the position of the currently playing sound. Behavior is undefined when the channel is unspecified (-1).  
+>  
+>loop = *new_loop_value* (bool)  
+>Changes whether or not this sound should loop forever (nonzero) or not at all (0). This parameter is ignored if `loopcount` is nonzero.  
+>  
+>loopcount = *new_loop_count* (int)  
+>Changes the number of times this sound should loop.  
 
 ```ini
 [State Test]
