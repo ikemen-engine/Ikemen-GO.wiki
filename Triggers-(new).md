@@ -1224,42 +1224,34 @@ trigger1 = MoveCountered = 1
 ## <a name="new_movehitvar">MoveHitVar</a> (nightly build only)
 
 Similarly to `GetHitVar`, this trigger allows retrieving information about the last hit the player inflicted.  
-This trigger works even if that hit acquired no `target`.
+This trigger works even if that hit acquired no `target`.  
 
-### <a name="new_movehitvar_cornerpush">cornerpush</a> (nightly build only)
+>Format:  
+>MoveHitVar(parameter)
+>  
+>Arguments:  
+>parameter  
+>The name of the hit parameter to check. Valid values are:  
+>cornerpush, frame, id, overridden, playerno, sparkx, sparky, uniqhit  
+>  
+>Return type:  
+>Varies. See details
 
-Returns the velocity offset inflicted by cornerpush. (float)
+Details:
+* `cornerpush`: Returns the velocity offset inflicted by cornerpush. (float)  
+* `frame`: Returns true only during the same frame where the player connected an attack. (bool)  
+* `id`: Returns ID of the last player hit by the HitDef. (int)  
+* `overridden`: Returns true if the last hit encountered a HitOverride. (bool)  
+* `playerno`: Returns the player number of the last player hit by the HitDef. (int)  
+* `sparkx`: Returns the horizontal offset of the hitsparks created by the Hitdef. (float)  
+* `sparky`: Returns the vertical offset of the hitsparks created by the Hitdef. (float)  
+* `uniqhit`: Returns the number of players the last hit connected against. (int)  
 
-### <a name="new_movehitvar_frame">frame</a> (nightly build only)
+Notes:
+* Unlike `MoveHit`, `MoveHitVar(frame)` updates during a hitpause.
+* `MoveHitVar(sparkx)` and `MoveHitVar(sparky)` offsets are relative to the attacking player's position.
 
-Returns true only during the same frame where the player connected an attack. (bool)  
-Unlike `MoveHit`, this trigger updates during a hitpause.
-
-### <a name="new_movehitvar_id">id</a> (nightly build only)
-
-Returns ID of the last player hit by the HitDef. (int)
-
-### <a name="new_movehitvar_overridden">overridden</a> (nightly build only)
-
-Returns true if the last hit encountered a HitOverride. (bool)
-
-### <a name="new_movehitvar_playerno">playerno</a> (nightly build only)
-
-Returns the player number of the last player hit by the HitDef. (int)
-
-### <a name="new_movehitvar_sparkx">sparkx</a> (nightly build only)
-
-Returns the horizontal offset of the hitsparks created by the Hitdef, in relation to the attacking player's position. (float)  
-
-### <a name="new_movehitvar_sparky">sparky</a> (nightly build only)
-
-Returns the vertical offset of the hitsparks created by the Hitdef, in relation to the attacking player's position. (float)  
-
-### <a name="new_movehitvar_uniqhit">uniqhit</a> (nightly build only)
-
-Returns the number of players the last hit connected against. (int)
-
-
+Example:
 ```ini
 [State FX]
 type = explod
@@ -1268,6 +1260,7 @@ trigger1 = MoveHitVar(Frame) = 1
 postype = p1
 pos = MoveHitVar(SparkX), MoveHitVar(SparkY)
 ```
+
 
 ## <a name="new_mugenversion">MugenVersion</a> (nightly build only)
 
