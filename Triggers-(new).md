@@ -845,17 +845,25 @@ Returns information about the player's currently active HitDef or ReversalDef. T
 >param  
 >
 >The parameter to check. Valid values:  
->guardflag (HLMAFDP+-)  
->hitflag (HLMAFDP+-)  
->guarddamage (int)  
->hitdamage (int)  
+>guarddamage, guardflag, hitdamage, hitflag  
 >  
 >Return type:  
->boolean int (1 or 0)  
+>Varies. See details  
 
+Details:
+* `guarddamage`: Returns the second value of the Hitdef's `damage` parameter (int)
+* `guardflag`: Checks if the specified flags exist in the Hitdef's `guardflag`. Valid flags `HLMAFDP+-` (bool)
+* `hitdamage`: Returns the first value of the Hitdef's `damage` parameter (int)
+* `hitflag`: Checks if the specified flags exist in the Hitdef's `hitflag`. Valid flags `HLMAFDP+-` (bool)
+
+Notes:
+* `guardflag` and `hitflag` are not simply a direct reading of the Hitdef's parameter. That is to say `HitDefVar(guardflag) = L` returns true whether the Hitdef's guardflag is `L`, `M` or `MA` for example.  
+
+Example:  
 ```ini
 trigger1 = HitDefVar(hitdamage) >= 100
-trigger2 = P2, HitDefVar(guardflag) = L
+trigger2 = P2, HitDefVar(guardflag) = L; attack can be blocked crouching
+trigger3 = P2, HitDefVar(guardflag) != H; attack cannot be blocked standing
 ```
 
 
@@ -1264,7 +1272,7 @@ pos = MoveHitVar(SparkX), MoveHitVar(SparkY)
 
 ## <a name="new_mugenversion">MugenVersion</a> (nightly build only)
 
-Returns the characer's Mugen version as a float.  
+Returns the character's Mugen version as a float.  
 Returns 1.1 for characters with an Ikemen version, regardless of what's specified in the def file.  
 Currently returns 0.5 for WinMugen characters, but checking if version is < 1.0 is better advised.  
 
