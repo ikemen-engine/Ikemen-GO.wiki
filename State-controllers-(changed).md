@@ -444,13 +444,11 @@ ignorehitpause = 1
 In this case, when explod spawns its animation will start from the 3'rd frame.
 
 
-### <a name="changed_explod_animelemlooped">AnimElemLooped</a>
+### <a name="changed_explod_animfreeze">AnimFreeze</a>
 
-[TODO] Update as AnimFreeze
+>animfreeze = *bvalue* (boolean int)  
 
->animelemlooped = *bvalue* (boolean int)  
-
-Makes explod animation frame being looped to itself (animation freezing). Defaults to 0.
+Freezes the explod's animation. Defaults to 0.
 
 Example:
 ```ini
@@ -459,7 +457,7 @@ type = Explod
 trigger1 = time%5=0
 anim = anim
 animelem = animelemno(0)
-animelemlooped = 1
+animfreeze = 1
 ID = 1000
 postype = none
 pos = pos x+camerapos x,pos y
@@ -480,7 +478,7 @@ palfx.sinmul = -255,-255,-255,160
 removeongethit = 0
 ignorehitpause = 1
 ```
-In this case, example of custom afterimage.
+This code creates a custom afterimage effect using explods.  
 
 
 ### <a name="changed_explod_focallength">FocalLength</a>
