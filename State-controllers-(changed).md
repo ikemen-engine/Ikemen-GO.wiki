@@ -415,33 +415,7 @@ In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, t
 
 >animelem = *elem_no* (int)  
 
-Changes explod animation start frame. Defaults to 1.
-
-Example:
-```ini
-[State 0, Explod]
-type = Explod
-trigger1 = !time
-anim = 100
-animelem = 3
-ID = 1000
-postype = none
-pos = pos x+camerapos x,pos y
-facing = 1
-vfacing = 1
-bindtime = 1
-supermovetime = 0
-pausemovetime = 0
-scale = 1,1
-sprpriority = 1
-ontop = 0
-shadow = 0,0,0
-ownpal = 1
-removetime = 10
-removeongethit = 0
-ignorehitpause = 1
-```
-In this case, when explod spawns its animation will start from the 3'rd frame.
+Sets the frame where the explod's animation should start. Defaults to 1.
 
 
 ### <a name="changed_explod_animfreeze">AnimFreeze</a>
@@ -452,7 +426,7 @@ Freezes the explod's animation. Defaults to 0.
 
 Example:
 ```ini
-[State 0, Explod]
+[State 0, Custom Afterimage]
 type = Explod
 trigger1 = time%5=0
 anim = anim
@@ -478,7 +452,6 @@ palfx.sinmul = -255,-255,-255,160
 removeongethit = 0
 ignorehitpause = 1
 ```
-This code creates a custom afterimage effect using explods.  
 
 
 ### <a name="changed_explod_focallength">FocalLength</a>
