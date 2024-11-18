@@ -751,6 +751,20 @@ Using this parameter limits vulnerability to a specific player ID.
 In Mugen, the `air.juggle` parameter is only used by the `Projectile` state controller. Characters with `ikemenversion` can now use this parameter in a `Hitdef` to update their juggle points. This allows a move with multiple hits to have different juggle properties in every hit, for instance.  
 
 
+### <a name="changed_hitdef_air_velocity">air.velocity (changed)</a> (nightly build only)
+
+This parameter now takes a third value, It specifies the z velocity.
+
+>air.velocity = *x_vel, y_vel, z_vel* (float, float, float)
+
+
+### <a name="changed_hitdef_airguard_velocity">airguard.velocity (changed)</a> (nightly build only)
+
+This parameter now takes a third value, It specifies the z velocity.
+
+>airguard.velocity = *x_vel, y_vel, z_vel* (float, float, float)
+
+
 ### <a name="changed_hitdef_attackdepth">attack.depth</a> (nightly build only)
 
 >attack.depth = *z_dist_front, z_dist_back* (int, int)
@@ -807,11 +821,19 @@ Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults t
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
 
+### <a name="changed_hitdef_ground_velocity">ground.velocity (changed)</a> (nightly build only)
+
+This parameter now takes a third value, It specifies the z velocity.
+
+>ground.velocity = *x_vel, y_vel, z_vel* (float, float, float)
+
+
 ### <a name="changed_hitdef_guard_dist">guard.dist (changed)</a> (nightly build only)
 
 >guard.dist = *x_dist_front, x_dist_back* (int, int)
 
 This parameter now takes a second value. It specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. Defaults to 0.
+
 
 ### <a name="changed_hitdef_guard_width">guard.dist.width</a> (nightly build only)
 
@@ -819,15 +841,25 @@ This parameter now takes a second value. It specifies the distance that a player
 
 Works the same as guard.dist.
 
+
 ### <a name="changed_hitdef_guard_height">guard.dist.height</a> (nightly build only)
 
 >guard.dist.height = *y_dist_top, y_dist_bottom* (int, int)
 
 Specifies the vertical distance (height) within which a player's attack can trigger the enemy's proximity guard. The default value is 1000, 1000.
 
+
 >guard.dist.depth = *z_dist_top, z_dist_bottom* (int, int)
 
 Specifies the depth range (along the Z-axis) within which a player's attack can trigger the enemy's proximity guard. The default value is 4, 4.
+
+
+### <a name="changed_hitdef_guard_velocity">guard.velocity (changed)</a> (nightly build only)
+
+>guard.velocity = *x_vel, y_vel, z_vel* (float, float, float)
+
+This parameter now takes a second and a third value. It specifies the Y and the Z guard velocities. Defaults to 0.
+
 
 ### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
 
@@ -905,6 +937,13 @@ When used with `Projectile`, setting a teamside different from the player's will
 >xaccel = *accel* (float) 
 
 Specifies the x acceleration to impart to P2 if the hit connects. Defaults to 0.  
+For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.  
+
+### <a name="changed_hitdef_zaccel">zaccel</a> (nightly build only)
+
+>zaccel = *accel* (float) 
+
+Specifies the z acceleration to impart to P2 if the hit connects. Defaults to 0.  
 For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.  
 
 
