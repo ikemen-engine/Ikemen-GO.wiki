@@ -346,6 +346,15 @@ DizzyPoints = 0.75
 GuardPoints = 0.00
 ```
 
+## <a name="changed_BindToTarget">BindToTarget Parameters</a>
+
+### <a name="changed_bindtotarget_posz">PosZ</a>
+
+>posz = *pos_z* (float)
+
+Specify the offset (in the z-axis) to bind to. Can be skipped, so it's backward compatible with lines having only x,y declared.
+
+
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
 
 ### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
@@ -983,6 +992,15 @@ For backwards compatibility reasons, this acceleration is not used by default, a
 If set to 1, the character will override a hit without changing states at all.
 
 
+## <a name="changed_hitvelset">HitVelSet parameters</a>
+
+### <a name="changed_hitvelset_z">Z</a> (nightly build only)
+
+>z = z_flag (int)
+
+A nonzero flag means to change that z-component of the player's velocity to the gethit velocity.
+
+
 ## <a name="changed_modifyexplod">ModifyExplod parameters</a>
 
 
@@ -1184,12 +1202,38 @@ value = 5
 layerno = -1
 ```
 
+## <a name="changed_targetbind">TargetBind parameters</a>
+
+### <a name="changed_targebind_pos">Pos (changed)</a> (nightly build only)
+
+>pos = *x_pos, y_pos, pos_z* (float, float, float)
+
+This parameter now takes a third value, Specifies the offset from the player's z-axis to bind the target to.
+
 
 ## <a name="changed_targetlifeadd">TargetLifeAdd parameters</a>
 
 ### <a name="changed_targetlifeadd_dizzy">Dizzy</a>
 
 If set to 1, enables life to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
+
+
+## <a name="changed_targetvelset">TargetVelSet parameters</a>
+
+### <a name="changed_targevelzet_z">Z</a> (nightly build only)
+
+>z = *z_value* (float)
+
+Specifies the value to set the z-velocity of the target to.
+
+
+## <a name="changed_targetveladd">TargetVelSet parameters</a>
+
+### <a name="changed_targeveladd_z">Z</a> (nightly build only)
+
+>z = *z_value* (float)
+
+Specifies the value to add to the z-velocity of the target.
 
 
 ## <a name="changed_zoom">Zoom parameters</a>
