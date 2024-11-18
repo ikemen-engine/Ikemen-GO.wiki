@@ -282,7 +282,32 @@ type = AttackDist
 trigger1 = 1
 value = 100, 50
 ```
+### <a name="changed_attackdist_width">Width</a> (nightly build only)
 
+Works the same as Value.
+
+### <a name="changed_attackdist_height">Height</a> (nightly build only)
+
+Changes the value of the guard.dist.height parameter for the player's current HitDef.
+
+Example:
+```ini
+[State Test]
+type = AttackDist
+trigger1 = 1
+height = 160, 0
+```
+### <a name="changed_attackdist_depth">Depth</a> (nightly build only)
+
+Changes the value of the guard.dist.depth parameter for the player's current HitDef.
+
+Example:
+```ini
+[State Test]
+type = AttackDist
+trigger1 = 1
+depth = 10, 10
+```
 
 ## <a name="changed_attackmulset">AttackMulSet Parameters</a>
 
@@ -461,6 +486,11 @@ This value is fixed in Mugen 1.1, the explods will look differently under differ
 In Ikemen, this value scales internally like xy scales so that the explods will always look the same.
 Default value is 2048.
 
+### <a name="changed_explod_fricction">Friction (nightly build only)</a>
+
+Applies friction to explod on the defined axis (Friction value example: 0.95).
+
+>Friction = friction_x, friction_y, friction_z (float, float, float)   
 
 ### <a name="changed_explod_interpolation">Interpolation</a> (nightly build only)
 
@@ -783,6 +813,21 @@ Specifies the amount of guard points to give P2 if this HitDef is guarded. If om
 
 This parameter now takes a second value. It specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. Defaults to 0.
 
+### <a name="changed_hitdef_guard_width">guard.dist.width</a> (nightly build only)
+
+>guard.dist.width = *x_dist_front, x_dist_back* (int, int)
+
+Works the same as guard.dist.
+
+### <a name="changed_hitdef_guard_height">guard.dist.height</a> (nightly build only)
+
+>guard.dist.height = *y_dist_top, y_dist_bottom* (int, int)
+
+Specifies the vertical distance (height) within which a player's attack can trigger the enemy's proximity guard. The default value is 1000, 1000.
+
+>guard.dist.depth = *z_dist_top, z_dist_bottom* (int, int)
+
+Specifies the depth range (along the Z-axis) within which a player's attack can trigger the enemy's proximity guard. The default value is 4, 4.
 
 ### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
 
