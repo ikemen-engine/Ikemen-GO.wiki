@@ -265,6 +265,23 @@ trigger6 = BGMVar(filename) = "sound/test.mp3"
 trigger7 = BGMVar(length) = 65536
 ```
 
+## <a name="new_botbounddist">BotBoundDist</a> (nightly build only)
+
+BotBoundDist gives the distance between the player's z-axis and the BotBound value of the stage.
+
+>Format:  
+>BotBoundDist 
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float
+
+```ini
+trigger1 = BotBoundDist < 40
+```
+
 ## <a name="new_clamp">Clamp (Math)</a> (nightly build only)
 
 Takes three arguments, returns a value clamped to an inclusive range of two specified arguments.
@@ -2027,6 +2044,23 @@ Returns the total number of clock ticks that have elapsed so far. Takes into acc
 
 ```ini
 trigger1 = TimeTotal > 5940
+```
+
+## <a name="new_topbounddist">TopBoundDist</a> (nightly build only)
+
+TopBoundDist gives the distance between the player's z-axis and the TopBound value of the stage.
+
+>Format:  
+>TopBoundDist 
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float
+
+```ini
+trigger1 = TopBoundDist < 40
 ```
 
 ## <a name="new_winhyper">WinHyper</a>
