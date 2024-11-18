@@ -793,6 +793,13 @@ This parameter controls the enemy's ability to use "fast recovery from lie down"
 This parameter determines how long the enemy will stay down (in state 5110) after being knocked down. Defaults to the enemy's `data.liedown.time` constant. Together with `down.recover`, this allows one to effectively apply "hard knockdown" states on the enemy.
 
 
+### <a name="changed_hitdef_down_velocity">down.velocity (changed)</a> (nightly build only)
+
+>down.velocity = *x_vel, y_vel, z_vel* (float, float, float)  
+
+This parameter now takes a third value, It specifies the z velocity. 
+
+
 ### <a name="changed_hitdef_envshakemul">envshake.mul</a>
 
 >envshake.mul = *envshake_mul* (float) 
@@ -805,6 +812,13 @@ For every envshake cycle, the envshake.ampl is multiplied by this value. Default
 >fall.envshake.mul = *fall_envshake_mul* (float) 
 
 For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this value. Defaults to 1.
+
+
+### <a name="changed_hitdef_zvelocity">fall.zvelocity</a> (nightly build only)
+
+>fall.zvelocity = *fall_zvelocity* (float) 
+
+This is the z-velocity that P2 gets when bouncing off the ground in the "fall" state. Defaults to no change if omitted.
 
 
 ### <a name="changed_hitdef_forcecrouch">forcecrouch</a> (nightly build only)
@@ -881,6 +895,21 @@ Specifies which of the player's sound channels the guardsound should play on. If
 
 Specifies which of the player's sound channels the hitsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
+
+### <a name="changed_hitdef_mindist">maxdist (changed)</a> (nightly build only)
+
+This parameter now takes a third value. It specifies the Z maxdist.
+
+
+### <a name="changed_hitdef_mindist">mindist (changed)</a> (nightly build only)
+
+This parameter now takes a third value. It specifies the Z mindist.
+
+
+### <a name="changed_hitdef_snap">snap (changed)</a> (nightly build only)
+
+This parameter now actually uses the third value. It specifies the P2 Pos Z.
+snap takes 4 arguments the 4th one being snaptime.
 
 ### <a name="changed_hitdef_nochainid">nochainID (changed)</a> (nightly build only)
 
