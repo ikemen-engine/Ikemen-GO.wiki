@@ -1218,22 +1218,22 @@ This parameter now takes a third value, Specifies the offset from the player's z
 If set to 1, enables life to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
 
 
+## <a name="changed_targetveladd">TargetVelAdd parameters</a>
+
+### <a name="changed_targetveladd_z">Z</a> (nightly build only)
+
+>z = *z_value* (float)
+
+Specifies the value to add to the target's z-velocity.
+
+
 ## <a name="changed_targetvelset">TargetVelSet parameters</a>
 
-### <a name="changed_targevelzet_z">Z</a> (nightly build only)
+### <a name="changed_targetvelset_z">Z</a> (nightly build only)
 
 >z = *z_value* (float)
 
-Specifies the value to set the z-velocity of the target to.
-
-
-## <a name="changed_targetveladd">TargetVelSet parameters</a>
-
-### <a name="changed_targeveladd_z">Z</a> (nightly build only)
-
->z = *z_value* (float)
-
-Specifies the value to add to the z-velocity of the target.
+Specifies the value to set the target's z-velocity to.
 
 
 ## <a name="changed_zoom">Zoom parameters</a>
