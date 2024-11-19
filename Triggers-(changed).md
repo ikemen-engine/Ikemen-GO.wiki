@@ -180,6 +180,11 @@ Returns last HitDef `p2facing` value. (int)
 Returns last HitDef `fall.envshake.mul` value. (float)
 
 
+### <a name="changed_gethitvar_fall_zvel">fall.zvel</a> (nightly build only)
+
+Returns z velocity after bouncing off ground (float)
+
+
 ### <a name="changed_gethitvar_frame">frame</a> (nightly build only)
 
 Returns true only during the same frame where the player got hit by an attack. (bool)
@@ -275,6 +280,16 @@ NOTE: Currently, this parameter will only work if the character does not overrid
 
 Returns the Z acceleration set by the hit. (float)  
 NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.  
+
+
+### <a name="changed_gethitvar_zvel">zvel</a> (nightly build only)
+
+Returns the fixed z-velocity imparted by hit. (float)
+
+
+### <a name="changed_gethitvar_zoff">zoff</a> (nightly build only)
+
+"Snap" z offset when hit
 
 
 ## <a name="changed_p2bodydist">P2BodyDist</a> (nightly build only)
