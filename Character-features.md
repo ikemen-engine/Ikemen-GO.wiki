@@ -226,3 +226,19 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 5071,10 = 5071,210
 5071,20 = 5071,220
 ```
+
+
+# <a name="st">Character States</a>
+
+## <a name="st_statedef_constant">[Statedef Constant]</a>
+
+`Statedef` headers can now also parse constants using the `Const` trigger. This allows to easily change character state numbers to avoid conflicts between characters and gameplay systems.  
+New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.  
+
+```ini
+[Constants]
+TagInState = 5600
+
+[StateDef const(TagInState)]
+type = S
+```
