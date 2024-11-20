@@ -395,11 +395,11 @@ General/Debug Options:
 
 Common files can be defined in dedicated *save/config.json* arrays. Files path lookup priority: character def directory, screenpack directory, lifebar directory, main ikemen directory, data directory.
 
-* <a name="CommonAir">`CommonAir`</a>: Common animations using character's local sprites.
+* <a name="CommonAir">`CommonAir`</a>: Common animations using character's local sprites. Appended to the character's AIR data.
 
-* <a name="CommonCmd">`CommonCmd`</a>: Common commands.
+* <a name="CommonCmd">`CommonCmd`</a>: Common commands. Appended to the character's CMD data.
 
-* <a name="CommonConst">`CommonConst`</a>: Common constants. Common constant variable declaration (constant variables assigned via character's CNS [[Constants]](Character-features/#cns_constants) section have priority over values assigned in these files.
+* <a name="CommonConst">`CommonConst`</a>: Common constants. Appended to the character's CNS data. Can be overridden in the character's own [Constants] group.
 
 * <a name="CommonFX">`CommonFX`</a>: CommonFx are packs of graphic and/or sound effects defined in a .def file that can be called during the match by using a specific prefix before animation and sound numbers, much like 'F' for the lifebar's fightfx. They can be used in all places where lifebar's FightFx can be used. Sample CommonFx .def file:
 
