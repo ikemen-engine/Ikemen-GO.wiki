@@ -35,7 +35,10 @@ Default.IgnoreDefeatedEnemies = 1
 Input.PauseOnHitPause = 1
 ```
 
+
 ## <a name="cns_data">[Data]</a>
+
+The [Data] constants group accepts the following new constants.  
 
 ### <a name="cns_data_dizzypoints">dizzypoints</a>
 
@@ -55,6 +58,8 @@ The default channel for hitsounds. Defaults to -1, meaning the sound will play o
 
 
 ## <a name="cns_size">[Size]</a>
+
+The [Size] constants group accepts the following new constants.  
 
 ### <a name="cns_size_attack_dist_width">attack.dist.width</a> (nightly build only)
 
@@ -116,6 +121,8 @@ This constant was named `attack.width` in early Mugen beta versions. Ikemen GO r
 
 ## <a name="cns_velocity">[Velocity]</a>
 
+The [Velocity] constants group accepts the following new constants.  
+
 ### <a name="cns_velocity_airgethitkoadd">air.gethit.ko.add</a>
 
 Extra velocity for a KO'd character in the air (x, y, z). Defaults to `-2, -2, 0` for 240p chars (auto scaled based on localcoord, if omitted).
@@ -136,13 +143,16 @@ Extra velocity for a KO'd character on the ground (x, y, z). Defaults to `-2.5, 
 
 Minimum y-velocity for a non-falling KO'd character on the ground. Defaults to `-6` for 240p chars (auto scaled based on localcoord, if omitted).
 
+
 # <a name="def">Character Definition</a>
 
 The character's Definition file (the `DEF` file itself) supports the following new features.  
 
+
 ## <a name="def_files">[Files]</a>
 
 All parameters in the [Files] section of the character definition file are now optional. This update is particularly beneficial for AttachedChars that do not intend to utilize sprites, sounds or commands, but solely character state code. In such cases, they can simply declare st files and proceed accordingly without the need for additional parameters.
+
 
 ### <a name="def_files_font">Font</a>
 
