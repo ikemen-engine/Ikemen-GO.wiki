@@ -19,9 +19,9 @@ The character's Constants file (referenced to as `cns` in the character's DEF fi
 
 ## <a name="cns_constants">[Constants]</a>
 
-Defining a `[Constants]` block in Ikemen GO allows you to set an unlimited amount of your own custom float type constants. These will be detectable by the [Const](Triggers/#changed_const) trigger.  
+Defining a `[Constants]` group in the character's `cns` file allows you to set an unlimited amount of your own custom float type constants. These will be detectable by the [Const](Triggers/#changed_const) trigger.  
 A character's constants will overwrite the default constants assigned via the `data/common.const` file.  
-Constant names should not contain spaces or brackets.
+Constant names should not contain spaces or brackets.  
 
 ```ini
 [Constants]
