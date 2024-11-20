@@ -223,6 +223,8 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 
 # <a name="st">Character States</a>
 
+The character's States files (referenced to as `st` in the character's DEF file) have the following new features.  
+
 ## <a name="st_negative">Negative States</a>
 
 In MUGEN, declaring a negative StateDef in one file prevents doing so in other files. For characters with `ikemenversion`, this limitation is lifted, allowing one to define the same negative state in multiple files. State controllers defined in the current `StateDef` will be appended to the previously defined `StateDef`.  
