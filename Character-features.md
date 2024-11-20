@@ -174,13 +174,6 @@ Similarly to `mugenversion`, the `ikemenversion` identifies the version of Ikeme
 
 The behavior of some triggers and state controllers will change when this parameter is defined. Refer to this wiki's respective sections to see what changes when `ikemenversion` is used.  
 
-Some functionality affected by IkemenVersion:
-
-
-##### Negative states
-
-In MUGEN, declaring negative StateDef in one file prevents doing so in other files. However, for players with an IkemenVersion greater than 0, this limitation is lifted. States defined in the current statedef will be appended to the states of the previously defined statedef. A special case exists for ZSS files and files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require an IkemenVersion declared to work like this.
-
 
 ### <a name="def_info_lifebarname">LifebarName</a>
 
@@ -230,7 +223,14 @@ Ikemen GO allows you to remap your character's sprites using the [RemapSprite](S
 
 # <a name="st">Character States</a>
 
-## <a name="st_statedef_constant">[Statedef Constant]</a>
+## <a name="st_negative">Negative States</a>
+
+In MUGEN, declaring a negative StateDef in one file prevents doing so in other files. For characters with `ikemenversion`, this limitation is lifted, allowing one to define the same negative state in multiple files. States defined in the current `StateDef` will be appended to the states of the previously defined `StateDef`.  
+
+Note: ZSS files and files defined under [CommonStates](Miscellaneous-Info/#CommonStates) don't require an IkemenVersion declared to work like this.  
+
+
+## <a name="st_statedef_constant">Statedef Constant</a>
 
 `Statedef` headers can now also parse constants using the `Const` trigger. This allows to easily change character state numbers to avoid conflicts between characters and gameplay systems.  
 New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.  
@@ -242,3 +242,4 @@ TagInState = 5600
 [StateDef const(TagInState)]
 type = S
 ```
+
