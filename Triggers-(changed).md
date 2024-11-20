@@ -10,24 +10,20 @@ If a character has `ikemenversion`, when the `Command` trigger is redirected to 
 
 ## <a name="changed_const">Const</a>
 
-The Const trigger can now also read the [new constants](../Character-features/#cns_constants).
+The Const trigger can now also read Ikemen GO's [new constants](../Character-features/#cns_constants).
 
 ### <a name="changed_const_constants">Const(constants)</a>
 
-Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [[Constants]](Character-features/#cns_constants) section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
-
-Constants can now be also parsed in Statedef headers using const() trigger. This allows to easily change character state numbers to avoid conflicts between characters and gameplay systems.
-
-Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.
+Returns the value of one of the player's constants from the [[Constants]](Character-features/#cns_constants) section.
 
 ```ini
-[StateDef const(MyNamedStateDef)]
-type = S
+[Constants]
+FireballState = 1000
 
-[State 170, 1]
-type = NotHitBy
-trigger1 = Ishelper(Const(MyNamedHelper))
+[State -1, Fireball]
+triggerall = NumHelper(Const(FireballState)) = 0
 ```
+
 
 ### <a name="changed_const_datadizzypoints">data.dizzypoints</a>
 
