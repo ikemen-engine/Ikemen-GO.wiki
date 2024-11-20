@@ -3,15 +3,22 @@ The state controller featured in this page are completely new to Ikemen GO.
 Use the sidebar for quick navigation.  
 
 
-## <a name="changed_all">New state controller features</a>
+# <a name="changed_all">New state controller features</a>
 
 Both new and old state controllers can now take advantage of some global new features.
 
-### <a name="changed_all_fightfx">fightfx actions</a>
 
-All the remaining CNS parameters used to assign character actions that didn't support the `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from `fightfx.air`. The implementation is the same as in the *Explod* anim parameter.
+## <a name="changed_all_fightfx">fightfx actions</a>
 
-### <a name="changed_all_redirectid">RedirectID</a>
+All the remaining CNS parameters used to assign character actions that didn't support the `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from `fightfx.air`. The implementation is the same as in the *Explod* anim parameter.  
+
+```ini
+[Statedef 1000]
+anim = F 300
+```
+
+
+## <a name="changed_all_redirectid">RedirectID</a>
 
 This feature can be utilized with all state controllers, including legacy ones. It is an optional parameter that sends the execution of the state controller to the player with the designated PlayerID. Unlike custom states, this parameter allows interfering with a player's behavior without putting them in another player's states.
 
