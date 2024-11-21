@@ -1138,7 +1138,7 @@ Text controller is used for displaying text on screen.
 >id = *id_no* (int) (nightly build only)  
 >Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
 >
->linepsacing = *y_spacing* (float) (nightly build only)  
+>linespacing = *y_spacing* (float) (nightly build only)  
 >Specify the spacing between lines, if \n is used to break lines.  
 >
 >textdelay = *time* (float) (nightly build only)  
