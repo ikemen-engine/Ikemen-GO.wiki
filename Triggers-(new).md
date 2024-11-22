@@ -860,10 +860,10 @@ See also documentation for the `attr` parameter in `HitDef` as well as `HitDefAt
 >HitByAttr(flag1, flag2)  
 >  
 >Arguments:  
->value1  
+>flag1  
 >The state type flag.  
 >  
->value2  
+>flag2  
 >The attack type flag.  
 >  
 >Return type:  
