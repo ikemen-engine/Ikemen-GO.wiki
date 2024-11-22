@@ -888,7 +888,7 @@ Returns information about the player's currently active HitDef or ReversalDef. T
 >param  
 >
 >The parameter to check. Valid values:  
->guarddamage, guardflag, hitdamage, hitflag  
+>guarddamage, guardflag, hitdamage, hitflag, p1stateno, p2stateno, priority  
 >  
 >Return type:  
 >Varies. See details  
