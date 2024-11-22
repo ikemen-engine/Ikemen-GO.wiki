@@ -120,40 +120,9 @@ Returns the X, Y or Z component of the last HitDef's `airguard.velocity` paramet
 Returns the literal value specified in the HitDef.
 
 
-### <a name="changed_gethitvar_attr">attr</a>
+### <a name="changed_gethitvar_attr">attr</a> (nightly build only)
 
-Returns numerical representation of the last HitDef `attr` assignment. (int)
-
-Possible values:
-* Standing Normal Attack = 65
-* Crouching Normal Attack = 66
-* Aerial Normal Attack = 68
-* Standing Normal Throw = 129
-* Crouching Normal Throw = 130
-* Aerial Normal Throw = 132
-* Standing Normal Projectile = 257
-* Crouching Normal Projectile = 258
-* Aerial Normal Projectile = 260
-* Standing Super Attack = 513
-* Crouching Super Attack = 514
-* Aerial Super Attack = 516
-* Standing Super Throw = 1025
-* Crouching Super Throw = 1026
-* Aerial Super Throw = 1028
-* Standing Super Projectile = 2049
-* Crouching Super Projectile = 2050
-* Aerial Super Projectile = 2052
-* Standing Hyper Attack = 4097
-* Crouching Hyper Attack = 4098
-* Aerial Hyper Attack = 4100
-* Standing Hyper Throw = 8193
-* Crouching Hyper Throw = 8194
-* Aerial Hyper Throw = 8196
-* Standing Hyper Projectile = 16385
-* Crouching Hyper Projectile = 16386
-* Aerial Hyper Projectile = 16388
-
-Hint: All of these values are present in `data/common.const` as constant varaiables that can be used with Const trigger.
+Returns the last HitDef `attr` assignment. (string)
 
 
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
