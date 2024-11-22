@@ -22,7 +22,7 @@ As a property of the current bgm, `BgmPosition` is now included in the `BgmVar` 
 As a fight screen parameter, `FramesPerCount` is now included in the `FightScreenVar` trigger, as `FightScreenVar(time.framespercount)`.
 
 ### <a name="char_triggers_gethitvar">GetHitVar</a>
-- The `attr` (hit attribute) parameter is now of type string instead of int, aligning it with the HitDef `attr`.
+- The `attr` (hit attribute) parameter is now of type string instead of int, aligning it with the HitDef `attr` assignment.
 
 ### <a name="char_triggers_getplayerid">GetPlayerID</a>
 `GetPlayerID` was removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
