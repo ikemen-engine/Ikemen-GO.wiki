@@ -851,7 +851,33 @@ trigger1 = HelperName = "Fireball"
 ```
 
 
-## <a name="new_hitdefvar">HitDefVar</a>
+## <a name="new_hitbyattr">HitByAttr</a> (nightly build only)
+
+Checks if the player can be hit by an attack with the specified attribute.  
+See also documentation for the `attr` parameter in `HitDef` as well as `HitDefAttr`.  
+
+>Format:  
+>HitByAttr(flag1, flag2)  
+>  
+>Arguments:  
+>value1  
+>The state type flag.  
+>  
+>value2  
+>The attack type flag.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+Note: Because `HitBy` and `NotHitBy` often last only one frame, player processing order can have a great influence in the return of this trigger.  
+
+Example:
+```ini
+trigger1 = HitByAttr(S, NT); Returns true if the player can be hit by standing throws
+```
+
+
+## <a name="new_hitdefvar">HitDefVar</a> (nightly build only)
 
 Returns information about the player's currently active HitDef or ReversalDef. The parameter format is the same as in the `HitDef` state controller.  
 
@@ -872,6 +898,9 @@ Details:
 * `guardflag`: Checks if the specified flags exist in the Hitdef's `guardflag`. Valid flags `HLMAFDP+-` (bool)
 * `hitdamage`: Returns the first value of the Hitdef's `damage` parameter (int)
 * `hitflag`: Checks if the specified flags exist in the Hitdef's `hitflag`. Valid flags `HLMAFDP+-` (bool)
+* `p1stateno`: Returns the Hitdef's `p1stateno` parameter (int)
+* `p2stateno`: Returns the Hitdef's `p2stateno` parameter (int)
+* `priority`: Returns the first value of the Hitdef's `priority` parameter (int)
 
 Notes:
 * `guardflag` and `hitflag` are not simply a direct reading of the Hitdef's parameter. That is to say `HitDefVar(guardflag) = L` returns true whether the Hitdef's guardflag is `L`, `M` or `MA` for example.  
