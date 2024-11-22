@@ -123,7 +123,9 @@ Returns the literal value specified in the HitDef.
 ### <a name="changed_gethitvar_attr">attr</a> (nightly build only)
 
 Returns the last HitDef `attr` assignment. (string)
-
+```ini
+trigger1 = getHitVar(attr) = SCA, HA
+```
 
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
 
