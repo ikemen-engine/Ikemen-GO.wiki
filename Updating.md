@@ -7,7 +7,6 @@ Some features may change during development of Ikemen GO, making content created
 ### <a name="char_sctrl_hitscaleset">HitScaleSet</a>
 This state controller was dropped altogether in Ikemen GO 1.0. Numerous other methods are available to build your own scaling systems.
 
-
 ## <a name="char_triggers">Triggers</a>
 
 ### <a name="char_triggers_animelemlength">AnimElemLength</a>
@@ -21,6 +20,9 @@ As a property of the current bgm, `BgmPosition` is now included in the `BgmVar` 
 
 ### <a name="char_triggers_framespercount">FramesPerCount</a>
 As a fight screen parameter, `FramesPerCount` is now included in the `FightScreenVar` trigger, as `FightScreenVar(time.framespercount)`.
+
+### <a name="char_triggers_gethitvar">GetHitVar</a>
+- The `attr` (hit attribute) parameter is now of type string instead of int, aligning it with the HitDef `attr`.
 
 ### <a name="char_triggers_getplayerid">GetPlayerID</a>
 `GetPlayerID` was removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
