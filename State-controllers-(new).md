@@ -638,7 +638,7 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >camera.autocenter = *enable_flag* (bool) (nightly build only)  
 >playerinfo.leftbound = *left_bound* (float)  
 >playerinfo.rightbound = *right_bound* (float)  
->playerinfo.tobound = *top_bound* (float) (nightly build only)  
+>playerinfo.topbound = *top_bound* (float) (nightly build only)  
 >playerinfo.botbound = *bot_bound* (float) (nightly build only)  
 >scaling.topscale = *top_scale* (float) (<mugen 1.0)  
 >bound.screenleft = *screen_left* (int)  
