@@ -888,7 +888,7 @@ Returns information about the player's currently active HitDef or ReversalDef. T
 >param  
 >
 >The parameter to check. Valid values:  
->guarddamage, guardflag, hitdamage, hitflag, p1stateno, p2stateno, priority  
+>guarddamage, guardflag, hitdamage, hitflag, id, p1stateno, p2stateno, priority, sparkx, sparky
 >  
 >Return type:  
 >Varies. See details  
@@ -898,9 +898,12 @@ Details:
 * `guardflag`: Checks if the specified flags exist in the Hitdef's `guardflag`. Valid flags `HLMAFDP+-` (bool)
 * `hitdamage`: Returns the first value of the Hitdef's `damage` parameter (int)
 * `hitflag`: Checks if the specified flags exist in the Hitdef's `hitflag`. Valid flags `HLMAFDP+-` (bool)
+* `id`: Returns the Hitdef's `id` parameter (int)
 * `p1stateno`: Returns the Hitdef's `p1stateno` parameter (int)
 * `p2stateno`: Returns the Hitdef's `p2stateno` parameter (int)
 * `priority`: Returns the first value of the Hitdef's `priority` parameter (int)
+* `sparkx`: Returns the X component of the Hitdef's `sparkxy` parameter (float)
+* `sparky`: Returns the Y component of the Hitdef's `sparkxy` parameter (float)
 
 Notes:
 * `guardflag` and `hitflag` are not simply a direct reading of the Hitdef's parameter. That is to say `HitDefVar(guardflag) = L` returns true whether the Hitdef's guardflag is `L`, `M` or `MA` for example.  
@@ -1504,6 +1507,29 @@ Returns character's player number. Player 1 side uses odd numbers (1, 3, 5, 7), 
 ```ini
 trigger1 = PlayerNo < 3
 ```
+
+
+## <a name="new_playernoexist">PlayerNoExist</a> (nightly build only)
+
+Evaluates if the specified player number is currently in use.  
+
+>Format:  
+>PlayerNoExist(player_number)  
+>  
+>Arguments:  
+>player_number  
+>An expression that evaluates to the player number to check for (int)  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+Example:
+
+```ini
+trigger1 = PlayerNoExist(3); Returns true if there's a player number 3
+trigger1 = Player(3), Alive
+```
+
 
 ## <a name="new_prevanim">PrevAnim</a>
 
