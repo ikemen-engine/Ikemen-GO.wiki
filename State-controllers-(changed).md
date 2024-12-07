@@ -195,6 +195,11 @@ If `ikemenversion` is not 0, the `NoKO` flag affects only the player that called
 While asserted, the KO announcement on round end will be skipped.
 
 
+### <a name="changed_assertspecial_nokofall">NoKoFall</a> (nightly build only)
+
+While asserted, the player won't be forced to fall when receiving a hit that depletes their remaining life. In Mugen this was hardcoded into Training mode.  
+
+
 ### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
 
 While asserted, player won't be affected by HitDef velocity adjustments upon KO.
