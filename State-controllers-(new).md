@@ -661,7 +661,7 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
 
-## <a name="new_movehitset">MoveHitSet</a>
+## <a name="new_movehitset">MoveHitSet</a> (nightly build only)
 
 Allows flagging MoveHit, MoveGuarded, MoveReversed and MoveCountered. Conflicting flags cannot be set.  
 
@@ -678,7 +678,7 @@ Allows flagging MoveHit, MoveGuarded, MoveReversed and MoveCountered. Conflictin
 >MoveReversed = *time* (int)  
 >Sets the player's MoveReversed timer to the specified value  
 >  
->MoveCountered = *time* (int)  
+>MoveCountered = *flag* (bool)  
 >Sets the player's MoveCountered timer to the specified value  
 
 
