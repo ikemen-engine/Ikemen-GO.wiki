@@ -1,3 +1,5 @@
+Note: This wiki may use "Lifebar" and "Fight Screen" interchangeably.
+
 # <a name="existing">Changes to existing sections</a>
 
 ## <a name="existing_all">*(all sections)*</a>
@@ -420,6 +422,7 @@ Definition parameters for displaying text/sprites/anims messages called by [Life
 
 Supported parameters: (in all cases *teamX* refers to team side - *team1* / *team2*)
 * `teamX.pos`: coords to show
+* `teamX.max`: maximum number of simultaneous messages **(nightly build only)**
 * `teamX.spacing`: x, y spacing between messages
 * `teamX.start.x`: starting x-coords
 * `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
