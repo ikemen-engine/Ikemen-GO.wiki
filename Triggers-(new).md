@@ -888,12 +888,14 @@ Returns information about the player's currently active HitDef or ReversalDef. T
 >param  
 >
 >The parameter to check. Valid values:  
->guarddamage, guardflag, hitdamage, hitflag, id, p1stateno, p2stateno, priority, sparkx, sparky
+>guard.pausetime, guard.shaketime, guarddamage, guardflag, hitdamage, hitflag, id, p1stateno, p2stateno, pausetime, priority, shaketime, sparkx, sparky
 >  
 >Return type:  
 >Varies. See details  
 
 Details:
+* `guard.pausetime`: Returns the first value of the Hitdef's `guard.pausetime` parameter (int)
+* `guard.shaketime`: Returns the second value of the Hitdef's `guard.pausetime` parameter (int)
 * `guarddamage`: Returns the second value of the Hitdef's `damage` parameter (int)
 * `guardflag`: Checks if the specified flags exist in the Hitdef's `guardflag`. Valid flags `HLMAFDP+-` (bool)
 * `hitdamage`: Returns the first value of the Hitdef's `damage` parameter (int)
@@ -901,7 +903,9 @@ Details:
 * `id`: Returns the Hitdef's `id` parameter (int)
 * `p1stateno`: Returns the Hitdef's `p1stateno` parameter (int)
 * `p2stateno`: Returns the Hitdef's `p2stateno` parameter (int)
+* `pausetime`: Returns the first value of the Hitdef's `pausetime` parameter (int)
 * `priority`: Returns the first value of the Hitdef's `priority` parameter (int)
+* `shaketime`: Returns the second value of the Hitdef's `pausetime` parameter (int)
 * `sparkx`: Returns the X component of the Hitdef's `sparkxy` parameter (float)
 * `sparky`: Returns the Y component of the Hitdef's `sparkxy` parameter (float)
 
