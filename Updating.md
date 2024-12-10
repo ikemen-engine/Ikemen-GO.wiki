@@ -81,7 +81,7 @@ The `TimeLeft` trigger name, which was previously deprecated in version 0.98, ha
 
 ### <a name="lifebar_action_spacing">Spacing</a>
 
-The spacing parameter was changed to be absolute instead of being measured from the end of the message sprite (which caused miscalculations). For this reason, a lifebar made for an older Ikemen version will need an increase in these values.
+The spacing parameter was changed to be absolute instead of being measured from the end of the message sprite (which caused miscalculations). For this reason, a lifebar made for an older Ikemen version will need an increase in `team1.spacing` and `team2.spacing`.
 
 
 # <a name="char">Stage Changes</a>
