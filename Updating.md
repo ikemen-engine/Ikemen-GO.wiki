@@ -75,6 +75,15 @@ The `Rand` trigger name, which was previously deprecated in version 0.98, has be
 The `TimeLeft` trigger name, which was previously deprecated in version 0.98, has been completely removed in favor of the existing `TimeRemaining` trigger name.
 
 
+# <a name="lifebar">Lifebar Changes</a>
+
+## <a name="lifebar_action">[Action]</a>
+
+### <a name="lifebar_action_spacing">Spacing</a>
+
+The spacing parameter was changed to be absolute instead of being measured from the end of the message sprite (which caused miscalculations). For this reason, a lifebar made for an older Ikemen version will need an increase in these values.
+
+
 # <a name="char">Stage Changes</a>
 
 [TODO]
