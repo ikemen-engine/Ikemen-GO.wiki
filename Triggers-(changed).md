@@ -243,6 +243,16 @@ Returns the X acceleration set by the hit. (float)
 NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.  
 
 
+### <a name="changed_gethitvar_xveladd">xveladd</a> (nightly build only)
+
+This trigger was dummied out in Mugen, always returning 0. In Ikemen, it works as documented.
+
+
+### <a name="changed_gethitvar_yveladd">yveladd</a> (nightly build only)
+
+This trigger was dummied out in Mugen, always returning 0. In Ikemen, it works as documented.
+
+
 ### <a name="changed_gethitvar_zaccel">zaccel</a> (nightly build only)
 
 Returns the Z acceleration set by the hit. (float)  
