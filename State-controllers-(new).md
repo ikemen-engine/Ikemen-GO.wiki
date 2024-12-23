@@ -679,7 +679,7 @@ Allows flagging MoveHit, MoveGuarded, MoveReversed and MoveCountered. Conflictin
 >Sets the player's MoveReversed timer to the specified value  
 >  
 >MoveCountered = *flag* (bool)  
->Sets the player's MoveCountered timer to the specified value  
+>Toggles the player's MoveCountered flag on or off  
 
 
 ## <a name="new_parentmapadd">ParentMapAdd</a>
