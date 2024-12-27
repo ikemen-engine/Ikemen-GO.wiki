@@ -69,6 +69,12 @@ While not direct replacements, `LocalCoord` or `Const240p` (or another appropria
 
 The `Rand` trigger name, which was previously deprecated in version 0.98, has been completely removed in favor of the existing `RandomRange` trigger name.
 
+### <a name="char_triggers_roundtype">RoundType</a>
+
+`RoundType` was removed in Ikemen GO 1.0 in favor of the new `DecisiveRound` trigger. Values returned by `RoundType` are equivalent to:
+>DecisiveRound: match ends if player win  
+>p2,DecisiveRound: match ends if the player's opponent wins  
+>DecisiveRound || p2,DecisiveRound: match ends if either of players wins (final round)  
 
 ### <a name="char_triggers_timeleft">TimeLeft</a>
 
