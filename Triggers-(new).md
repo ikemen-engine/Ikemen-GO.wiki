@@ -410,6 +410,23 @@ value = Const1080p(12)
   Sets value 12 if the player has a coordinate space of 1920x1080 (1080p).
 ```
 
+## <a name="new_decisiveround">DecisiveRound</a> (nightly build only)
+
+Returns 1 if the match will conclude if the player's team wins.
+
+>Format:  
+>DecisiveRound  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = DecisiveRound
+```
+
 ## <a name="new_deg">Deg (Math)</a> (nightly build only)
 
 Converts an argument value from radians to degrees.
@@ -1800,12 +1817,12 @@ trigger1 = Round(var(3), -2) > 100
 trigger1 = Round(1.0055, 3) ; returns 1.006
 ```
 
-## <a name="new_roundtype">RoundType</a>
+## <a name="new_roundtime">RoundTime</a> (nightly build only)
 
-Returns 3 during final round (the match will be over regardless of which team win), 2 if the match will be over if the opposite team win, or 1 if the match will be over if it's won by this team. Otherwise it returns 0.
+Returns the tick count since the start of the round.
 
 >Format:  
->RoundType  
+>RoundTime  
 >  
 >Arguments:  
 >none  
@@ -1814,9 +1831,25 @@ Returns 3 during final round (the match will be over regardless of which team wi
 >int  
 
 ```ini
-trigger1 = RoundType != 0
+trigger1 = RoundTime > 600
 ```
 
+## <a name="new_roundrestarted">RoundRestarted</a> (nightly build only)
+
+Returns 1 if a round was restarted with F4.
+
+>Format:  
+>RoundRestarted  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = RoundRestarted
+```
 
 ## <a name="new_runorder">RunOrder</a> (nightly build only)
 
