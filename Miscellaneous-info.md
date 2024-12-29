@@ -848,7 +848,7 @@ The default score reward system is easy to edit (score.zss has self-explanatory 
 
 I.K.E.M.E.N-Go supports OpenGL shaders written as paired .frag and .vert files. The .frag and .vert must be identically named and are case-sensitive on UNIX platforms. OpenGL 2.1 (`#version 120`) and OpenGL 3.2 (`#version 150`) are both supported; however keep in mind shaders written for one platform may not support the other unless the differences are properly accounted for. The default [shaders included with the engine](https://github.com/ikemen-engine/Ikemen-GO/tree/develop/external/shaders) include support for both OpenGL 2.1 and OpenGL 3.2 so it is recommended that you study these default shaders for reference when converting or writing your own shaders for the engine.
 
-For more information on writing OpenGL shader, please read the [official Kronos documentation](https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language) for the OpenGL shading language. Specifically, the [Core Language Specification](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) may be of particular interest.
+For more information on writing OpenGL shaders, please read the [official Khronos documentation](https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language) for the OpenGL shading language. Specifically, the [Core Language Specification](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) may be of particular interest.
 
 Shader passes are implemented as of the nightly release. Select the shaders in the options menu (or add them in config.ini) in the order you want them processed.
 
