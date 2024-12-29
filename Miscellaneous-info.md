@@ -844,6 +844,14 @@ By default the engine is also distributed with score.zss file, which contains gl
 
 The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
 
+# <a name="shaders">Shaders</a>
+
+I.K.E.M.E.N-Go supports OpenGL shaders written as paired .frag and .vert files. The .frag and .vert must be identically named and are case-sensitive on UNIX platforms. OpenGL 2.1 (`#version 120`) and OpenGL 3.2 (`#version 150`) are both supported; however keep in mind shaders written for one platform may not support the other unless the differences are properly accounted for. The default [shaders included with the engine](https://github.com/ikemen-engine/Ikemen-GO/tree/develop/external/shaders) include support for both OpenGL 2.1 and OpenGL 3.2 so it is recommended that you study these default shaders for reference when converting or writing your own shaders for the engine.
+
+For more information on writing OpenGL shader, please read the [official Kronos documentation](https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language) for the OpenGL shading language. Specifically, the [Core Language Specification](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) may be of particular interest.
+
+Shaders may also be stacked as of the nightly release. Select the shaders in the options menu (or add them in config.ini) in the order you want them processed.
+
 # <a name="tag">Tag Team mode</a>
 
 New team mode option meant to be used with CNS/ZSS code that implements Tag system. The engine is distributed with `data/tag.zss` file, containing global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's CNS file under [[Constants]](Character-features/#cns_constants) section.
