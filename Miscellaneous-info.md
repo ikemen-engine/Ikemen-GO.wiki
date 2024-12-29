@@ -850,7 +850,7 @@ I.K.E.M.E.N-Go supports OpenGL shaders written as paired .frag and .vert files. 
 
 For more information on writing OpenGL shader, please read the [official Kronos documentation](https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language) for the OpenGL shading language. Specifically, the [Core Language Specification](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) may be of particular interest.
 
-Shaders may also be stacked as of the nightly release. Select the shaders in the options menu (or add them in config.ini) in the order you want them processed.
+Shader passes are implemented as of the nightly release. Select the shaders in the options menu (or add them in config.ini) in the order you want them processed.
 
 # <a name="tag">Tag Team mode</a>
 
