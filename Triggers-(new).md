@@ -412,7 +412,7 @@ value = Const1080p(12)
 
 ## <a name="new_debug">Debug</a> (nightly build only)
 
-Returns information about the debug.
+Returns debug related information.
 
 >Format:  
 >Debug(param_name)  
