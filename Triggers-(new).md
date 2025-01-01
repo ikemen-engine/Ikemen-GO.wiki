@@ -410,6 +410,23 @@ value = Const1080p(12)
   Sets value 12 if the player has a coordinate space of 1920x1080 (1080p).
 ```
 
+## <a name="new_debug">Debug</a> (nightly build only)
+
+Returns information about the debug.
+
+>Format:  
+>Debug(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the parameter to check. Valid values are:  
+>accel, clsndraw, debugdraw, statusdraw, wireframedraw, roundrestarted
+
+```ini
+trigger1 = Debug(accel) != 0
+trigger1 = Debug(clsndraw)
+```
+
 ## <a name="new_decisiveround">DecisiveRound</a> (nightly build only)
 
 Returns 1 if the match will conclude if the player's team wins.
@@ -1832,23 +1849,6 @@ Returns the tick count since the start of the round.
 
 ```ini
 trigger1 = RoundTime > 600
-```
-
-## <a name="new_roundrestarted">RoundRestarted</a> (nightly build only)
-
-Returns 1 if a round was restarted with F4.
-
->Format:  
->RoundRestarted  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = RoundRestarted
 ```
 
 ## <a name="new_runorder">RunOrder</a> (nightly build only)
