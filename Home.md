@@ -1,3 +1,4 @@
-Welcome to the Ikemen GO Wiki!
+# Welcome to the Ikemen GO Wiki!
 
-Here, we are documenting functionality that is unique to this engine and not existing in Mugen. For documentation of old features, please refer to Elecbyte's [Mugen 1.1 Docs](http://www.elecbyte.com/mugendocs-11b1/mugen.html).
+This wiki documents functionality introduced in the Ikemen GO engine, and does not cover M.U.G.E.N's feature set.
+For documentation of old/legacy features, please refer to Elecbyte's [M.U.G.E.N 1.1 docs.](http://www.elecbyte.com/mugendocs-11b1/mugen.html).
