@@ -242,7 +242,7 @@ fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 
 ## <a name="new_bgmvar">BgmVar</a> (nightly build only)
 
-Allows checking the length, loopstart, loopend, position, startposition, volume, and filename of the currently playing BGM.
+Allows checking the filename, freqmul, length, loop, loopcount, loopend, loopstart, position, startposition, and volume of the currently playing BGM.
 
 >Format:  
 >BGMVar  
@@ -250,7 +250,7 @@ Allows checking the length, loopstart, loopend, position, startposition, volume,
 >Arguments:  
 >param_name  
 >The name of the variable to check. Valid values are:  
->length, loopstart. loopend, position, startposition, volume, filename  
+>filename, freqmul, length, loop, loopcount, loopend, loopstart, position, startposition, volume.  
 >  
 >Return type:  
 >variable
