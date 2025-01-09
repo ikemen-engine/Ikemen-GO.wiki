@@ -295,11 +295,6 @@ The `ParentDist` trigger now also accepts a `Z` argument. Returns the distance b
 The `RootDist` trigger now also accepts a `Z` argument. Returns the distance between the helper and its root in the Z axis.
 
 
-## <a name="changed_roundstate">RoundState = -1</a>
-
-RoundState returns -1 during victory, win/results and continue screens.
-
-
 ## <a name="changed_stagevar">StageVar</a>
 
 StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers-(new)/#new_modifystagevar) state controller can change. In addition it accepts the following parameters (nightly build only):
