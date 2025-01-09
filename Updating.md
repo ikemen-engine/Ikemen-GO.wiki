@@ -69,6 +69,10 @@ While not direct replacements, `LocalCoord` or `Const240p` (or another appropria
 
 The `Rand` trigger name, which was previously deprecated in version 0.98, has been completely removed in favor of the existing `RandomRange` trigger name.
 
+### <a name="char_triggers_roundstate">RoundState = -1</a>
+
+For better compatibility with Mugen content, the vanilla Mugen `RoundState` now returns 0 instead of -1 during the post-round sequence. Dedicated triggers, `ContinueScreen`, `VictoryScreen`, and `WinScreen`, have been added to reliably detect the post-round sequence of a match.
+
 ### <a name="char_triggers_roundtype">RoundType</a>
 
 `RoundType` was removed in Ikemen GO 1.0 in favor of the new `DecisiveRound` trigger. Values returned by `RoundType` are equivalent to:
