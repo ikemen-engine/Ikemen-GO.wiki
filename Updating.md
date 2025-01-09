@@ -71,7 +71,7 @@ The `Rand` trigger name, which was previously deprecated in version 0.98, has be
 
 ### <a name="char_triggers_roundstate">RoundState = -1</a>
 
-For better compatibility with Mugen content, the vanilla Mugen `RoundState` now returns 0 instead of -1 during the post-round sequence. Dedicated triggers, `ContinueScreen`, `VictoryScreen`, and `WinScreen`, have been added to reliably detect the post-round sequence of a match.
+For better compatibility with Mugen content, the vanilla Mugen `RoundState` now returns 0 instead of -1 during the post-round sequence, just like Mugen. Dedicated triggers, `ContinueScreen`, `VictoryScreen`, and `WinScreen`, have been added to reliably detect the post-round sequence of a match.
 
 ### <a name="char_triggers_roundtype">RoundType</a>
 
