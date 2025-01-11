@@ -115,7 +115,7 @@ Parameters are used to shift from one sprite/animation (front and mid elements) 
 
 ### <a name="existing_lifebar_warn">Lifebar warning range and element</a>
 
-Specifying a warning percentage range and an element will draw a sprite or animation when life values are within range (*pX.warn.range* and *pX.warn*, respectively). Displays the 'warn' layer once the life, guard points or stun points are within `pX.warn.range`. Note: the `pX.warn.range` and `pX.warn` elements are also available for `[Guardbar]` and `[Stunbar]`.
+Specifying a warning percentage range and an element will draw a sprite or animation when life values are within range (*pX.warn.range* and *pX.warn*, respectively). Displays the 'warn' layer once the life, guard points or stun points are within `pX.warn.range`.  
 
 * `pX.warn.range`: integer pair interpreted as percentages of the bar, for example `pX.warn.range = 20,1` will trigger the `pX.warn` element when lifebar percentage is between 20% and 1% (nearly depleted for lifebar).
 * `pX.warn`: sprite or animation layer with all the standard elements such as *offset, layerno, facing, vfacing,* and *spr* or *anim*.
@@ -451,20 +451,36 @@ Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed
 
 ## <a name="new_guardbar">[Guardbar]</a>
 
-Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
+Controls guard bar rendering if `Guard Break` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`.  
+In addition it supports the following parameter:  
 
-* `pX.pos`: x, y coordinates
-* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
-  *front* element can store additional value in its name, using following format: 
-  `front<guardpoints_percentage>`
-spr / anim added like this replaces default *front* element, if guard points percentage is higher or equals the *\<guardpoints_percentage\>*
-* `pX.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
-  `pX.value.text` element that adjusts the displayed string, accepts following variables:
-   `%d` = guard points value, `%p` = percantage guard points
-* `pX.range.x`: range values
-* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
-  *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of guard points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
-* `pX.warn.range`: guardbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
+* `pX.invertfill`: a value of 1 will make the bar be considered empty when the player's guard points are full. (nightly build only)  
+
+
+*Example:*
+
+```ini
+[Guardbar]
+p1.pos = 266, 61
+p1.range.x = -6, -120
+p1.invertfill = 0
+p1.bg0.anim = 90
+p1.bg0.offset = -6, 5
+p1.bg0.layerno = 0
+p1.bg1.spr = 91, 0
+p1.bg1.layerno = 0
+p1.front.spr = 92, 0
+p1.front.offset = -6, 5
+p1.front.layerno = 0
+p1.warn.range = 0, 0
+p1.warn.spr = 95, 0
+p1.warn.palfx.sinadd = 128, 128, 128, 10
+p1.warn.palfx.mul = 256, 128, 128
+p1.warn.palfx.sinmul = 0, 128, 128, 10
+p1.warn.offset = -63, 2
+p1.warn.layerno = 0
+```
+
 
 ## <a name="new_match">[Match]</a>
 
@@ -575,20 +591,37 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 
 ## <a name="new_stunbar">[Stunbar]</a>
 
-Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
+Controls stun (dizzy) bar rendering if `Dizzy` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`.  
+In addition it supports the following parameters:  
 
-* `pX.pos`: x, y coordinates
-* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
-  *front* element can store additional value in its name, using following format: 
-  `front<dizzypoints_percentage>`
-spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *\<dizzypoints_percentage\>*
-* `pX.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
-  `pX.value.text` element that adjusts the displayed string, accepts following variables:
-   `%d` = dizzy points value, `%p` = percantage dizzy points
-* `pX.range.x`: range values
-* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
-  *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of dizzy points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
-* `pX.warn.range`: stunbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
+* `pX.invertfill`: a value of 1 will make the bar be considered empty when the player's dizzy points are full. (nightly build only)  
+
+Note: Up until Ikemen GO 0.99 the equivalent of `pX.invertfill = 1` was hardcoded.  
+
+*Example:*
+
+```ini
+[Stunbar]
+p1.pos = 390, 61
+p1.range.x = -6, -120
+p1.invertfill = 0
+p1.bg0.anim = 90
+p1.bg0.offset = -6, 5
+p1.bg0.layerno = 0
+p1.bg1.spr = 91, 0
+p1.bg1.layerno = 0
+p1.front.spr = 93, 0
+p1.front.offset = -6, 5
+p1.front.layerno = 0
+p1.warn.range = 0, 0
+p1.warn.spr = 96, 0
+p1.warn.palfx.sinadd = 128, 128, 128, 10
+p1.warn.palfx.mul = 256, 128, 128
+p1.warn.palfx.sinmul = 0, 128, 128, 10
+p1.warn.offset = -63, 2
+p1.warn.layerno = 0
+```
+
 
 ## <a name="new_tagface">[Tag Face]</a>
 
