@@ -435,9 +435,11 @@ Supported parameters: (in all cases *teamX* refers to team side - *team1* / *tea
 
 Refer to *data/fight.def* (240p) and *data/mugen1/fight.def* (720p) files for a working example.
 
+
 ## <a name="new_ailevel">[AILevel]</a>
 
-Controls score counter element rendering (used by default in modes like Arcade, Score Challenge). Supported parameters:
+Displays the difficulty level when the player is controlled by the CPU. Supported parameters:  
+
 * `pX.pos`
 * `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `pX.text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
@@ -448,6 +450,7 @@ Controls score counter element rendering (used by default in modes like Arcade, 
 * `pX.enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
 Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
+
 
 ## <a name="new_guardbar">[Guardbar]</a>
 
