@@ -44,6 +44,10 @@ in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected vari
 
 ## <a name="changed_reflection">[Reflection]</a>
 
+### <a name="changed_reflection_matching_params">Same parameters as `[Shadow]` group</a> (nightly build only)
+
+In addition to `layerno`, `[Reflection]` now supports all of the same parameters as the original `[Shadow]` group (Color, YScale, and XShear).
+
 ### <a name="changed_reflection_layerno">layerno</a> (nightly build only)
 
 >layerno = *layer_number* (int)  
@@ -52,11 +56,26 @@ in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected vari
 Stage reflections can now use `layerno = -1` in order to draw the reflections behind layer 0. This allows reflection effects such as watter puddles.  
 
 
+### <a name="changed_reflection_offset">Offset</a>
+
+>offset = *offset_x*, *offset_y* (float, float)  
+>Specifies the offset at which reflections will be drawn.  
+
+The `offset` parameter will offset the player's reflection by `offset_x`,`offset_y` amount.  
+
 ## <a name="changed_shadow">[Shadow]</a>
 
 ### <a name="changed_shadow_color">Color</a>
 
 The `color` parameter will be disabled if the stage's `mugenversion` is 1.1 and its `ikemenversion` is 0.  
+
+
+### <a name="changed_shadow_offset">Offset</a>
+
+>offset = *offset_x*, *offset_y* (float, float)  
+>Specifies the offset at which shadows will be drawn.  
+
+The `offset` parameter will offset the player's shadow by `offset_x`,`offset_y` amount.  
 
 
 # <a name="new_bg">New Stage Parameters</a>
