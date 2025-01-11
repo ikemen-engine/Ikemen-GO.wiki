@@ -94,6 +94,11 @@ The `TimeLeft` trigger name, which was previously deprecated in version 0.98, ha
 The spacing parameter was changed to be absolute instead of being measured from the end of the message sprite (which caused miscalculations). For this reason, a lifebar made for an older Ikemen version will need an increase in `team1.spacing` and `team2.spacing`.
 
 
+## <a name="lifebar_action">[Stunbar]</a>
+
+By default the stun bar will now work as the other bars, starting from full and emptying as the player loses points. To maintaint the previous behavior, the `pX.invertfill = 1` parameter can be added.
+
+
 # <a name="char">Stage Changes</a>
 
 [TODO]
