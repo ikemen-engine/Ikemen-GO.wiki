@@ -96,7 +96,7 @@ The spacing parameter was changed to be absolute instead of being measured from 
 
 ## <a name="lifebar_action">[Stunbar]</a>
 
-By default the stun bar will now work as the other bars, starting from full and emptying as the player loses points. To maintaint the previous behavior, the `pX.invertfill = 1` parameter can be added.
+By default the stun bar will now work as the other bars, starting from full and emptying as the player loses points. To maintain the previous behavior, the `pX.invertfill = 1` parameter can be added.
 
 
 # <a name="char">Stage Changes</a>
