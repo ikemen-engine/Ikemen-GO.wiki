@@ -451,11 +451,9 @@ Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed
 
 ## <a name="new_guardbar">[Guardbar]</a>
 
-Controls guard bar rendering if `Guard Break` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`.  
-In addition it supports the following parameter:  
+Controls guard bar rendering if `Guard Break` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`. In addition it supports the following parameter:  
 
-* `pX.invertfill`: a value of 1 will make the bar be considered empty when the player's guard points are full. (nightly build only)  
-
+* `pX.invertfill`: a value of 1 will reverse how the bar works, making it empty when the player's points are full, and full when the points are 0. (nightly build only)  
 
 *Example:*
 
@@ -591,10 +589,9 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 
 ## <a name="new_stunbar">[Stunbar]</a>
 
-Controls stun (dizzy) bar rendering if `Dizzy` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`.  
-In addition it supports the following parameters:  
+Controls stun (dizzy) bar rendering if `Dizzy` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`. In addition it supports the following parameters:  
 
-* `pX.invertfill`: a value of 1 will make the bar be considered empty when the player's dizzy points are full. (nightly build only)  
+* `pX.invertfill`: a value of 1 will reverse how the bar works, making it empty when the player's points are full, and full when the points are 0. (nightly build only)  
 
 Note: Up until Ikemen GO 0.99 the equivalent of `pX.invertfill = 1` was hardcoded.  
 
