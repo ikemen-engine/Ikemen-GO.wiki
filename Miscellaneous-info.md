@@ -549,7 +549,7 @@ StateGuardBreakRecover = 6565401
 ```
 # <a name="inputoptions">Input Options</a> (nightly build only)
 
-The config.json file allows setting some extra input options.
+The `config.ini` file allows setting some extra input options.
 
 ## <a name="inputoptions_buttonassist">Button Assist</a>
 
@@ -559,6 +559,7 @@ Because many players are used to this extra leniency, Ikemen GO offers the optio
 ```ini
 "InputButtonAssist": true,
 ```
+
 
 ## <a name="inputoptions_socdresolution">SOCD Resolution</a>
 
@@ -571,18 +572,18 @@ This setting allows defining how you want SOCD (simultaneous opposing cardinal d
 >Only the last direction is registered.  
 >  
 >2 = Absolute priority  
->F has priority over B. U has priority over D. Default behavior.
+>F has priority over B. U has priority over D.
 >  
 >3 = First direction priority  
 >Only the first direction is registered.  
 >  
 >4 = Deny either direction  
->Nothing happens. Ikemen behavior up until version 0.99.  
+>Nothing happens. Ikemen behavior up until version 0.99. Default behavior.  
 
-Currently, type 2 is enforced during netplay.
+Currently this feature only works in offline play. During netplay type 4 is enforced.  
 
 ```ini
-"InputSOCDResolution": 2,
+SOCDResolution = 4
 ```
 
 
