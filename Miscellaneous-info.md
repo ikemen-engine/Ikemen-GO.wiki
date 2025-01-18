@@ -554,10 +554,10 @@ The `config.ini` file allows setting some extra input options.
 ## <a name="inputoptions_buttonassist">Button Assist</a>
 
 Mugen's input parser can be erratic when it comes to input delay. This delay, however, can make pressing two buttons simultaneously easier to do than in a classic arcade fighting game.
-Because many players are used to this extra leniency, Ikemen GO offers the option to delay button presses by a single frame to make simultaneous button presses easy to perform as in Mugen.
+Because many players are used to this extra leniency, Ikemen GO offers the option to delay button presses by a single frame to make simultaneous button presses easier to perform as in Mugen.
 
 ```ini
-"InputButtonAssist": true,
+ButtonAssist = 1
 ```
 
 
