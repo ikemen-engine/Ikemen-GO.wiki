@@ -1967,7 +1967,7 @@ var(0) = var(0)*Sign(vel x)
 
 ## <a name="new_soundvar">SoundVar</a> (nightly build only)
 
-Returns the specified sound channel parameter. Use -1 for ID to find the first sound available.
+Returns the specified sound channel parameter. Use -1 for channelNo to find the first sound available.
 
 >Format:  
 >SoundVar(channelNo, param)  
