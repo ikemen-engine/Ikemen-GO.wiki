@@ -1965,6 +1965,28 @@ Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. 
 var(0) = var(0)*Sign(vel x)
 ```
 
+## <a name="new_soundvar">SoundVar</a> (nightly build only)
+
+Returns the specified sound channel parameter. Use -1 for ID to find the first sound available.
+
+>Format:  
+>SoundVar(channelNo, param)  
+>  
+>Arguments:  
+>channelNo  
+>Expression  
+>  
+>param  
+>Valid values are group, number, freqmul, isplaying, length, loopcount, loopstart, loopend, pan, position, priority, startposition, volumescale  
+>  
+>Return type:  
+>int or float  
+
+```ini
+var(0) = SoundVar(0, IsPlaying)
+fvar(1) = SoundVar(1, VolumeScale)
+```
+
 ## <a name="new_sprpriority">SprPriority</a>
 
 Returns the player's/helper's current SprPriority value.
