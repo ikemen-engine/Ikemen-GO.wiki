@@ -416,11 +416,11 @@ p8facing = -1
 
 ### <a name="new_scaling_depthtoscreen">DepthToScreen</a> (nightly build only)
 
-Determines how a player's Z position affects their Y offset on screen. Defaults to 1, which means 1 pixel in Z space equates to 1 pixel in vertical screen space.  
+Determines how a player's Z position affects their Y offset on screen, enabling finer control of perspective. Defaults to 1, which means 1 pixel in Z space equates to 1 pixel in vertical screen space.  
   
 Example:
 ```ini
-depthtoscreen = 0.5; For every 2 pixels in Z space, player is offset 1 pixel in Y screen space
+depthtoscreen = 0.5; For every 2 pixels in Z space, player is offset 1 pixel in vertical screen space
 ```
 
 
