@@ -460,9 +460,9 @@ damage = 100, 25
 
 ## <a name="new_modifyplayer">ModifyPlayer</a> (nightly build only)
 
-Allows changing some character parameters that are otherwise out of reach. This state controller should be used with care.
-
-Note: This state controller was briefly named `ModifyChar` during development.
+Allows changing some player parameters that are otherwise out of reach, or don't justify having their own dedicated state controllers. Some parameters should be used with care.  
+  
+Note: This state controller was briefly named `ModifyChar` during development. A previous nightly state controller named `MoveHitSet` was also integrated into it.  
 
 >Required parameters:  
 >none  
@@ -495,6 +495,28 @@ Note: This state controller was briefly named `ModifyChar` during development.
 >  
 >helpername = *id* (int)  
 >Changes a helper's name.  
+>  
+>movehit = *time* (int)  
+>Sets the player's MoveHit timer to the specified value.  
+>  
+>moveguarded = *time* (int)  
+>Sets the player's MoveGuarded timer to the specified value.  
+>  
+>movereversed = *time* (int)  
+>Sets the player's MoveReversed timer to the specified value.  
+>  
+>movecountered = *bool* (int)  
+>Toggles the player's MoveCountered flag on or off.  
+>  
+>hitpausetime = *time* (int)  
+>Sets the player's hitpausetime to the specified value.  
+>  
+>pausemovetime = *time* (int)  
+>Sets the player's pausemovetime to the specified value.  
+>  
+>supermovetime = *time* (int)  
+>Sets the player's supermovetime to the specified value.  
+
 
 ```ini
 [State Test]
