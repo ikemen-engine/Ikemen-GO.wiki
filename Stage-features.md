@@ -384,32 +384,45 @@ partnerspacing = 15
 ```
 ### <a name="new_playerinfo_startx">Startx (P5-P8) </a> (nightly build only)
 
-* Sets the starting x-position, supporting values for up to 8 players.
+* Sets the starting x-position, now supporting values for up to 8 players.
 
 ```ini
 p6startx = 100
 ```
 ### <a name="new_playerinfo_starty">Starty (P5-P8) </a> (nightly build only)
 
-* Sets the starting y-position, supporting values for up to 8 players.
+* Sets the starting y-position, now supporting values for up to 8 players.
 
 ```ini
 p7starty = 20
 ```
 ### <a name="new_playerinfo_startz">Startz</a> (nightly build only)
 
-* Sets the starting z-position(used with z-axis), supporting values for up to 8 players.
+* Sets the starting z-position (used with z-axis), now supporting values for up to 8 players.
 
 ```ini
 p1startz = -20
 ```
 ### <a name="new_playerinfo_facing">Facing (P5-P8) </a> (nightly build only)
 
-* Controls which way Players faces at the start, supporting values for up to 8 players. Set to 1 to face right, or -1 to face left.
+* Controls which way Players faces at the start, now supporting values for up to 8 players. Set to 1 to face right, or -1 to face left.
 
 ```ini
 p8facing = -1
 ```
+
+
+## <a name="new_scaling">[Scaling]</a>
+
+### <a name="new_scaling_depthtoscreen">DepthToScreen</a>
+
+Determines how a player's Z position affects their Y offset on screen. Defaults to 1, which means 1 pixel in Z space equates to 1 pixel in vertical screen space.  
+  
+Example:
+```ini
+depthtoscreen = 0.5; For every 2 pixels in Z space, player is offset 1 pixel in Y screen space
+```
+
 
 ## <a name="new_stageinfo">[StageInfo]</a>
 
