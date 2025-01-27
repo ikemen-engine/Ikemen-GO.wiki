@@ -683,27 +683,6 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
 
-## <a name="new_movehitset">MoveHitSet</a> (nightly build only)
-
-Allows flagging MoveHit, MoveGuarded, MoveReversed and MoveCountered. Conflicting flags cannot be set.  
-
->Required parameters:  
->One of the optional parameters. Conflicting flags cannot be set.  
->  
->Optional parameters:  
->MoveHit = *time* (int)  
->Sets the player's MoveHit timer to the specified value  
->  
->MoveGuarded = *time* (int)  
->Sets the player's MoveGuarded timer to the specified value  
->  
->MoveReversed = *time* (int)  
->Sets the player's MoveReversed timer to the specified value  
->  
->MoveCountered = *flag* (bool)  
->Toggles the player's MoveCountered flag on or off  
-
-
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
