@@ -505,7 +505,7 @@ Note: This state controller was briefly named `ModifyChar` during development. A
 >movereversed = *time* (int)  
 >Sets the player's MoveReversed timer to the specified value.  
 >  
->movecountered = *bool* (int)  
+>movecountered = *flag* (bool)  
 >Toggles the player's MoveCountered flag on or off.  
 >  
 >hitpausetime = *time* (int)  
