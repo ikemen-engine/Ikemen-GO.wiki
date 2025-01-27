@@ -414,7 +414,7 @@ p8facing = -1
 
 ## <a name="new_scaling">[Scaling]</a>
 
-### <a name="new_scaling_depthtoscreen">DepthToScreen</a>
+### <a name="new_scaling_depthtoscreen">DepthToScreen</a> (nightly build only)
 
 Determines how a player's Z position affects their Y offset on screen. Defaults to 1, which means 1 pixel in Z space equates to 1 pixel in vertical screen space.  
   
