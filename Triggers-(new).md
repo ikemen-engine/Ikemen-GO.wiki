@@ -1460,7 +1460,7 @@ Returns the current outro state number:
 2: Players still have control, but the match outcome can no longer be changed  
 3: Players lose control, but the round has not yet entered win states  
 4: Player win states  
-5: Round over  
+5: Round over (starting from the last frame of the roundState sequence and continuing through the entire post-round sequence, individually detactable with [VictoryScreen](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#victoryscreen-nightly-build-only), [WinScreen](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#winscreen-nightly-build-only), [ContinueScreen](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#continuescreen-nightly-build-only) triggers)  
 
 >Format:  
 >OutroState  
