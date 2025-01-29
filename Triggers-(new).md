@@ -626,7 +626,7 @@ Returns information about the fight screen (commonly referred to as "lifebars").
 >Arguments:  
 >param_name  
 >The name of the parameter to check. Valid values are:  
->info.author, info.localcoord.x, info.localcoord.y, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime, time.framespercount  
+>info.author, info.localcoord.x, info.localcoord.y, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime, round.callfight.time, time.framespercount  
 
 Refer to lifebar documentation and examples for the function of each argument.
 
