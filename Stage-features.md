@@ -31,6 +31,9 @@ Note: For the sake of backwards compatibility, currently this feature only works
 
 MUGEN 1.1 has a bug that `SinX` and `SinY` of a `BGctrl` ignore the `BGCtrlDef` looptime. Therefore, in Ikemen GO, the movement of SinX and SinY of a stage created with MUGEN 1.1 in mind may look strange. This can be solved by matching the looptime of BGCtrlDef and the two items (period) of the value of SinX and SinY.
 
+### <a name="changed_bgctrl_trans">Trans</a> (nightly build only)
+
+Ikemen GO supports the `mul` transparency blending mode in addition to the default `none`, `add`, and `sub` transparency modes.
 
 ## <a name="changed_camera">[Camera]</a>
 
