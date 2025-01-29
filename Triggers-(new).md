@@ -1109,6 +1109,10 @@ Returns the current intro state number:
 >Return type:  
 >int  
 
+```ini
+trigger1 = IntroState = 3
+```
+
 ## <a name="new_isasserted">IsAsserted</a>
 
 Returns 1 if the character has specified AssertSpecial state controller flag asserted. Flags that affect all characters at once don't have to be asserted directly by character to be detectable.
@@ -1466,6 +1470,10 @@ Returns the current outro state number:
 >  
 >Return type:  
 >int  
+
+```ini
+trigger1 = OutroState = 3
+```
 
 ## <a name="new_pxname">P5Name, P6Name, P7Name, P8Name</a>
 
