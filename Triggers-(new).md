@@ -1093,15 +1093,21 @@ trigger5 = InputTime(c) = -40; c was released 40 frames ago
 
 ## <a name="new_IntroState">IntroState</a> (nightly build only)
 
-Adds a series of checks during the fight's intro.
+Returns the current intro state number:  
+0: Not applicable, or players have gained ctrl after "fight!"  
+1: Pre-intro (RoundState = 0)  
+2: Player intros (RoundState = 1)  
+3: Round announcement  
+4: Fight called  
 
->Return values:  
->0: not applicable, or players have gained ctrl after "fight!"  
->1: same as RoundState = 0  
->2: at least one character is in an intro state, or dialogue is active  
->3: "round <n>" has been called  
->4: "fight!" has been called  
-
+>Format:  
+>IntroState  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
 
 ## <a name="new_isasserted">IsAsserted</a>
 
@@ -1441,6 +1447,25 @@ Returns the value of the player's x,y offset applied with OffSet sctrl.
 ```ini
 trigger1 = OffSet x > 100 && OffSet y > 50
 ```
+
+## <a name="new_OutroState">OutroState</a> (nightly build only)
+
+Returns the current outro state number:  
+0: Not applicable  
+1: Payers can still act, allowing a possible double KO  
+2: Players still have control, but the match outcome can no longer be changed  
+3: Players lose control, but the round has not yet entered win states  
+4: Player win states  
+5: Round over  
+
+>Format:  
+>OutroState  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
 
 ## <a name="new_pxname">P5Name, P6Name, P7Name, P8Name</a>
 
