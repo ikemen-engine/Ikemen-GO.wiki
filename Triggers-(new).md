@@ -599,6 +599,30 @@ Returns the specified explod parameter. Use -1 for ID to iterate over all explod
 >int or float  
 
 
+## <a name="new_fightscreenstate">FightScreenState</a> (nightly build only)
+
+Allows checking if the fight screen is displaying specific screens.  
+
+>Format:  
+>FightScreenState(param)
+>  
+>Arguments:  
+>param  
+>The parameter to check. See details   
+
+Details:
+* `fightdisplay`: Returns true if the fight call is being displayed. (bool)
+* `kodisplay`: Returns true if the KO screen is being displayed. (bool)
+* `rounddisplay`: Returns true if the round number screen is being displayed. (bool)
+* `windisplay`: Returns true if the winner announcement screen is being displayed. (bool)
+
+Example:  
+```ini
+trigger1 = FightScreenState(rounddisplay) = 1
+trigger2 = FightScreenState(fightdisplay) = 1
+```
+
+
 ## <a name="new_fightscreenvar">FightScreenVar</a> (nightly build only)
 
 Returns information about the fight screen (commonly referred to as "lifebars").
