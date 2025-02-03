@@ -427,23 +427,6 @@ trigger1 = Debug(accel) != 0
 trigger1 = Debug(clsndraw)
 ```
 
-## <a name="new_continuescreen">ContinueScreen</a> (nightly build only)
-
-Returns 1 during Continue Screen post-round sequence. (corresponds to motif `[Continue Screen]`)
-
->Format:  
->ContinueScreen  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = ContinueScreen
-```
-
 ## <a name="new_decisiveround">DecisiveRound</a> (nightly build only)
 
 Returns 1 if the match will conclude if the player's team wins.
@@ -1324,6 +1307,21 @@ Takes two arguments, and returns the lowest-valued number.
 trigger1 = Min(var(3), 10)
 ```
 
+## <a name="new_motifstate">MotifState</a> (nightly build only)
+
+Allows retrieval of whether the specified post-round sequence is active.  
+
+>Format:  
+>MotifState(parameter)
+>  
+>Arguments:  
+>parameter  
+>The name of the post-round sequence to check. Valid values are:  
+>continuescreen, victoryscreen, winscreen  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
 
 ## <a name="new_movecountered">MoveCountered</a>
 
@@ -1460,7 +1458,7 @@ Returns the current outro state number:
 2: Players still have control, but the match outcome can no longer be changed  
 3: Players lose control, but the round has not yet entered win states  
 4: Player win states  
-5: Round over (starting from the last frame of the RoundState sequence and continuing through the entire post-round sequence, individually detactable with [VictoryScreen](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#victoryscreen-nightly-build-only), [WinScreen](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#winscreen-nightly-build-only), [ContinueScreen](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#continuescreen-nightly-build-only) triggers)  
+5: Round over (starting from the last frame of the RoundState sequence and continuing through the entire post-round sequence, individually detactable with [MotifState](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#motifstate-nightly-build-only) trigger)  
 
 >Format:  
 >OutroState  
@@ -2227,23 +2225,6 @@ TopBoundDist gives the distance between the player's z-axis and the TopBound val
 trigger1 = TopBoundDist < 40
 ```
 
-## <a name="new_victoryscreen">VictoryScreen</a> (nightly build only)
-
-Returns 1 during Victory Screen post-round sequence. (corresponds to motif `[Victory Screen]`)
-
->Format:  
->VictoryScreen  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = VictoryScreen
-```
-
 ## <a name="new_winhyper">WinHyper</a>
 
 Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a hyper attack.
@@ -2259,23 +2240,6 @@ Returns true if the player (or the player's team, in team mode) has won the roun
 
 ```ini
 trigger1 = !WinHyper
-```
-
-## <a name="new_winscreen">WinScreen</a> (nightly build only)
-
-Returns 1 during Win Screen post-round sequence. (corresponds to motif `[Win Screen]`, `[Survival Results Screen]`, `[Time Attack Results Screen]`)
-
->Format:  
->WinScreen  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = WinScreen
 ```
 
 ## <a name="new_winhyper">WinSpecial</a>
