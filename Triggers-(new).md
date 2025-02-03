@@ -2076,6 +2076,7 @@ Returns the distance to the stage edge (corner) behind the player.
 trigger1 = StageBackEdgeDist < 100
 ```
 
+
 ## <a name="new_stageconst">StageConst</a>
 
 Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features/#constants) section.
@@ -2093,6 +2094,7 @@ Returns the value of one of the stage's constants. Stage constant variables can 
 ```ini
 trigger1 = StageConst(WaterGround) = 1
 ```
+
 
 ## <a name="new_stagefrontedgedist">StageFrontEdgeDist</a>
 
@@ -2128,6 +2130,7 @@ Returns the stage's internal time, or the amount of ticks since the last stage r
 trigger1 = StageTime > 600
 ```
 
+
 ## <a name="new_standby">Standby</a>
 
 Returns 1 if character is under standby effect (assigned by [TagOut](State-controllers-(new)/#new_tagout) sctrl).
@@ -2144,6 +2147,32 @@ Returns 1 if character is under standby effect (assigned by [TagOut](State-contr
 ```ini
 trigger1 = !Standby
 ```
+
+
+## <a name="new_systemvar">SystemVar</a> (nightly build only)
+
+Allows checking some system variables that generally don't justify having their own dedicated triggers. Not to be confused with `sysvar`.  
+
+>Format:  
+>SystemVar(param)
+>  
+>Arguments:  
+>param  
+>The parameter to check. See details   
+
+Details:
+* `introtime`: Returns the internal timer that controls pre-fight screens. (int)
+* `outrotime`: Returns the internal timer that controls post-fight screens. (int)
+* `pausetime`: Returns the time that the game is under the effect of `Pause`. (int)
+* `slowtime`: Returns the time that the game is under the effect of KO slowdown. (int)
+* `superpausetime`: Returns the time that the game is under the effect of `SuperPause`. (int)
+
+Example:  
+```ini
+trigger1 = SystemVar(superpausetime) = 0
+trigger2 = SystemVar(introtime) = FightScreenVar(round.ctrl.time)
+```
+
 
 ## <a name="new_teamleader">TeamLeader</a>
 
