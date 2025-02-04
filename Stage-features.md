@@ -150,6 +150,17 @@ Set to 1 to round the position of background elements to floor, emulating the be
   
 This parameter can also be used in an individual background element (`[BG]` block).  
 
+### <a name="new_bgdef_model">Model</a> (nightly build only)
+
+>Model= *model_file* (string)  
+
+Filename of a 3D model file.
+
+Supported file types are gltf and glb.
+
+It is recommended to use PNG/JPEG/embedded image format for textures. Compressed dds textures are not supported.
+
+Make sure the world origin of the model is at the camera starting point.
 
 ## <a name="new_camera">[Camera]</a>
 
@@ -169,6 +180,13 @@ Related to how camera worked in Ikemen GO `v0.99.0` and older.
 Automatically increases `BoundHigh` when the current camera zoom is not at minimum (`ZoomOut`), allowing more of the stage to be seen. Default value is 0 (constant `BoundHigh`). For values above 0, a value closer to 0 means a greater difference, as this value can be interpreted as the horizontal (y) delta of a stage background (`BG`) that determines the appropriate `BoundHigh` for the stage, if the `ZoomDelta` of this  is equal to 1.
 
 For example, if a background that determines the `BoundHigh` uses **only**  vertical (y) delta and does not specify `ZoomDelta`, then you only need to set `BoundHighZoomDelta` to the exact value of the vertical (y) delta of the background. If the background has:
+
+
+### <a name="new_camera_fov">fov</a> (nightly build only)
+
+>fov= *fov* (float)  
+
+Field of view of the camera when the 3d model is rendered.
 
 ```ini
 [BG Sky]
@@ -324,12 +342,31 @@ round3def = stages/kfm_night.def
 If set to 1, main stage, as well as stages loaded via [RoundXDef](Stage-features/#info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
 
 
-## <a name="music">[Model]</a> (nightly build only)
+## <a name="model">[Model]</a> (nightly build only)
 
-[TODO]
+### <a name="model_environment">Environment</a> (nightly build only)
 
-Allows the stage to load a 3D model.
+>Environment= *hdr_file* (string)  
 
+Filename of a hdr file. Controls the image based lighting of the 3d model.
+
+### <a name="model_environmentintensity">EnvironmentIntensity</a> (nightly build only)
+
+>EnvironmentIntensity= *environmentintensity* (float)  
+
+Controls the contribution of image based lighting to the render result of the 3d model
+
+### <a name="model_offset">Offset</a> (nightly build only)
+
+>Offset= *offset_x*, *offset_y*, *offset_z* (float, float, float)  
+
+X, Y, and Z coordinates of the 3d model
+
+### <a name="model_scale">Scale</a> (nightly build only)
+
+>Offset= *offset_x*, *offset_y*, *offset_z* (float, float, float)  
+
+X, Y, and Z scale of the 3d model
 
 ## <a name="music">[Music]</a>
 
