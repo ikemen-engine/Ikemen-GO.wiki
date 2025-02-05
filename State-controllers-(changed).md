@@ -116,6 +116,11 @@ While asserted, makes the player AILevel and AILevelF triggers return 0
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
 
 
+### <a name="changed_assertspecial_noautotunr">NoAutoTurn</a> (nightly build only)
+
+While asserted, keeps the character from automatically turning to face the opponent, and disables facep2 from states.
+
+
 ### <a name="changed_assertspecial_nobrake">NoBrake</a>
 
 Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
@@ -129,6 +134,11 @@ Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=
 ### <a name="changed_assertspecial_nodizzypointsdamage">NoDizzyPointsDamage</a>
 
 While asserted, player won't be affected by a HitDef's dizzypoints parameter.
+
+
+### <a name="changed_assertspecial_nofacedisplay">NoFaceDisplay</a> (nightly build only)
+
+While asserted, disables displaying the face icon by this playerno.
 
 
 ### <a name="changed_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
@@ -159,6 +169,11 @@ Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && Ge
 ### <a name="changed_assertspecial_noguardko">NoGuardKo</a>
 
 While asserted player won't die from taking chip damage.
+
+
+### <a name="changed_assertspecial_noguardbardisplay">NoGuardBarDisplay</a> (nightly build only)
+
+While asserted, disables displaying guardbars by this playerno.
 
 
 ### <a name="changed_assertspecial_noguarddamage">NoGuardDamage</a>
@@ -223,9 +238,19 @@ While asserted, the player won't be forced to fall when receiving a hit that dep
 While asserted, player won't be affected by HitDef velocity adjustments upon KO.
 
 
+### <a name="changed_assertspecial_nolifebardisplay">NoLifeBarDisplay</a> (nightly build only)
+
+While asserted, disables displaying lifebars by this playerno.
+
+
 ### <a name="changed_assertspecial_nomakedust">NoMakeDust</a>
 
 While asserted, the player does not generate hardcoded dust effects. The `MakeDust` state controller will also have no effect.
+
+
+### <a name="changed_assertspecial_nonamedisplay">NoNameDisplay</a> (nightly build only)
+
+While asserted, disables displaying the Name by this playerno.
 
 
 ### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
@@ -248,6 +273,11 @@ While asserted, the round number announcement on round start will be skipped.
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
 
 
+### <a name="changed_assertspecial_nostunbardisplay">NoStunBarDisplay</a> (nightly build only)
+
+While asserted, disables displaying stunbars by this playerno.
+
+
 ### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
 
 While asserted, keeps the opponent from automatically turning to face the player.
@@ -256,6 +286,11 @@ While asserted, keeps the opponent from automatically turning to face the player
 ### <a name="changed_assertspecial_nowindisplay">NoWinDisplay</a> (nightly build only)
 
 While asserted, the winner announcement on round end will be skipped.
+
+
+### <a name="changed_assertspecial_nowinicondisplay">NoWinIconDisplay</a> (nightly build only)
+
+While asserted, disables displaying winicons by this playerno (the flag has to be asserted on team leader to disable winicon rendering for the teamside).
 
 
 ### <a name="changed_assertspecial_postroundinput">PostRoundInput</a>
