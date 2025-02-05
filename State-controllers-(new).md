@@ -112,6 +112,32 @@ Changes the camera position and the way players interact with screen and stage e
 >Details:  
 >When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
 
+## <a name="new_depth">Depth</a> (nightly build only)
+
+Temporarily changes the depth size of the player's for 1 frame. Similar to Width in function. 
+
+>Required parameters:  
+>none  
+>
+>Optional parameters:  
+>edge = *edgedepth_front, edgedepth_back* (int, int)  
+>Sets the player's edge depth in front and behind. Edge depth determines how close the player can get to the topbound and botbound of the screen. These parameters default to 0,0 if omitted.  
+>
+>player = *playdepth_front, playdepth_back* (int, int)  
+>Sets the player depth in front and behind. Player depth determines how close the player can get to other players depth and also determines the hitable depth area of a player. These parameters default to 0,0 if omitted  
+>
+>Alternate syntax:  
+>value = *value = depth_front, depth_back* (int, int)  
+>This is a shorthand syntax for setting both edge depth and player depth simultaneously. This may only be used if the edge and player parameters are not specified.
+
+```ini
+[State Test]
+type = Depth
+trigger1 = P2StateType = A
+value = 0, 0
+player = 40, 0
+edge = 0, 0
+```
 
 ## <a name="new_dialogue">Dialogue</a>
 
