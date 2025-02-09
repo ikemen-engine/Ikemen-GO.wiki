@@ -118,7 +118,8 @@ Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=
 
 ### <a name="changed_assertspecial_noautoturn">NoAutoTurn</a> (nightly build only)
 
-This flag now also disables the `facep2` parameter.
+While asserted, prevents the player from automatically turning to face the enemy.  
+In Ikemen GO, this flag also disables the `facep2` parameter. (nightly build only)
 
 
 ### <a name="changed_assertspecial_nobrake">NoBrake</a>
