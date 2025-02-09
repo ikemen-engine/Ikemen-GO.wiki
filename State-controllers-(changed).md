@@ -116,9 +116,9 @@ While asserted, makes the player AILevel and AILevelF triggers return 0
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
 
 
-### <a name="changed_assertspecial_noautotunr">NoAutoTurn</a> (nightly build only)
+### <a name="changed_assertspecial_noautoturn">NoAutoTurn</a> (nightly build only)
 
-While asserted, keeps the character from automatically turning to face the opponent, and disables facep2 from states.
+This flag now also disables the `facep2` parameter.
 
 
 ### <a name="changed_assertspecial_nobrake">NoBrake</a>
@@ -186,11 +186,6 @@ While asserted, player won't be affected by HitDef damage *guard_damage*.
 While asserted, player won't be affected by HitDef guardpoints.
 
 
-### <a name="changed_assertspecial_nofightdisplay">NoFightDisplay</a> (nightly build only)
-
-While asserted, the "fight" announcement on round start will be skipped.
-
-
 ### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`).
@@ -221,11 +216,6 @@ Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=
 While asserted, the player won't die from taking damage.  
 
 If `ikemenversion` is not 0, the `NoKO` flag affects only the player that called it. Otherwise, the MUGEN behavior is replicated, and all players are affected. The new `GlobalNoKo` flag can be used to replicate the old MUGEN behavior.  
-
-
-### <a name="changed_assertspecial_nokodisplay">NoKoDisplay</a> (nightly build only)
-
-While asserted, the KO announcement on round end will be skipped.
 
 
 ### <a name="changed_assertspecial_nokofall">NoKoFall</a> (nightly build only)
@@ -263,11 +253,6 @@ While asserted, disables displaying powerbars by this playerno (with team power 
 While asserted, player won't be affected by HitDef *redlife*.
 
 
-### <a name="changed_assertspecial_norounddisplay">NoRoundDisplay</a> (nightly build only)
-
-While asserted, the round number announcement on round start will be skipped.
-
-
 ### <a name="changed_assertspecial_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
@@ -280,12 +265,7 @@ While asserted, disables displaying stunbars by this playerno.
 
 ### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
 
-While asserted, keeps the opponent from automatically turning to face the player.
-
-
-### <a name="changed_assertspecial_nowindisplay">NoWinDisplay</a> (nightly build only)
-
-While asserted, the winner announcement on round end will be skipped.
+While asserted, keeps the opponent from automatically turning to face the player. This includes the `facep2` parameter. (nightly build only)
 
 
 ### <a name="changed_assertspecial_nowinicondisplay">NoWinIconDisplay</a> (nightly build only)
@@ -307,6 +287,7 @@ While asserted, the player will clash with projectiles (and other players with t
 
 While asserted, round related lifebar actions and internal timers are frozen (allows maintaining current roundstate).
 
+
 ### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
 
 Disables intro and victory pose skipping via button press.
@@ -325,6 +306,26 @@ While asserted, makes the player code be processed after all other players.
 ### <a name="changed_assertspecial_sizepushonly">SizePushOnly</a> (nightly build only)
 
 In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Clsn2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
+
+
+### <a name="changed_assertspecial_skipfightdisplay">SkipFightDisplay</a> (nightly build only)
+
+While asserted, the "fight" announcement on round start will be skipped.
+
+
+### <a name="changed_assertspecial_skipkodisplay">SkipKoDisplay</a> (nightly build only)
+
+While asserted, the KO announcement on round end will be skipped.
+
+
+### <a name="changed_assertspecial_skiprounddisplay">SkipRoundDisplay</a> (nightly build only)
+
+While asserted, the round number announcement on round start will be skipped.
+
+
+### <a name="changed_assertspecial_skipwindisplay">SkipWinDisplay</a> (nightly build only)
+
+While asserted, the winner announcement on round end will be skipped.
 
 
 ## <a name="changed_attackdist">AttackDist Parameters</a>
