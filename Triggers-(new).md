@@ -1750,7 +1750,7 @@ trigger1 = Rad(Angle) > pi*0.5
 
 ## <a name="new_rand">RandomRange(math)</a>
 
-Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller.
+Generates pseudo-random integer numbers uniformly distributed between the given range (both bounds inclusive).  
 
 >Format:  
 >RandomRange(lower,upper)  
@@ -1766,8 +1766,11 @@ Generates pseudo-random numbers uniformly distributed between given range (both 
 >int  
 
 ```ini
+type = Explod
 trigger1 = RandomRange(var(3), 666) > 100
+pos = RandomRange(-300, 600), 0
 ```
+
 
 ## <a name="new_ratiolevel">RatioLevel</a>
 
