@@ -181,13 +181,6 @@ Automatically increases `BoundHigh` when the current camera zoom is not at minim
 
 For example, if a background that determines the `BoundHigh` uses **only**  vertical (y) delta and does not specify `ZoomDelta`, then you only need to set `BoundHighZoomDelta` to the exact value of the vertical (y) delta of the background. If the background has:
 
-
-### <a name="new_camera_fov">fov</a> (nightly build only)
-
->fov= *fov* (float)  
-
-Field of view of the camera when the 3d model is rendered.
-
 ```ini
 [BG Sky]
 Type = normal
@@ -213,7 +206,7 @@ For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (
 ### <a name="new_camera_verticalfollowzoomdelta">VerticalFollowZoomDelta</a> (nightly build only)
 
 >VerticalFollowZoomDelta = _vf_zoom_delta_ (float)<br/>
->Set to a value `>0` to increase the `VerticalFollow` when the camera zooms in. Defaults to 0.
+>Set to a value above 0 to increase the `VerticalFollow` when the camera zooms in. Defaults to 0.
 
 Automatically increases `VerticalFollow` when the current camera zoom is not at minimum (`ZoomOut`). Default value is 0 (constant `VerticalFollow`). For values above 0, the value of `VerticalFollow` is increased by the amount of _`current_zoom_in`_ multiplied by _`vf_zoom_delta`_, where _`current_zoom_in`_ is the difference between the _current_ camera zoom value and the _minimum_ camera zoom (as set by `ZoomOut`).
 
@@ -223,9 +216,17 @@ Automatically increases `VerticalFollow` when the current camera zoom is not at 
 [TODO] Related to 3D models.  
 
 
+### <a name="new_camera_fov">fov</a> (nightly build only)
+
+>fov= *fov* (float)  
+
+Field of view of the camera when the 3d model is rendered.
+
+
 ### <a name="new_camera_lowestcap">LowestCap</a> (nightly build only)
 
-[TODO] Related to how camera worked before Ikemen GO 1.0.   
+Enabling this parameter allows the camera to also zoom out when players are close to each other but reach the vertical end of the stage.  
+Defaults to 0. Before Ikemen GO 1.0, the camera acted as if `lowestcap = 1`.  
 
 
 ### <a name="new_camera_near">Near</a> (nightly build only)
