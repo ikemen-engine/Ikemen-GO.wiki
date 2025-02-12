@@ -226,7 +226,7 @@ Field of view of the camera when the 3d model is rendered.
 ### <a name="new_camera_lowestcap">LowestCap</a> (nightly build only)
 
 Enabling this parameter allows the camera to also zoom out when players are close to each other but reach the vertical end of the stage.  
-Defaults to 0. Before Ikemen GO 1.0, the camera acted as if `lowestcap = 1`.  
+Defaults to 0. Before Ikemen GO 1.0, the camera was hardcoded to act as if `lowestcap = 1`.  
 
 
 ### <a name="new_camera_near">Near</a> (nightly build only)
