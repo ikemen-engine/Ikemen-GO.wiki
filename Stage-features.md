@@ -246,11 +246,6 @@ This parameter also affects how fast the stage camera will zoom.
 [TODO] Related to 3D models.  
 
 
-### <a name="new_camera_ytensionenable">YTensionEnable</a>
-
-Toggles `tensionhigh` and `tensionlow` functionality on or off. Defaults to 1.
-
-
 ### <a name="new_camera_yscrollspeed">YScrollSpeed</a> (nightly build only)
 
 >YScrollSpeed = _speed_factor_ (float)<br/>
