@@ -265,9 +265,15 @@ trigger6 = BGMVar(filename) = "sound/test.mp3"
 trigger7 = BGMVar(length) = 65536
 ```
 
+
+## <a name="new_botboundbodydist">BotBoundBodyDist</a> (nightly build only)
+
+Like `BotBoundDist`, except this trigger accounts for the player's bottom `edge` parameter, as defined by the `Depth` state controller.
+
+
 ## <a name="new_botbounddist">BotBoundDist</a> (nightly build only)
 
-BotBoundDist gives the distance between the player's z-axis and the BotBound value of the stage.
+BotBoundDist gives the distance between the player's z-axis and the `botbound` limit of the stage.
 
 >Format:  
 >BotBoundDist 
@@ -281,6 +287,7 @@ BotBoundDist gives the distance between the player's z-axis and the BotBound val
 ```ini
 trigger1 = BotBoundDist < 40
 ```
+
 
 ## <a name="new_clamp">Clamp (Math)</a> (nightly build only)
 
@@ -2264,9 +2271,15 @@ Returns the total number of clock ticks that have elapsed so far. Takes into acc
 trigger1 = TimeTotal > 5940
 ```
 
+
+## <a name="new_topboundbodydist">TopBoundBodyDist</a> (nightly build only)
+
+Like `TopBoundDist`, except this trigger accounts for the player's top `edge` parameter, as defined by the `Depth` state controller.
+
+
 ## <a name="new_topbounddist">TopBoundDist</a> (nightly build only)
 
-TopBoundDist gives the distance between the player's z-axis and the TopBound value of the stage.
+TopBoundDist gives the distance between the player's z-axis and the `topbound` limit of the stage.
 
 >Format:  
 >TopBoundDist 
