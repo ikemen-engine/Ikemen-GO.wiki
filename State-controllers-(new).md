@@ -519,7 +519,7 @@ Note: This state controller was briefly named `ModifyChar` during development. A
 >helperID = *id* (int)  
 >Changes a helper's helper ID.  
 >  
->helpername = *id* (int)  
+>helpername = *name* (string)  
 >Changes a helper's name.  
 >  
 >movehit = *time* (int)  
