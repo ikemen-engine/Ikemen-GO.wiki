@@ -52,7 +52,7 @@ In addition to `layerno`, `[Reflection]` now supports all of the same parameters
 >layerno = *layer_number* (int)  
 >Specifies the stage layer on which the reflection will be drawn  
 
-Stage reflections can now use `layerno = -1` in order to draw the reflections behind layer 0. This allows reflection effects such as watter puddles.  
+Stage reflections can now use `layerno = -1` in order to draw the reflections behind layer 0. This allows reflection effects such as water puddles.  
 
 
 ### <a name="changed_reflection_offset">Offset</a>
