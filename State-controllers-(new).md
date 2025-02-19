@@ -548,7 +548,7 @@ Note: This state controller was briefly named `ModifyChar` during development. A
 [State Test]
 type = ModifyPlayer
 trigger1 = time = 0
-name = "Suave Dude"
+displayname = "Suave Dude"
 lifemax = 2000
 teamside = 2
 ```
