@@ -152,7 +152,7 @@ trigger1 = Angle >= 90
 ## <a name="new_animelemvar">AnimElemVar</a> (nightly build only)
 
 Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
-Note: This trigger was also called AnimElemVar during development.  
+Note: This trigger was also called `AnimFrame` at one point during development.  
 
 >Format:  
 >AnimElemVar(param_name)  
