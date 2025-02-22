@@ -130,6 +130,7 @@ Returns the value of the player's source/dest alpha applied with Trans sctrl.
 trigger1 = Alpha source >= 128 && Alpha dest >= 128
 ```
 
+
 ## <a name="new_angle">Angle</a> (nightly build only)
 
 Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
@@ -147,12 +148,14 @@ Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd
 trigger1 = Angle >= 90
 ```
 
-## <a name="new_animframe">AnimFrame</a> (nightly build only)
+
+## <a name="new_animelemvar">AnimElemVar</a> (nightly build only)
 
 Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
+Note: This trigger was also called AnimElemVar during development.  
 
 >Format:  
->AnimFrame(param_name)  
+>AnimElemVar(param_name)  
 >  
 >Arguments:  
 >param_name  
@@ -160,8 +163,8 @@ Returns information about the player's current animation frame as defined in the
 >AlphaDest, AlphaSource, Angle, Group, HFlip, Image, NumClsn1, NumClsn2, Time, VFlip, XOffset, XScale, YOffset, YScale  
 
 ```ini
-trigger1 = AnimFrame(Group) = 200
-trigger1 = AnimFrame(NumClsn1) > 0
+trigger1 = AnimElemVar(Group) = 200
+trigger1 = AnimElemVar(NumClsn1) > 0
 ```
 
 
