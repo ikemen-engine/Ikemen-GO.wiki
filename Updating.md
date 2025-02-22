@@ -17,7 +17,7 @@ This state controller was dropped altogether in Ikemen GO 1.0. Numerous other me
 
 ### <a name="char_triggers_animelemlength">AnimElemLength</a>
 
-As a property of the current animation frame, `AnimElemLength` is now included in the `AnimFrame` trigger, as `AnimFrame(time)`.
+As a property of the current animation frame, `AnimElemLength` is now included in the `AnimElemVar` trigger, as `AnimElemVar(time)`.
 
 
 ### <a name="char_triggers_bgmlength">BgmLength</a>
