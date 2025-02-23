@@ -1202,7 +1202,7 @@ Text controller is used for displaying text on screen.
 >Applies friction to text on the defined axis (Friction value example: 0.95).   
 
 
-## <a name="new_transformclsn">TransformClsn</a>
+## <a name="new_transformclsn">TransformClsn</a> (nightly build only)
 
 Changes the geometry or certain properties of the player's collision boxes.  
 
