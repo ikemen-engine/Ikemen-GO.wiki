@@ -915,14 +915,14 @@ This parameter now takes a third value, It specifies the z velocity.
 
 >guard.dist = *x_dist_front, x_dist_back* (int, int)
 
-This parameter now takes a second value. It specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. Defaults to 0.
+This parameter now takes a second value. It specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. This second value defaults to 0.
 
 
 ### <a name="changed_hitdef_guard_width">guard.dist.width</a> (nightly build only)
 
 >guard.dist.width = *x_dist_front, x_dist_back* (int, int)
 
-Works the same as guard.dist.
+Alternative syntax for as guard.dist, for consistency.
 
 
 ### <a name="changed_hitdef_guard_height">guard.dist.height</a> (nightly build only)
@@ -941,7 +941,7 @@ Specifies the depth range (along the Z-axis) within which a player's attack can 
 
 >guard.velocity = *x_vel, y_vel, z_vel* (float, float, float)
 
-This parameter now takes a second and a third value. It specifies the Y and the Z guard velocities. Defaults to 0.
+This parameter now takes a second and a third value. It specifies the Y and the Z guard velocities. They default to 0.
 
 
 ### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
@@ -949,6 +949,13 @@ This parameter now takes a second and a third value. It specifies the Y and the 
 >guard.sparkangle = *angle_value* (float)  
 
 Specifies the guard spark rotation directly from a Hitdef. Defaults to 0.
+
+
+### <a name="changed_hitdef_guardsparksclae">guard.sparkscale</a> (nightly build only)
+
+>guard.sparkscale = *x_scale, y_scale* (float, float)  
+
+Specifies the guard spark's scale directly from a Hitdef. Defaults to 1, 1 (no change).
 
 
 ### <a name="changed_hitdef_guardsoundchannel">guardsound.channel</a>
@@ -1021,6 +1028,13 @@ Specifies the score value added to P1 and P2 score count.
 >sparkangle = *angle_value* (float)  
 
 Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
+
+
+### <a name="changed_hitdef_sparksclae">sparkscale</a> (nightly build only)
+
+>sparkscale = *x_scale, y_scale* (float, float)  
+
+Specifies the hit spark's scale directly from a Hitdef. Defaults to 1, 1 (no change).
 
 
 ### <a name="changed_hitdef_teamside">teamside</a>
