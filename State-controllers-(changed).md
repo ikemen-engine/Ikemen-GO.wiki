@@ -34,27 +34,6 @@ For AllPalFx it accepts 2 values:
 Defaults to 0 if omitted. If 1 it inverts blending on chars "layer".
 
 
-## <a name="changed_angledraw">AngleDraw Parameters</a>
-
-### <a name="changed_angledraw_rescaleclsn">RescaleClsn</a> (nightly build only)
-
-This optional parameter makes the player's collision boxes be rescaled along with the player's sprites.
-
-Example:
-```ini
-[State Test]
-type = AngleDraw
-trigger1 = 1
-Scale = 0.5, 0.5
-RescaleClsn = 1
-```
-
-
-### <a name="changed_angledraw_rotateclsn">RotateClsn</a> (nightly build only)
-
-[TODO] Makes Clsn boxes match the player's angle. Subject to change.
-
-
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
