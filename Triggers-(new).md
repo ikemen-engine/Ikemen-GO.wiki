@@ -948,6 +948,7 @@ trigger1 = HitByAttr(S, NT); Returns true if the player can be hit by standing t
 ## <a name="new_hitdefvar">HitDefVar</a> (nightly build only)
 
 Returns information about the player's currently active HitDef or ReversalDef. The parameter format is the same as in the `HitDef` state controller.  
+Note: When the player has no active HitDef or ReversalDef, this trigger will return the default values of each parameter. It is generally advised to check if a HitDef or ReversalDef is active first with `HitDefAttr` or `ReversalDefAttr`.  
 
 >Format:  
 >HitDefVar(param)
