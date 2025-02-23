@@ -922,7 +922,7 @@ This parameter now takes a second value. It specifies the distance that a player
 
 >guard.dist.width = *x_dist_front, x_dist_back* (int, int)
 
-Alternative syntax for guard.dist, for consistency.
+Alternative syntax for guard.dist, for consistency with `guard.dist.height` and `guard.dist.depth`.
 
 
 ### <a name="changed_hitdef_guard_height">guard.dist.height</a> (nightly build only)
