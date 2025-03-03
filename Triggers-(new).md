@@ -957,24 +957,30 @@ Note: When the player has no active HitDef or ReversalDef, this trigger will ret
 >param  
 >
 >The parameter to check. Valid values:  
->guard.pausetime, guard.shaketime, guarddamage, guardflag, hitdamage, hitflag, id, p1stateno, p2stateno, pausetime, priority, shaketime, sparkx, sparky
+>See details  
 >  
 >Return type:  
 >Varies. See details  
 
 Details:
 * `guard.pausetime`: Returns the first value of the Hitdef's `guard.pausetime` parameter (int)
+* `guard.sparkno`: The guard spark animation number (int)
 * `guard.shaketime`: Returns the second value of the Hitdef's `guard.pausetime` parameter (int)
 * `guarddamage`: Returns the second value of the Hitdef's `damage` parameter (int)
 * `guardflag`: Checks if the specified flags exist in the Hitdef's `guardflag`. Valid flags `HLMAFDP+-` (bool)
+* `guardsound.group`: Returns the guard sound's group (first value) (int)
+* `guardsound.number`: Returns the guard sound's number (second value) (int)
 * `hitdamage`: Returns the first value of the Hitdef's `damage` parameter (int)
 * `hitflag`: Checks if the specified flags exist in the Hitdef's `hitflag`. Valid flags `HLMAFDP+-` (bool)
+* `hitsound.group`: Returns the hit sound's group (first value) (int)
+* `hitsound.number`: Returns the hit sound's number (second value) (int)
 * `id`: Returns the Hitdef's `id` parameter (int)
 * `p1stateno`: Returns the Hitdef's `p1stateno` parameter (int)
 * `p2stateno`: Returns the Hitdef's `p2stateno` parameter (int)
 * `pausetime`: Returns the first value of the Hitdef's `pausetime` parameter (int)
 * `priority`: Returns the first value of the Hitdef's `priority` parameter (int)
 * `shaketime`: Returns the second value of the Hitdef's `pausetime` parameter (int)
+* `sparkno`: Returns the hit spark animation number (int)
 * `sparkx`: Returns the X component of the Hitdef's `sparkxy` parameter (float)
 * `sparky`: Returns the Y component of the Hitdef's `sparkxy` parameter (float)
 
