@@ -415,11 +415,15 @@ invertall = 1
 
 ## <a name="changed_BindToTarget">BindToTarget Parameters</a>
 
-### <a name="changed_bindtotarget_posz">PosZ</a>
+### <a name="changed_bindtotarget_posz">PosZ</a> (nightly build only)
 
 >posz = *pos_z* (float)
 
 Specify the offset (in the z-axis) to bind to. Can be skipped, so it's backward compatible with lines having only x,y declared.
+
+### <a name="changed_bindtotarget_index">Index</a> (nightly build only)
+
+The index of the target to bind to. Defaults to 0 (first one). 
 
 
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
@@ -1283,13 +1287,27 @@ value = 5
 layerno = -1
 ```
 
+
 ## <a name="changed_targetbind">TargetBind parameters</a>
+
+
+### <a name="changed_targetbind_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
+
 
 ### <a name="changed_targebind_pos">Pos (changed)</a> (nightly build only)
 
 >pos = *x_pos, y_pos, pos_z* (float, float, float)
 
 This parameter now takes a third value, Specifies the offset from the player's z-axis to bind the target to.
+
+
+## <a name="changed_targetfacing">TargetFacing parameters</a>
+
+### <a name="changed_targetfacing_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
 
 
 ## <a name="changed_targetlifeadd">TargetLifeAdd parameters</a>
@@ -1304,8 +1322,21 @@ If set to 1, enables life to dizzy points conversion support using `Default.Life
 The index of the target to be affected. Defaults to -1 (all). 
 
 
-## <a name="changed_targetveladd">TargetVelAdd parameters</a>
+## <a name="changed_targetpoweradd">TargetPowerAdd parameters</a>
 
+### <a name="changed_targetpoweradd_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
+
+
+## <a name="changed_targetstate">TargetState parameters</a>
+
+### <a name="changed_targetstate_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
+
+
+## <a name="changed_targetveladd">TargetVelAdd parameters</a>
 
 ### <a name="changed_targetveladd_index">Index</a> (nightly build only)
 
