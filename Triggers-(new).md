@@ -2097,6 +2097,47 @@ trigger1 = StageBackEdgeDist < 100
 ```
 
 
+## <a name="new_stagebgvar">StageBGVar</a> (nightly build only)
+
+Returns information about the stage's BG elements.  
+
+>Format:  
+>stagebgvar(ID, index, param)
+>  
+>Arguments:  
+>ID  
+>The ID of the element to be checked  
+>  
+>index  
+>The index of the element to be checked  
+>  
+>param  
+>The parameter to check. See details  
+>  
+>Return type:  
+>Varies. See details  
+
+Details:
+* `actionno`: Returns the animation number for `type = anim` elements (int)
+* `delta.x`: Returns the X delta (float)
+* `delta.y`: Returns the Y delta (float)
+* `id`: Returns the ID (int)
+* `layerno`: Returns the layer number (int)
+* `pos.x`: Returns the X position in relation to the starting position (float)
+* `pos.y`: Returns the Y position in relation to the starting position (float)
+* `start.x`: Returns the X starting position (float)
+* `start.y`: Returns the Y starting position (float)
+* `tile.x`: Returns the X tiling flag (bool)
+* `tile.y`: Returns the Y tiling flag (bool)
+* `velocity.x`: Returns the X velocity (float)
+* `velocity.y`: Returns the Y velocity (float)
+
+Example:  
+```ini
+trigger1 = StageBGVar(4, 1, actionno) = 40
+```
+
+
 ## <a name="new_stageconst">StageConst</a>
 
 Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features/#constants) section.
@@ -2132,6 +2173,7 @@ Returns the distance to the stage edge (corner) in front of the player.
 ```ini
 trigger1 = StageFrontEdgeDist < 100
 ```
+
 
 ## <a name="new_stagetime">StageTime</a>
 
