@@ -654,6 +654,72 @@ freqmul = 1 + cos(pi*fightTime/256)
 ```
 
 
+## <a name="new_modifystagebg">ModifyStageBG</a> (nightly build only)
+
+This state controller allows modifying the stage's BG elements. Refer to stage documentation for more information.  
+
+>Required parameters:  
+>  
+>At least one parameter modification  
+>  
+>Optional parameters:   
+>  
+>ID = stagebg_ID (int)  
+>The ID of the BG to modify. Defaults to -1 (all)  
+>
+>index = stagebg_index (int)  
+>The index of the BG to modify. Defaults to -1 (all)  
+>  
+>actionno = *anim* (int)  
+>Changes the animation for anim type elements.  
+>  
+>alpha = *source, destination* (int, int)  
+>Changes the transparency's alpha parameters.  
+>  
+>delta.x = *delta* (float)  
+>Changes the X delta.  
+>  
+>delta.y = *delta* (float)  
+>Changes the Y delta.  
+>  
+>layerno = *layer* (int)  
+>Changes the layer number.  
+>  
+>pos.x = *position* (float)  
+>Changes the X position in relation to the starting position.  
+>  
+>pos.y = *position* (float)  
+>Changes the Y position in relation to the starting position.  
+>  
+>spriteno = *group, image* (int, int)  
+>Changes the sprite number for normal type elements.  
+>  
+>start.x = *position* (float)  
+>Changes the X starting position.  
+>  
+>start.y = *position* (float)  
+>Changes the Y starting position.  
+>  
+>trans = *trans_type* (string)  
+>Changes the transparency type.  
+>  
+>velocity.x = *velocity* (float)  
+>Changes the X velocity.  
+>  
+>velocity.y = *velocity* (float)  
+>Changes the Y velocity.  
+
+Example:
+```ini
+[State Test]
+type = ModifyStageBG
+trigger1 = time = 0
+ID = 3
+index = -1
+velocity.x = 4
+```
+
+
 ## <a name="new_modifystagevar">ModifyStageVar</a>
 
 This SCTRL lets a character modify basic stage parameters or "stage vars", as declared in the stage .def file. Not all parameters are modifable for now, but the SCTRL could be expanded in the future to allow it.
