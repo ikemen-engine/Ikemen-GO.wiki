@@ -385,6 +385,34 @@ DizzyPoints = 0.75
 GuardPoints = 0.00
 ```
 
+
+## <a name="changed_bgpalfx">BGPalFX</a> (nightly build only)
+
+BGPalFX now also accepts `ID` and `index` parameters. This allows it to apply PalFX to specific BG elements of the stage.  
+
+
+### <a name="changed_bgpalfx_id">ID</a>
+
+The ID of the stage BG element to affect. Defaults to -1 (any).  
+
+
+### <a name="changed_bgpalfx_index">Index</a>
+
+The index of the stage BG element to affect. Defaults to -1 (any).  
+
+
+Example:  
+```ini
+[State Test]; Invert colors for the sixth BG element with any ID
+type = BGPalFX
+trigger1 = 1
+ID = -1
+index = 5
+time = 10
+invertall = 1
+```
+
+
 ## <a name="changed_BindToTarget">BindToTarget Parameters</a>
 
 ### <a name="changed_bindtotarget_posz">PosZ</a>
@@ -1271,7 +1299,18 @@ This parameter now takes a third value, Specifies the offset from the player's z
 If set to 1, enables life to dizzy points conversion support using `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` const. Defaults to 1.
 
 
+### <a name="changed_targetlifeadd_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
+
+
 ## <a name="changed_targetveladd">TargetVelAdd parameters</a>
+
+
+### <a name="changed_targetveladd_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
+
 
 ### <a name="changed_targetveladd_z">Z</a> (nightly build only)
 
@@ -1281,6 +1320,12 @@ Specifies the value to add to the target's z-velocity.
 
 
 ## <a name="changed_targetvelset">TargetVelSet parameters</a>
+
+
+### <a name="changed_targetvelset_index">Index</a> (nightly build only)
+
+The index of the target to be affected. Defaults to -1 (all). 
+
 
 ### <a name="changed_targetvelset_z">Z</a> (nightly build only)
 
