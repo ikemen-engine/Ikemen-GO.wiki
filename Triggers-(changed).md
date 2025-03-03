@@ -3,6 +3,36 @@ The triggers in this page already existed in Mugen, but were adjusted or receive
 Refer to the sidebar for quicker navigation.
 
 
+# <a name="redirection">Changed trigger redirections</a>
+
+
+## <a name="redirection_helper">Helper</a> (nightly build only)
+
+The `Helper` redirection now also accepts an optional index argument, through the new format `Helper(ID, index)`. Defaults to 0 (first one).  
+The old format still works exactly the same.  
+
+Example:
+```ini
+trigger1 = NumHelper(1005) >= 2
+trigger1 = Helper(1005, 1), MoveType = A; The second helper with ID 1005
+```
+
+
+## <a name="redirection_target">Target</a> (nightly build only)
+
+The `Target` redirection now also accepts an optional index argument, through the new format `Target(ID, index)`. Defaults to 0 (first one).  
+The old format still works exactly the same.  
+
+Example:
+```ini
+trigger1 = NumTarget >= 2
+trigger1 = Target(-1, 1), Alive; The second target with any ID
+```
+
+
+# <a name="changed_trigger">Changed triggers</a>
+
+
 ## <a name="changed_command">Command</a>
 
 If a character has `ikemenversion`, when the `Command` trigger is redirected to another player, the engine will first check if the other player is performing its own command with the same name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like Mugen.  
