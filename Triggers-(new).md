@@ -2129,8 +2129,8 @@ Details:
 * `start.y`: Returns the Y starting position (float)
 * `tile.x`: Returns the X tiling flag (bool)
 * `tile.y`: Returns the Y tiling flag (bool)
-* `velocity.x`: Returns the X velocity (float)
-* `velocity.y`: Returns the Y velocity (float)
+* `vel.x`: Returns the X velocity (float)
+* `vel.y`: Returns the Y velocity (float)
 
 Example:  
 ```ini
