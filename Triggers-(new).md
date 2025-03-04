@@ -2119,18 +2119,18 @@ Returns information about the stage's BG elements.
 
 Details:
 * `actionno`: Returns the animation number for `type = anim` elements (int)
-* `delta x`: Returns the X delta (float)
-* `delta y`: Returns the Y delta (float)
+* `delta.x`: Returns the X delta (float)
+* `delta.y`: Returns the Y delta (float)
 * `id`: Returns the ID (int)
 * `layerno`: Returns the layer number (int)
-* `pos x`: Returns the X position in relation to the starting position (float)
-* `pos y`: Returns the Y position in relation to the starting position (float)
-* `start x`: Returns the X starting position (float)
-* `start y`: Returns the Y starting position (float)
-* `tile x`: Returns the X tiling flag (bool)
-* `tile y`: Returns the Y tiling flag (bool)
-* `vel x`: Returns the X velocity (float)
-* `vel y`: Returns the Y velocity (float)
+* `pos.x`: Returns the X position in relation to the starting position (float)
+* `pos.y`: Returns the Y position in relation to the starting position (float)
+* `start.x`: Returns the X starting position (float)
+* `start.y`: Returns the Y starting position (float)
+* `tile.x`: Returns the X tiling flag (bool)
+* `tile.y`: Returns the Y tiling flag (bool)
+* `velocity.x`: Returns the X velocity (float)
+* `velocity.y`: Returns the Y velocity (float)
 
 Example:  
 ```ini
