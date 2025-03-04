@@ -5,11 +5,11 @@
 Ikemen GO uses the [glTF](https://www.khronos.org/Gltf) format (in either .glb or .gltf extensions) for loading and displaying 3D assets. This format can be exported to using modelling programs such as [Blender](https://www.blender.org/).
 
 The following glTF extensions are also supported:
-* [KHR_animation_pointer](2.0/Khronos/KHR_animation_pointer/README.md)
-* [KHR_lights_punctual](2.0/Khronos/KHR_lights_punctual/README.md)
-* [KHR_materials_unlit](2.0/Khronos/KHR_materials_unlit/README.md)
-* [KHR_materials_specular](2.0/Khronos/KHR_materials_specular/README.md)
-* [KHR_texture_transform](2.0/Khronos/KHR_texture_transform/README.md)
+* [KHR_animation_pointer](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_animation_pointer/README.md)
+* [KHR_lights_punctual](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_lights_punctual/README.md)
+* [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_unlit/README.md)
+* [KHR_materials_specular](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_specular/README.md)
+* [KHR_texture_transform](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_transform/README.md)
 
 # Extras / custom properties
 In addition to the extensions mentioned above, Ikemen GO can further tweak the rendering behavior on a per-object basis using a glTF node's "extras" field.
