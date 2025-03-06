@@ -20,6 +20,25 @@ In addition to the extensions mentioned above, Ikemen GO can further tweak the r
 
 Renders the object with the specified blending mode.
 
+## id
+>Values: integer
+>Default: N/A
+
+ID number used to identify a node. For use with the BGCtrl3D state controller.
+This property can be applied to both nodes and animations inside a GLTF file.
+
+## loopcount
+>Values: integer
+>Default: -1
+
+Applies to animation nodes. Controls the number of times an animation will loop. -1 is treated as infinity.
+
+## enabled
+>Values: string
+>Default: "1"
+
+Applies to animation nodes. Controls whether the animation plays. Set this to "0" or "false" to disable.
+
 ## castShadow
 >Values: integer  
 >Default: 1
