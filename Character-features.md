@@ -71,7 +71,7 @@ Sets the default top and bottom attack distances for proximity guard.
 
 ### <a name="cns_size_attack_dist_depth">attack.dist.depth</a> (nightly build only)
 
-Sets the default front and back attack distances (z-axis) for proximity guard.
+Sets the default top and bottom attack distances (z-axis) for proximity guard.
 
 ### <a name="cns_size_height_crouch">height.crouch</a> (nightly build only)
 
@@ -95,7 +95,7 @@ Sets the default top and bottom projectile's attack distances for proximity guar
 
 ### <a name="cns_size_proj_attack_dist_depth">proj.attack.dist.depth</a> (nightly build only)
 
-Sets the default front and back projectiles's attack distances (z-axis) for proximity guard.
+Sets the default top and bottom projectiles's attack distances (z-axis) for proximity guard.
 
 ### <a name="cns_size_pushfactor">pushfactor</a> (nightly build only)
 
@@ -108,14 +108,14 @@ The weight constant is factored into how much characters can push each other. If
 
 ### <a name="cns_size_depth">depth</a> (nightly build only)
 
-Defines the player width in the Z axis. Accepts only one value, which is used for both front and back width.  
+Defines the player width in the Z axis. Accepts two values, for top and bottom size respectively.  
 This constant was named `z.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 Similar to `ground.front` and `ground.back` in the X axis.  
 
 
 ### <a name="cns_size_attackdepth">attack.depth</a> (nightly build only)
 
-The default Z width for every attack. In other words, the default `attack.depth` when a character uses a `Hitdef`. Accepts two values: back and front.  
+The default Z width for every attack. In other words, the default `attack.depth` when a character uses a `Hitdef`. Accepts two values: top and bottom.  
 This constant was named `attack.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 
 
