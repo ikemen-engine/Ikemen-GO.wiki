@@ -27,11 +27,11 @@ Renders the object with the specified blending mode.
 ID number used to identify a node. For use with the BGCtrl3D state controller.
 This property can be applied to both nodes and animations inside a GLTF file.
 
-## loopcount
+## loopCount
 >Values: integer
 >Default: -1
 
-Applies to animation nodes. Controls the number of times an animation will loop. -1 is treated as infinity.
+Applies to animation nodes. Controls the number of times an animation will loop. -1 is treated as infinity. Note the capital C (case-sensitive)
 
 ## enabled
 >Values: string
