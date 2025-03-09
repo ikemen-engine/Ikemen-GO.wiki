@@ -438,6 +438,33 @@ sctrlID = 1
 value = 0
 ```
 
+## <a name="new_modifybgctrl">ModifyBGCtrl3D</a> (nightly build only)
+
+Modifies the parameters of an existing [3D stage background controller](../Stage-features-(3d)/).
+
+>Required parameters:  
+>id = *sctrlid* (int)  
+>Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](Stage-features/#bgctrl_sctrlid) will be affected)  
+>  
+>Optional parameters:  
+>time = *start_time*, *end_time*, *looptime* (int)  
+>time values that should modify background controller time parameter.  
+>  
+>value = *value_1*, *value_2*, *value_3* (int)  
+>values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*).  
+>  
+>Notes:  
+>This state controller affects background controllers marked with [sctrlid](Stage-features/#bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](Stage-features#info_attachedchar) associated with particular stage.
+
+```ini
+[State -2, Test]
+type = ModifyBGCtrl3d
+trigger1 = MoveType = A && Time = 1
+id = 17
+time = 0
+value = 1
+```
+
 
 ## <a name="new_modifybgm">ModifyBgm</a> (nightly build only)
 
