@@ -420,9 +420,10 @@ value = Const1080p(12)
   Sets value 12 if the player has a coordinate space of 1920x1080 (1080p).
 ```
 
+
 ## <a name="new_debug">Debug</a> (nightly build only)
 
-Returns debug related information.
+Returns debug mode related information.
 
 >Format:  
 >Debug(param_name)  
@@ -430,11 +431,11 @@ Returns debug related information.
 >Arguments:  
 >param_name  
 >The name of the parameter to check. Valid values are:  
->accel, clsndraw, debugdraw, statusdraw, wireframedraw, roundrestarted
+>accel, clsndisplay, debugdisplay, lifebardisplay, wireframedisplay, roundrestarted
 
 ```ini
 trigger1 = Debug(accel) != 0
-trigger1 = Debug(clsndraw)
+trigger1 = Debug(clsndisplay)
 ```
 
 ## <a name="new_decisiveround">DecisiveRound</a> (nightly build only)
