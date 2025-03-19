@@ -563,10 +563,25 @@ trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
 
 
-## <a name="new_drawpalno">DrawPalNo</a>
+## <a name="new_drawpal">DrawPal</a> (nightly build only)
 
-[TODO] Undocumented trigger.
+returns the value of the group and index of the palette being used to draw the sprites at the moment, unlike PalNo, which returns the palette selected in the character select screen. 
 
+>Format:  
+>DrawPal 
+> 
+>Arguments:  
+>group, index  
+>  
+>Return type:  
+>int  
+
+```ini
+[State -2, PowerAdd]
+type = PowerAdd
+trigger1 = DrawPal group = 1 && DrawPal Index = 12
+value = 30
+```
 
 ## <a name="new_envshakevar">EnvShakeVar</a>
 
@@ -604,7 +619,7 @@ Returns the specified explod parameter. Use -1 for ID to iterate over all explod
 >Expression 2  
 >  
 >param  
->Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, bindtime, facing, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, sprpriority, vel x, vel y  
+>Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, bindtime, facing, drawpal group, drawpal index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, sprpriority, vel x, vel y  
 >  
 >Return type:  
 >int or float  
@@ -1739,7 +1754,7 @@ Returns the specified projectile parameter. Use -1 for ID to iterate over all pr
 >Expression 2  
 >  
 >param  
->Valid values are accel x, accel y, anim, animelem, angle, highbound, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
+>Valid values are accel x, accel y, anim, animelem, angle, drawpal group, drawpal index, highbound, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
 >  
 >Return type:  
 >int or float  
