@@ -95,12 +95,6 @@ While asserted, makes the player AILevel and AILevelF triggers return 0
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
 
 
-### <a name="changed_assertspecial_noautoturn">NoAutoTurn</a> (nightly build only)
-
-While asserted, prevents the player from automatically turning to face the enemy.  
-In Ikemen GO, this flag also disables the `facep2` parameter. (nightly build only)
-
-
 ### <a name="changed_assertspecial_nobrake">NoBrake</a>
 
 Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
