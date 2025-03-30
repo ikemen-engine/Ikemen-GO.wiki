@@ -1079,16 +1079,29 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
-## <a name="new_shadowoffset">ShadowOffset</a> (nightly build only)
+## <a name="new_modifyShadow">ModifyShadow</a> (nightly build only)
 
-Changes shadow or reflection position.
+This state controller allows modifying parameters of a char's Shadow
 
+>Required parameters:  
+>none  
+>
 >Optional parameters:  
->x = (float)  
->y = (float)  
->z = (float)  
->reflection = (bool)  
->reflection moves the reflection instead of the shadow
+>offset = *x*, *y* (float), (float)  
+>window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
+
+
+## <a name="new_modifyReflection">ModifyReflection</a> (nightly build only)
+
+This state controller allows modifying parameters of a char's Reflection
+
+>Required parameters:  
+>none  
+>
+>Optional parameters:  
+>offset = *x*, *y* (float), (float)  
+>window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
+
 
 ## <a name="new_tagin">TagIn</a>
 
