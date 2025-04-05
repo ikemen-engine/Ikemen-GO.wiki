@@ -794,9 +794,11 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >shadow.fade.range = *end* (int), *begin* (int)  
 >shadow.xshear = *xshear* (float)  
 >shadow.offset = *xoff* (float), *yoff* (float) (nightly build only)  
+>shadow.window = *x1* (float), *y1* (float), *x2* (float), *y2* (float) (nightly build only)  
 >reflection.intensity = *intensity* (int)  
 >reflection.yscale = *yscale* (float) (nightly build only)  
 >reflection.offset = *xoff* (float), *yoff* (float) (nightly build only)  
+>reflection.window = *x1* (float), *y1* (float), *x2* (float), *y2* (float) (nightly build only)  
 >
 >Details:  
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
@@ -1087,8 +1089,12 @@ This state controller allows modifying parameters of a char's Shadow
 >none  
 >
 >Optional parameters:  
+>color = *r*, *g*, *b* (int), (int), (int)  
+>intensity = intensity (int)  
 >offset = *x*, *y* (float), (float)  
 >window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
+>xshear = xshear (float)  
+>yscale = yscale (float)  
 
 
 ## <a name="new_modifyReflection">ModifyReflection</a> (nightly build only)
@@ -1099,8 +1105,12 @@ This state controller allows modifying parameters of a char's Reflection
 >none  
 >
 >Optional parameters:  
+>color = *r*, *g*, *b* (int), (int), (int)  
+>intensity = intensity (int)  
 >offset = *x*, *y* (float), (float)  
 >window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
+>xshear = xshear (float)  
+>yscale = yscale (float)  
 
 
 ## <a name="new_tagin">TagIn</a>
