@@ -9,7 +9,7 @@ Refer to the sidebar for quicker navigation.
 ## <a name="redirection_helper">Helper</a> (nightly build only)
 
 The `Helper` redirection now also accepts an optional index argument, through the new format `Helper(ID, index)`. Defaults to 0 (first one).  
-The old format still works exactly the same.  
+The old formats still work exactly the same.  
 
 Example:
 ```ini
@@ -296,7 +296,18 @@ Returns the fixed z-velocity imparted by hit. (float)
 
 ### <a name="changed_gethitvar_zoff">zoff</a> (nightly build only)
 
-"Snap" z offset when hit
+"Snap" z offset when hit.
+
+
+## <a name="changed_ishelper">IsHelper</a> (nightly build only)
+
+The `IsHelper` trigger now also accepts an optional index argument, through the new format `IsHelper(ID, index)`. Defaults to -1 (any index).  
+The old formats still work exactly the same.  
+
+Example:
+```ini
+trigger1 = IsHelper(123, 2); Is the third helper with ID 123
+```
 
 
 ## <a name="changed_p2bodydist">P2BodyDist</a> (nightly build only)
