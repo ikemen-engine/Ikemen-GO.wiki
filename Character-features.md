@@ -255,3 +255,12 @@ TagInState = 5600
 type = S
 ```
 
+
+## <a name="st_variables">Variables</a> (nightly build only)
+
+The Mugen limit of 60 `var`, 40 `fvar`, 5 `sysvar` and 5 `sysfvar` has been lifted. The index will now accept any positive `int32` number.  
+For performance reasons, `VarRangeSet` has been capped at setting 2500 variables per use.  
+
+```ini
+trigger1 = var(12345) > 0
+```
