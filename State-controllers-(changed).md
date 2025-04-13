@@ -704,6 +704,12 @@ If set to 1 and the explod is on layer 0, it will always be drawn behind lifebar
 
 This parameter takes four numbers (similar to the format of a Clsn box) which forms a rectangle outside of which the pixels will not be rendered.
 
+### <a name="changed_explod_xshear">xshear</a> (nightly build only)
+
+>xshear = *xshear* (float)
+
+Specifies the amount of horizontal shearing to apply to the explod. Defaults to 0.
+
 
 ## <a name="changed_helper">Helper parameters</a>
 
@@ -1245,6 +1251,16 @@ Like `projedgebound` but for the Z space. Determines how far out of the Z bounda
 ### <a name="changed_projectile_projlayerno">ProjLayerNo</a> (nightly build only)
 
 Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
+
+
+### <a name="changed_projectile_projwindow">ProjWindow</a> (nightly build only)
+
+This parameter takes four numbers (similar to the format of a Clsn box) which forms a rectangle outside of which the pixels will not be rendered.
+
+
+### <a name="changed_projectile_projxshear">ProjXshear</a> (nightly build only)
+
+Specifies the amount of horizontal shearing to apply to the projectile. Defaults to 0.
 
 
 ## <a name="changed_screenbound">ScreenBound parameters</a>
