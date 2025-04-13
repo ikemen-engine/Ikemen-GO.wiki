@@ -1,4 +1,6 @@
-# <a name="cmd">Character Commands</a>
+Character files have the following new features.
+
+# <a name="cmd">Commands</a>
 
 The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
 
@@ -13,13 +15,14 @@ name = "QCR_x"
 command = ~D, DR, R, x
 ```
 
-# <a name="cns">Character Constants</a>
+
+# <a name="cns">Constants</a>
 
 The character's Constants file (referenced to as `cns` in the character's DEF file) has the following new features.  
 
 ## <a name="cns_constants">[Constants]</a>
 
-Defining a `[Constants]` group in the character's `cns` file allows you to set an unlimited amount of your own custom float type constants. These will be detectable by the [Const](Triggers/#changed_const) trigger.  
+Defining a `[Constants]` group in the character's `cns` file allows you to set an unlimited amount of your own custom float type constants. These can be returned by the [Const](Triggers/#changed_const) trigger like any other constant.  
 A character's constants will overwrite the default constants assigned via the `data/common.const` file.  
 Constant names should not contain spaces or brackets.  
 
@@ -42,19 +45,19 @@ The [Data] constants group accepts the following new constants.
 
 ### <a name="cns_data_dizzypoints">dizzypoints</a>
 
-Amount of [Dizzy](Miscellaneous-Info/#dizzy) Points to start with (defaults to Life)
+Amount of [Dizzy](Miscellaneous-Info/#dizzy) Points to start with (defaults to same as `life`)
 
 ### <a name="cns_data_guardpoints">guardpoints</a>
 
-Amount of [Guard](Miscellaneous-Info/#guardbreak) Points to start with (defaults to Life)
+Amount of [Guard](Miscellaneous-Info/#guardbreak) Points to start with (defaults to same as `life`)
 
 ### <a name="cns_data_guardsoundchannel">guardsound.channel</a>
 
-The default channel for guardsounds. Defaults to -1, meaning the sound will play on any free channel.
+The default channel for guardsounds. Defaults to `-1`, meaning the sound will play on any free channel.
 
 ### <a name="cns_data_hitsoundchannel">hitsound.channel</a>
 
-The default channel for hitsounds. Defaults to -1, meaning the sound will play on any free channel.
+The default channel for hitsounds. Defaults to `-1`, meaning the sound will play on any free channel.
 
 
 ## <a name="cns_size">[Size]</a>
@@ -64,16 +67,16 @@ The [Size] constants group accepts the following new constants.
 
 ### <a name="cns_size_attack_dist_width">attack.dist.width</a> (nightly build only)
 
-Sets the default attack distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: front and back.  
+Sets the default attack distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: `front` and `back`.  
 The back distance allow a player to attack from behind the enemy and still trigger proximity guard.  
 
 ### <a name="cns_size_attack_dist_height">attack.dist.height</a> (nightly build only)
 
-Sets the default attack distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: top and bottom.  
+Sets the default attack distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: `top` and `bottom`.  
 
 ### <a name="cns_size_attack_dist_depth">attack.dist.depth</a> (nightly build only)
 
-Sets the default attack distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: top and bottom.  
+Sets the default attack distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: `top` and `bottom`.  
 
 
 ### <a name="cns_size_height_crouch">height.crouch</a> (nightly build only)
@@ -82,7 +85,7 @@ Sets the character's height value while crouching.
 
 ### <a name="cns_size_height_crouch">height.air</a> (nightly build only)
 
-Sets the character's height value while in the air. Takes two parameters: top and bottom.
+Sets the character's height value while in the air. Takes two parameters: `top`and `bottom`.
 
 ### <a name="cns_size_height_crouch">height.down</a> (nightly build only)
 
@@ -91,38 +94,38 @@ Sets the character's height value while lying down.
 
 ### <a name="cns_size_proj_attack_dist_width">proj.attack.dist.width</a> (nightly build only)
 
-Sets the default projectile distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: front and back.  
+Sets the default projectile distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: `front` and `back`.  
 The back distance allow a player's projectile to be behind the enemy and still allow them to enter proximity guard.
 
 ### <a name="cns_size_proj_attack_dist_height">proj.attack.dist.height</a> (nightly build only)
 
-Sets the default projectile distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: top and bottom.  
+Sets the default projectile distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: `top`and `bottom`.  
 
 ### <a name="cns_size_proj_attack_dist_depth">proj.attack.dist.depth</a> (nightly build only)
 
-Sets the default projectile distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: top and bottom.  
+Sets the default projectile distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: `top`and `bottom`.  
 
 
 ### <a name="cns_size_pushfactor">pushfactor</a> (nightly build only)
 
-The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Default 1.0.
+The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Defaults to `1.0`.
 
 
 ### <a name="cns_size_weight">weight</a> (nightly build only)
 
-The weight constant is factored into how much characters can push each other. If two players push each other with the same velocity, the player with the higher weight constant will win the struggle proportionally. Defaults to 100.
+The weight constant is factored into how much characters can push each other. If two players push each other with the same velocity, the player with the higher weight constant will win the struggle proportionally. Defaults to `100`.
 
 
 ### <a name="cns_size_depth">depth</a> (nightly build only)
 
-Defines the player width in the Z axis. Accepts two values, for top and bottom size respectively.  
+Defines the player width in the Z axis. Accepts two values, for `top`and `bottom` size respectively.  
 This constant was named `z.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 Similar to `ground.front` and `ground.back` in the X axis.  
 
 
 ### <a name="cns_size_attackdepth">attack.depth</a> (nightly build only)
 
-The default Z width for every attack. In other words, the default `attack.depth` when a character uses a `Hitdef`. Accepts two values: top and bottom.  
+The default Z width for every attack. In other words, the default `attack.depth` when a character uses a `Hitdef`. Accepts two values: `top`and `bottom`.  
 This constant was named `attack.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 
 
@@ -187,7 +190,7 @@ The information section accepts the following new parameters.
 
 ### <a name="def_info_ikemenversion">IkemenVersion</a>
 
-Similarly to `mugenversion`, the `ikemenversion` identifies the version of Ikemen GO that the content was developed for. One of its purposes is to maintain backward compatibility with legacy content, so, in general, content without this parameter will work as it did in Mugen. To take full advantage of Ikemen GO's features one should use it, however. Defaults to 0.  
+Similarly to `mugenversion`, `ikemenversion` identifies the version of Ikemen GO that the content was developed for. One of its purposes is to maintain backward compatibility with legacy content, so, in general, content without this parameter will work as it did in Mugen. To take full advantage of Ikemen GO's features one should use it, however. Defaults to `0.0`.  
 
 The behavior of some triggers and state controllers will change when this parameter is defined. Refer to this wiki's respective sections to see what changes when `ikemenversion` is used.  
 
