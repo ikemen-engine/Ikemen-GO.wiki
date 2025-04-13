@@ -91,10 +91,6 @@ Returns the second value of the player's [Size] [height.air](Character-features/
 
 Returns the value of the player's [Size] [height.down](Character-features/#cns_size_height_down) constant.
 
-### <a name="changed_const_sizezenable">size.z.enable</a>
-
-Returns the value of the player's [Size] [z.enable](Character-features/#cns_size_zenable) constant.
-
 ### <a name="changed_const_velocityairgethitkoadd">velocity.air.gethit.ko.add</a>
 
 Returns the value of the player's [Velocity] [air.gethit.ko.add](Character-features/#cns_velocity_airgethitkoadd) constant.
