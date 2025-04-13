@@ -61,17 +61,20 @@ The default channel for hitsounds. Defaults to -1, meaning the sound will play o
 
 The [Size] constants group accepts the following new constants.  
 
+
 ### <a name="cns_size_attack_dist_width">attack.dist.width</a> (nightly build only)
 
-Sets the default front and back attack distances, the back distance allow a player to attack from behind the enemy and still trigger proximity guard.
+Sets the default attack distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: front and back.  
+The back distance allow a player to attack from behind the enemy and still trigger proximity guard.  
 
 ### <a name="cns_size_attack_dist_height">attack.dist.height</a> (nightly build only)
 
-Sets the default top and bottom attack distances for proximity guard.
+Sets the default attack distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: top and bottom.  
 
 ### <a name="cns_size_attack_dist_depth">attack.dist.depth</a> (nightly build only)
 
-Sets the default top and bottom attack distances (z-axis) for proximity guard.
+Sets the default attack distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: top and bottom.  
+
 
 ### <a name="cns_size_height_crouch">height.crouch</a> (nightly build only)
 
@@ -85,21 +88,25 @@ Sets the character's height value while in the air. Takes two parameters: top an
 
 Sets the character's height value while lying down.
 
+
 ### <a name="cns_size_proj_attack_dist_width">proj.attack.dist.width</a> (nightly build only)
 
-Sets the default front and back projectile's attack distances, the back distance allow a player's projectile to be behind the enemy and still allow them to enter proximity guard.
+Sets the default projectile distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: front and back.  
+The back distance allow a player's projectile to be behind the enemy and still allow them to enter proximity guard.
 
 ### <a name="cns_size_proj_attack_dist_height">proj.attack.dist.height</a> (nightly build only)
 
-Sets the default top and bottom projectile's attack distances for proximity guard.
+Sets the default projectile distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: top and bottom.  
 
 ### <a name="cns_size_proj_attack_dist_depth">proj.attack.dist.depth</a> (nightly build only)
 
-Sets the default top and bottom projectiles's attack distances (z-axis) for proximity guard.
+Sets the default projectile distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: top and bottom.  
+
 
 ### <a name="cns_size_pushfactor">pushfactor</a> (nightly build only)
 
 The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Default 1.0.
+
 
 ### <a name="cns_size_weight">weight</a> (nightly build only)
 
