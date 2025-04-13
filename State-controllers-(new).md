@@ -1331,3 +1331,18 @@ Changes the geometry or certain properties of the player's collision boxes.
 >  
 >angle = *angle* (float)  
 >Changes the angle of the boxes. In degrees  
+
+
+## <a name="new_transformsprite">TransformSprite</a> (nightly build only)
+
+Apply certain deformations to the char's sprite.  
+
+>Required parameters:  
+>At least one of the optional parameters  
+>  
+>Optional parameters:  
+>window = *x, y, width, height* (float, float, float, float)  
+>The window parameter forms a rectangle relative to the char, outside of which pixels will not be drawn.  
+>  
+>xshear = *xshear* (float)  
+>Specifies the amount of horizontal shearing to apply to the char. Defaults to 0.  
