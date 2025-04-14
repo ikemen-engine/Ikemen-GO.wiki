@@ -181,7 +181,7 @@ Make sure the world origin of the model is at the camera starting point.
 
 ### <a name="new_camera_autocenter">AutoCenter</a> (nightly build only)
 
-[TODO] Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
+Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
 
 
 ### <a name="new_camera_boundhighzoomdelta">BoundHighZoomDelta</a> (nightly build only)
@@ -227,7 +227,7 @@ Automatically increases `VerticalFollow` when the current camera zoom is not at 
 
 ### <a name="new_camera_far">Far</a> (nightly build only)
 
-[TODO] Related to 3D models.  
+Define the far plane of the view frustum when the 3D model is rendered
 
 
 ### <a name="new_camera_fov">fov</a> (nightly build only)
@@ -245,7 +245,7 @@ Defaults to 0. Before Ikemen GO 1.0, the camera was hardcoded to act as if `lowe
 
 ### <a name="new_camera_near">Near</a> (nightly build only)
 
-[TODO] Related to 3D models.  
+Define the near plane of the view frustum when the 3D model is rendered
 
 
 ### <a name="new_camera_tensionvel">TensionVel</a>
@@ -257,7 +257,7 @@ This parameter also affects how fast the stage camera will zoom.
 
 ### <a name="new_camera_yshift">YShift</a> (nightly build only)
 
-[TODO] Related to 3D models.  
+Define the y shift value of the camera when 3D model is rendered
 
 
 ### <a name="new_camera_yscrollspeed">YScrollSpeed</a> (nightly build only)
@@ -277,7 +277,7 @@ This parameter brings back previous zoom out behavior from Ikemen GO 0.98.2. Whe
 
 ### <a name="new_camera_zoomindelay">ZoomInDelay</a> (nightly build only)
 
-[TODO] Makes the camera wait the specified number of frames before zooming in.  
+Makes the camera wait the specified number of frames before zooming in.  
 
 
 ### <a name="new_camera_zoominspeed">ZoomInSpeed</a> (nightly build only)
