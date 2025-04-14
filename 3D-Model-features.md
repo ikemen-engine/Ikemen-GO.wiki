@@ -70,10 +70,15 @@ Applies to lights, define the shadow mapping frustum. The frustum should cover a
 >Values: boolean  
 >Default: false
 
-Disables depth testing. Not recommended unless you know exactly what you're doing.
+Applies to nodes. Disables depth testing. Not recommended unless you know exactly what you're doing.
 
 ## disableZWrite
 >Values: boolean  
 >Default: false
 
-Disables writing to the depth buffer. Useful when rendering 2D stuffs in the model
+Applies to nodes. Disables writing to the depth buffer. Useful when rendering 2D stuffs in the model
+
+## layerNumber
+>Values: integer
+>Default: 0 (screenpack model / scene 0 of stage model), 1 (scene 1 of stage model)
+Applies to nodes. Define the layer number of the node. Valid values are -1 (stage model only), 0, 1
