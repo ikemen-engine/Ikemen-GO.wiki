@@ -81,4 +81,5 @@ Applies to nodes. Disables writing to the depth buffer. Useful when rendering 2D
 ## layerNumber
 >Values: integer
 >Default: 0 (screenpack model / scene 0 of stage model), 1 (scene 1 of stage model)
+
 Applies to nodes. Define the layer number of the node. Valid values are -1 (stage model only), 0, 1
