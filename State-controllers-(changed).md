@@ -60,6 +60,7 @@ flag8 = ...
   
 In addition, the following flags were added or changed.  
 
+
 ### <a name="changed_assertspecial_animatehitpause">AnimateHitpause</a> (nightly build only)
 
 While asserted, this flag makes the player's animation advance normally even during a hitpause.
@@ -73,6 +74,11 @@ While asserted, the player's animation will be frozen on the current frame.
 ### <a name="changed_assertspecial_autoguard">AutoGuard</a>
 
 While asserted, makes the player guard automatically, without need to press back direction. The player will also switch automatically between standing and crouching guard.
+
+
+### <a name="changed_assertspecial_camerafreeze">CameraFreeze</a> (nightly build only)
+
+While asserted, prevents the camera from updating, effectively freezing it in place.
 
 
 ### <a name="changed_assertspecial_drawunder">DrawUnder </a> (nightly build only)
@@ -906,6 +912,11 @@ This is the z-velocity that P2 gets when bouncing off the ground in the "fall" s
 >forcecrouch = *bvalue* (boolean int)
 
 Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults to 0.
+
+
+### <a name="changed_hitdef_guard_hittime">guard.hittime</a> (nightly build only)
+
+If the character has `ikemenversion`, this value now defaults to `ground.hittime` as documented, as opposed to `ground.slidetime`.
 
 
 ### <a name="changed_hitdef_guardpoints">guardpoints</a>
