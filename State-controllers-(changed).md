@@ -524,11 +524,11 @@ mul = 0.9
 ```
 In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
 
-### <a name="changed_envshake_dir">Dir</a>
+### <a name="changed_envshake_dir">Dir (nightly build only)</a>
 
 >dir = *angle* (int)  
 
-Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right. (nightly build only)
+Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
 ## <a name="changed_explod">Explod parameters</a>
 
@@ -910,11 +910,25 @@ This parameter now takes a third value, It specifies the z velocity.
 For every envshake cycle, the envshake.ampl is multiplied by this value. Defaults to 1.
 
 
+### <a name="changed_hitdef_envshakedir">envshake.dir (nightly build only)</a>
+
+>envshake.dir = *angle* (int)  
+
+Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
+
+
 ### <a name="changed_hitdef_fallenvshakemul">fall.envshake.mul</a>
 
 >fall.envshake.mul = *fall_envshake_mul* (float) 
 
 For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this value. Defaults to 1.
+
+
+### <a name="changed_hitdef_fallenvshakedir">fall.envshake.dir (nightly build only)</a>
+
+>fall.envshake.dir = *angle* (int)  
+
+Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
 
 ### <a name="changed_hitdef_zvelocity">fall.zvelocity</a> (nightly build only)
