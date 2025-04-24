@@ -508,6 +508,8 @@ ignorehitpause = 1
 
 ### <a name="changed_envshake_mul">Mul</a>
 
+>mul = *factor* (float)  
+
 For every EnvShake cycle, the amplitude is multiplied by this value. Defaults to 1. Cycle duration is determined by frequency, with a frequency of 180 needing two frames to complete one cycle.
 
 Example:
@@ -522,6 +524,11 @@ mul = 0.9
 ```
 In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
 
+### <a name="changed_envshake_dir">Dir</a>
+
+>dir = *angle* (int)  
+
+Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
 ## <a name="changed_explod">Explod parameters</a>
 
