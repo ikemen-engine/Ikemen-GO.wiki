@@ -41,7 +41,15 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ## <a name="changed_assertspecial">AssertSpecial parameters</a>
 
-AssertSpecial now allows setting 8 flags at a time.  
+
+### <a name="changed_assertspecial_enabled">Enabled</a>
+
+Setting this parameter to 0 will disable the flags instead. Defaults to 1.
+
+
+### <a name="changed_assertspecial_flag">Flag</a>
+
+AssertSpecial now allows setting up to 8 flags at a time. (nightly build only)
   
 Example:  
 ```ini
@@ -61,249 +69,249 @@ flag8 = ...
 In addition, the following flags were added or changed.  
 
 
-### <a name="changed_assertspecial_animatehitpause">AnimateHitpause</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_animatehitpause">AnimateHitpause</a> (nightly build only)
 
 While asserted, this flag makes the player's animation advance normally even during a hitpause.
 
 
-### <a name="changed_assertspecial_animfreeze">AnimFreeze</a>
+#### <a name="changed_assertspecial_flag_animfreeze">AnimFreeze</a>
 
 While asserted, the player's animation will be frozen on the current frame.
 
 
-### <a name="changed_assertspecial_autoguard">AutoGuard</a>
+#### <a name="changed_assertspecial_flag_autoguard">AutoGuard</a>
 
 While asserted, makes the player guard automatically, without need to press back direction. The player will also switch automatically between standing and crouching guard.
 
 
-### <a name="changed_assertspecial_camerafreeze">CameraFreeze</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_camerafreeze">CameraFreeze</a> (nightly build only)
 
 While asserted, prevents the camera from updating, effectively freezing it in place.
 
 
-### <a name="changed_assertspecial_drawunder">DrawUnder </a> (nightly build only)
+#### <a name="changed_assertspecial_flag_drawunder">DrawUnder </a> (nightly build only)
 
 While asserted, makes the player sprites be drawn with the same properties of Explod `under` parameter. That is, if the player is on layer 0, it will always be drawn behind lifebars and character shadows.
 
 
-### <a name="changed_assertspecial_globalnoko">GlobalNoKo</a>
+#### <a name="changed_assertspecial_flag_globalnoko">GlobalNoKo</a>
 
 While asserted all players won't die from taking damage.
 
 
-### <a name="changed_assertspecial_noailevel">NoAiLevel</a>
+#### <a name="changed_assertspecial_flag_noailevel">NoAiLevel</a>
 
 While asserted, makes the player AILevel and AILevelF triggers return 0
 
 
-### <a name="changed_assertspecial_noairjump">NoAirJump</a>
+#### <a name="changed_assertspecial_flag_noairjump">NoAirJump</a>
 
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
 
 
-### <a name="changed_assertspecial_nobrake">NoBrake</a>
+#### <a name="changed_assertspecial_flag_nobrake">NoBrake</a>
 
 Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
 
 
-### <a name="changed_assertspecial_nocrouch">NoCrouch</a>
+#### <a name="changed_assertspecial_flag_nocrouch">NoCrouch</a>
 
 Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`.
 
 
-### <a name="changed_assertspecial_nodizzypointsdamage">NoDizzyPointsDamage</a>
+#### <a name="changed_assertspecial_flag_nodizzypointsdamage">NoDizzyPointsDamage</a>
 
 While asserted, player won't be affected by a HitDef's dizzypoints parameter.
 
 
-### <a name="changed_assertspecial_nofacedisplay">NoFaceDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nofacedisplay">NoFaceDisplay</a> (nightly build only)
 
 While asserted, disables displaying the face icon by this playerno.
 
 
-### <a name="changed_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
+#### <a name="changed_assertspecial_flag_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
 Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`.
 
 
-### <a name="changed_assertspecial_nofallcount">NoFallCount</a>
+#### <a name="changed_assertspecial_flag_nofallcount">NoFallCount</a>
 
 Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`.
 
 
-### <a name="changed_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
+#### <a name="changed_assertspecial_flag_nofalldefenceup">NoFallDefenceUp</a>
 
 Disables the hard-coded defence increase when `StateNo=5070 || StateNo=5100`.
 
 
-### <a name="changed_assertspecial_nofallhitflag">NoFallHitflag</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nofallhitflag">NoFallHitflag</a> (nightly build only)
 
 While asserted, every `HitDef` will act as if its `HitFlag` has no `F` parameter. In other words, the player becomes unable to hit falling enemies.
 
 
-### <a name="changed_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
+#### <a name="changed_assertspecial_flag_nogetupfromliedown">NoGetUpFromLieDown</a>
 
 Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`.
 
 
-### <a name="changed_assertspecial_noguardko">NoGuardKo</a>
+#### <a name="changed_assertspecial_flag_noguardko">NoGuardKo</a>
 
 While asserted player won't die from taking chip damage.
 
 
-### <a name="changed_assertspecial_noguardbardisplay">NoGuardBarDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_noguardbardisplay">NoGuardBarDisplay</a> (nightly build only)
 
 While asserted, disables displaying guardbars by this playerno.
 
 
-### <a name="changed_assertspecial_noguarddamage">NoGuardDamage</a>
+#### <a name="changed_assertspecial_flag_noguarddamage">NoGuardDamage</a>
 
 While asserted, player won't be affected by HitDef damage *guard_damage*.
 
 
-### <a name="changed_assertspecial_noguardpointsdamage">NoGuardPointsDamage</a>
+#### <a name="changed_assertspecial_flag_noguardpointsdamage">NoGuardPointsDamage</a>
 
 While asserted, player won't be affected by HitDef guardpoints.
 
 
-### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
+#### <a name="changed_assertspecial_flag_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`).
 
 
-### <a name="changed_assertspecial_nohitdamage">NoHitDamage</a>
+#### <a name="changed_assertspecial_flag_nohitdamage">NoHitDamage</a>
 
 While asserted, player won't be affected by HitDef damage *hit_damage*.
 
 
-### <a name="changed_assertspecial_noinput">NoInput</a>
+#### <a name="changed_assertspecial_flag_noinput">NoInput</a>
 
 While asserted, makes the player ignore any player/CPU inputs.
 
 
-### <a name="changed_assertspecial_nointroreset">NoIntroReset</a>
+#### <a name="changed_assertspecial_flag_nointroreset">NoIntroReset</a>
 
 While asserted, prevents a player from being forced to their starting position after the round number announcement.
 
 
-### <a name="changed_assertspecial_nojump">NoJump</a>
+#### <a name="changed_assertspecial_flag_nojump">NoJump</a>
 
 Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
 
 
-### <a name="changed_assertspecial_noko">NoKo</a>
+#### <a name="changed_assertspecial_flag_noko">NoKo</a>
 
 While asserted, the player won't die from taking damage.  
 
 If `ikemenversion` is not 0, the `NoKO` flag affects only the player that called it. Otherwise, the MUGEN behavior is replicated, and all players are affected. The new `GlobalNoKo` flag can be used to replicate the old MUGEN behavior.  
 
 
-### <a name="changed_assertspecial_nokofall">NoKoFall</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nokofall">NoKoFall</a> (nightly build only)
 
 While asserted, the player won't be forced to fall when receiving a hit that depletes their remaining life. In Mugen this was hardcoded into Training mode.  
 
 
-### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
+#### <a name="changed_assertspecial_flag_nokovelocity">NoKoVelocity</a>
 
 While asserted, player won't be affected by HitDef velocity adjustments upon KO.
 
 
-### <a name="changed_assertspecial_nolifebardisplay">NoLifeBarDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nolifebardisplay">NoLifeBarDisplay</a> (nightly build only)
 
 While asserted, disables displaying lifebars by this playerno.
 
 
-### <a name="changed_assertspecial_nomakedust">NoMakeDust</a>
+#### <a name="changed_assertspecial_flag_nomakedust">NoMakeDust</a>
 
 While asserted, the player does not generate hardcoded dust effects. The `MakeDust` state controller will also have no effect.
 
 
-### <a name="changed_assertspecial_nonamedisplay">NoNameDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nonamedisplay">NoNameDisplay</a> (nightly build only)
 
 While asserted, disables displaying the Name by this playerno.
 
 
-### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
+#### <a name="changed_assertspecial_flag_nopowerbardisplay">NoPowerBarDisplay</a>
 
 While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team).
 
 
-### <a name="changed_assertspecial_noredlifedamage">NoRedLifeDamage</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_noredlifedamage">NoRedLifeDamage</a> (nightly build only)
 
 While asserted, player won't be affected by HitDef *redlife*.
 
 
-### <a name="changed_assertspecial_nostand">NoStand</a>
+#### <a name="changed_assertspecial_flag_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
 
 
-### <a name="changed_assertspecial_nostunbardisplay">NoStunBarDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nostunbardisplay">NoStunBarDisplay</a> (nightly build only)
 
 While asserted, disables displaying stunbars by this playerno.
 
 
-### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
+#### <a name="changed_assertspecial_flag_noturntarget">NoTurnTarget</a>
 
 While asserted, keeps the opponent from automatically turning to face the player. This includes the `facep2` parameter. (nightly build only)
 
 
-### <a name="changed_assertspecial_nowinicondisplay">NoWinIconDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_nowinicondisplay">NoWinIconDisplay</a> (nightly build only)
 
 While asserted, disables displaying winicons by this playerno (the flag has to be asserted on team leader to disable winicon rendering for the teamside).
 
 
-### <a name="changed_assertspecial_postroundinput">PostRoundInput</a>
+#### <a name="changed_assertspecial_flag_postroundinput">PostRoundInput</a>
 
 While asserted, player's inputs are not disabled post-match (`RoundState>2 || RoundState=-1`).
 
 
-### <a name="changed_assertspecial_projtypecollision">ProjTypeCollision</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_projtypecollision">ProjTypeCollision</a> (nightly build only)
 
 While asserted, the player will clash with projectiles (and other players with the same flag) if their `Clsn2` boxes overlap. This allows helpers to easily replicate this kind of projectile clashing.
 
 
-### <a name="changed_assertspecial_roundfreeze">RoundFreeze</a>
+#### <a name="changed_assertspecial_flag_roundfreeze">RoundFreeze</a>
 
 While asserted, round related lifebar actions and internal timers are frozen (allows maintaining current roundstate).
 
 
-### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
+#### <a name="changed_assertspecial_flag_roundnotskip">RoundNotSkip</a>
 
 Disables intro and victory pose skipping via button press.
 
 
-### <a name="changed_assertspecial_runfirst">RunFirst</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_runfirst">RunFirst</a> (nightly build only)
 
 While asserted, makes the player code be processed before that of any other players.
 
 
-### <a name="changed_assertspecial_runlast">RunLast</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_runlast">RunLast</a> (nightly build only)
 
 While asserted, makes the player code be processed after all other players.
 
 
-### <a name="changed_assertspecial_sizepushonly">SizePushOnly</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_sizepushonly">SizePushOnly</a> (nightly build only)
 
 In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Clsn2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
 
 
-### <a name="changed_assertspecial_skipfightdisplay">SkipFightDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_skipfightdisplay">SkipFightDisplay</a> (nightly build only)
 
 While asserted, the "fight" announcement on round start will be skipped.
 
 
-### <a name="changed_assertspecial_skipkodisplay">SkipKoDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_skipkodisplay">SkipKoDisplay</a> (nightly build only)
 
 While asserted, the KO announcement on round end will be skipped.
 
 
-### <a name="changed_assertspecial_skiprounddisplay">SkipRoundDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_skiprounddisplay">SkipRoundDisplay</a> (nightly build only)
 
 While asserted, the round number announcement on round start will be skipped.
 
 
-### <a name="changed_assertspecial_skipwindisplay">SkipWinDisplay</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_skipwindisplay">SkipWinDisplay</a> (nightly build only)
 
 While asserted, the winner announcement on round end will be skipped.
 
@@ -321,6 +329,7 @@ type = AttackDist
 trigger1 = 1
 value = 100, 50
 ```
+
 ### <a name="changed_attackdist_width">Width</a> (nightly build only)
 
 Works the same as Value.
@@ -336,6 +345,7 @@ type = AttackDist
 trigger1 = 1
 height = 160, 0
 ```
+
 ### <a name="changed_attackdist_depth">Depth</a> (nightly build only)
 
 Changes the value of the guard.dist.depth parameter for the player's current HitDef.
@@ -350,27 +360,27 @@ depth = 10, 10
 
 ## <a name="changed_attackmulset">AttackMulSet Parameters</a>
 
-### <a name="changed_attackdist_damage">Damage</a> (nightly build only)
+### <a name="changed_attackmulset_damage">Damage</a> (nightly build only)
 
 Sets an attack multiplier for regular damage only.
 
 
-### <a name="changed_attackdist_dizzypoints">DizzyPoints</a> (nightly build only)
+### <a name="changed_attackmulset_dizzypoints">DizzyPoints</a> (nightly build only)
 
 Sets an attack multiplier for dizzy points only.
 
 
-### <a name="changed_attackdist_guardpoints">GuardPoints</a> (nightly build only)
+### <a name="changed_attackmulset_guardpoints">GuardPoints</a> (nightly build only)
 
 Sets an attack multiplier for guard points only.
 
 
-### <a name="changed_attackdist_redlife">RedLife</a> (nightly build only)
+### <a name="changed_attackmulset_redlife">RedLife</a> (nightly build only)
 
 Sets an attack multiplier for red life only.
 
 
-### <a name="changed_attackdist_value">Value</a>
+### <a name="changed_attackmulset_value">Value</a>
 
 Sets the attack multiplier for all types of damage.
 
