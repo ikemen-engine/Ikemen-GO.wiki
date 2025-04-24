@@ -528,7 +528,7 @@ In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, t
 
 >dir = *angle* (int)  
 
-Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
+Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right. (nightly build only)
 
 ## <a name="changed_explod">Explod parameters</a>
 
