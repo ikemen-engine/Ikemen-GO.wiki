@@ -42,9 +42,9 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 ## <a name="changed_assertspecial">AssertSpecial parameters</a>
 
 
-### <a name="changed_assertspecial_enabled">Enabled</a>
+### <a name="changed_assertspecial_enabled">Enabled</a> (nightly build only)
 
-Setting this parameter to 0 will disable the flags instead. Defaults to 1.
+Setting this parameter to 0 will disable the specified flags instead. Defaults to 1.
 
 
 ### <a name="changed_assertspecial_flag">Flag</a>
