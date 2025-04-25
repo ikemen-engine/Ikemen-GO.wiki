@@ -1115,7 +1115,7 @@ This state controller allows modifying parameters of a char's Reflection
 
 ## <a name="new_tagin">TagIn</a>
 
-Makes the P1 and/or the specified partner exit Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
+Makes the P1 and/or the specified partner exit `Standby` state. If no parameters are given it affects the player that called it. (Also affects helpers)
 
 >Required parameters:  
 >none  
@@ -1143,7 +1143,12 @@ stateno = 5600
 
 ## <a name="new_tagout">TagOut</a>
 
-Makes the the player and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
+Makes the the player and/or the specified partner enter `Standby` state. If no parameters are given it affects the player that called it.  
+The main purpose of the `Standby` flag is to put a player away so it won't interfere in a Tag match. For that reason it carries several special properties:  
+* The player becomes unhittable
+* The player cannot hit or push other players
+* The camera will not follow the player
+* `Enemy` and `P2` families of triggers will not pick up the player
 
 >Required parameters:  
 >none  
