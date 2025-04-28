@@ -28,6 +28,16 @@ Hint: When it comes to lifebars the main use case of palfx is adjusting palette 
 p1.front90.palfx.mul = 250,224,120
 ```
 
+### <a name="existing_all_palfx">PalFX for texts </a>(nightly build only)
+
+Starting from the latest nightly, text elements that use sprite fonts (sff or fnt) also support PalFX
+
+*Example:*
+
+```ini
+round.default.palfx.mul = 256, 64, 64
+```
+
 ### <a name="existing_all_top">Top layer</a>
 
 All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support an additional layer, called `top`, which is rendered on top of the other elements from the same layer.
@@ -36,7 +46,18 @@ All sections that have access to background elements rendering (`bg`, `bg0` etc.
 
 Additional layout settings can be used with display element types such as spr, anim, and text. The `window` setting specifies a rectangular box with (x1, y1) and (x2, y2) at opposite corners, with the upper left corner of the screen as (0, 0). Only the part of the display element type that comes within this box (the "window") will be drawn. If you do not need the windowing effect, you can omit this line.
 
+### <a name="xshear">xshear</a> (nightly build only)
+
+Specifies the amount of horizontal shearing to apply to the element, text elements that use sprite fonts (sff or fnt) also support xshear. Defaults to 0.
+
+```ini
+p1.front.xshear = -.4
+```
+
 ## <a name="existing_combo">[Combo]</a>
+
+### <a name="combo_autoalign">Autoalign</a> (nightly build only)
+* `teamX.autoalign`: When set to 0, it disables automatic spacing adjustment. Defaults to 1
 
 ### <a name="existing_combo_value">Damage and percentage value</a>
 
@@ -58,6 +79,15 @@ The combo percentage value can be formatted using the following new parameters:
 
 * `teamX.showspeed`: text showing up speed (1 = instant; default = 8)
 * `teamX.hidespeed`: text hiding speed (the larger value, the faster speed; default = 4)
+
+### <a name="existing_combo_fonts">Multiple fonts</a> (nightly build only)
+
+*counter.font* and *text.font* elements can store additional value in its name, using following format:
+
+`counter<hits_count>.font`   
+`text<hits_count>.font`
+
+font assigned like this replaces default *counter.font* or *text.font* element, if hit count is higher or equals the *\<hit_count\>*. For example *counter10.font* means that counter element will use this font if hit count is equal or greater than 10 hits, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits).
 
 ## <a name="existing_face">[Face] *(all variants)*</a>
 
@@ -163,6 +193,8 @@ spr / anim added like this replaces default *red* element, if red life value is 
 * `mid.delay`: frames before mid element starts decreasing (default: 30)
 * `mid.mult`: moving relation between mid value and life (default: 1.0)
 * `mid.steps`: mid value decreasing steps (default: 8)
+* `pX.scalefill`: allows bars to deplete by scaling the sprite itself instead of cropping it (default: 0) (nightly build only)
+* `px.range.y`: defines a vertical range for the bar, allowing it to deplete vertically when used instead of range.x (nightly build only)
 
 ## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
 
@@ -203,7 +235,15 @@ Changes the rounding of `p#.value.text`.
 
 ### <a name="existing_powerbar_levelbars">Separate bar for each power level</a>
 
-* `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)
+* `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)~
+
+### <a name="existing_powerbar_front">Multiple fonts</a> (nightly build only)
+
+*counter.font* element can store additional value in its name, using following format:
+
+`counter.font<power_value>`
+
+font assigned like this replaces default *counter.font* element, if power value is higher or equals the *\<power_value\>*. For example *pX.counter3000.font* means that powerbar will use this font if player's power reaches level 3 (3000), otherwise default *pX.counter.font* is used. There can be multiple font assignments with extra value (no hard limits).
 
 ## <a name="existing_round">[Round]</a>
 
