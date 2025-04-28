@@ -1321,7 +1321,11 @@ Text controller is used for displaying text on screen.
 >
 >friction = *friction_x, friction_y* (float, float) (nightly build only)  
 >Applies friction to text on the defined axis (Friction value example: 0.95).   
-
+>
+>xshear = *xshear* (float) (nightly build only)  
+>Specifies the amount of horizontal shearing to apply to the text (only for sprite fonts). Defaults to 0.  
+>
+>palfx.key = the text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) (only for sprite fonts) (nightly build only)  
 
 ## <a name="new_transformclsn">TransformClsn</a> (nightly build only)
 
