@@ -129,6 +129,11 @@ While asserted, player won't be affected by a HitDef's dizzypoints parameter.
 While asserted, disables displaying the face icon by this playerno.
 
 
+#### <a name="changed_assertspecial_flag_nocombodisplay">NoComboDisplay</a> (nightly build only)
+
+While asserted, disables displaying combo counter by this playerno (the flag has to be asserted on team leader to disable combo counter rendering for the teamside).
+
+
 #### <a name="changed_assertspecial_flag_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
 Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`.
@@ -215,6 +220,10 @@ While asserted, the player won't be forced to fall when receiving a hit that dep
 
 While asserted, player won't be affected by HitDef velocity adjustments upon KO.
 
+
+#### <a name="changed_assertspecial_flag_nolifebaraction">NoLifeBarAction</a> (nightly build only)
+
+While asserted, disables displaying lifebar actions by this playerno (the flag has to be asserted on team leader to disable lifebar actions rendering for the teamside).
 
 #### <a name="changed_assertspecial_flag_nolifebardisplay">NoLifeBarDisplay</a> (nightly build only)
 
