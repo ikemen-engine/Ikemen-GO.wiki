@@ -1448,7 +1448,7 @@ The value by which to zoom in. A value of 1.0 or greater is required. A value of
 
 ### <a name="changed_zoom_stagebound">StageBound</a>
 
-If set to 1, the zoom position is restricted to the stage boundaries. Defaults to 1.
+If set to 1, the zoom position is restricted to the stage boundaries. Defaults to 0.
 
 ### <a name="changed_zoom_time">Time</a>
 
