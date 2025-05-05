@@ -1444,7 +1444,7 @@ The position on screen to bind the zoom, relative to the center of the screen. A
 
 ### <a name="changed_zoom_scale">Scale</a>
 
-The value by which to zoom in. A value of 1.0 or greater is required. A value of 2 will double the scale of all sprites.
+The camera zoom factor as a float. Values greater than 1 zoom in, while values between 0 and 1 zoom out. For example, a value of 2 doubles the size of the sprites.
 
 ### <a name="changed_zoom_stagebound">StageBound</a>
 
