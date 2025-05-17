@@ -58,6 +58,7 @@ Applies to nodes. Toggles whether or not that object casts shadows. Set to 0 to 
 ## shadowMapBias:
 >Values: float  
 >Default: 0.02
+
 Applies to lights, define the shadow map bias of the light. Increase this value to reduce shadow acne; Decrease this value to reduce peter panning.
 
 ## shadowMapNear, shadowMapFar, shadowMapBottom, shadowMapTop, shadowMapLeft, shadowMapRight:
@@ -79,7 +80,25 @@ Applies to nodes. Disables depth testing. Not recommended unless you know exactl
 Applies to nodes. Disables writing to the depth buffer. Useful when rendering 2D stuffs in the model
 
 ## layerNumber
->Values: integer
+>Values: integer  
 >Default: 0 (screenpack model / scene 0 of stage model), 1 (scene 1 of stage model)
 
 Applies to nodes. Define the layer number of the node. Valid values are -1 (stage model only), 0, 1
+
+## meshOutline
+>Values: float  
+>Default: 0
+
+Apply to nodes. Extrude the back facing vertices to draw a outline around the mesh if the value is greater than 0. Thicker outline will be drawn if the value is larger.
+
+# custom attributtes
+## _OUTLINE_ATTRIBUTE
+>Values: vec4  
+>Default: (0,0,0,0)
+
+Do nothing when mesh outline is not enabled. xyz of the attribute determines the direction of the vertex being extruded. w determines the amount of extrusion. Vertex normal will be used as the extrusion direction if this attribute is not provided.
+
+# Mesh Outline
+Ikemen GO uses inverted hull method to draw outline of mesh. **This method only works on opaque meshes with back face culling**.
+
+Set ```meshOutline``` of the node to a value greater than 0 to enable the mesh outline. By default the back face vertices will be extruded alone the direction of the normal. Usually you will need to adjust the direction with the custom attribute ```_OUTLINE_ATTRIBUTE``` for geometry with sharp edges.
