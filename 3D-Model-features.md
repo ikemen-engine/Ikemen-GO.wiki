@@ -21,7 +21,7 @@ The following glTF extensions are supported:
 * [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_unlit/README.md)
 * [KHR_texture_transform](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_transform/README.md)
 
-# Extras / custom properties
+# Extras / Custom Properties
 In addition to the extensions mentioned above, Ikemen GO can further tweak the rendering behavior on a per-object basis using a glTF node's "extras" field.
 
 ## trans
@@ -91,7 +91,7 @@ Applies to nodes. Define the layer number of the node. Valid values are -1 (stag
 
 Apply to nodes. Extrude the back facing vertices to draw a outline around the mesh if the value is greater than 0. Thicker outline will be drawn if the value is larger.
 
-# custom attributtes
+# Custom Attributtes
 ## _OUTLINE_ATTRIBUTE
 >Values: vec4  
 >Default: (0,0,0,0)
