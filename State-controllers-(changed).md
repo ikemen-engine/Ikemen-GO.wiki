@@ -129,6 +129,11 @@ While asserted, player won't be affected by a HitDef's dizzypoints parameter.
 While asserted, disables displaying the face icon by this playerno.
 
 
+#### <a name="changed_assertspecial_flag_nofacep2">NoFaceP2</a> (nightly build only)
+
+While asserted, StateDef `facep2` parameter will have no effect.
+
+
 #### <a name="changed_assertspecial_flag_nocombodisplay">NoComboDisplay</a> (nightly build only)
 
 While asserted, disables displaying combo counter by this playerno (the flag has to be asserted on team leader to disable combo counter rendering for the teamside).
