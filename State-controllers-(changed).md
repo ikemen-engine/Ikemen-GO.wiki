@@ -114,6 +114,11 @@ Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=
 Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
 
 
+#### <a name="changed_assertspecial_flag_nocombodisplay">NoComboDisplay</a> (nightly build only)
+
+While asserted, disables displaying combo counter by this playerno (the flag has to be asserted on team leader to disable combo counter rendering for the teamside).
+
+
 #### <a name="changed_assertspecial_flag_nocrouch">NoCrouch</a>
 
 Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`.
@@ -132,11 +137,6 @@ While asserted, disables displaying the face icon by this playerno.
 #### <a name="changed_assertspecial_flag_nofacep2">NoFaceP2</a> (nightly build only)
 
 While asserted, StateDef `facep2` parameter will have no effect.
-
-
-#### <a name="changed_assertspecial_flag_nocombodisplay">NoComboDisplay</a> (nightly build only)
-
-While asserted, disables displaying combo counter by this playerno (the flag has to be asserted on team leader to disable combo counter rendering for the teamside).
 
 
 #### <a name="changed_assertspecial_flag_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
