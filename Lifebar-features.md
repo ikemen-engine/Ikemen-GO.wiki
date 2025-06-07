@@ -38,6 +38,17 @@ Starting from the latest nightly, text elements that use sprite fonts (sff or fn
 round.default.palfx.mul = 256, 64, 64
 ```
 
+### <a name="texts_angle">Angle for texts </a>(nightly build only)
+
+Starting from the latest nightly, text elements that use sprite fonts (sff or fnt) also support Angle
+
+*Example:*
+
+```ini
+p1.name.angle = 30
+```
+
+
 ### <a name="existing_all_top">Top layer</a>
 
 All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support an additional layer, called `top`, which is rendered on top of the other elements from the same layer.
@@ -167,6 +178,18 @@ p1.warn.vfacing = 1
 * `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
+### <a name="existing_lifebar_red_value">Red Life value (nightly build only)</a>
+
+* `pX.red.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
+* `pX.red.value.text`: element that adjusts the displayed string, accepts following variables:
+`%d` = red life value, `%p` = percentage life value
+
+*red.value* element can store additional value in its name, using following format:
+
+`red.value<redlife_value>`
+
+fonts added like this replaces default *red.value* element, if red life value is higher or equals the *\<redlife_value\>*. For example *pX.red.value100.font* means that red life will use the font assigned by this element if player's red life reaches 100, otherwise default *pX.red.value* element is used. There can be multiple fonts/texts assignments with extra value (no hard limits).
+
 ### <a name="existing_lifebar_front">Multiple front elements</a>
 
 *front* element can store additional value in its name, using following format:
@@ -174,6 +197,14 @@ p1.warn.vfacing = 1
 `front<life_percentage>`
 
 spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *\<life_percentage\>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+### <a name="existing_lifebar_value">Multiple value elements (nightly build only)</a>
+
+*value* element can store additional value in its name, using following format:
+
+`value<life_percentage>`
+
+fonts added like this replaces default *value* element, if life percentage is higher or equals the *\<life_percentage\>*. For example *pX.value* means that lifebar will use font/text assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.value* element is used. There can be multiple fonts assignments with extra value (no hard limits).
 
 ### <a name="existing_lifebar_redlife">Red Life</a>
 
@@ -187,6 +218,8 @@ Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (be
 
 spr / anim added like this replaces default *red* element, if red life value is higher or equals the *\<redlife_value\>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
+
+
 ### <a name="existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
 * `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
@@ -195,6 +228,7 @@ spr / anim added like this replaces default *red* element, if red life value is 
 * `mid.steps`: mid value decreasing steps (default: 8)
 * `pX.scalefill`: allows bars to deplete by scaling the sprite itself instead of cropping it (default: 0) (nightly build only)
 * `px.range.y`: defines a vertical range for the bar, allowing it to deplete vertically when used instead of range.x (nightly build only)
+
 
 ## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
 
