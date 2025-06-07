@@ -1095,6 +1095,8 @@ This state controller allows modifying parameters of a char's Shadow
 >window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
 >xshear = xshear (float)  
 >yscale = yscale (float)  
+>projection = projection (string)   
+>focallength = focallength (float)   
 
 
 ## <a name="new_modifyReflection">ModifyReflection</a> (nightly build only)
@@ -1111,6 +1113,8 @@ This state controller allows modifying parameters of a char's Reflection
 >window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
 >xshear = xshear (float)  
 >yscale = yscale (float)  
+>projection = projection (string)   
+>focallength = focallength (float)   
 
 
 ## <a name="new_tagin">TagIn</a>
@@ -1356,4 +1360,6 @@ Apply certain deformations to the char's sprite.
 >xshear = *xshear* (float)  
 >Specifies the amount of horizontal shearing to apply to the char. Defaults to 0.  
 >projection = *ortographic (default), perspective(distortion relative to the center of the screen), perspective2(distortion relative to the sprite)*   
->Affect how the char sprite is drawn when `xangle` or `yangle` is not zero
+>Affect how the char sprite is drawn when `xangle` or `yangle` is not zero  
+>focallenght = *focallength* (float)   
+>Focal Length of the projection. Does nothing when projection is not perspective or perspective2   
