@@ -1330,7 +1330,7 @@ Text controller is used for displaying text on screen.
 >align = *alignment* (int)  
 >*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.  
 >  
->angle = *angle* (int)  
+>angle = *angle* (int) (nightly build only)  
 >Specify the rotation, rotation point is based on the text's alignment. Defaults to 0.  
 >  
 >pos = *off_x, off_y* (int, int)  
