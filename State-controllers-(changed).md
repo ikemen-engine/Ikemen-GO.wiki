@@ -34,6 +34,17 @@ For AllPalFx it accepts 2 values:
 Defaults to 0 if omitted. If 1 it inverts blending on chars "layer".
 
 
+## <a name="changed_angledraw">AngleDraw, AngleSet, AngleMul parameters</a>
+
+### <a name="changed_angledraw_xangle">xangle (nightly build only)</a>
+
+>xangle = *xangle* (int)  
+
+### <a name="changed_angledraw_yangle">yangle (nightly build only)</a>
+
+>xangle = *yangle* (int)  
+
+
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
