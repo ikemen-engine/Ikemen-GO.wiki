@@ -99,6 +99,23 @@ Below are new parameters exclusive to Ikemen GO.
 ## <a name="new_bg">[BG] (elements)</a>
 
 
+### <a name="new_bg_angle">Angle (nightly build only)</a>
+
+>Angle = angle (int)  
+>Specifies the angle of the BG Element.Defaults to 0.  
+
+
+### <a name="new_bg_xangle">XAngle (nightly build only)</a>
+
+>Angle = xangle (int)  
+>Specifies the xangle of the BG Element.Defaults to 0.  
+
+### <a name="new_bg_yangle">YAngle (nightly build only)</a>
+
+>Angle = yangle (int)  
+>Specifies the yangle of the BG Element.Defaults to 0.  
+
+
 ### <a name="new_bg_autoresizeparallax">AutoResizeParallax</a>
 
 >AutoResizeParallax = resize_flag (boolean)  
@@ -113,6 +130,28 @@ Specifies whether to automatically adjust the size of the `parallax` when zoomin
 >Specifies the X scale reduction rate of the bottom edge of the image when zooming out. Omitted by default.  
 
 This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom surface becomes abnormally small and freezes when it is severely zoomed out on a stage using `parallax` (this behavior is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#new_bg_autoresizeparallax) is set to 1.
+
+
+### <a name="new_bg_projection">projection (nightly build only)</a>
+
+>Projection = projection (string)   
+>perspective: distortion relative to the center of the screen  
+>perspective2: distortion relative to the sprite  
+>ortographic: no distortion  
+defaults to orthographic  
+
+
+### <a name="new_bg_focallength">FocalLength (nightly build only)</a>
+
+>FocalLength = focallength (float)  
+>Focal Length of the projection. Does nothing when projection is not perspective or perspective2.  
+
+
+### <a name="new_bg_xshear">Xshear (nightly build only)</a>
+
+>xshear = xshear (float)  
+
+Specifies the amount of horizontal shearing to apply to the bg element. Defaults to 0.
 
 
 ### <a name="new_bg_zoomscaledelta">ZoomScaleDelta</a>
