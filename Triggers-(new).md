@@ -148,6 +148,39 @@ Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd
 trigger1 = Angle >= 90
 ```
 
+## <a name="new_xangle">XAngle</a> (nightly build only)
+
+Returns the value of the player's Xangle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
+
+>Format:  
+>XAngle
+>  
+>Arguments:  
+>none  
+>  
+>Return type:
+>float
+
+```ini
+trigger1 = XAngle >= 90
+```
+
+## <a name="new_yangle">YAngle</a> (nightly build only)
+
+Returns the value of the player's yangle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
+
+>Format:  
+>YAngle
+>  
+>Arguments:  
+>none  
+>  
+>Return type:
+>float
+
+```ini
+trigger1 = YAngle >= 90
+```
 
 ## <a name="new_animelemvar">AnimElemVar</a> (nightly build only)
 
@@ -2426,4 +2459,21 @@ Returns true if the player (or the player's team, in team mode) has won the roun
 
 ```ini
 trigger1 = !WinSpecial
+```
+
+## <a name="new_xshear">Xshear</a> (nightly build only)
+
+Returns the value of the player's xshear applied with TransformSprite sctrl.
+
+>Format:  
+>xshear 
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float
+
+```ini
+trigger1 = xshear > 40
 ```
