@@ -1293,6 +1293,16 @@ In MUGEN, contrary to its documentation, projectiles do not support the ChainID 
 Specifies the angle to rotate the Projectile animation.
 
 
+### <a name="changed_projectile_projxangle">ProjXAngle</a>
+
+Specifies the Xangle of the Projectile animation.
+
+
+### <a name="changed_projectile_projyangle">ProjYAngle</a>
+
+Specifies the Yangle of the Projectile animation.
+
+
 ### <a name="changed_projectile_projclsnangle">ProjClsnAngle</a> (nightly build only)
 
 Defines the angle for the projectile's collision boxes. In degrees.
@@ -1311,6 +1321,20 @@ Like `projedgebound` but for the Z space. Determines how far out of the Z bounda
 ### <a name="changed_projectile_projlayerno">ProjLayerNo</a> (nightly build only)
 
 Specify on which layer the projectile should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.
+
+
+### <a name="changed_projectile_projfocallenth">ProjFocalLength</a> (nightly build only)
+
+Focal Length of the projection. Does nothing when projection is not perspective or perspective2.
+
+
+### <a name="changed_projectile_projprojection">ProjProjection</a> (nightly build only)
+
+Affect how the projectile is drawn when xangle or yangle is not zero.
+
+ - orthographic: The default value, the projectile is drawn using orthographic projection.
+ - perspective: The projectile is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
+ - perspective2: The projectile is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
 
 
 ### <a name="changed_projectile_projwindow">ProjWindow</a> (nightly build only)
