@@ -809,6 +809,9 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >stageinfo.zoffsetlink = *zoffset_link* (int)  
 >stageinfo.xscale = *xscale* (float)  
 >stageinfo.yscale = *yscale* (float)  
+>shadow.angle = *angle* (int)  
+>shadow.xangle = *xangle* (int)  
+>shadow.yangle = *yangle* (int)  
 >shadow.intensity = *intensity* (int)  
 >shadow.color = *r* (int), *g* (int), *b* (int) (<mugen 1.1)  
 >shadow.yscale = *yscale* (float)  
@@ -816,10 +819,17 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >shadow.xshear = *xshear* (float)  
 >shadow.offset = *xoff* (float), *yoff* (float) (nightly build only)  
 >shadow.window = *x1* (float), *y1* (float), *x2* (float), *y2* (float) (nightly build only)  
+>shadow.projection = *projection* (string) (nightly build only)  
+>shadow.focallength = *focallength* (float) (nightly build only)  
 >reflection.intensity = *intensity* (int)  
+>reflection.angle = *angle* (int)  
+>reflection.xangle = *xangle* (int)  
+>reflection.yangle = *yangle* (int)  
 >reflection.yscale = *yscale* (float) (nightly build only)  
 >reflection.offset = *xoff* (float), *yoff* (float) (nightly build only)  
 >reflection.window = *x1* (float), *y1* (float), *x2* (float), *y2* (float) (nightly build only)  
+>reflection.projection = *projection* (string) (nightly build only)  
+>reflection.focallength = *focallength* (float) (nightly build only)  
 >
 >Details:  
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
