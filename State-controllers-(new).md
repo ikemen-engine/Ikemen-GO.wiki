@@ -703,6 +703,15 @@ This state controller allows modifying the stage's BG elements. Refer to stage d
 >alpha = *source, destination* (int, int)  
 >Changes the transparency's alpha parameters.  
 >  
+>angle = *angle* (int)   
+>Changes the angle parameter.   
+>  
+>Xangle = *Xangle* (int)   
+>Changes the Xangle parameter.   
+>  
+>Yangle = *Yangle* (int)   
+>Changes the Yangle parameter.   
+>  
 >delta.x = *delta* (float)  
 >Changes the X delta.  
 >  
@@ -727,6 +736,9 @@ This state controller allows modifying the stage's BG elements. Refer to stage d
 >start.y = *position* (float)  
 >Changes the Y starting position.  
 >  
+>scalestart = *scale x, scale y* (float, float)  
+>Changes the scalestart parameter.  
+>  
 >trans = *trans_type* (string)  
 >Changes the transparency type.  
 >  
@@ -735,6 +747,15 @@ This state controller allows modifying the stage's BG elements. Refer to stage d
 >  
 >velocity.y = *velocity* (float)  
 >Changes the Y velocity.  
+>  
+>xshear = *xshear* (float)  
+>Changes the xshear parameter.  
+>  
+>focallength = *focallength* (float)  
+>Changes the focallength parameter.  
+>  
+>projection = *projection* (string)  
+>Changes the projection parameter.  
 
 Example:
 ```ini
