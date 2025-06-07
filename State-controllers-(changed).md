@@ -609,7 +609,7 @@ Interpolation works just as the .air counterpart, interpolating linearly between
 
 The syntax is as follows:
 **Interpolation.**
-Where is one of: **time, animElem, scale, alpha, angle, offset, focallenght**
+Where is one of: **time, animElem, scale, alpha, angle, offset, xshear, focallenght**
 
 
 **Interpolation.Time** is required for any of the parameters to work.
@@ -638,6 +638,10 @@ Interpolation between **Pos** and **Interpolation.Offset.**
 >Scale= scale_x, scale_y (float, float) 
 
 Interpolation between **Scale** and **Interpolation.Scale.**
+
+>Xshear= xshear  (float) 
+
+Interpolation between **Xshear** and **Interpolation.Xshear.**
 
 
 >FocalLenght = value(float) 
