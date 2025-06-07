@@ -1819,7 +1819,7 @@ Returns the specified projectile parameter. Use -1 for ID to iterate over all pr
 >Expression 2  
 >  
 >param  
->Valid values are accel x, accel y, anim, animelem, angle, drawpal group, drawpal index, highbound, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
+>Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, drawpal group, drawpal index, highbound, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
 >  
 >Return type:  
 >int or float  
