@@ -1355,3 +1355,5 @@ Apply certain deformations to the char's sprite.
 >  
 >xshear = *xshear* (float)  
 >Specifies the amount of horizontal shearing to apply to the char. Defaults to 0.  
+>projection = *ortographic (default), perspective(distortion relative to the center of the screen), perspective2(distortion relative to the sprite)*   
+>Affect how the char sprite is drawn when `xangle` or `yangle` is not zero
