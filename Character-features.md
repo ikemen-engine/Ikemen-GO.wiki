@@ -24,7 +24,7 @@ Example:
 ```ini
 [Command]
 name = "Test"
-command = ~60N, a; press A after not pressing any direction for 60 frames
+command = ~60N, F+a; press forward plus A after not pressing any direction for 60 frames
 ```
 
 
