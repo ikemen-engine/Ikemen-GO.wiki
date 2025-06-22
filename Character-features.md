@@ -175,7 +175,6 @@ The character's Definition file (the `DEF` file itself) supports the following n
 
 All parameters in the [Files] section of the character definition file are now optional. This update is particularly beneficial for AttachedChars that do not intend to utilize sprites, sounds or commands, but solely character state code. In such cases, they can simply declare st files and proceed accordingly without the need for additional parameters.
 
-
 ### <a name="def_files_font">Font</a>
 
 Up to 10 fonts can be specified in the same way as in motif definition files (*fight.def* and *system.def*). These fonts can be used with the [Text](State-controllers/#new_textrender) controller. Fonts are searched in the following order: the character's DEF file directory, the motif directory, the mugen program directory, *data/*, and *font/*. Currently, font loading for [AttachedChar](Stage-features#info_attachedchar) is not supported.
@@ -186,6 +185,16 @@ font1 = font/num1.fnt
 font2 = mssansserif-tt36.def
 font2.height = 36
 ```
+### <a name="def_files_fx">FX</a> (nightly build only)
+
+Can load [CommonFX](Miscellaneous-info#common-files-air-cmd-const-fx-states) files directly from a character's .def file. This is useful for character-specific FightFX that you don't want to load globally.
+In character's .def file, under the [Files] section, add the fx key. You can specify one or more .def files, separated by commas.
+
+```ini
+[Files]
+fx = kfm_effects.def, ../fx/kfm_gofx.def
+```
+The engine will load kfm_effects.def and kfm_gofx.def when this character is loaded for a match. The associated assets will be automatically unloaded from memory when they are no longer in use.
 
 ### <a name="def_files_movelist">Movelist</a>
 
@@ -219,6 +228,32 @@ This setting specifies the display magnification of the portrait, overriding the
 ```ini
 portraitscale = 1.0
 ```
+
+### <a name="def_info_Fightfx.Prefix">Fightfx.Prefix</a> (nightly build only)
+Can override the default fightfx (the one typically used with the F prefix in SCTRLs like Explod or PlaySnd) for a specific character.
+In character's .def file, under the [Info] section, add the fightfx.prefix key. The value should be the prefix of a [CommonFX](Miscellaneous-info#common-files-air-cmd-const-fx-states) that has been loaded either globally (in config.ini) or through the character's own fx definition.
+
+```ini
+[Info]
+fightfx.prefix = KFMGO ; This character will now use 'KFMGO' as its default fightfx.
+
+[Files]
+; Make sure the corresponding CommonFX is loaded.
+fx = ../fx/kfm_gofx.def
+```
+Sample CommonFx .def file:
+```ini
+[Info]
+prefix = KFMGO 
+fx.scale = 1
+
+[Files]
+sff = kfm_gofx.sff 
+air = kfm_gofx.air
+snd = kfm_gofx.snd
+```
+When you use anim = F10 in this character's states, the engine will look for the animation from the CommonFX with the prefix KFMGO instead of the default one from fight.def.
+This allows to give their characters unique hit sparks, guard effects, and other common visuals without modifying global files.
 
 ## <a name="def_map">[Map]</a>
 
