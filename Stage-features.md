@@ -539,3 +539,14 @@ botz     = 50      ;Bottom z-coordinate for scaling
 topscale = 1       ;Scale to use at top
 botscale = 1.2     ;Scale to use at bottom
 ```
+# <a name="zip">Loading Stages from ZIP Archives</a> (nightly build only)
+Similar to how Ikemen GO can load characters from ZIP archives, this functionality has been extended to stages.
+To load a stage from a ZIP archive, simply add the path to the .zip file under the [ExtraStages] section in your select.def file.
+
+```ini
+[ExtraStages]
+; The engine will look for my_stage.def inside the zip
+stages/my_stage.zip
+```
+the name of the stage's main definition file (.def) inside the archive must match the name of the ZIP file itself.
+For example, for an archive named heaven.zip, the engine will search for heaven.def inside it. The .def file can be at the root of the archive or inside a subdirectory that shares the same name, just like with characters.
