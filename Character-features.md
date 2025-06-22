@@ -16,6 +16,18 @@ command = ~D, DR, R, x
 ```
 
 
+## <a name="cmd_ninput">N input</a> (nightly build only)
+
+Characters can now also use N (neutral) direction when defining commands.  
+
+Example:
+```ini
+[Command]
+name = "Test"
+command = ~60N, a; press A after not pressing any direction for 60 frames
+```
+
+
 # <a name="cns">Constants</a>
 
 The character's Constants file (referenced to as `cns` in the character's DEF file) has the following new features.  
