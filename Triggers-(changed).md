@@ -332,6 +332,12 @@ The `ParentDist` trigger now also accepts a `Z` argument. Returns the distance b
 The `RootDist` trigger now also accepts a `Z` argument. Returns the distance between the helper and its root in the Z axis.
 
 
+## <a name="changed_roundstate">RoundState</a> (nightly build only)
+
+The `RoundState` trigger no longer returns 2 during the "Fight!" screen, before players have control, returning 1 instead.  
+`RoundState = 2` is generally understood and documented as the main part of the fight, so this oddity only caused trouble in Mugen.  
+
+
 ## <a name="changed_stagevar">StageVar</a>
 
 StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers-(new)/#new_modifystagevar) state controller can change. In addition it accepts the following parameters (nightly build only):
