@@ -238,11 +238,16 @@ Sets the amount of dizzy points that the player has.
 
 ## <a name="new_grthitvarset">GetHitVarSet</a> (nightly build only)
 
-[TODO]  
-
 Changes a player's `GetHitVar` directly, without requiring a hit.  
   
-Supported parameters: airtype, animtype, attr, chainid, ctrltime, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guarded, hitshaketime, hittime, ID, playerno, recovertime, slidetime, xvel, yaccel, yvel
+Supported parameters: airtype, animtype, attr, chainid, ctrltime, damage, dizzypoints, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guardcount, guarded, guardpoints, hitcount, hitshaketime, hittime, ID, playerno, recovertime, redlife, slidetime, xvel, yaccel, yvel
+
+```ini
+[State Test]
+type = GetHitVarSet
+trigger1 = time = 10
+fall.recovertime= 0
+```
 
 
 ## <a name="new_groundleveloffset">GroundLevelOffset</a> (nightly build only)
