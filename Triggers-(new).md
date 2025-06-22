@@ -1012,6 +1012,12 @@ Note: When the player has no active HitDef or ReversalDef, this trigger will ret
 >Varies. See details  
 
 Details:
+* `guard.dist.depth.bottom`: Returns the guard distance in the z-axis, under the char
+* `guard.dist.depth.top`: Returns the guard distance in the z-axis, above the char
+* `guard.dist.height.bottom`: Returns the guard distance in the y-axis, under the char
+* `guard.dist.height.top`: Returns the guard distance in the y-axis, above the char
+* `guard.dist.width.back`: Returns the guard distance in the x-axis, behind the char
+* `guard.dist.width.front`: Returns the guard distance in the x-axis, in front of the char
 * `guard.pausetime`: Returns the first value of the Hitdef's `guard.pausetime` parameter (int)
 * `guard.sparkno`: The guard spark animation number (int)
 * `guard.shaketime`: Returns the second value of the Hitdef's `guard.pausetime` parameter (int)
