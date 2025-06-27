@@ -803,10 +803,6 @@ A helper with this parameter will have its collision box scale be based on its o
 
 If set to 1, the helper won't be destroyed after skipping round 1 intro and will move over to the next round, just like normal player. Defaults to 0.
 
-### <a name="changed_helper_standby">Standby</a>
-
-Helpers inherit standby flag from root characters. By using this parameter, a character can force a specific standby for its helper, regardless of the standby value of the character itself.
-
 
 ### <a name="changed_helper_size">Size</a>
 
@@ -818,6 +814,11 @@ type = Helper
 size.weight = 200
 size.depth = 10, 10
 ```
+
+
+### <a name="changed_helper_standby">Standby</a>
+
+Helpers inherit standby flag from root characters. By using this parameter, a character can force a specific standby for its helper, regardless of the standby value of the character itself.
 
 
 ## <a name="changed_hitby">HitBy</a>
