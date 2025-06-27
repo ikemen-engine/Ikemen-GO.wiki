@@ -808,6 +808,18 @@ If set to 1, the helper won't be destroyed after skipping round 1 intro and will
 Helpers inherit standby flag from root characters. By using this parameter, a character can force a specific standby for its helper, regardless of the standby value of the character itself.
 
 
+### <a name="changed_helper_size">Size</a>
+
+New size constants like `depth` and `weight` can also be attributed to helpers upon their creation, with the `size` prefix.
+
+Example:
+```ini
+type = Helper
+size.weight = 200
+size.depth = 10, 10
+```
+
+
 ## <a name="changed_hitby">HitBy</a>
 
 ### <a name="changed_hitby_ikemenversion">IkemenVersion</a>
