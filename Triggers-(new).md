@@ -1989,6 +1989,7 @@ trigger1 = ReversalDefAttr = SC, NA, SA
     2. player will reverse both normal and special attacks
 ```
 
+
 ## <a name="new_round">Round (math)</a>
 
 Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
@@ -2012,6 +2013,14 @@ trigger1 = Round(var(3), -2) > 100
 ```ini
 trigger1 = Round(1.0055, 3) ; returns 1.006
 ```
+
+
+## <a name="new_round">RoundsWon</a> (nightly build only)
+
+Returns how many total rounds the teamside has won during the current match. Resets between matches.
+
+[TODO]
+
 
 ## <a name="new_roundtime">RoundTime</a> (nightly build only)
 
