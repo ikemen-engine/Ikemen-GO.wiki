@@ -4,9 +4,52 @@ Character files have the following new features.
 
 The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
 
-## <a name="cmd_lrinputs">L and R inputs</a> (nightly build only)
+## <a name="cmd_defaultparameters">Default Parameters</a> (nightly build only)
 
-In addition to B and F, characters can now use L (left) and R (right) absolute directions when defining commands.  
+New command parameters also have their own default values that can be set in the `[Defaults]` group, similarly to `command.time` and `command.buffer.time`.  The following are now supported:
+
+* `command.buffer.hitpause`: Default value for `buffer.hitpause`. Defaults to 1 if omitted.
+* `command.buffer.pauseend`: Default value for `buffer.pauseend`. Defaults to 1 if omitted.
+* `command.key.time`: Default value for `key.time`. Defaults to -1 (infinite) if omitted.
+
+
+## <a name="cmd_parameters">Parameters</a> (nightly build only)
+
+
+### <a name="cmd_parameters_buffer_hitpause">buffer.hitpause (bool)</a>
+
+A command with `buffer.hitpause` set to 0 will not stay buffered during a hitpause.  
+Defaults to `command.buffer.hitpause`.  
+Note: This parameter deprecates the `Input.PauseOnHitPause` character constant.  
+
+
+### <a name="cmd_parameters_buffer_pauseend">buffer.pauseend (bool)</a>
+
+A command with `buffer.pauseend` set to 0 will not stay buffered during the `endcmdbuftime` window of `Pause` and `SuperPause`.  
+Defaults to `command.buffer.pauseend`.  
+
+
+### <a name="cmd_parameters_key_time">key.time (int)</a>
+
+Defines how many frames are allowed for the player to  enter the next input in a command, allowing finer tuning of command timing.  
+Defaults to `command.key.time`.  
+
+Example:
+```ini
+[Command]
+name = "Super Attack"
+command = ~D, DF, F, D, DF, F, y
+time = 60     ; 60 frames to complete motion no matter what
+key.time = 10 ; 10 frames to enter next input in the sequence
+```
+
+
+## <a name="cmd_symbols">Symbols</a> (nightly build only)
+
+
+### <a name="cmd_symbols_lr">L and R directions</a>
+
+In addition to B and F, characters can now use L (left) and R (right) absolute directions when defining commands. These inputs are the same no matter which way the player is facing.  
 
 Example:
 ```ini
@@ -16,7 +59,7 @@ command = ~D, DR, R, x
 ```
 
 
-## <a name="cmd_ninput">N input</a> (nightly build only)
+### <a name="cmd_symbols_n">N direction</a>
 
 Characters can now also use N (neutral) direction when defining commands.  
 
