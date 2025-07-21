@@ -1168,6 +1168,14 @@ Makes the HitDef be treated as an attack from the TeamSide you specify (similar 
 When used with `Projectile`, setting a teamside different from the player's will allow the projectile to hit its owner and interact with other projectiles from the same player. (nightlly build only)  
 
 
+### <a name="changed_hitdef_unhittabletime">unhittabletime</a> (nightly build only)
+
+>unhittabletime = *p1_time*, *p2_time* (int)  
+
+Makes the player or the enemy invincible for the specified number of the frames after the hit. Use -1 for no change.  
+Defaults to `p1_pausetime + 1, p1_pausetime + 1` for throw attribute attacks, `0, p1_pausetime + 1` for ReversalDef, or `-1, -1` otherwise.
+
+
 ### <a name="changed_hitdef_xaccel">xaccel</a> (nightly build only)
 
 >xaccel = *accel* (float) 
@@ -1398,6 +1406,11 @@ This parameter takes four numbers (similar to the format of a Clsn box) which fo
 ### <a name="changed_projectile_projxshear">ProjXshear</a> (nightly build only)
 
 Specifies the amount of horizontal shearing to apply to the projectile. Defaults to 0.
+
+
+## <a name="changed_screenbound">ReversalDef parameters</a>
+
+See HitDef.
 
 
 ## <a name="changed_screenbound">ScreenBound parameters</a>
