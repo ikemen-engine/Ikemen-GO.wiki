@@ -547,9 +547,12 @@ State numbers reserved by Ikemen GO Guard Break implementation, as defined in [c
 StateGuardBreakHit = 6565400
 StateGuardBreakRecover = 6565401
 ```
+
+
 # <a name="inputoptions">Input Options</a> (nightly build only)
 
 The `config.ini` file allows setting some extra input options.
+
 
 ## <a name="inputoptions_buttonassist">Button Assist</a>
 
@@ -596,6 +599,17 @@ In Ikemen GO, a character's states will be processed before checking if the char
 Because of this change and to maintain backward compatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
 
 **Note:** For these reasons, frame data scripts developed for Mugen may be off by 1 frame when used in Ikemen GO.
+
+
+# <a name="jugglesystem">Juggle system</a> (nightly build only)
+
+The native juggle system used by characters behaves slightly differently from Mugen if the character has `ikemenversion`. It will generally behave in a more predictable way. The following changes are present:
+
+* Juggle points will be evaluated even if the enemy is not yet a target of the player
+
+* Juggle points will not be evaluated if the enemy is not a falling state
+
+In addition, when a `StateDef` is not `movetype = A`, its `juggle` parameter will default to 0 rather than inheriting the previous state's value. This behavior currently does not require `ikemenversion`.
 
 
 # <a name="movelists">Movelists</a>
