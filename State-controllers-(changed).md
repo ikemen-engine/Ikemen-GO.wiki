@@ -1227,6 +1227,11 @@ Modifies the `anim` parameter of an existing Explod. Requires `ikemenversion`.
 Modifies the `animelem` parameter of an existing Explod.
 
 
+### <a name="changed_modifyexplod_animelemtime">animelemtime</a> (nightly build only)
+
+Modifies the `animelemtime` parameter of an existing Explod.
+
+
 ### <a name="changed_modifyexplod_ignorehitpause">ignorehitpause</a>
 
 Modifies the `ignorehitpause` parameter of an existing Explod. Requires `ikemenversion`.
