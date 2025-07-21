@@ -463,12 +463,34 @@ The index of the target to bind to. Defaults to 0 (first one).
 
 ## <a name="changed_changeanim">ChangeAnim Parameters</a>
 
+
+### <a name="changed_changeanim_elemtime">ElemTime</a> (nightly build only)
+
+Specifies the exact time of an animation element to change to. Defaults to 0.
+
+Example:
+```ini
+[State 1000, Anim]; Change to animation 1003, element 4, second frame
+type = ChangeAnim
+trigger1 = Time = 30
+value = 1003
+elem = 4
+elemtime = 1
+```
+
+
 ### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
 
 This parameter lets a character use the specified animation from another character, including their sprites.
 
 
 ## <a name="changed_changeanim2">ChangeAnim2 Parameters</a> (nightly build only)
+
+
+### <a name="changed_changeanim2_elemtime">ElemTime</a> (nightly build only)
+
+See ChangeAnim.
+
 
 ### <a name="changed_changeanim2_readplayerid">ReadPlayerID</a>
 
@@ -562,7 +584,14 @@ Changes the direction in degrees in which the shake is applied. Defaults to 0. F
 
 >animelem = *elem_no* (int)  
 
-Sets the frame where the explod's animation should start. Defaults to 1.
+Sets the element where the explod's animation should start. Defaults to 1.
+
+
+### <a name="changed_explod_animelem">AnimElemTime</a> (nightly build only)
+
+>animelemtime = *time* (int)  
+
+Sets the time at which the explod's animation element should start. Defaults to 0.
 
 
 ### <a name="changed_explod_animfreeze">AnimFreeze</a>
