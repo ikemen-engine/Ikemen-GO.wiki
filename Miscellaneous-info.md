@@ -607,7 +607,7 @@ The native juggle system used by characters behaves slightly differently from Mu
 
 * Juggle points will be evaluated even if the enemy is not yet a target of the player
 
-* Juggle points will not be evaluated if the enemy is not a falling state
+* Juggle points will not be evaluated if the enemy is not in a falling state
 
 In addition, when a `StateDef` is not `movetype = A`, its `juggle` parameter will default to 0 rather than inheriting the previous state's value. This behavior currently does not require `ikemenversion`.
 
