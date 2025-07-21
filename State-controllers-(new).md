@@ -574,6 +574,9 @@ Note: This state controller was briefly named `ModifyChar` during development. A
 >  
 >supermovetime = *time* (int)  
 >Sets the player's supermovetime to the specified value.  
+>  
+>unhittabletime = *time* (int)  
+>Sets the player's "unhittable" timer to the specified value.  
 
 
 ```ini
