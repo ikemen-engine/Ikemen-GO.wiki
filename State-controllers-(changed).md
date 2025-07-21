@@ -1105,6 +1105,12 @@ This parameter now takes a third value. It specifies the Z maxdist.
 
 This parameter now takes a third value. It specifies the Z mindist.
 
+### <a name="changed_hitdef_missonoverride">missonoverride </a> (nightly build only)
+
+>missonoverride = *bvalue* (boolean int)
+
+This parameter allows you to choose whether or not a HitDef will miss if it would be overridden(HitOverride), by default, it missing only if P1StateNo, P2StateNo, or P2GetP1State is specified.
+P1StateNo and P2StateNo both do not apply if the hit is overridden.
 
 ### <a name="changed_hitdef_snap">snap (changed)</a> (nightly build only)
 
