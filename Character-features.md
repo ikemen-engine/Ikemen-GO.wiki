@@ -235,7 +235,7 @@ In character's .def file, under the [Files] section, add the fx key. You can spe
 
 ```ini
 [Files]
-fx = kfm_effects.def, ../fx/kfm_gofx.def
+fx = kfm_effects.def, data/fx/kfm_gofx.def
 ```
 The engine will load kfm_effects.def and kfm_gofx.def when this character is loaded for a match. The associated assets will be automatically unloaded from memory when they are no longer in use.
 
@@ -282,7 +282,7 @@ fightfx.prefix = KFMGO ; This character will now use 'KFMGO' as its default figh
 
 [Files]
 ; Make sure the corresponding CommonFX is loaded.
-fx = ../fx/kfm_gofx.def
+fx = data/fx/kfm_gofx.def
 ```
 Sample CommonFx .def file:
 ```ini
