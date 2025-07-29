@@ -1199,7 +1199,40 @@ For backwards compatibility reasons, this acceleration is not used by default, a
 
 ## <a name="changed_hitoverride">HitOverride parameters</a>
 
-### <a name="changed_hitoverride_keepstate">KeepState</a> (nightly build only)
+### <a name="changed_hitoverride_forceguard">forceguard</a> (nightly build only)
+
+>forceguard = *value* (bool)
+
+If set to 1, a successful override will be considered a guarded attack.
+
+
+### <a name="changed_hitoverride_guardflag">guardflag</a> (nightly build only)
+
+>guardflag = *hit_flags* (string)  
+
+Only hits containing the specified flags in their `guardflag` will be overridden.
+
+
+### <a name="changed_hitoverride_guardflagnot">guardflag.not</a> (nightly build only)
+
+>guardflag.not = *hit_flags* (string)  
+
+Hits containing the specified flags in their `guardflag` will not be overridden.
+
+Example:  
+```ini
+[State Test]; Override attacks that can be blocked standing but not crouching (overheads)
+type = HitOverride
+trigger1 = 1
+attr = SCA, AA
+guardflag = H
+guardflag.not = L
+```
+
+
+### <a name="changed_hitoverride_keepstate">keepstate</a> (nightly build only)
+
+>keepstate = *value* (bool)
 
 If set to 1, the character will override a hit without changing states at all.
 
@@ -1421,7 +1454,30 @@ Specifies the amount of horizontal shearing to apply to the projectile. Defaults
 
 ## <a name="changed_screenbound">ReversalDef parameters</a>
 
-See HitDef.
+ReversalDef can also use the new HitDef parameters. In addition it has the following exclusive parameters.
+
+### <a name="changed_reversaldef_reversalguardflag">reversal.guardflag</a> (nightly build only)
+
+>reversal.guardflag = *hit_flags* (string)  
+
+Only hits containing the specified flags in their `guardflag` will be overridden.
+
+
+### <a name="changed_reversaldef_reversalguardflagnot">reversal.guardflag.not</a> (nightly build only)
+
+>reversal.guardflag.not = *hit_flags* (string)  
+
+Hits containing the specified flags in their `guardflag` will not be overridden.
+
+Example:  
+```ini
+[State Test]; Override attacks that can be blocked crouching but not standing (lows)
+type = ReversalDef
+trigger1 = 1
+reversal.attr = SCA, AA
+reversal.guardflag = L
+reversal.guardflag.not = H
+```
 
 
 ## <a name="changed_screenbound">ScreenBound parameters</a>
