@@ -890,15 +890,17 @@ Example, make a player vulnerable to Standing Attacks and Air Projectiles:
 [State -2, Test]
 type = hitby
 trigger1 = 1
-value = S, AA
+attr = S, AA
 time = 1
+slot = 0
 stack = 1
 
 [State -2, Test]
 type = hitby
 trigger1 = 1
-value2 = A, AP
+attr = A, AP
 time = 1
+slot = 1
 stack = 1
 ```
 
