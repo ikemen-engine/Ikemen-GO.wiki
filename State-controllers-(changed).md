@@ -478,6 +478,15 @@ elem = 4
 elemtime = 1
 ```
 
+### <a name="changed_changeanim_animplayerno">AnimPlayerNo</a> (nightly build only)
+
+This parameter lets a character use the specified animation from another character. Defaults to own playerno.
+
+
+### <a name="changed_changeanim_spriteplayerno">SpritePlayerNo</a> (nightly build only)
+
+This parameter lets a character use the specified sprites from another character. Defaults to own playerno.
+
 
 ### <a name="changed_changeanim_readplayerid">ReadPlayerID</a>
 
@@ -591,14 +600,14 @@ Sets the element where the explod's animation should start. Defaults to 1.
 
 >animplayerno = *playerno* (int)  
 
-Sets which player's animation will be used in the explod. Defaults to own playerno.
+This parameter lets a explod use the specified animation from another character. Defaults to own playerno.
 
 
 ### <a name="changed_explod_spriteplayerno">SpritePlayerNo</a> (nightly build only)
 
 >spriteplayerno = *playerno* (int)  
 
-Sets which player's sprites will be used in the explod. Defaults to own playerno.
+This parameter lets a explod use the specified sprites from another character. Defaults to own playerno.
 
 
 ### <a name="changed_explod_animelem">AnimElemTime</a> (nightly build only)
