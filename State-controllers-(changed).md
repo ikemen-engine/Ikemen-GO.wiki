@@ -587,6 +587,20 @@ Changes the direction in degrees in which the shake is applied. Defaults to 0. F
 Sets the element where the explod's animation should start. Defaults to 1.
 
 
+### <a name="changed_explod_animplayerno">AnimPlayerNo</a> (nightly build only)
+
+>animplayerno = *playerno* (int)  
+
+Sets which player's animation will be used in the explod. Defaults to own playerno.
+
+
+### <a name="changed_explod_spriteplayerno">SpritePlayerNo</a> (nightly build only)
+
+>spriteplayerno = *playerno* (int)  
+
+Sets which player's sprites will be used in the explod. Defaults to own playerno.
+
+
 ### <a name="changed_explod_animelem">AnimElemTime</a> (nightly build only)
 
 >animelemtime = *time* (int)  
