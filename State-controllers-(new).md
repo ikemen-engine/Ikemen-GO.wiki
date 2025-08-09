@@ -83,15 +83,31 @@ This controller allows you to assert up to three input flags simultaneously via 
 >String specifying the flag to assert.  
 >  
 >Optional parameters:  
->flag2 = *flag2_name* (string)  
+>flag2 = *flag_name* (string)  
 >An optional flag to assert.  
 >  
->flag3 = *flag3_name* (string)  
+>flag3 = *flag_name* (string)  
 >Another optional flag to assert.  
 >  
+>flag4 = *flag_name* (string)  (nightly build only)  
+>Another optional flag to assert.  
+> 
+>flag5 = *flag_name* (string)  (nightly build only)  
+>Another optional flag to assert.  
+> 
+>flag6 = *flag_name* (string)  (nightly build only)  
+>Another optional flag to assert.  
+> 
+>flag7 = *flag_name* (string)  (nightly build only)  
+>Another optional flag to assert.  
+> 
+>flag8 = *flag_name* (string)  (nightly build only)  
+>Another optional flag to assert.  
+> 
 >Details:  
 >The flag name can be one of the following input keys (case sensitive):  
 >U, D, L, R, a, b, c, x, y, z, s, d, w, m  
+>B, F  (nightly build only)  
 
 
 ## <a name="new_camera">Camera</a> [EXPERIMENTAL]
