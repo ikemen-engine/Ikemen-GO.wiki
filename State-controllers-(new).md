@@ -72,7 +72,14 @@ trigger1 = time = 10
 name = "QCF_x"
 buffer.time = 5
 ```
+When the name parameter is set to "" (empty), a random command from all the commands the character has will be activated.
 
+```ini
+[State Test]
+type = AssertCommand
+trigger1 = time = 10
+name = ""
+```
 
 ## <a name="new_assertinput">AssertInput</a>
 
