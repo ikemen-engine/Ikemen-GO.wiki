@@ -454,22 +454,23 @@ value = Const1080p(12)
 ```
 
 
-## <a name="new_debug">Debug</a> (nightly build only)
+## <a name="new_debugmode">DebugMode</a> (nightly build only)
 
-Returns debug mode related information.
+Returns information related to the debug mode.
 
 >Format:  
->Debug(param_name)  
+>DebugMode(param_name)  
 >  
 >Arguments:  
 >param_name  
 >The name of the parameter to check. Valid values are:  
->accel, clsndisplay, debugdisplay, lifebardisplay, wireframedisplay, roundrestarted
+>accel, clsndisplay, debugdisplay, lifebarhide, wireframedisplay, roundrestarted
 
 ```ini
-trigger1 = Debug(accel) != 0
-trigger1 = Debug(clsndisplay)
+trigger1 = DebugMode(accel) != 0
+trigger1 = DebugMode(clsndisplay)
 ```
+
 
 ## <a name="new_decisiveround">DecisiveRound</a> (nightly build only)
 
