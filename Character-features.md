@@ -25,7 +25,7 @@ Some examples:
 `/60x + ~30y`: Charge `x` for 60 frames without releasing and release `y` after charging for 30 frames
 
 
-### <a name="cmd_parameters_autogreater">autogreater (int)</a>
+### <a name="cmd_parameters_autogreater">autogreater (bool)</a>
 
 Like Mugen, Ikemen expands consecutive identical directions into `>` inputs. For instance, `F, F` is automatically expanded into `F, >~F, >F`.  
 Setting `autogreater` to 0 disables this behavior. Defaults to 1.
@@ -35,6 +35,7 @@ Setting `autogreater` to 0 disables this behavior. Defaults to 1.
 
 A command with `buffer.hitpause` set to 0 will not stay buffered during a hitpause.  
 Defaults to `command.buffer.hitpause`.  
+  
 Note: This parameter deprecates the `Input.PauseOnHitPause` character constant.  
 
 
@@ -60,7 +61,7 @@ Example:
 [Command]
 name = "Super Attack"
 command = ~D, DF, F, D, DF, F, y
-time = 60     ; 60 frames to complete motion no matter what
+time = 60     ; 60 frames to complete entire motion no matter what
 steptime = 10 ; 10 frames to enter next input in the sequence
 ```
 
@@ -71,8 +72,9 @@ steptime = 10 ; 10 frames to enter next input in the sequence
 ### <a name="cmd_symbols_or">|</a>
 
 The `|` symbol makes a command step use OR logic. Similar to how `+` uses AND logic.  
+  
 Example: `x | y | z` means "press x or y or z".  
-Note: `|` and `+` cannot be used in the same command step.
+Note: `|` and `+` cannot be used in the same command step.  
 
 
 ### <a name="cmd_symbols_dollar">$</a>
@@ -80,11 +82,19 @@ Note: `|` and `+` cannot be used in the same command step.
 Dollar sign was adjusted so that the buffer timer is shared between all variations of a "dollar" direction. For instance, inputting `DB, D, DF` only satisfies `$D` once rather than three times.
 
 
+### <a name="cmd_symbols_slash">/</a>
+
+The `/` symbol now also allows defining a charge time.  
+  
+Example:  
+If you charge B for 30 frames, "~30B" is true when you release it, while "/30B" is true for as long as you keep holding it.
+
+
 ### <a name="cmd_symbols_lr">L and R directions</a>
 
 In addition to B and F, characters can now use L (left) and R (right) absolute directions when defining commands. These inputs are the same no matter which way the player is facing.  
-
-Example:
+  
+Example:  
 ```ini
 [Command]
 name = "QCR_x"
@@ -95,8 +105,8 @@ command = ~D, DR, R, x
 ### <a name="cmd_symbols_n">N direction</a>
 
 Characters can now also use N (neutral) direction when defining commands.  
-
-Example:
+  
+Example:  
 ```ini
 [Command]
 name = "Test"
