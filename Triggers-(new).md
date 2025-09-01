@@ -1211,7 +1211,7 @@ Returns 1 if the character has specified AssertSpecial state controller flag ass
 trigger1 = IsAsserted(noBG)
 ```
 
-## <a name="new_isclsnproxy">IsClsnProxy</a>
+## <a name="new_isclsnproxy">IsClsnProxy</a> (nightly build only)
 
 Returns if the helper is a [Clsn Proxy](./State-controllers-(changed)#clsnproxy).
 
