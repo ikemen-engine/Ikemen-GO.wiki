@@ -9,7 +9,7 @@ The character's Command file (referenced to as `cmd` in the character's DEF file
 New command parameters also have their own default values that can be set in the `[Defaults]` group, similarly to `command.time` and `command.buffer.time`.  The following are now supported:
 
 * `command.autogreater`: Default value for `autogreater`. Defaults to 1.
-* `command.steptime`: Default value for `steptime`. Defaults to -1 if omitted, making it use the same value as the command's `time`.
+* `command.steptime`: Default value for `steptime`. Defaults to -1 if omitted.
 * `command.buffer.hitpause`: Default value for `buffer.hitpause`. Defaults to 1 if omitted.
 * `command.buffer.pauseend`: Default value for `buffer.pauseend`. Defaults to 1 if omitted.
 * `command.buffer.shared`: Default value for `buffer.shared`. Defaults to 1 if omitted.
@@ -47,9 +47,10 @@ Defaults to `command.buffer.shared`.
 ### <a name="cmd_parameters_steptime">steptime (int)</a>
 
 Defines how many frames a command step stays active after being completed. In other words, how many frames are allowed for the player to enter the next input in a command.  
+A value of -1 males `steptime` have the same value as the command's `time`.  
 Defaults to `command.steptime`.  
-
-Example:
+  
+Example:  
 ```ini
 [Command]
 name = "Super Attack"
