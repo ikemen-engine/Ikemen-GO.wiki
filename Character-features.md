@@ -47,7 +47,7 @@ Defaults to `command.buffer.shared`.
 ### <a name="cmd_parameters_steptime">steptime (int)</a>
 
 Defines how many frames a command step stays active after being completed. In other words, how many frames are allowed for the player to enter the next input in a command.  
-A value of -1 males `steptime` have the same value as the command's `time`.  
+A value of -1 makes `steptime` use the same value as the command's `time`.  
 Defaults to `command.steptime`.  
   
 Example:  
