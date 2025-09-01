@@ -87,7 +87,7 @@ Dollar sign was adjusted so that the buffer timer is shared between all variatio
 The `/` symbol now also allows defining a charge time.  
   
 Example:  
-If you charge B for 30 frames, "~30B" is true when you release it, while "/30B" is true for as long as you keep holding it.
+If you charge B for 30 frames, `~30B` is true when you release it, while `/30B` is true for as long as you keep holding it.
 
 
 ### <a name="cmd_symbols_lr">L and R directions</a>
