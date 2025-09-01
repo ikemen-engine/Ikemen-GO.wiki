@@ -21,7 +21,7 @@ New command parameters also have their own default values that can be set in the
 ### <a name="cmd_parameters_autogreater">autogreater (bool)</a>
 
 Like Mugen, Ikemen expands consecutive identical directions into `>` inputs. For instance, `F, F` is automatically expanded into `F, >~F, >F`.  
-Setting `autogreater` to 0 disables this behavior. Defaults to 1.
+Setting `autogreater` to 0 disables this behavior. Defaults to `command.autogreater`.
 
 
 ### <a name="cmd_parameters_buffer_hitpause">buffer.hitpause (bool)</a>
