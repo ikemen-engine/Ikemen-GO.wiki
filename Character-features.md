@@ -74,6 +74,7 @@ steptime = 10 ; 10 frames to enter next input in the sequence
 The `|` symbol makes a command step use OR logic. Similar to how `+` uses AND logic.  
   
 Example: `x | y | z` means "press x or y or z".  
+  
 Note: `|` and `+` cannot be used in the same command step.  
 
 
