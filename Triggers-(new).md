@@ -1213,7 +1213,7 @@ trigger1 = IsAsserted(noBG)
 
 ## <a name="new_isclsnproxy">IsClsnProxy</a>
 
-Returns if the helper is a [Clsn Proxy](../State-controllers-(changed)#clsnproxy).
+Returns if the helper is a [Clsn Proxy](./State-controllers-(changed)#clsnproxy).
 
 >Format:  
 >IsClsnProxy
