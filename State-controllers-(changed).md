@@ -817,6 +817,10 @@ Specifies the amount of horizontal shearing to apply to the explod. Defaults to 
 
 ## <a name="changed_helper">Helper parameters</a>
 
+### <a name="changed_helper_clsnproxy">ClsnProxy</a>
+
+If set to 1, any overlap with the helper's clsn boxes will instead affect its parent as if the helper's clsn boxes were part of the parent's anim. Defaults to 0.
+
 ### <a name="changed_helper_extendsmap">ExtendsMap</a>
 
 If set to 1, the parent map is inherited by helper. Defaults to 0.
