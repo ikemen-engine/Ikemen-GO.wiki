@@ -17,13 +17,6 @@ New command parameters also have their own default values that can be set in the
 
 ## <a name="cmd_parameters">Parameters</a> (nightly build only)
 
-Command definition syntax is more flexible in Ikemen GO. Each command step can now accept multiple symbols correctly, as well as individual symbols for each key in the same step.  
-
-Some examples:
-`/a + /b`: Hold `a` and hold `b`
-`~/c`: Not hold `c`
-`/60x + ~30y`: Charge `x` for 60 frames without releasing and release `y` after charging for 30 frames
-
 
 ### <a name="cmd_parameters_autogreater">autogreater (bool)</a>
 
@@ -67,6 +60,14 @@ steptime = 10 ; 10 frames to enter next input in the sequence
 
 
 ## <a name="cmd_symbols">Symbols</a> (nightly build only)
+
+
+Command definition syntax is more flexible in Ikemen GO. Each command step can now accept multiple symbols correctly, as well as individual symbols for each key in the same step.  
+  
+Some examples:  
+`/a + /b`: Hold `a` and hold `b`
+`~/c`: Not hold `c`
+`/60x + ~30y`: Charge `x` for 60 frames without releasing and release `y` after charging for 30 frames
 
 
 ### <a name="cmd_symbols_or">|</a>
