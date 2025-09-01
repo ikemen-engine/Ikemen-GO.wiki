@@ -1211,6 +1211,23 @@ Returns 1 if the character has specified AssertSpecial state controller flag ass
 trigger1 = IsAsserted(noBG)
 ```
 
+## <a name="new_isclsnproxy">IsClsnProxy</a>
+
+Returns if the helper is a [Clsn Proxy](../State-controllers-(changed)#clsnproxy).
+
+>Format:  
+>IsClsnProxy
+>
+>Arguments:
+>none
+>
+>Return type:
+>boolean int (1 or 0)
+
+```ini
+trigger1 = IsClsnProxy
+```
+
 ## <a name="new_ishost">IsHost</a>
 
 Returns if the player is host in online match.
