@@ -83,6 +83,8 @@ Note: `|` and `+` cannot be used in the same command step.
 ### <a name="cmd_symbols_dollar">$</a>
 
 Dollar sign was adjusted so that the buffer timer is shared between all variations of a "dollar" direction. For instance, inputting `DB, D, DF` only satisfies `$D` once rather than three times.
+  
+UPDATE: This change is currently disabled.  
 
 
 ### <a name="cmd_symbols_slash">/</a>
