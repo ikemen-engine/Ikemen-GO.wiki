@@ -1128,6 +1128,35 @@ path = "kfm.gob"
 ```
 
 
+## <a name="new_shiftinput">ShiftInput</a> (nightly build only)
+
+Allows temporarily changing the function of the player's keys. Resets every frame.  
+
+>Required parameters:  
+>input = *key* (string)  
+>The key to be changed  
+>  
+>output = *key* (string)  
+>The new function for that key  
+>  
+>Valid keys are:  
+>U, D, L, R, a, b, c, x, y, z, s, d, w, m, none  
+
+Setting `input` and `output` both to `none` resets all buttons to normal state immediately.  
+
+**Example:**
+```
+# Invert all directions
+shiftInput{input: U; output: D}
+shiftInput{input: D; output: U}
+shiftInput{input: L; output: R}
+shiftInput{input: R; output: L}
+
+# Disable a button
+shiftInput{input: a; output: none}
+```
+
+
 ## <a name="new_scoreadd">ScoreAdd</a>
 
 Adds the specified amount of points to P1 current score counter.
@@ -1142,6 +1171,7 @@ type = ScoreAdd
 trigger1 = AnimElem = 21
 value = 100
 ```
+
 
 ## <a name="new_modifyShadow">ModifyShadow</a> (nightly build only)
 
