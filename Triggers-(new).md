@@ -280,6 +280,8 @@ fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 
 Allows checking the filename, freqmul, length, loop, loopcount, loopend, loopstart, position, startposition, and volume of the currently playing BGM.
 
+**Warning: The results of this trigger are NOT network-safe due to user settings such as `Sound.BGMRAMSwap` causing variability in the asynchronicity of BGM operations. Usage of this trigger in production environments is discouraged.**
+
 >Format:  
 >BGMVar  
 >  
@@ -2157,6 +2159,8 @@ var(0) = var(0)*Sign(vel x)
 ## <a name="new_soundvar">SoundVar</a> (nightly build only)
 
 Returns the specified sound channel parameter. Use -1 for channelNo to find the first sound available.
+
+**Warning: The results of this trigger are NOT network-safe due to the asynchronous nature of sound playback. Usage of this trigger in production environments is discouraged.**
 
 >Format:  
 >SoundVar(channelNo, param)  
