@@ -464,7 +464,7 @@ StateDizzyBirdsHelper = 6565310
 ```
 
 # <a name="gamecontrollerdb">GameControllerDb.txt</a>
-I.K.E.M.E.N-Go has support for gamecontrollerdb.txt, loaded through the GameOption Config.GamepadMappings which by default is located at `external/gamecontrollerdb.txt`. This contains additional game controller DB entries for I.K.E.M.E.N-GO not included in the base input implementation.
+I.K.E.M.E.N-GO has support for gamecontrollerdb.txt, loaded through the GameOption Config.GamepadMappings which by default is located at `external/gamecontrollerdb.txt`. This contains additional game controller DB entries for I.K.E.M.E.N-GO not included in the base input implementation.
 
 ## "Stuck" axes during joystick config
 If your controller is not recognized, use a utility such as [https://generalarcade.com/gamepadtool/](https://generalarcade.com/gamepadtool/) to create a new base controller mapping for this file.
