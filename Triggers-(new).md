@@ -55,9 +55,9 @@ trigger2 = Player(TeamLeader), MoveType = A
 
 ## <a name="redirection_playerindex">PlayerIndex(n)</a> (nightly build only)
 
-Each player is assigned a specific index in the internal player list. `PlayerIndex` will redirect a trigger to the player (helpers included) with the specified index. The first index is 1. If there are 20 players on screen, valid indexes will be 1 through 20.  
+Each player is assigned a specific index in the internal player list. `PlayerIndex` will redirect a trigger to the player (helpers included) with the specified index. The first index is 0. If there are 20 players on screen, valid indexes will be 0 through 19.  
   
-Like all "index" triggers, this is especially useful for `for` or `while` loops.  
+Like all "index" triggers, this is especially useful in `for` and `while` loops.  
   
 ```go
 trigger1 = PlayerIndexExist(1)
@@ -65,7 +65,7 @@ trigger1 = PlayerIndex(1), id = 56
 
 # Count all explods on screen
 let totalExplod = 0;
-for i = 1; PlayerCount; 1 {
+for i = 0; NumPlayer - 1; 1 {
 	if PlayerIndexExist($i) {
 		let totalExplod = $totalExplod + PlayerIndex($i), NumExplod;
 	}
@@ -1522,10 +1522,10 @@ trigger1 = MugenVersion = 1.1
 
 ## <a name="new_numplayer">NumPlayer</a> (nightly build only)
 
-Returns the number of main players in the game (helpers, attached chars, etc are ignored).
+Returns total number of players (including helpers, attached chars, etc) existing ingame.
 
 ```ini
-trigger1 = NumPlayer >= 2
+trigger1 = NumPlayer > 5
 ```
 
 
@@ -1704,15 +1704,6 @@ Returns the player's physics-type. Refer to the section on StateDef in the CNS d
 
 ```ini
 trigger1 = Physics != A
-```
-
-
-## <a name="new_playercount">PlayerCount</a> (nightly build only)
-
-Returns total number of players (including helpers, attached chars, etc) existing ingame.
-
-```ini
-trigger1 = PlayerCount > 5
 ```
 
 
