@@ -463,7 +463,7 @@ StateDizzyLyingDown = 6565303
 StateDizzyBirdsHelper = 6565310
 ```
 
-# <a name="gamecontrollerdb">GameControllerDb.txt</a>
+# <a name="gamecontrollerdb">GameControllerDb.txt (nightly only)</a>
 I.K.E.M.E.N-GO has support for gamecontrollerdb.txt, loaded through the GameOption Config.GamepadMappings which by default is located at `external/gamecontrollerdb.txt`. This contains additional game controller DB entries for I.K.E.M.E.N-GO not included in the base input implementation.
 
 ## "Stuck" axes during joystick config
