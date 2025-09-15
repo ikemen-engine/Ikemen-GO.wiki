@@ -110,9 +110,19 @@ While asserted, makes the player sprites be drawn with the same properties of Ex
 While asserted all players won't die from taking damage.
 
 
+#### <a name="changed_assertspecial_flag_noaibuttonjam">NoAIButtonJam</a> (nightly build only)
+
+While asserted, disables the random direction and button jamming of Ikemen's default AI.
+
+
+#### <a name="changed_assertspecial_flag_noaicheat">NoAICheat</a> (nightly build only)
+
+While asserted, makes the player's AI unable to cheat commands, i.e. complete them without performing the respective inputs.
+
+
 #### <a name="changed_assertspecial_flag_noailevel">NoAiLevel</a>
 
-While asserted, makes the player AILevel and AILevelF triggers return 0
+While asserted, makes the player AILevel and AILevelF triggers return 0.
 
 
 #### <a name="changed_assertspecial_flag_noairjump">NoAirJump</a>
