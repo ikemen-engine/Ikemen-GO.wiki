@@ -1,5 +1,10 @@
 # <a name="new">Video Background Element Parameters (nightly build only)</a>
 
+Supported media files:
+* **Containers:** WebM (`.webm`) and Matroska (`.mkv`) only
+* **Video codecs:** **VP8** and **VP9**
+* **Audio codecs:** **Opus** and **Vorbis**
+
 ### `type` (required, string)
 
 Specifies that this background element is a video. Must be set to:
@@ -10,10 +15,7 @@ type = video
 
 ### `path` (required, string)
 
-Path to the video media file. Defaults to video directory. Supported media files:
-* **Containers:** WebM (`.webm`) and Matroska (`.mkv`) only
-* **Video codecs:** **VP8** and **VP9**
-* **Audio codecs:** **Opus** and **Vorbis**
+Path to the video media file. Defaults to video directory.
 
 ### `volume` (optional, int)
 
