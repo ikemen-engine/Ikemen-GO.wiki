@@ -1,5 +1,9 @@
 # <a name="installing">Installing and distributing</a>
 
+## <a name="building_engine">Building the engine</a>
+
+Refer to BUILDING.md shipped with the engine.
+
 ## <a name="installing_engine">Installing the engine</a>
 
 The latest release version of Ikemen GO is available for download on the [releases page](https://github.com/ikemen-engine/Ikemen-GO/releases). For those who want to test experimental features (at the cost of possible unreported bugs), the nightly version can be found on the releases page [under the "nightly" tag](https://github.com/ikemen-engine/Ikemen-GO/releases/tag/nightly). Both versions of the engine comes with sample content, so it's ready to use right after extracting it.
@@ -68,78 +72,6 @@ As of today only new [lifebar features](Lifebar-features) have been fully docume
 ## <a name="installing_updating">Updating to new engine version</a>
 
 Updating to new version (if you use content that follows guidance present in this article) is a matter of moving over your motif subdirectory, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. About a minute of work total.
-
-# <a name="building_linux">Building on Linux</a>
-
-On Linux it can be compiled executing the following commands on a terminal:
-
-Install golang, git, [GLFW](https://github.com/go-gl/glfw) dependencies, and OpenAL:  
-`sudo apt install golang-go git libgl1-mesa-dev xorg-dev libgtk-3-dev libasound2-dev`
-
-Download Ikemen GO repository:  
-`git clone https://github.com/ikemen-engine/Ikemen-GO.git`
-
-Move to downloaded folder:  
-`cd Ikemen-GO`
-
-Then run the makefile:  
-`make Ikemen_GO_Linux`
-
-`*`**Compatibility Workaround:**  
-To ensure compatibility with your system, append `MESA_GL_VERSION_OVVERIDE=3.0` before your binary, like this: `MESA_GL_VERSION_OVERRIDE=2.1 ./Ikemen_GO` this should fallback to software rendering if necessary.
-
-# <a name="building_macos">Building on MacOS</a>
-
-### Setup the development environment. (execute only once)
-For mac, the easier way is using homebrew. Install homebrew [following these instructions](https://brew.sh)  
-Next, open a terminal and use homebrew to install the dependencies.
-```
-brew install git go
-```
-
-The following packages are not required but they makes it a lot easier to code.  
-`brew install --cask visual-studio-code`
-
-Get the code:  
-`git clone https://github.com/ikemen-engine/Ikemen-GO.git`
-
-### Compiling
-Open a terminal, move to downloaded folder:  
-`cd Ikemen-GO`
-
-Then run the makefile:  
-`make Ikemen_GO_MacOS`
-
-The compiled Ikemen GO binary now should be inside the `bin` folder.
-And now, Ikemen can be opened double clicking `Ikemen_GO.command`, or with the terminal:
-`./bin/Ikemen_GO_MacOS`
-
-# <a name="building_windows">Building on Windows</a>
-
-### Part 1: Setting up the compiler
-
-Step 1: Install MinGW-w64 toolchain. Follow the step called "Installing the MinGW-w64 toolchain" in [this guide](https://code.visualstudio.com/docs/cpp/config-mingw#_installing-the-mingww64-toolchain).
-
------------------------------------------------------------------------------------------
-Step 2: Install Go. The latest version is recommended.
-https://golang.org/
-
------------------------------------------------------------------------------------------
-### Part 2: Building the code
-
-Step 1: Download the repository.
-
-Step 2: Open the Build folder inside the `Ikemen_GO` folder.
-
-Step 3: Run the `build.cmd` file.
-
-You may need to run the command `go mod download` first in the root of the repository (the folder that contains `go.mod`) if this is your first time building. Note that as of this writing, `get.cmd` is currently in the process of being phased out and is generally not recommended.
-
-If done correctly, you should have a new folder called `bin` inside the `Ikemen_GO` folder, containing the compiled executable.
-
-# <a name="building_notes">Building Notes</a>
-
-To to run the executable, you need the `data`, `external` and `font` folders and a screenpack. You can download the screenpack files at this [repo](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack). These files need to be extracted into the `bin` directory alongside the newly-created executable.
 
 # <a name="linux_compatibility">Linux Distro Compatibility</a>
 
