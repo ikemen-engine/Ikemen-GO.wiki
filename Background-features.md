@@ -10,7 +10,10 @@ type = video
 
 ### `path` (required, string)
 
-Path to the video media file. Defaults to video directory.
+Path to the video media file. Defaults to video directory. Supported media files:
+* **Containers:** WebM (`.webm`) and Matroska (`.mkv`) only
+* **Video codecs:** **VP8** and **VP9**
+* **Audio codecs:** **Opus** and **Vorbis**
 
 ### `volume` (optional, int)
 
