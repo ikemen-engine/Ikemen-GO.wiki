@@ -1,8 +1,8 @@
+# <a name="building">Building</a>
+
+Refer to the BUILDING.md file provided with the engine for detailed instructions.
+
 # <a name="installing">Installing and distributing</a>
-
-## <a name="building_engine">Building the engine</a>
-
-Refer to BUILDING.md shipped with the engine.
 
 ## <a name="installing_engine">Installing the engine</a>
 
