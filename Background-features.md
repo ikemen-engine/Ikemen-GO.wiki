@@ -21,6 +21,10 @@ Path to the video media file. Defaults to video directory.
 
 Audio playback volume. Defaults to **100**.
 
+### `loop` (optional, boolean int)
+
+Set to **1** to enable looping. Defaults to **0**.
+
 ### `scale` (optional, string)
 
 Defines how the video is scaled to fit the window. Defaults to **none**.
