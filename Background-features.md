@@ -19,7 +19,7 @@ Path to the video media file. Defaults to video directory.
 
 ### `volume` (optional, int)
 
-Audio playback volume (0–100). Defaults to **100**.
+Audio playback volume. Defaults to **100**.
 
 ### `scale` (optional, string)
 
