@@ -81,6 +81,7 @@ The following work the same as for normal/anim elements unless noted.
 * `yangle` *(nightly)*
 * `projection` *(nightly)*
 * `focallength` *(nightly)*
+* `xshear` *(nightly)*
 
 ## Unsupported background parameters
 
@@ -92,6 +93,3 @@ The following work the same as for normal/anim elements unless noted.
 * `alpha`
 * `mask`
 * `remappal`
-* `facing`
-* `vfacing`
-
