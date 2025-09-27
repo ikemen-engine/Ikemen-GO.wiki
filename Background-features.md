@@ -1,6 +1,6 @@
 # Video Background Element (nightly build only)
 
-This adds a fourth background element type that plays a video as part of the stage. It follows the same `[BG ...]` block format as other elements and participates in draw order exactly like them.
+Ikemen GO adds a fourth background element type that plays a video as part of the background definition. It follows the same `[BG ...]` block format as other elements and participates in draw order exactly like them.
 
 ## Media support
 
