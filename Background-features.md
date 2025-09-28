@@ -40,7 +40,6 @@ Set to **1** to loop the video (defaults to **0**).
 How the video frame is sized into the window (defaults to **none**):
 
 * `none` – No scaling.
-* `center` – No scaling; center the frame; crop/pad as needed.
 * `fit` – Uniform scale to fit entirely inside; letter/pillar-box if needed.
 * `fitwidth` – Match window width; center-crop vertically if taller; otherwise pad.
 * `fitheight` – Match window height; center-crop horizontally if wider; otherwise pad.
@@ -83,13 +82,8 @@ The following work the same as for normal/anim elements unless noted.
 * `focallength` *(nightly)*
 * `xshear` *(nightly)*
 
-## Unsupported background parameters
+## Untested
 
-* `spriteno`
-* `animno`
-* `tile`
-* `tilespacing`
-* `trans` (all modes)
+* `trans`
 * `alpha`
-* `mask`
-* `remappal`
+* `palfx`
