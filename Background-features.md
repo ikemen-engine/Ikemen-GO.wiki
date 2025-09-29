@@ -2,7 +2,7 @@
 
 Some background parameters are carried over from MUGEN, but with their functionality altered.
 
-## <a name="changed_bg">[BG] (elements)</a>
+## <a name="changed_bg">[BG] (shared parameters)</a>
 
 ### <a name="changed_bg_zoomdelta">zoomdelta</a>
 
@@ -50,23 +50,22 @@ This parameter can also be used in an individual background element (`[BG]` bloc
 It is recommended to use PNG/JPEG/embedded image formats for textures. **Compressed DDS** textures are **not** supported.  
 Make sure the world origin of the model is at the camera starting point.
 
-## <a name="new_bgtype">[BG] (type)</a>
 
-### <a name="new_bgtype_video">Video</a> (nightly build only)
+## <a name="new_bgvideo">[BG] (type = video)</a> (nightly build only)
 
 Ikemen GO adds a **video** background type that plays media as a BG element. It uses the usual `[BG ...]` block and participates in draw order like other BG types.
 
-#### Media support
+### Media support
 * **Containers:** WebM (`.webm`), Matroska (`.mkv`)  
 * **Video codecs:** VP8, VP9  
 * **Audio codecs:** Opus, Vorbis  
 > Audio plays if present in the media.
 
-#### Coordinate system & base pivot
+### Coordinate system & base pivot
 * **Stages:** base pivot is the **center of the screen**.  
 * **Motifs & storyboards:** base pivot is the **top-left of the screen**.
 
-#### Parameters (video-specific)
+### Parameters (video-specific)
 >type = `video` (string, required)  
 >Must be set to `video`.
 
@@ -88,14 +87,14 @@ Ikemen GO adds a **video** background type that plays media as a BG element. It 
 
 *Note:* Element-level transforms like `scalestart`/`scaledelta` and camera zoom (`zoomdelta`, `zoomscaledelta`) are applied **in addition** to the size implied by `scalemode`.
 
-#### Standard background parameters
-The following work the same as for normal/anim elements unless noted:  
+### Standard background parameters
+The following work with video the same as for normal/anim elements unless noted:  
 `layerno`, `start`, `delta`, `positionlink`, `id`, `velocity`, `sin.x`, `sin.y`, `scalestart`, `scaledelta`, `zoomdelta`, `zoomscaledelta`, `maskwindow`, `window`, `windowdelta`, `roundpos`, `angle`, `xangle`, `yangle`, `projection`, `focallength`, `xshear`.
 
-#### Untested
+### Untested
 `trans`, `alpha`, `palfx`.
 
-## <a name="new_bg">[BG] (elements)</a>
+## <a name="new_bg">[BG] (shared parameters)</a>
 
 ### <a name="new_bg_angle">Angle</a> (nightly build only)
 
