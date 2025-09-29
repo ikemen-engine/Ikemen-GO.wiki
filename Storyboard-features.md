@@ -1,16 +1,3 @@
-- [[Scenedef]](Storyboard-features/#scenedef)
-  * [skipbutton](Storyboard-features/#scenedef_skipbutton)
-- [[Scene X]](Storyboard-features/#scene)
-  * [bgm.volume](Storyboard-features/#scene_bgmvolume)
-  * [bgm.loopstart](Storyboard-features/#scene_bgmloopstart)
-  * [bgm.loopend](Storyboard-features/#scene_bgmloopend)
-  * [layerX.font.scale](Storyboard-features/#scene_fontscale)
-  * [layerX.font.height](Storyboard-features/#scene_fontheight)
-  * [layerX.palfx](Storyboard-features/#scene_palfx)
-  * [layerX.spacing](Storyboard-features/#scene_spacing)
-  * [layerX.textwindow](Storyboard-features/#scene_textwindow)
-  * [layerX.vel](Storyboard-features/#scene_vel)
-
 # <a name="scenedef">[Scenedef]</a>
 
 ## <a name="scenedef_skipbutton">skipbutton</a>
