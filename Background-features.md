@@ -90,7 +90,7 @@ Ikemen GO adds a **video** background type that plays media as a BG element. It 
 
 #### Standard background parameters
 The following work the same as for normal/anim elements unless noted:  
-`layerno`, `start`, `delta`, `positionlink`, `id`, `velocity`, `sin.x`, `sin.y`, `scalestart`, `scaledelta`, `zoomdelta`, `zoomscaledelta`, `maskwindow`, `window` *(deprecated)*, `windowdelta`, `roundpos`, `angle`, `xangle` *(nightly)*, `yangle` *(nightly)*, `projection` *(nightly)*, `focallength` *(nightly)*, `xshear` *(nightly)*.
+`layerno`, `start`, `delta`, `positionlink`, `id`, `velocity`, `sin.x`, `sin.y`, `scalestart`, `scaledelta`, `zoomdelta`, `zoomscaledelta`, `maskwindow`, `window`, `windowdelta`, `roundpos`, `angle`, `xangle`, `yangle`, `projection`, `focallength`, `xshear`.
 
 #### Untested
 `trans`, `alpha`, `palfx`.
