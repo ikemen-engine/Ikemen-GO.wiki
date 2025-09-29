@@ -2,35 +2,6 @@
 
 Some stage parameters are carried over from MUGEN, but with their functionality altered.  
 
-
-## <a name="changed_bg">[BG] (elements)</a>
-
-
-### <a name="changed_bg_zoomdelta">zoomdelta</a>
-
->zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
->Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
-
-The second item of zoomdelta is not read in MUGEN 1.1, but here it is processed as Y direction zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
-
-
-### <a name="changed_bg_layerno">layerno</a> (nightly build only)
-
->layerno = *layer_number* (int)  
->Specifies the stage layer on which the element will be drawn  
-
-In addition to 0 and 1, this parameter now also accepts -1.  
-Elements in layer -1 will be drawn behind layer 0. While this does not alter stage functionality itself, it can allow characters to be drawn between the elements in those two layers.  
-
-Note: For the sake of backwards compatibility, currently this feature only works in stages with `ikemenversion`.
-
-
-## <a name="changed_bgctrl">[BGCtrl] (controllers)</a>
-
-### <a name="changed_bgctrl_sinxy">SinX and SinY</a>
-
-MUGEN 1.1 has a bug that `SinX` and `SinY` of a `BGctrl` ignore the `BGCtrlDef` looptime. Therefore, in Ikemen GO, the movement of SinX and SinY of a stage created with MUGEN 1.1 in mind may look strange. This can be solved by matching the looptime of BGCtrlDef and the two items (period) of the value of SinX and SinY.
-
 ## <a name="changed_camera">[Camera]</a>
 
 ### <a name="changed_camera_boundhigh">Skipped zoomout processing of boundhigh</a>
@@ -91,137 +62,15 @@ The `offset` parameter will offset the player's shadow by `offset_x`,`offset_y` 
 
 The `window` parameter forms a rectangle relative to the stage, outside of which shadows will not be drawn.
 
-# <a name="new_bg">New Stage Parameters</a>
+# <a name="new">New Stage Parameters</a>
 
 Below are new parameters exclusive to Ikemen GO.  
 
-
-## <a name="new_bg">[BG] (elements)</a>
-
-
-### <a name="new_bg_angle">Angle (nightly build only)</a>
-
->Angle = angle (int)  
->Specifies the angle of the BG Element.Defaults to 0.  
-
-
-### <a name="new_bg_xangle">XAngle (nightly build only)</a>
-
->Angle = xangle (int)  
->Specifies the xangle of the BG Element.Defaults to 0.  
-
-### <a name="new_bg_yangle">YAngle (nightly build only)</a>
-
->Angle = yangle (int)  
->Specifies the yangle of the BG Element.Defaults to 0.  
-
-
-### <a name="new_bg_autoresizeparallax">AutoResizeParallax</a>
-
->AutoResizeParallax = resize_flag (boolean)  
->Set to 1 to auto correct the parallax size when zooming out. Defaults to 0.  
-
-Specifies whether to automatically adjust the size of the `parallax` when zooming out. Omitted by default. By setting this to 0 and specifying *ZoomDelta*, you can reproduce the same behavior as when the `parallax` zooms out in MUGEN 1.1.
-
-
-### <a name="new_bg_xbottomzoomdelta">XBottomZoomDelta</a>
-
->XBottomZoomDelta = xzoom (float)  
->Specifies the X scale reduction rate of the bottom edge of the image when zooming out. Omitted by default.  
-
-This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom surface becomes abnormally small and freezes when it is severely zoomed out on a stage using `parallax` (this behavior is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#new_bg_autoresizeparallax) is set to 1.
-
-
-### <a name="new_bg_projection">projection (nightly build only)</a>
-
->Projection = projection (string)   
->perspective: distortion relative to the center of the screen  
->perspective2: distortion relative to the sprite  
->ortographic: no distortion  
-defaults to orthographic  
-
-
-### <a name="new_bg_focallength">FocalLength (nightly build only)</a>
-
->FocalLength = focallength (float)  
->Focal Length of the projection. Does nothing when projection is not perspective or perspective2.  
-
-
-### <a name="new_bg_xshear">Xshear (nightly build only)</a>
-
->xshear = xshear (float)  
-
-Specifies the amount of horizontal shearing to apply to the bg element. Defaults to 0.
-
-
-### <a name="new_bg_zoomscaledelta">ZoomScaleDelta</a>
-
->ZoomScaleDelta = zscale_dx, zscale_dy (float, float)  
->Reverse-correction of ZoomDelta. Defaults to 0,0.  
-
-A parameter for the BG layer. Can apply an inverse correction to Zoomdelta. Mainly used to correct the distortion of the image ratio when zooming out. Reads two values for x and y, and it is also possible to apply the inverse correction only to one side by omitting one.
-
-
-## <a name="new_bgctrl">[BGCtrl] (controllers)</a>
-
-### <a name="new_bgctrl_palfx">PalFX</a>
-
-Works like char PalFX, but for background elements instead. The effect gets applied permanently, due to how `BGCtrl`s work, so, to reset it, you just simply have to declare it with empty parameters, as all of them are optional. Using BGPalFX in a char will temporarily override all PalFX `BGCtrl`.
-
-Example syntax:
-
-```ini
-TODO
-```
-
-### <a name="new_bgctrl_remappal">RemapPal</a>
-
-Remaps  a palette from stage sff file to another palette from the same file. This can be used to perform static palette changes without having to duplicate sprites, and be able to remap palettes dynamically using ModifyBGCtrl. Example syntax:
-
-```ini
-[BGCtrl 1]
-type = RemapPal
-time = 200
-source = 0,0
-dest = 2,5
-```
-
-### <a name="new_bgctrl_sctrlid">SctrlId</a>
-
->sctrlid = *ID* (int)  
-
-Specifies an ID number to refer to this background controller block by. This is used to allow a character's [ModifyBGCtrl](State-controllers-(new)#modifybgctrl) state controller to specify which of the stage's background controller should be affected. Different background controller elements can share the same ID number if necessary.  
-
-
-## <a name="new_bgdef">[BGDef] (definition)</a>
-
-### <a name="new_bgdef_roundpos">RoundPos</a>
-
->RoundPos = *round_flag* (bool)  
-
-Set to 1 to round the position of background elements to floor, emulating the behavior of older MUGEN versions. Defaults to 1 if `mugenversion` is below 1.0 and `ikemenversion` is 0, i.e., for older stages. Otherwise defaults to 1.  
-  
-This parameter can also be used in an individual background element (`[BG]` block).  
-
-### <a name="new_bgdef_model">Model</a> (nightly build only)
-
->Model= *model_file* (string)  
-
-Filename of a 3D model file.
-
-Supported file types are gltf and glb.
-
-It is recommended to use PNG/JPEG/embedded image format for textures. Compressed dds textures are not supported.
-
-Make sure the world origin of the model is at the camera starting point.
-
 ## <a name="new_camera">[Camera]</a>
-
 
 ### <a name="new_camera_autocenter">AutoCenter</a> (nightly build only)
 
 Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
-
 
 ### <a name="new_camera_boundhighzoomdelta">BoundHighZoomDelta</a> (nightly build only)
 
