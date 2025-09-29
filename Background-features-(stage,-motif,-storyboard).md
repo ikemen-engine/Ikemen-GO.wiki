@@ -1,5 +1,7 @@
 # <a name="changed">Changes to Background Parameters</a>
 
+Some background parameters are carried over from MUGEN, but with their functionality altered.
+
 ## <a name="changed_bg">[BG] (elements)</a>
 
 ### <a name="changed_bg_zoomdelta">zoomdelta</a>
