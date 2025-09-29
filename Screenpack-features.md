@@ -1,8 +1,3 @@
-- [New parameters](Screenpack-features/#parameters)
-- [Disabling elements, adjusting order](Screenpack-features/#order)
-- [Grouping elements, submenus](Screenpack-features/#submenus)
-- [select.def parameters and options](Screenpack-features/#select)
-
 # <a name="parameters">New parameters</a>
 
 There are many new screenpack parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameters may change without notice. Refer to [this article](Miscellaneous-Info#installing_mugen) for information how to update mugen screenpacks to use Ikemen GO features.
