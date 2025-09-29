@@ -30,6 +30,69 @@ This can be solved by **matching the looptime of `BGCtrlDef`** and the **period*
 
 Below are new parameters exclusive to Ikemen GO.
 
+## <a name="new_bgdef">[BGDef] (definition)</a>
+
+### <a name="new_bgdef_roundpos">RoundPos</a>
+
+>RoundPos = *round_flag* (bool)  
+>Set to 1 to round the position of background elements to floor, emulating older MUGEN behavior.
+
+Defaults to **1** if `mugenversion` is below **1.0** and `ikemenversion` is **0** (older stages). Otherwise defaults to **1**.  
+This parameter can also be used in an individual background element (`[BG]` block).
+
+### <a name="new_bgdef_model">Model</a> (nightly build only)
+
+>Model = *model_file* (string)  
+>Filename of a 3D model file. Supported: **gltf**, **glb**.
+
+It is recommended to use PNG/JPEG/embedded image formats for textures. **Compressed DDS** textures are **not** supported.  
+Make sure the world origin of the model is at the camera starting point.
+
+## <a name="new_bgtype">[BG] (type)</a>
+
+### <a name="new_bgtype_video">Video</a> (nightly build only)
+
+Ikemen GO adds a **video** background type that plays media as a BG element. It uses the usual `[BG ...]` block and participates in draw order like other BG types.
+
+#### Media support
+* **Containers:** WebM (`.webm`), Matroska (`.mkv`)  
+* **Video codecs:** VP8, VP9  
+* **Audio codecs:** Opus, Vorbis  
+> Audio plays if present in the media.
+
+#### Coordinate system & base pivot
+* **Stages:** base pivot is the **center of the screen**.  
+* **Motifs & storyboards:** base pivot is the **top-left of the screen**.
+
+#### Parameters (video-specific)
+>type = `video` (string, required)  
+>Must be set to `video`.
+
+>path = *filepath* (string, required)  
+>Path to the media file. By default resolves relative to the engine’s **video** directory (absolute paths also supported).
+
+>volume = *volume* (int, optional)  
+>Audio playback volume. Defaults to **100**.
+
+>loop = *loop_flag* (boolean int, optional)  
+>Set to **1** to loop the video. Defaults to **0**.
+
+>scalemode = *mode* (string, optional)  
+>How the video frame is sized into the window. Defaults to **none**.  
+>`none` (no scaling) · `fit` (uniform fit, letter/pillar-box if needed) · `fitwidth` (match width; crop/pad height) · `fitheight` (match height; crop/pad width) · `zoomfill` (uniform cover; center-crop overflow) · `stretch` (non-uniform fill; may distort).
+
+>scalefilter = *filter* (string, optional)  
+>Scaling filter. Defaults to **fastbilinear**. Options: `lanczos`, `fastbilinear`, `bilinear`, `bicubic`, `experimental`, `neighbor`, `area`, `bicublin`, `gauss`, `sinc`, `spline`.
+
+*Note:* Element-level transforms like `scalestart`/`scaledelta` and camera zoom (`zoomdelta`, `zoomscaledelta`) are applied **in addition** to the size implied by `scalemode`.
+
+#### Standard background parameters
+The following work the same as for normal/anim elements unless noted:  
+`layerno`, `start`, `delta`, `positionlink`, `id`, `velocity`, `sin.x`, `sin.y`, `scalestart`, `scaledelta`, `zoomdelta`, `zoomscaledelta`, `maskwindow`, `window` *(deprecated)*, `windowdelta`, `roundpos`, `angle`, `xangle` *(nightly)*, `yangle` *(nightly)*, `projection` *(nightly)*, `focallength` *(nightly)*, `xshear` *(nightly)*.
+
+#### Untested
+`trans`, `alpha`, `palfx`.
+
 ## <a name="new_bg">[BG] (elements)</a>
 
 ### <a name="new_bg_angle">Angle</a> (nightly build only)
@@ -86,54 +149,6 @@ Defaults to `orthographic`.
 
 Applies an inverse correction to `ZoomDelta`, mainly to correct image ratio distortion when zooming out. Reads two values for X and Y; you may apply the correction to just one axis by omitting the other.
 
-### <a name="new_bg_video">Video</a> (nightly build only)
-
-Ikemen GO adds a background element type that plays a **video** as part of the background definition. It follows the same `[BG ...]` block format as other elements and participates in draw order exactly like them.
-
-#### Media support
-
-* **Containers:** WebM (`.webm`), Matroska (`.mkv`)  
-* **Video codecs:** VP8, VP9  
-* **Audio codecs:** Opus, Vorbis  
-> Audio plays if present in the media.
-
-#### Coordinate system & base pivot
-
-* **Stages:** base pivot is the **center of the screen**.  
-* **Motifs & storyboards:** base pivot is the **top-left of the screen**.
-
-#### Parameters (video-specific)
-
->type = `video` (string, required)  
->Must be set to `video`.
-
->path = *filepath* (string, required)  
->Path to the media file. By default resolves relative to the engine’s **video** directory (absolute paths also supported).
-
->volume = *volume* (int, optional)  
->Audio playback volume. Defaults to **100**.
-
->loop = *loop_flag* (boolean int, optional)  
->Set to **1** to loop the video. Defaults to **0**.
-
->scalemode = *mode* (string, optional)  
->How the video frame is sized into the window. Defaults to **none**.  
->`none` (no scaling) · `fit` (uniform fit, letter/pillar-box if needed) · `fitwidth` (match width; crop/pad height) · `fitheight` (match height; crop/pad width) · `zoomfill` (uniform cover; center-crop overflow) · `stretch` (non-uniform fill; may distort).
-
->scalefilter = *filter* (string, optional)  
->Scaling filter. Defaults to **fastbilinear**. Options: `lanczos`, `fastbilinear`, `bilinear`, `bicubic`, `experimental`, `neighbor`, `area`, `bicublin`, `gauss`, `sinc`, `spline`.
-
-*Note:* Element-level transforms like `scalestart`/`scaledelta` and camera zoom (`zoomdelta`, `zoomscaledelta`) are applied **in addition** to the size implied by `scalemode`.
-
-#### Standard background parameters
-
-The following work the same as for normal/anim elements unless noted:  
-`layerno`, `start`, `delta`, `positionlink`, `id`, `velocity`, `sin.x`, `sin.y`, `scalestart`, `scaledelta`, `zoomdelta`, `zoomscaledelta`, `maskwindow`, `window` *(deprecated)*, `windowdelta`, `roundpos`, `angle`, `xangle` *(nightly)*, `yangle` *(nightly)*, `projection` *(nightly)*, `focallength` *(nightly)*, `xshear` *(nightly)*.
-
-#### Untested
-
-`trans`, `alpha`, `palfx`.
-
 ## <a name="new_bgctrl">[BGCtrl] (controllers)</a>
 
 ### <a name="new_bgctrl_palfx">PalFX</a>
@@ -172,21 +187,3 @@ dest = 2,5
 >Specifies an ID number to refer to this background controller block by.
 
 Used so a character’s [`ModifyBGCtrl`](State-controllers-(new)#modifybgctrl) can target specific stage background controllers. Different controllers may share the same ID if necessary.
-
-## <a name="new_bgdef">[BGDef] (definition)</a>
-
-### <a name="new_bgdef_roundpos">RoundPos</a>
-
->RoundPos = *round_flag* (bool)  
->Set to 1 to round the position of background elements to floor, emulating older MUGEN behavior.
-
-Defaults to **1** if `mugenversion` is below **1.0** and `ikemenversion` is **0** (older stages). Otherwise defaults to **1**.  
-This parameter can also be used in an individual background element (`[BG]` block).
-
-### <a name="new_bgdef_model">Model</a> (nightly build only)
-
->Model = *model_file* (string)  
->Filename of a 3D model file. Supported: **gltf**, **glb**.
-
-It is recommended to use PNG/JPEG/embedded image formats for textures. **Compressed DDS** textures are **not** supported.  
-Make sure the world origin of the model is at the camera starting point.
