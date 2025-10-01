@@ -1849,6 +1849,33 @@ Example:
 trigger1 = PrevStateType = C
 ```
 
+## <a name="new_projclsnoverlap">ProjClsnOverlap</a> (nightly build only)
+
+Returns true if the projectile's collision box (either clsn1 or clsn2) overlaps with another player's collision boxes.  
+This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
+If you want to specify a projectile with a specific projID, create a loop process that combines the projID with ProjVar.  
+
+>Format:  
+>ProjClsnOverlap(index, playerID, box_type)
+>  
+>Arguments:  
+>index  
+>An index number based on all projectiles owned by the player.  
+>The index is equivalent to the index when -1 is specified for the ID in ProjVar.  
+>
+>playerID  
+>The ID of the player against which to check the overlap  
+>  
+>box_type  
+>The target's collision box type. Valid values are clsn1, clsn2, and size  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = ProjClsnOverlap(var(3), p2,ID, clsn2)
+```
+
 ## <a name="new_projvar">ProjVar</a> (nightly build only)
 
 Returns the specified projectile parameter. Use -1 for ID to iterate over all projectiles.
