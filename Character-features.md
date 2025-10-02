@@ -1,5 +1,26 @@
 Character files have the following new features.
 
+
+# <a name="air">Animations</a>
+
+The character's animations file (referenced to as `anim` in the character's DEF file) has the following new features.  
+
+
+## <a name="air_transparency">Transparency</a> (nightly build only)
+
+### <a name="air_transparency_sub">Sub</a>
+
+The `S` (subtractive) transparency is now also compatible with the alpha parameters, including interpolation.  
+
+Example
+```ini
+[Begin Action 140]
+140,0, 0,0, 59, , SS0D256
+Interpolate Blend
+140,0, 0,0, 1, , SS256D0
+```
+
+
 # <a name="cmd">Commands</a>
 
 The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
