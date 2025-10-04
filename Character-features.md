@@ -191,6 +191,11 @@ The default channel for hitsounds. Defaults to `-1`, meaning the sound will play
 The [Size] constants group accepts the following new constants.  
 
 
+### <a name="cns_size_air_sizebox">air.sizebox</a> (nightly build only)
+
+Defines the character's width and height while jumping. See `stand.sizebox`.
+
+
 ### <a name="cns_size_attack_dist_width">attack.dist.width</a> (nightly build only)
 
 Sets the default attack distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: `front` and `back`.  
@@ -205,23 +210,21 @@ Sets the default attack distance that can trigger an enemy's proximity guard in 
 Sets the default attack distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: `top` and `bottom`.  
 
 
-### <a name="cns_size_height_crouch">height.crouch</a> (nightly build only)
+### <a name="cns_size_crouch_sizebox">crouch.sizebox</a> (nightly build only)
 
-Sets the character's height value while crouching.
+Defines the character's width and height while crouching. See `stand.sizebox`.
 
-### <a name="cns_size_height_crouch">height.air</a> (nightly build only)
 
-Sets the character's height value while in the air. Takes two parameters: `top`and `bottom`.
+### <a name="cns_size_down_sizebox">down.sizebox</a> (nightly build only)
 
-### <a name="cns_size_height_crouch">height.down</a> (nightly build only)
-
-Sets the character's height value while lying down.
+Defines the character's width and height while lying down. See `stand.sizebox`.
 
 
 ### <a name="cns_size_proj_attack_dist_width">proj.attack.dist.width</a> (nightly build only)
 
 Sets the default projectile distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: `front` and `back`.  
 The back distance allow a player's projectile to be behind the enemy and still allow them to enter proximity guard.
+
 
 ### <a name="cns_size_proj_attack_dist_height">proj.attack.dist.height</a> (nightly build only)
 
@@ -235,6 +238,19 @@ Sets the default projectile distance that can trigger an enemy's proximity guard
 ### <a name="cns_size_pushfactor">pushfactor</a> (nightly build only)
 
 The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Defaults to `1.0`.
+
+
+### <a name="cns_size_stand_sizebox">stand.sizebox</a> (nightly build only)
+
+Defines the character's width and height while standing. Uses the same rectangle format as Clsn boxes. Overrides legacy size constants like `ground.front` or `height`.
+
+Format:  
+> stand.sizebox = *back_width*, *top_height*, *front_width*, *bottom_height*
+
+Example
+```ini
+stand.sizebox = -15, -60, 16, 0
+```
 
 
 ### <a name="cns_size_weight">weight</a> (nightly build only)
