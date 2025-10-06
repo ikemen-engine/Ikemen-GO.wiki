@@ -1499,18 +1499,18 @@ ReversalDef can also use the new HitDef parameters. In addition it has the follo
 
 >reversal.guardflag = *hit_flags* (string)  
 
-Only hits containing the specified flags in their `guardflag` will be overridden.
+Only hits containing the specified flags in their `guardflag` will be countered.
 
 
 ### <a name="changed_reversaldef_reversalguardflagnot">reversal.guardflag.not</a> (nightly build only)
 
 >reversal.guardflag.not = *hit_flags* (string)  
 
-Hits containing the specified flags in their `guardflag` will not be overridden.
+Hits containing the specified flags in their `guardflag` will not be countered.
 
 Example:  
 ```ini
-[State Test]; Override attacks that can be blocked crouching but not standing (lows)
+[State Test]; Counter attacks that can be blocked crouching but not standing (lows)
 type = ReversalDef
 trigger1 = 1
 reversal.attr = SCA, AA
