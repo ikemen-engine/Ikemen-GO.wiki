@@ -550,6 +550,18 @@ Note: This state controller was briefly named `ModifyChar` during development. A
 >  
 >Optional parameters:  
 >  
+>ailevel = *ailevel* (int)  
+>Sets the character's ailevel.  
+>  
+>alive = *flag* (bool)  
+>Toggles the character's alive flag on or off.  
+>  
+>attack = *attack_value* (int)  
+>Changes the player's attack value.  
+>  
+>defence = *defence_value* (int)  
+>Changes the player's defence value.  
+>  
 >displayname = *name*(string)  
 >Changes the character's displayname.  
 >  
