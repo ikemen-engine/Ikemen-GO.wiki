@@ -1637,7 +1637,7 @@ Zoom was a beta feature in Mugen 1.1. It is a fully functional state controller 
 
 ### <a name="changed_zoom_camerabound">CameraBound</a>
 
-If set to 1, the zoom position is restricted to the current camera position. Defaults to 0.
+If set to 1, the zoom position is restricted to the current camera position. Defaults to 1.
 
 ### <a name="changed_zoom_lag">Lag</a>
 
@@ -1653,7 +1653,7 @@ The camera zoom factor as a float. Values greater than 1 zoom in, while values b
 
 ### <a name="changed_zoom_stagebound">StageBound</a>
 
-If set to 1, the zoom position is restricted to the stage boundaries. Defaults to 0.
+If set to 1, the zoom position is restricted to the stage boundaries. Defaults to 1.
 
 ### <a name="changed_zoom_time">Time</a>
 
