@@ -140,6 +140,9 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >- default arcade path: characters chosen in select screen  
 >- default story mode: previously assigned chars  
 >  
+>**p1pal** = *num* (int) (nighty build only)  
+>Forces particular pal to p1.  
+>  
 >**p1numchars** = *num* (int)  
 >Forces particular team size.  
 >- default arcade path: team size chosen during select screen, but not less than p1char count  
@@ -169,6 +172,9 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side.  
 >- default arcade path: random characters with the particular *order*, up to the team size chosen in the select screen  
 >- default story mode: 1 random characters with the particular *order*  
+>  
+>**p2pal** = *num* (int) (nighty build only)  
+>Forces particular pal to p2.  
 >  
 >**p2numchars** = *num* (int)  
 >Forces particular team size.  
