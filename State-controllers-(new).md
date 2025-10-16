@@ -886,6 +886,48 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
 
+## <a name="new_overrideclsn">OverrideClsn</a> (nightly build only)
+
+This state controller allows you to directly modify a player’s collision boxes without changing their animation.
+
+**Required parameters**  
+None.
+
+**Optional parameters**  
+
+- **group** = *group* (int)  
+The type of collision box to override.  
+Valid values: `Clsn1`, `Clsn2`, `Size`, `None`.  
+Using `None` removes all active Clsn overrides.  
+Defaults to `None`.  
+
+- **index** = *index* (int)  
+The index of the box to modify.  
+Use `-1` to affect all boxes.  
+Using an out-of-bounds index will append a new box.  
+Defaults to `0`.  
+
+- **rect** = *x1, y1, x2, y2* (float)  
+The rectangle, or coordinates for the box.  
+Using `0, 0, 0, 0` removes the box.
+
+**Examples**
+
+```ini
+[State Test]; Force player to have at least one Clsn1 box
+type = OverrideClsn
+trigger1 = 1
+group = Clsn1
+index = 0
+rect = 0, -100, 50, -50
+```
+
+```
+# Remove all Clsn2 boxes from the player
+overrideClsn{group: Clsn2; index = -1; rect = 0, 0, 0, 0}
+```
+
+
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
