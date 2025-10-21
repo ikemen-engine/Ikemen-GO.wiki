@@ -1243,10 +1243,11 @@ This state controller allows modifying parameters of a char's Shadow
 >none  
 >
 >Optional parameters:  
->color = *r*, *g*, *b* (int), (int), (int)  
+>anim = *anim_no* (int)  
+>color = *r*, *g*, *b* (int, int, int)  
 >intensity = intensity (int)  
->offset = *x*, *y* (float), (float)  
->window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
+>offset = *x*, *y* (float, float)  
+>window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
 >xshear = xshear (float)  
 >yscale = yscale (float)  
 >projection = projection (string)   
@@ -1261,10 +1262,11 @@ This state controller allows modifying parameters of a char's Reflection
 >none  
 >
 >Optional parameters:  
->color = *r*, *g*, *b* (int), (int), (int)  
+>anim = *anim_no* (int)  
+>color = *r*, *g*, *b* (int, int, int)  
 >intensity = intensity (int)  
->offset = *x*, *y* (float), (float)  
->window = *x1*, *y1*, *x2*, *y2* (float), (float), (float), (float)  
+>offset = *x*, *y* (float, float)  
+>window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
 >xshear = xshear (float)  
 >yscale = yscale (float)  
 >projection = projection (string)   
