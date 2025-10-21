@@ -650,6 +650,25 @@ teamside = 2
 ```
 
 
+## <a name="new_modifyReflection">ModifyReflection</a> (nightly build only)
+
+This state controller allows modifying parameters of a char's Reflection
+
+>Required parameters:  
+>none  
+>
+>Optional parameters:  
+>anim = *anim_no* (int)  
+>color = *r*, *g*, *b* (int, int, int)  
+>intensity = intensity (int)  
+>offset = *x*, *y* (float, float)  
+>window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
+>xshear = xshear (float)  
+>yscale = yscale (float)  
+>projection = projection (string)   
+>focallength = focallength (float)   
+
+
 ## <a name="new_modifyreversaldef">ModifyReversalDef</a> (nightly build only)
 
 Using this state controller will update the specified parameters of the player's currently active `ReversalDef`. Has no effect if no `ReversalDef` is active.
@@ -667,6 +686,25 @@ trigger1 = AnimElem = 4
 reversal.attr = S, AA
 fall = 0
 ```
+
+
+## <a name="new_modifyShadow">ModifyShadow</a> (nightly build only)
+
+This state controller allows modifying parameters of a char's Shadow
+
+>Required parameters:  
+>none  
+>
+>Optional parameters:  
+>anim = *anim_no* (int)  
+>color = *r*, *g*, *b* (int, int, int)  
+>intensity = intensity (int)  
+>offset = *x*, *y* (float, float)  
+>window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
+>xshear = xshear (float)  
+>yscale = yscale (float)  
+>projection = projection (string)   
+>focallength = focallength (float)   
 
 
 ## <a name="new_modifysnd">ModifySnd</a> (nightly build only)
@@ -1236,44 +1274,6 @@ type = ScoreAdd
 trigger1 = AnimElem = 21
 value = 100
 ```
-
-
-## <a name="new_modifyShadow">ModifyShadow</a> (nightly build only)
-
-This state controller allows modifying parameters of a char's Shadow
-
->Required parameters:  
->none  
->
->Optional parameters:  
->anim = *anim_no* (int)  
->color = *r*, *g*, *b* (int, int, int)  
->intensity = intensity (int)  
->offset = *x*, *y* (float, float)  
->window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
->xshear = xshear (float)  
->yscale = yscale (float)  
->projection = projection (string)   
->focallength = focallength (float)   
-
-
-## <a name="new_modifyReflection">ModifyReflection</a> (nightly build only)
-
-This state controller allows modifying parameters of a char's Reflection
-
->Required parameters:  
->none  
->
->Optional parameters:  
->anim = *anim_no* (int)  
->color = *r*, *g*, *b* (int, int, int)  
->intensity = intensity (int)  
->offset = *x*, *y* (float, float)  
->window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
->xshear = xshear (float)  
->yscale = yscale (float)  
->projection = projection (string)   
->focallength = focallength (float)   
 
 
 ## <a name="new_tagin">TagIn</a>
