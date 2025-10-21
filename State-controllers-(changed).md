@@ -1554,12 +1554,19 @@ layerno = -1
 ```
 
 
+## <a name="changed_superpause">SuperPause</a>
+
+### <a name="changed_superpause_brightness">Brightness</a> (nightly build only)
+
+Determines how much the screen should darken during the pause. Valid values are between 0 (pitch black) and 255 (no change). Defaults to 128 (same as old `darken` parameter).
+
+
 ## <a name="changed_targetbind">TargetBind parameters</a>
 
 
 ### <a name="changed_targetbind_index">Index</a> (nightly build only)
 
-The index of the target to be affected. Defaults to -1 (all). 
+The index of the target to be affected. Defaults to -1 (all).  
 
 
 ### <a name="changed_targebind_pos">Pos (changed)</a> (nightly build only)
