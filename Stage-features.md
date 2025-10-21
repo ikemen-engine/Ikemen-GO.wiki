@@ -16,7 +16,7 @@ in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected vari
 
 ### <a name="changed_reflection_matching_params">Same parameters as `[Shadow]` group</a> (nightly build only)
 
-In addition to `layerno`, `[Reflection]` now supports all of the same parameters as the original `[Shadow]` group (Color, YScale, and XShear).
+In addition to new parameters, reflections now support all of the same parameters as the original `[Shadow]` group (`color`, `yscale`, and `fade.range`).
 
 ### <a name="changed_reflection_layerno">layerno</a> (nightly build only)
 
@@ -33,12 +33,20 @@ Stage reflections can now use `layerno = -1` in order to draw the reflections be
 
 The `offset` parameter will offset the player's reflection by `offset_x`,`offset_y` amount.  
 
-### <a name="changed_relfection_window">Window</a>
+
+### <a name="changed_reflection_window">Window</a>
 
 >window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
 >Specifies the size of a rectangle relative to the stage
 
 The `window` parameter forms a rectangle relative to the stage, outside of which reflections will not be drawn.
+
+
+### <a name="changed_reflection_ydelta">YDelta</a> (nightly build only)
+
+>ydelta = *delta* (float)  
+
+Determines how closely the reflection will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the reflection not move in the y-axis, and other values scale linearly.
 
 
 ## <a name="changed_shadow">[Shadow]</a>
@@ -55,12 +63,21 @@ The `color` parameter will be disabled if the stage's `mugenversion` is 1.1 and 
 
 The `offset` parameter will offset the player's shadow by `offset_x`,`offset_y` amount.  
 
+
 ### <a name="changed_shadow_window">Window</a>
 
 >window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
 >Specifies the size of a rectangle relative to the stage
 
 The `window` parameter forms a rectangle relative to the stage, outside of which shadows will not be drawn.
+
+
+### <a name="changed_shadow_ydelta">YDelta</a> (nightly build only)
+
+>ydelta = *delta* (float)  
+
+Determines how closely the shadow will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the shadow not move in the y-axis, and other values scale linearly.
+
 
 # <a name="new">New Stage Parameters</a>
 
