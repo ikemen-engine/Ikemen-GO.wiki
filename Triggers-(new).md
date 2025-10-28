@@ -2535,3 +2535,24 @@ Returns the value of the player's xshear applied with TransformSprite sctrl.
 ```ini
 trigger1 = xshear > 40
 ```
+
+## <a name="new_zoomvar">ZoomVar</a> (nightly build only)
+
+Allows checking the scale, pos x, pos y, lag, and remaining time of the currently Zoom sctrl.
+
+>Format:  
+>ZoomVar(param_name)
+>  
+>Arguments:  
+>param_name  
+>The name of the variable to check. Valid values are:  
+>scale, pos.x, pos.y, lag, time  
+>  
+>Return type:  
+>int or float
+
+```ini
+trigger1 = ZoomVar(scale) < 0.9
+trigger2 = ZoomVar(pos.x) >= 100
+
+```
