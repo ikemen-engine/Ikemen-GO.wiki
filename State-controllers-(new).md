@@ -926,6 +926,28 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >Details:  
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
+## <a name="new_modifytext">ModifyText</a> (nighty build only)
+
+Using this state controller will update the specified parameters for the texts with the specified ID. Syntax is essentially the same as for Text sctrl.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>ID = text_id (int)  
+>The ID of the texts to modify. Defaults to -1 (all the player's texts)  
+>index = text_index (int)  
+>The index of the texts to modify. Defaults to -1 (all the player's texts)  
+```ini
+[State Test]
+type = ModifyText
+trigger = 1
+ID = 50   ;Modify text with this ID
+index = 0 ;Modify the first instance of this text
+velocity = .3, 0
+scale = 4, 4
+params = animElemNo(0) ;Update params
+```
 
 ## <a name="new_overrideclsn">OverrideClsn</a> (nightly build only)
 
