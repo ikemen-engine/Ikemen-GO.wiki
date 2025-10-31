@@ -1489,8 +1489,8 @@ Text controller is used for displaying text on screen.
 >scale = *x_scale, y_scale* (float, float)  
 >Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.  
 >  
->color = *r, g, b* (int, int, int)  
->Color adjustment values for the font. Defaults to 256,256,256 (no color adjustment).  
+>color = *r, g, b, a* (int, int, int, int)  
+>Color adjustment values for the font. Defaults to 256,256,256,256 (no color adjustment). Alpha is nightly only.  
 >
 >id = *id_no* (int) (nightly build only)  
 >Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
