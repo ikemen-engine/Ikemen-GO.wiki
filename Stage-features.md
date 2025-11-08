@@ -42,11 +42,20 @@ The `offset` parameter will offset the player's reflection by `offset_x`,`offset
 The `window` parameter forms a rectangle relative to the stage, outside of which reflections will not be drawn.
 
 
+### <a name="changed_reflection_xscale">XScale</a> (nightly build only)
+
+>xscale= *scale* (float)  
+
+Determines the horizontal scale of the reflection.  
+Defaults to 1.  
+
+
 ### <a name="changed_reflection_ydelta">YDelta</a> (nightly build only)
 
 >ydelta = *delta* (float)  
 
-Determines how closely the reflection will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the reflection not move in the y-axis, and other values scale linearly.
+Determines how closely the reflection will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the reflection not move in the y-axis, and other values scale linearly.  
+Defaults to 1.  
 
 
 ## <a name="changed_shadow">[Shadow]</a>
@@ -72,11 +81,20 @@ The `offset` parameter will offset the player's shadow by `offset_x`,`offset_y` 
 The `window` parameter forms a rectangle relative to the stage, outside of which shadows will not be drawn.
 
 
+### <a name="changed_shadow_xscale">XScale</a> (nightly build only)
+
+>xscale= *scale* (float)  
+
+Determines the horizontal scale of the shadow.  
+Defaults to 1.  
+
+
 ### <a name="changed_shadow_ydelta">YDelta</a> (nightly build only)
 
 >ydelta = *delta* (float)  
 
-Determines how closely the shadow will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the shadow not move in the y-axis, and other values scale linearly.
+Determines how closely the shadow will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the shadow not move in the y-axis, and other values scale linearly.  
+Defaults to 1.  
 
 
 # <a name="new">New Stage Parameters</a>
