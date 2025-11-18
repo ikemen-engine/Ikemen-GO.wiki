@@ -451,24 +451,3 @@ For performance reasons, `VarRangeSet` has been capped at setting 2500 variables
 ```ini
 trigger1 = var(12345) > 0
 ```
-
-# <a name="preload_sff">Preloading Alt Portraits</a> (nightly build only)
-
-Ikemen GO supports preloading alternative portrait sprites when using characters that rely on multiple .def files.  
-This can be achieved by creating an auxiliary SFF file containing the desired portrait sprites (e.g., 9000,0, 9000,1) and any required idle sprites   (e.g., group 0,0).  
-The file must follow a specific naming convention:  
-
-```ini
-<defname>_preload.sff
-```
-
-## <a name="preload_sff">Example</a>
-If the roster includes Ryu and Evil Ryu, and both modes share the same base character while using different .def files, you can create an SFF containing   the portrait and idle sprites intended for the Evil Ryu variant.  
-Name this file:  
-
-```
-EvilRyu_preload.sff
-```
-
-Place the _preload.sff file in the character’s directory.  
-When loading the character, Ikemen GO will automatically detect this preload file and load its sprites first, allowing these assets to override the   default portraits and idle sprites defined in the main SFF.  
