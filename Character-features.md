@@ -452,7 +452,7 @@ For performance reasons, `VarRangeSet` has been capped at setting 2500 variables
 trigger1 = var(12345) > 0
 ```
 
-# <a name="preload_sff">Preloading Portraits</a> (nightly build only)
+# <a name="preload_sff">Preloading Alt Portraits</a> (nightly build only)
 
 Ikemen GO supports preloading alternative portrait sprites when using characters that rely on multiple .def files.  
 This can be achieved by creating an auxiliary SFF file containing the desired portrait sprites (e.g., 9000,0, 9000,1) and any required idle sprites   (e.g., group 0,0).  
