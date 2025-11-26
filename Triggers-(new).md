@@ -130,6 +130,25 @@ Returns the value of the player's source/dest alpha applied with Trans sctrl.
 trigger1 = Alpha source >= 128 && Alpha dest >= 128
 ```
 
+## <a name="new_analog">Analog</a> (nightly build only)
+
+Returns the value of the player's respective analog axis. Values are normalized from [-1,1] with the exception of analog triggers (`RightTrigger` and `LeftTrigger`) which are normalized to [0.0,1.0].
+
+Note: internally, 256 distinct analog steps exist per axis with the exception of the analog triggers which are halved (128 distinct steps).
+
+>Format:  
+>Axis argument
+>  
+>Arguments:  
+>LeftX, LeftY, RightX, RightY, LeftTrigger, RightTrigger
+>  
+>Return type:
+>float
+
+```ini
+trigger1 = Analog(LeftX) >= 0.5 && Analog(RightTrigger) > 0.75
+```
+
 
 ## <a name="new_angle">Angle</a> (nightly build only)
 
