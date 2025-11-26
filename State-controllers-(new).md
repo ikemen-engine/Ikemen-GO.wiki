@@ -53,6 +53,41 @@ TODO: list of sctrls that can't be redirected.
 # <a name="new">New state controllers</a>
 
 
+## <a name="new_assertanalogvector">AssertAnalogVector</a> (nightly build only)
+
+This controller allows (de)activating the player's analog vectors without input from a joystick. Values will be clamped to `[-1,1]` with the exception of analog triggers which are normalized to `[0,1]`.
+
+>Optional parameters:  
+>leftx = *vector* (float)  
+>Sets the `LeftX` analog vector. Defaults to 0.
+
+>lefty = *vector* (float)  
+>Sets the `LeftY` analog vector. Defaults to 0.
+
+>rightx = *vector* (float)  
+>Sets the `RightX` analog vector. Defaults to 0.
+
+>righty = *vector* (float)  
+>Sets the `RightY` analog vector. Defaults to 0.
+
+>lefttrigger = *vector* (float)  
+>Sets the `LeftTrigger` analog vector. Defaults to 0.
+
+>righttrigger = *vector* (float)  
+>Sets the `RightTrigger` analog vector. Defaults to 0.
+
+```ini
+[State -1, AssertAnalogVector]
+type = AssertAnalogVector
+leftx = 0.125
+lefty = -0.5
+rightx = 0
+righty = 0
+lefttrigger = 0.75
+righttrigger = 0
+```
+
+
 ## <a name="new_assertcommand">AssertCommand</a> (nightly build only)
 
 This controller allows (de)activating the player's commands without any button presses. If the player has multiple commands with the same name, the controller will affect all of them.
