@@ -825,6 +825,23 @@ This parameter takes four numbers (similar to the format of a Clsn box) which fo
 Specifies the amount of horizontal shearing to apply to the explod. Defaults to 0.
 
 
+## <a name="changed_forcefeedback">Forcefeedback parameters</a>
+Note: The below parameters are considered "new API" and override all `freq` and `ampl` parameters of ForceFeedback. `ampl` is ignored regardless of API used.
+
+
+### <a name="changed_forcefeedback_lo">lo</a>
+
+>lo = *lo_value* (int)  
+
+Sets the frequency for the low frequency (left) rumble motor. Defaults to 0.
+
+### <a name="changed_forcefeedback_hi">hi</a>
+
+>hi = *hi_value* (int)  
+
+Sets the frequency for the high frequency (right) rumble motor. Defaults to 0.
+
+
 ## <a name="changed_helper">Helper parameters</a>
 
 ### <a name="changed_helper_clsnproxy">ClsnProxy</a> (nightly build only)
