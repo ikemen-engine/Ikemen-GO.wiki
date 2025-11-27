@@ -392,6 +392,12 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted via following parameter:
 * `callfight.time`: time to wait before starting fight (default: 60)
 
+
+### <a name="existing_round_forcewintime">Unhardcoded win pose safety timeout</a> (nightly build only)
+
+When a round ends, Mugen has a hidden timer of 900 frames after which players will be forcibly sent to their win/lose states even if they are somehow frozen. In Ikemen this timer can be adjusted with the `over.forcewintime` parameter.
+
+
 ### <a name="existing_round_winsound">Win and drawn elements sound support</a>
 
 If parameter with `.snd` suffix is specified, `win` elements (`win`, `win2`, `win3`, `win4`) and/or `drawn` element also trigger sound.
