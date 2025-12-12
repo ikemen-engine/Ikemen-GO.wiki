@@ -810,13 +810,13 @@ If set to 1, the Explod will be removed if the character changes state. Defaults
 
 ### <a name="changed_explod_syncid">syncid</a> (nightly build only)
 
->syncid = id (int)
+>syncid = *id* (int)
 
 Specifies the ID of a character to synchronize with. The Explod will group with the target in the draw order. If syncparams is 1, it also copies the target's drawing properties (Position, Scale, Angle, Trans, etc.).
 
 ### <a name="changed_explod_synclayer">synclayer</a> (nightly build only)
 
->synclayer = layer (int)
+>synclayer = *layer* (int)
 
 Adjusts the drawing order relative to the character specified in syncid.
 * 0: Same layer as the character (default).
@@ -825,7 +825,7 @@ Adjusts the drawing order relative to the character specified in syncid.
 
 ### <a name="changed_explod_syncparams">syncparams</a> (nightly build only)
 
->syncparams = value (bool)
+>syncparams = *value* (bool)
 
 If set to 1, visual parameters (Scale, Angle, Trans, etc.) are continuously copied from the character specified in syncid. If set to 0, only the draw order is synchronized. Defaults to 1.
 
@@ -1161,13 +1161,13 @@ Specifies the guard spark's scale directly from a Hitdef. Defaults to 1, 1 (no c
 
 ### <a name="changed_hitdef_stand.friction">stand.friction</a> (nightly build only)
 
->stand.friction = friction_value (float)
+>stand.friction = *friction_value* (float)
 
 Overrides the opponent's Movement.Stand.Friction constants while they are in the gethit state caused by this HitDef.
 
 ### <a name="changed_hitdef_crouch.friction">crouch.friction</a> (nightly build only)
 
->crouch.friction = friction_value (float)
+>crouch.friction = *friction_value* (float)
 
 Overrides the opponent's Movement.Crouch.Friction constants while they are in the gethit state caused by this HitDef.
 
@@ -1186,7 +1186,7 @@ Specifies which of the player's sound channels the hitsound should play on. If o
 
 ### <a name="changed_hitdef_keepstate">keepstate</a> (nightly build only)
 
->keepstate = value (bool)
+>keepstate = *value* (bool)
 
 If set to 1, the hit will apply effects (damage, hitpause, etc.) but the opponent will not change to a gethit state. Defaults to 0.
 
@@ -1208,7 +1208,7 @@ P1StateNo and P2StateNo both do not apply if the hit is overridden.
 
 ### <a name="changed_hitdef_missonreversaldef">missonreversaldef</a> (nightly build only)
 
->missonreversaldef = value (bool)
+>missonreversaldef = *value* (bool)
 
 If set to 1, this HitDef will ignore any active ReversalDef on the opponent, hitting them normally. Defaults to 0.
 
