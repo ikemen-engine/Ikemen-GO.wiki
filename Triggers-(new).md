@@ -256,6 +256,23 @@ Returns P1 current attack value.
 trigger1 = Attack = 100
 ```
 
+## <a name="new_attackmul">AttackMul</a>
+
+Returns the player's current attackmul value.
+
+>Format:  
+>AttackMul  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = AttackMul > 1.0
+```
+
 ## <a name="new_animlength">AnimLength</a>
 
 Returns total length of the P1 current animation.
@@ -543,6 +560,23 @@ Returns the player's current defence value. This value accounts for all defence 
 
 ```ini
 trigger1 = Defence = 100
+```
+
+## <a name="new_defencemul">DefenceMul</a>
+
+Returns the player's current defencemul value.
+
+>Format:  
+>DefenceMul
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = DefenceMul > 1.0
 ```
 
 ## <a name="new_displayname">DisplayName</a> (nightly build only)
