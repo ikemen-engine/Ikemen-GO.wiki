@@ -598,6 +598,8 @@ Changes the direction in degrees in which the shake is applied. Defaults to 0. F
 
 ## <a name="changed_explod">Explod parameters</a>
 
+### <a name="changed_explod_aferimage">AfterImage</a> (nightly build only)
+Explods now support AfterImage parameters (e.g. afterimage.time, afterimage.length, afterimage.trans). Usage is identical to Projectile's AfterImage.
 
 ### <a name="changed_explod_animelem">AnimElem</a>
 
@@ -806,6 +808,26 @@ Affect how the explod is drawn when `xangle` or `yangle` is not zero.
 
 If set to 1, the Explod will be removed if the character changes state. Defaults to 0.
 
+### <a name="changed_explod_syncid">syncid</a> (nightly build only)
+
+>syncid = id (int)
+
+Specifies the ID of a character to synchronize with. The Explod will group with the target in the draw order. If syncparams is 1, it also copies the target's drawing properties (Position, Scale, Angle, Trans, etc.).
+
+### <a name="changed_explod_synclayer">synclayer</a> (nightly build only)
+
+>synclayer = layer (int)
+
+Adjusts the drawing order relative to the character specified in syncid.
+* 0: Same layer as the character (default).
+* \> 0: Drawn in front of the character.
+* < 0: Drawn behind the character.
+
+### <a name="changed_explod_syncparams">syncparams</a> (nightly build only)
+
+>syncparams = value (bool)
+
+If set to 1, visual parameters (Scale, Angle, Trans, etc.) are continuously copied from the character specified in syncid. If set to 0, only the draw order is synchronized. Defaults to 1.
 
 ### <a name="changed_explod_under">under</a>
 
@@ -1187,6 +1209,7 @@ P1StateNo and P2StateNo both do not apply if the hit is overridden.
 ### <a name="changed_hitdef_missonreversaldef">missonreversaldef</a> (nightly build only)
 
 >missonreversaldef = value (bool)
+
 If set to 1, this HitDef will ignore any active ReversalDef on the opponent, hitting them normally. Defaults to 0.
 
 ### <a name="changed_hitdef_snap">snap (changed)</a> (nightly build only)
