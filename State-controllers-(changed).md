@@ -1137,6 +1137,17 @@ Specifies the guard spark rotation directly from a Hitdef. Defaults to 0.
 
 Specifies the guard spark's scale directly from a Hitdef. Defaults to 1, 1 (no change).
 
+### <a name="changed_hitdef_stand.friction">stand.friction</a> (nightly build only)
+
+>stand.friction = friction_value (float)
+
+Overrides the opponent's Movement.Stand.Friction constants while they are in the gethit state caused by this HitDef.
+
+### <a name="changed_hitdef_crouch.friction">crouch.friction</a> (nightly build only)
+
+>crouch.friction = friction_value (float)
+
+Overrides the opponent's Movement.Crouch.Friction constants while they are in the gethit state caused by this HitDef.
 
 ### <a name="changed_hitdef_guardsoundchannel">guardsound.channel</a>
 
@@ -1151,6 +1162,11 @@ Specifies which of the player's sound channels the guardsound should play on. If
 
 Specifies which of the player's sound channels the hitsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
+### <a name="changed_hitdef_keepstate">keepstate</a> (nightly build only)
+
+>keepstate = value (bool)
+
+If set to 1, the hit will apply effects (damage, hitpause, etc.) but the opponent will not change to a gethit state. Defaults to 0.
 
 ### <a name="changed_hitdef_mindist">maxdist (changed)</a> (nightly build only)
 
@@ -1167,6 +1183,11 @@ This parameter now takes a third value. It specifies the Z mindist.
 
 This parameter allows you to choose whether or not a HitDef will miss if it would be overridden(HitOverride), by default, it missing only if P1StateNo, P2StateNo, or P2GetP1State is specified.
 P1StateNo and P2StateNo both do not apply if the hit is overridden.
+
+### <a name="changed_hitdef_missonreversaldef">missonreversaldef</a> (nightly build only)
+
+>missonreversaldef = value (bool)
+If set to 1, this HitDef will ignore any active ReversalDef on the opponent, hitting them normally. Defaults to 0.
 
 ### <a name="changed_hitdef_snap">snap (changed)</a> (nightly build only)
 
