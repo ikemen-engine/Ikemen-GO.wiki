@@ -239,6 +239,24 @@ trigger1 = Player(AnimPlayerNo), SelfAnimExist(1234)
 ```
 
 
+## <a name="new_animlength">AnimLength</a>
+
+Returns total length of the P1 current animation.
+
+>Format:  
+>AnimLength  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Time = AnimTime - AnimLength
+trigger1 = Time = GetHitVar(hittime) - AnimLength
+```
+
 ## <a name="new_attack">Attack</a>
 
 Returns P1 current attack value.
@@ -256,7 +274,7 @@ Returns P1 current attack value.
 trigger1 = Attack = 100
 ```
 
-## <a name="new_attackmul">AttackMul</a>
+## <a name="new_attackmul">AttackMul (nightly build only)</a>
 
 Returns the player's current attackmul value.
 
@@ -271,24 +289,6 @@ Returns the player's current attackmul value.
 
 ```ini
 trigger1 = AttackMul > 1.0
-```
-
-## <a name="new_animlength">AnimLength</a>
-
-Returns total length of the P1 current animation.
-
->Format:  
->AnimLength  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = Time = AnimTime - AnimLength
-trigger1 = Time = GetHitVar(hittime) - AnimLength
 ```
 
 ## <a name="new_atan2">Atan2 (Math)</a> (nightly build only)
@@ -562,7 +562,7 @@ Returns the player's current defence value. This value accounts for all defence 
 trigger1 = Defence = 100
 ```
 
-## <a name="new_defencemul">DefenceMul</a>
+## <a name="new_defencemul">DefenceMul (nightly build only)</a>
 
 Returns the player's current defencemul value.
 
