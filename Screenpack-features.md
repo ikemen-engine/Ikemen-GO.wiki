@@ -118,7 +118,7 @@ where:
   * `afterimagemax`: AfterImageMax
   * `portchange`: Port Change
   * `default`: Default Values
-  * `empty`: empty line (additional space between options)
+  * `spacer`: empty spacer line (additional space between options). Use it with value if you need more than 1 spacer, ex. spacer1, spacer2, ... Assign any value to it to make it active.
   * `back`: Back to previous menu
   * `savereturn`: Save and Return
   * `return`: Return Without Saving
