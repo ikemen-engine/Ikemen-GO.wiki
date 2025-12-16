@@ -1513,8 +1513,8 @@ Allows retrieval of whether the specified post-round sequence is active.
 >  
 >Arguments:  
 >parameter  
->The name of the post-round sequence to check. Valid values are:  
->continuescreen, victoryscreen, winscreen  
+>The name of the motif state to check. Valid values are:  
+>challenger, continuescreen, continueyes, continueno, demo, dialogue, menu, victoryscreen, winscreen, hiscore   
 >  
 >Return type:  
 >boolean int (1 or 0)  
