@@ -138,7 +138,6 @@ The screenpack parser now warns on any unrecognized field. If your module needs 
 Unified music parsing: naming convention changes.
 In select.def: music, round.music, final.music, life.music, victory.music. volume, loopstart, loopend are optional and can be defined right after the parameter (separated by spacebar). Multiple entries of the same key are allowed; one is chosen at random.
 In stage .def files: suffixes become prefixes. Examples:
-; Old -> New
-bgmusic.final -> final.bgmusic
-bgmloopstart.victory -> victory.bgmloopstart
+* bgmusic.final -> final.bgmusic
+* bgmloopstart.victory -> victory.bgmloopstart
 When defining multiple BGMs in stages, per-parameter values accept comma-separated lists, one value per track (e.g., bgmloopstart = 12345, 45678).
