@@ -55,6 +55,11 @@ trigger2 = PlayerID(GetPlayerID(5)), Life = Player(5), Life
 ```
 
 
+### <a name="char_triggers_indialogue">InDialogue</a>
+
+As a motif related parameter, `InDialogue` is now included in the `MotifState` trigger, as `MotifState(dialogue)`.
+
+
 ### <a name="char_triggers_localscale">LocalScale</a>
 
 While not direct replacements, `LocalCoord` or `Const240p` (or another appropriate scale) can be used instead in your calculations.
