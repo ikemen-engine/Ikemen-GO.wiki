@@ -109,3 +109,36 @@ By default the stun bar will now work as the other bars, starting from full and 
 [TODO]
 - Notes about stage camera changing entirely
 - Others
+
+# <a name="other">Other Changes</a>
+
+## <a name="other_scripts">Lua scripts</a>
+Many Lua functions now take fewer/different parameters; some have been removed entirely (e.g., text wrapping is handled natively in font.go). We will not maintain unused Lua utilities. If your module relied on legacy helpers, vendor them inside your module. All embedded Lua functions are documented here: https://github.com/ikemen-engine/Ikemen-GO/wiki/Lua
+
+## <a name="other_hooks">Lua Hooks</a>
+Modules that edited these screens may break or need updates. Old Lua hooks are still available but renamed:
+start.f_result → game.result
+start.f_victory → game.victory
+start.f_continue → game.continue
+start.f_hiscore → game.hiscore
+start.f_challenger → game.challenger
+
+## <a name="other_modules">Modules</a>
+Some modules are now obsolete. New native features (e.g., random music selection, layerno draw-order support) supersede prior module-based workarounds. Remove or update such modules accordingly.
+
+## <a name="other_screenpack">Screenpack</a>
+The new parser aligns closer with mugen conventions and shares structs across sections. As a result of this some Ikemen-only params were renamed. A conversion tool is provided for screenpacks released before 1.0:
+https://github.com/ikemen-engine/screenpack-updater/releases
+Vanilla mugen screenpacks without ikemen only features do not require any changes.
+The screenpack parser now warns on any unrecognized field. If your module needs DEF-style config, it's recommended to keep it outside system.def and use:
+* loadIni - read DEF/INI into Lua tables (all values as strings, may need casting via tonumber)
+* jsonDecode - load JSON
+
+## <a name="other_music">Music</a>
+Unified music parsing: naming convention changes.
+In select.def: music, round.music, final.music, life.music, victory.music. volume, loopstart, loopend are optional and can be defined right after the parameter (separated by spacebar). Multiple entries of the same key are allowed; one is chosen at random.
+In stage .def files: suffixes become prefixes. Examples:
+; Old -> New
+bgmusic.final -> final.bgmusic
+bgmloopstart.victory -> victory.bgmloopstart
+When defining multiple BGMs in stages, per-parameter values accept comma-separated lists, one value per track (e.g., bgmloopstart = 12345, 45678).
