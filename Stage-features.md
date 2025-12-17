@@ -303,43 +303,61 @@ X, Y, and Z scale of the 3d model
 
 ## <a name="music">[Music]</a>
 
-### <a name="music_bgmusicfinal">bgmusic.final</a>
+### <a name="music_random">Multiple tracks (random selection)</a>
+
+`*.bgmusic` parameters can point to **more than one** music file. To do this, provide a **comma-separated list** of tracks:
+
+```ini
+round2.bgmusic = sound/bgm/a.ogg, sound/bgm/b.ogg, sound/bgm/c.ogg
+```
+
+When the engine needs to play that music slot, it will **randomly pick one** of the listed tracks.
+
+If you use multiple tracks, any related per-track settings (loop points / volume) can also be written as **comma-separated lists**, where each value applies to the track in the same position:
+
+```ini
+round2.bgmloopstart = 12345, 45678, 11111
+round2.bgmloopend   = 23456, 56789, 22222
+round2.bgmvolume    = 100,   90,   100
+```
+
+### <a name="music_bgmusicfinal">final.bgmusic</a>
 
 Behaves like bgmusic, but refers to a track that should play on the final round.
 
 Optional adjustments:
-* `bgmloopstart.final`
-* `bgmloopend.final`
-* `bgmvolume.final`
+* `final.bgmloopstart`
+* `final.bgmloopend`
+* `final.bgmvolume`
 
-### <a name="new_music_bgmusicroundX">bgmusic.roundX</a>
+### <a name="new_music_bgmusicroundX">roundX.bgmusic</a>
 
-Behaves like bgmusic, but refers to a track that should play on the round specified in the parameter's name (e.g. bgmusic.round2 would play on the second round).
-
-Optional adjustments:
-* `bgmloopstart.roundX`
-* `bgmloopend.roundX`
-* `bgmvolume.roundX`
-
-### <a name="new_music_bgmusiclife">bgmusic.life</a>
-
-Like bgmusic but refers to track that should trigger when the character's life reaches certain percentage value. This feature can be expanded via select.def musiclife character and stage parameters.
+Behaves like bgmusic, but refers to a track that should play on the round specified in the parameter's name (e.g. round2.bgmusic would play on the second round).
 
 Optional adjustments:
-* `bgmratio.life`: percentage of life that should trigger bgmusic.life track (30% by default)
-* `bgmtrigger.life`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds
-* `bgmloopstart.life`
-* `bgmloopend.life`
-* `bgmvolume.life`
+* `roundX.bgmloopstart`
+* `roundX.bgmloopend`
+* `roundX.bgmvolume`
 
-### <a name="new_music_bgmusicvictory">bgmusic.victory</a>
+### <a name="new_music_bgmusiclife">life.bgmusic</a>
 
-Like bgmusic but refers to track that should trigger right after the final round K.O. and continue throughout the victory screen. This feature can be expanded via select.def musicvictory character and stage parameters.
+Like bgmusic but refers to track that should trigger when the character's life reaches certain percentage value.
 
 Optional adjustments:
-* `bgmloopstart.victory`
-* `bgmloopend.victory`
-* `bgmvolume.victory`
+* `life.bgmratio`: percentage of life that should trigger bgmusic.life track (30% by default)
+* `life.bgmtrigger`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds
+* `life.bgmloopstart`
+* `life.bgmloopend`
+* `life.bgmvolume`
+
+### <a name="new_music_bgmusicvictory">victory.bgmusic</a>
+
+Like bgmusic but refers to track that should trigger right after the final round K.O. and continue throughout the victory screen.
+
+Optional adjustments:
+* `victory.bgmloopstart`
+* `victory.bgmloopend`
+* `victory.bgmvolume`
 
 
 ## <a name="new_playerinfo">[PlayerInfo]</a>
