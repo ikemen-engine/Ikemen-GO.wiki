@@ -117,11 +117,11 @@ Many Lua functions now take fewer/different parameters; some have been removed e
 
 ## <a name="other_hooks">Lua Hooks</a>
 Modules that edited these screens may break or need updates. Old Lua hooks are still available but renamed:
-start.f_result → game.result
-start.f_victory → game.victory
-start.f_continue → game.continue
-start.f_hiscore → game.hiscore
-start.f_challenger → game.challenger
+* start.f_result → game.result
+* start.f_victory → game.victory
+* start.f_continue → game.continue
+* start.f_hiscore → game.hiscore
+* start.f_challenger → game.challenger
 
 ## <a name="other_modules">Modules</a>
 Some modules are now obsolete. New native features (e.g., random music selection, layerno draw-order support) supersede prior module-based workarounds. Remove or update such modules accordingly.
