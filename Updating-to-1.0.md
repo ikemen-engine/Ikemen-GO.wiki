@@ -140,4 +140,5 @@ In select.def: music, round.music, final.music, life.music, victory.music. volum
 In stage .def files: suffixes become prefixes. Examples:
 * bgmusic.final -> final.bgmusic
 * bgmloopstart.victory -> victory.bgmloopstart
+
 When defining multiple BGMs in stages, per-parameter values accept comma-separated lists, one value per track (e.g., bgmloopstart = 12345, 45678).
