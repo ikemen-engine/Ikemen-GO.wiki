@@ -267,7 +267,7 @@ launchFight{
 	p2rounds = 1,
 	time = 60,
 	stage = "stages/dolls.def",
-	["victory.music"] = {"sound/kfm.mp3" 100 0 0}
+	["victory.music"] = {"sound/kfm.mp3", 100, 0, 0}
 }
 ```
 
