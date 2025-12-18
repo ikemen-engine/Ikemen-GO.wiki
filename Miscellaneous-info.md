@@ -206,17 +206,27 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >- default arcade path: empty list  
 >- default story mode: empty list  
 >  
->**music\<roundno\>** = {"path", volume, loopstart, loopend} (table)  
->Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of argument name is optional and decides round on which the music will be played (defaults to 1 if omitted)  
+>**music** = {"path", volume, loopstart, loopend} (table)  
+>Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
->**musiclife** = {"path", volume, loopstart, loopend} (table)  
+>**round\<roundno\>.music** = {"path", volume, loopstart, loopend} (table)  
+>Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
+>  
+>**final.music** = {"path", volume, loopstart, loopend} (table)  
+>Music used at the start of the final round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
+>  
+>**life.music** = {"path", volume, loopstart, loopend} (table)  
 >Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. path string can be optionally followed by volume, loopstart and loopend values.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
->**musicvictory** = {"path", volume, loopstart, loopend} (table)  
+>**victory.music** = {"path", volume, loopstart, loopend} (table)  
 >Music file that should start right after character scores final round K.O. and continue throughout the victory screen. path string can be optionally followed by volume, loopstart and loopend values, separated by commas.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
@@ -248,21 +258,6 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >  
 >**lua** = "*code*" (string)  
 >Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers))  
->  
->**music\<roundno\>** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music that should be used at the start of round. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values. *\<roundno\>* (typed as number) portion of argument name is optional and decides round on which the music will be played (defaults to 1 if omitted)  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**musiclife** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values.  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**musicvictory** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music file that should start right after character scores final round K.O. and continue throughout the victory screen. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values, separated by commas.  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
 
 ```ini
 launchFight{
@@ -272,6 +267,7 @@ launchFight{
 	p2rounds = 1,
 	time = 60,
 	stage = "stages/dolls.def",
+	["victory.music"] = {"sound/kfm.mp3" 100 0 0}
 }
 ```
 
