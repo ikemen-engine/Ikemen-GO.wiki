@@ -1,8 +1,9 @@
 # <a name="scenedef">[Scenedef]</a>
 
-## <a name="scenedef_skipbutton">skipbutton</a>
+## <a name="scenedef_keys">keys</a>
 
-`skipbutton`: set to 0 to disable storyboard interruption when button is pressed (default: 1)
+`key.skip`: Button that skips the currently rendered text and displays it in full. If the text is already fully rendered, the button skips to the next scene. (default: s)
+`key.cancel`: Button that cancels storyboard playback. (default: a, b, c, x, y, z, m)
 
 # <a name="scene">[Scene X]</a>
 
