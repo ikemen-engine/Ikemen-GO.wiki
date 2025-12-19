@@ -285,6 +285,12 @@ font assigned like this replaces default *counter.font* element, if power value 
 
 In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
 
+### <a name="existing_round_defaultsound">Fadein/Fadeout anim and snd</a>
+
+* `fadein.anim`: Animation that should play instead of the default fadein effect.
+* `fadeout.anim`: Animation that should play instead of the default fadeout effect.
+* `fadein.snd`: Sound that should play at the beginning of the fadein.
+* `fadeout.snd`: Sound that should play at the beginning of the fadeout.
 
 ### <a name="existing_round_single">Single round elements</a> (nightly build only)
 
