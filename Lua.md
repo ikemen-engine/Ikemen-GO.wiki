@@ -675,6 +675,13 @@ function getCharName(charRef) end
 -- @treturn int32 palNo Palette number; defaults to `1` if the character has no palette list.
 function getCharRandomPalette(charRef) end
 
+--- Get the parsed select parameters for a character entry.
+-- This returns the Lua table created from the comma-separated `params` string passed to `addChar()`
+-- @function getCharSelectParams
+-- @tparam number index Character entry index to read (starting from 0).
+-- @treturn table params Table of parsed parameters for that character entry.
+function getCharSelectParams(index) end
+
 --- Get the current system clipboard string.
 -- @function getClipboardString
 -- @treturn string text Clipboard contents, or an empty string if unavailable.
@@ -749,6 +756,12 @@ function getKey(key) end
 --   otherwise returns the textual representation of the last key press. Empty string if none.
 function getKeyText() end
 
+--- Get the parsed launch-fight parameters used by the current/next game sequence.
+-- This returns the Lua table created from the comma-separated `params` string passed to `loadStart()`
+-- @function getLaunchFightParams
+-- @treturn table params Table of parsed parameters for the game.
+function getLaunchFightParams() end
+
 --- Get the maximum number of draw games allowed for a team.
 -- @function getMatchMaxDrawGames
 -- @tparam int32 teamSide Team side (`1` or `2`).
@@ -781,6 +794,13 @@ function getStageInfo(stageRef) end
 -- @function getStageNo
 -- @treturn int32 stageRef Currently selected stage slot index (1-based).
 function getStageNo() end
+
+--- Get the parsed select parameters for a stage entry.
+-- This returns the Lua table created from the comma-separated `params` string passed to `addStage()`
+-- @function getStageSelectParams
+-- @tparam number index Stage entry index to read (starting from 1).
+-- @treturn table params Table of parsed parameters for that stage entry.
+function getStageSelectParams(index) end
 
 --- Get a formatted timestamp string.
 -- @function getTimestamp
@@ -895,23 +915,6 @@ function modifyGameOption(query, value) end
 -- @tparam[opt] string mapType Map operation type. `"add"` adds to the existing value,
 --   anything else replaces it.
 function mapSet(name, value, mapType) end
-
---- Override pre-loaded character data for a specific team member.
--- @function overrideCharData
--- @tparam int32 teamSide Team side (`1` or `2`).
--- @tparam int32 memberIndex Member index within that team (1-based).
--- @tparam table data Table of override fields (keys are case-insensitive):
---   - `life` (int32) starting life  
---   - `lifemax` (int32) maximum life  
---   - `power` (int32) starting power  
---   - `dizzypoints` (int32) dizzy points  
---   - `guardpoints` (int32) guard points  
---   - `ratiolevel` (int32) ratio level  
---   - `liferatio` (float32) life ratio multiplier  
---   - `attackratio` (float32) attack ratio multiplier  
---   - `existed` (boolean) whether this member has already existed in the match  
--- @raise Raises an error for invalid team side, member index, or unknown keys.
-function overrideCharData(teamSide, memberIndex, data) end
 
 --- Raise an immediate Lua error with a custom message.
 -- @function panicError
