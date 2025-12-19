@@ -2,9 +2,9 @@
 
 There are many new screenpack parameters, but they won’t be documented until the engine stabilizes feature-wise. Until then, everything related to these parameters may change without notice.
 
-In the meantime, you can reference **parameter names** (with comments describing new features) for **all parameters available in `data/system.base.def`**, which is copied directly from `src/resources/defaultMotif.ini` (the default motif config loaded before `system.def`).
+In the meantime, you can reference parameter names (with comments describing new features) for all parameters available in `data/system.base.def`, which is copied directly from `src/resources/defaultMotif.ini` (the default motif config loaded before `system.def`).
 
-The **default screenpack** in `data/mugen1/system.def` can also be used as a **showcase of many new features**, and it is ready to be **copied/adapted into other screenpacks**.
+The default screenpack in `data/mugen1/system.def` can also be used as a showcase of many new features, and it is ready to be copied/adapted into other screenpacks.
 
 Refer to [this article](Miscellaneous-Info#installing_mugen) for information on how to update MUGEN screenpacks to use Ikemen GO features.
 
