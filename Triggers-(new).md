@@ -858,14 +858,14 @@ The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arc
 ## <a name="new_gameoption">GameOption</a> (nightly build only)
 
 Allows checking the various game options as defined in config.ini (TBD)
+Keep in mind that until string support is added to the engine, only numeric values are useful to return.
 
 >Format:  
 >GameOption  
 >  
 >Arguments:  
 >param_name  
->The name of the variable to check. Valid values are:  
->sound.bgmvolume, sound.mastervolume, sound.maxvolume, sound.panningrange, sound.wavchannels, sound.wavvolume  
+>The name of the variable to check.
 >  
 >Return type:  
 >variable
@@ -1518,6 +1518,28 @@ Allows retrieval of whether the specified post-round sequence is active.
 >  
 >Return type:  
 >boolean int (1 or 0)  
+
+
+## <a name="new_motifvar">MotifVar</a> (nightly build only)
+
+Allows checking the various screenpack options as defined in system.def (TBD)
+Keep in mind that until string support is added to the engine, only numeric values are useful to return.
+
+>Format:  
+>MotifVar  
+>  
+>Arguments:  
+>param_name  
+>The name of the variable to check.
+>  
+>Return type:  
+>variable
+
+```ini
+trigger1 = MotifVar(info.mugenversion) >= 1
+```
+
+
 
 
 ## <a name="new_movecountered">MoveCountered</a>
