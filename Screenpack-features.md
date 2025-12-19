@@ -83,7 +83,7 @@ Where:
 
   * `connect`: used internally (reserved)
 
-  New game modes can be added via external modules. In [[this repository](https://github.com/ikemen-engine/modules)](https://github.com/ikemen-engine/modules), we share the following extra modes as a reference for how to use this feature:
+  New game modes can be added via external modules. In [this repository](https://github.com/ikemen-engine/modules), we share the following extra modes as a reference for how to use this feature:
 
   * `bossrush`: Boss Rush
   * `vs100kumite`: VS 100 Kumite
