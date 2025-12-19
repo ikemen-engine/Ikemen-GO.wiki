@@ -1552,6 +1552,9 @@ Text controller is used for displaying text on screen.
 >xshear = *xshear* (float) (nightly build only)  
 >Specifies the amount of horizontal shearing to apply to the text (only for sprite fonts). Defaults to 0.  
 >
+>maxdist = *maxdist* (float) (nightly build only)  
+>Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).  
+>
 >palfx.key = the text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) (only for sprite fonts) (nightly build only)  
 
 ## <a name="new_transformclsn">TransformClsn</a> (nightly build only)
