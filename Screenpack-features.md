@@ -152,6 +152,27 @@ New game modes can be added via external modules. In [this repository](https://g
   * `back`: Back to previous menu
   * `spacer`: empty spacer line (additional space between options). Use it with value if you need more than 1 spacer per menu level, ex. spacer1, spacer2, ... Assign any value to it to make it active.
 
+  **Key menu**
+
+  * `configall`: Config all
+  * `up`: Up
+  * `down`: Down
+  * `left`: Left
+  * `righ`: Right
+  * `a`: A
+  * `b`: B
+  * `c`: C
+  * `x`: X
+  * `y`: Y
+  * `z`: Z
+  * `start`: Start
+  * `d`: D
+  * `w`: W
+  * `menu`: Menu
+  * `rumble`: Rumble
+  * `bac`: Back
+  * `page`: Page
+
   **Pause menu**
 
   * `keyboard`: Key Config
