@@ -117,10 +117,9 @@ TODO: Change the LDoc documentation formatting to proper wiki-style Markdown.
 --- Add a character definition to the select screen.
 -- @function addChar
 -- @tparam string defpath Path to the character `.def` file (relative to `chars/` or absolute).
--- @tparam[opt] string musicParams Optional comma-separated music parameter string
---   passed to the character's `music:AppendParams` helper.
+-- @tparam[opt] string params Optional comma-separated parameter string (from select.def)
 -- @treturn boolean success `true` if the character was added successfully, `false` otherwise.
-function addChar(defpath, musicParams) end
+function addChar(defpath, params) end
 
 --- Register a global keyboard shortcut that runs Lua code.
 -- @function addHotkey
@@ -138,10 +137,9 @@ function addHotkey(key, ctrl, alt, shift, allowDuringPause, debugOnly, script) e
 --- Add a stage definition to the select screen.
 -- @function addStage
 -- @tparam string defpath Path to the stage `.def` file (relative to `stages/` or absolute).
--- @tparam[opt] string musicParams Optional comma-separated music parameter string
---   passed to the stage's `music:AppendParams` helper.
+-- @tparam[opt] string params Optional comma-separated parameter string (from select.def)
 -- @treturn boolean success `true` if the stage was added successfully, `false` otherwise.
-function addStage(defpath, musicParams) end
+function addStage(defpath, params) end
 
 --- Add an offset to an animation's current position.
 -- @function animAddPos
@@ -862,9 +860,8 @@ function loadMotif(defPath) end
 
 --- Validate selection and start asynchronous loading of characters and stage.
 -- @function loadStart
--- @tparam[opt] string musicParams Optional comma-separated music parameter string
---   applied to the launch music configuration.
-function loadStart(musicParams) end
+-- @tparam[opt] string params Optional comma-separated parameter string (from launchFight and quickvs options)
+function loadStart(params) end
 
 --- Load a text file and return its contents.
 -- @function loadText
