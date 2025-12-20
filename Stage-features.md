@@ -415,15 +415,6 @@ depthtoscreen = 0.5; For every 2 pixels in Z space, player is offset 1 pixel in 
 
 ### <a name="new_stageinfo_portraitscale">PortraitScale</a>
 
-Specifies the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
-
-```ini
-portraitscale = 1.0
-```
-
-
-### <a name="new_stageinfo_portraitscale">PortraitScale</a>
-
 Sets the portrait draw scale (same idea as lifebar `[FightFx]` scale), overriding the automatic scaling derived from the stage's `localcoord`. If not set, a higher-resolution (`localcoord`) stage needs a proportionally larger portrait, or you can just set `portraitscale` to compensate.
 
 To match the scaling factor, use: **`portraitscale = localcoordX / 320`**
