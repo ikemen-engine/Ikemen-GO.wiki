@@ -353,10 +353,11 @@ The name of the character to be displayed on the lifebar can be specified. If no
 
 ### <a name="def_info_portraitscale">PortraitScale</a>
 
-This setting specifies the display magnification of the portrait, overriding the display magnification according to Localcoord.
+Sets the portrait draw scale (same idea as lifebar `[FightFx]` scale), overriding the automatic scaling derived from the character's `localcoord`. If not set, the engine assumes portraits are 240p assets, so a 240p portrait used by a higher-resolution (localcoord) character will appear proportionally smaller unless you either use a higher-resolution portrait or set portraitscale to compensate: `portraitscale = LocalcoordX / 320`
 
+Example: a 720p character (localcoord = 1280,720) using a 120×240 portrait needs:
 ```ini
-portraitscale = 1.0
+portraitscale = 4.0
 ```
 
 ### <a name="def_info_Fightfx.Prefix">Fightfx.Prefix</a> (nightly build only)
