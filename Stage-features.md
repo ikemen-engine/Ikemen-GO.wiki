@@ -421,6 +421,18 @@ Specifies the display scale of the portrait for screenpack rendering. This value
 portraitscale = 1.0
 ```
 
+
+### <a name="new_stageinfo_portraitscale">PortraitScale</a>
+
+Sets the portrait draw scale (same idea as lifebar `[FightFx]` scale), overriding the automatic scaling derived from the stage's `localcoord`. If not set, a higher-resolution (`localcoord`) stage needs a proportionally larger portrait, or you can just set `portraitscale` to compensate.
+
+To match the scaling factor, use: **`portraitscale = localcoordX / 320`**
+
+Example: a 720p stage (`localcoord = 1280,720`) using a 240×100 portrait needs the following scale to display at the same apparent size as on a 240p stage:
+```ini
+portraitscale = 4
+```
+
 ## <a name="new_stageportrait">Stage Portraits</a>
 
 Similarly to how characters can have a portrait, stages can have a portrait displayed on the select screen. Stage portraits are stored in the SFF file of the stage in question, using the index `9000, 1` and a default resolution of 240x100. The index used can be changed in `system.def` if desired.  
