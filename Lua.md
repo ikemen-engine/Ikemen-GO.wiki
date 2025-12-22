@@ -1135,8 +1135,11 @@ function runStoryboard() end
 -- @function runHiscore
 -- @tparam[opt] string mode Optional hiscore mode identifier.
 -- @tparam[opt] int32 place Optional ranking position to highlight.
+-- @tparam[opt] int32 endtime Optional override for the hiscore screen duration.
+-- @tparam[opt] bool nofade Optional flag to disable fade-in and fade-out effects.
+-- @tparam[opt] bool nofade Optional flag to disable background rendering.
 -- @treturn boolean active `true` while the hiscore screen is active.
-function runHiscore(mode, place) end
+function runHiscore(mode, place, endtime, nofade, nobgs) end
 
 --- Request saving of the current state on the next frame.
 -- @function saveState
