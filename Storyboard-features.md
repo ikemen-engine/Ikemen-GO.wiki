@@ -3,6 +3,7 @@
 ## <a name="scenedef_keys">keys</a>
 
 `key.skip`: Button that skips the currently rendered text and displays it in full. If the text is already fully rendered, the button skips to the next scene. (default: s)
+
 `key.cancel`: Button that cancels storyboard playback. (default: a, b, c, x, y, z, m)
 
 # <a name="scene">[Scene X]</a>
