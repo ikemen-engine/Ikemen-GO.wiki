@@ -32,9 +32,9 @@
 
 Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) storyboard `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types. Refer to [this section](Lifebar-features/#existing_all_palfx) for a list of PalFX suffixes and description what each optional parameter does.
 
-## <a name="scene_spacing">layerX.spacing</a>
+## <a name="scene_textspacing">layerX.textspacing</a>
 
-`layerX.spacing`: x, y additional spacing between rendered letters (default: 0, 0)
+`layerX.textspacing`: x, y additional spacing between rendered letters (default: 0, 0)
 
 ## <a name="scene_textwindow">layerX.textwindow</a>
 
