@@ -908,6 +908,17 @@ function loadStoryboard(defPath) end
 -- @raise Raises an error if the query is invalid or cannot be applied.
 function modifyGameOption(query, value) end
 
+--- Modify a motif using a query string path.
+-- @function modifyMotif
+-- @tparam string query Parameter path in motif (for example `"attract_mode.credits.snd"`).
+-- @tparam any value New value:
+--   - `boolean`: stored as boolean  
+--   - `nil`: remove/clear value depending on context  
+--   - `table`: treated as array of strings  
+--   - other: converted to string  
+-- @raise Raises an error if the query is invalid or cannot be applied.
+function modifyMotif(query, value) end
+
 --- [redirectable] Set a debug watch character map value.
 -- @function mapSet
 -- @tparam string name Map name to modify.
