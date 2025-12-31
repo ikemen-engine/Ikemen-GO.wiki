@@ -131,7 +131,7 @@ The new parser aligns closer with mugen conventions and shares structs across se
 https://github.com/ikemen-engine/screenpack-updater/releases
 Vanilla mugen screenpacks without ikemen only features do not require any changes.
 The screenpack parser now warns on any unrecognized field. If your module needs DEF-style config, it's recommended to keep it outside system.def and use:
-* loadIni - read DEF/INI into Lua tables (all values as strings, may need casting via tonumber)
+* loadIni - read DEF/INI into Lua tables
 * jsonDecode - load JSON
 
 ## <a name="other_music">Music</a>
