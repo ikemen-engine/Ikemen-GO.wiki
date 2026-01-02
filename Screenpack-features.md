@@ -10,32 +10,98 @@ Refer to [this article](Miscellaneous-Info#installing_mugen) for information on 
 
 # <a name="order">Disabling elements, adjusting order</a>
 
-All `itemname` elements that existed in MUGEN and are also enabled by default in Ikemen can be disabled by adding their respective parameter **without a value assignment** in the screenpack DEF file. The order in which menu items are displayed can be changed by adjusting the `itemname` order in the screenpack.
+Menus are built from `menu.itemname.*` lines in your screenpack DEF.
 
-All new game and team modes added by Ikemen GO use **empty `itemname` entries by default** (meaning they won’t be rendered at all unless the motif/screenpack author adds their respective `itemname` parameters to the screenpack DEF file).
+### Show / rename an item
+
+```ini
+menu.itemname.arcade = "ARCADE"
+```
+
+### Disable (hide) an item
+
+Write the key **with no value** (commenting it out is not enough to disable default entries):
+
+```ini
+menu.itemname.arcade =
+```
+
+### Change order
+
+Items appear **in the order they are written** in the DEF.
+
+### Ikemen-only modes
+
+Many Ikemen GO extra modes use **no `itemname` by default**, so they won't show up unless you add them yourself:
+
+```ini
+menu.itemname.freebattle = "QUICK MATCH"
+```
+
+---
 
 # <a name="submenus">Grouping elements, submenus</a>
 
-Ikemen GO uses a flexible submenu grouping system for the main menu and options items (backward compatible with MUGEN screenpacks). The general syntax looks as follows:
+### Syntax
 
 ```ini
-menu.itemname.optional_submenus.item = "displayed text"
+menu.itemname.<optional_submenus>.<item> = "Displayed text"
 ```
 
-Where:
+* `<optional_submenus>` = **any strings you want**, separated by dots. They are only for grouping (like folders).
+* `<item>` = an engine-reserved item id (list below).
 
-* `optional_submenus`: a combination of one or more strings, separated by dots. Each string refers to an additional level of nested menus. For example, `menu.itemname.menuextras = "EXTRAS"` displays an **EXTRAS** option on the screen (in this case, on the main menu) that opens an additional submenu with items using `menuextras` as a prefix (e.g. `menu.itemname.menuextras.freebattle`).
+### How to make a submenu
 
-* `item`: strings used to start modes, change settings, and control menus. The list below contains all item names reserved by the engine.
+A submenu needs **two parts**:
 
-  **All menus**
+1. A line that creates the submenu entry (the "button"):
 
-  * `back`: back to the previous menu
-  * `spacer`: empty spacer line (adds extra space between options). Use it with a value if you need more than one spacer per menu level (e.g. `spacer1`, `spacer2`, ...). Assign any value to make it active.
+```ini
+menu.itemname.extras = "EXTRAS"
+```
 
-  **Main menu**
+2. Lines that put items inside it (same prefix):
 
-  These are default MUGEN items, loaded by default if the screenpack does not override them with custom menus:
+```ini
+menu.itemname.extras.freebattle = "QUICK MATCH"
+menu.itemname.extras.back       = "BACK"
+```
+
+### Disabling a submenu
+
+If you disable only the submenu entry:
+
+```ini
+menu.itemname.menuvideo =
+```
+
+...the contents under `menuvideo.*` are **not removed**. If you later enable `menuvideo` again with the **same name**, whatever was previously defined under `menuvideo.*` becomes visible again.
+
+When rebuilding from scratch, do one of these:
+
+* **Use a new submenu name** (fresh group), or
+* **Disable the specific items inside** the submenu.
+
+### Notes
+
+* `back` goes to the previous menu.
+* `spacer` adds an empty line. For multiple spacers use `spacer1`, `spacer2`, etc. (any non-empty value enables them).
+
+---
+
+## Supported `item` names (reserved by the engine)
+
+`item` = strings used to start modes, change settings, and control menus.
+
+### All menus
+
+* `back` — back to previous menu
+* `spacer` — empty spacer line (use `spacer1`, `spacer2`, …; any value enables it)
+
+### Main menu (MUGEN defaults)
+
+These are default MUGEN items, loaded by default if the screenpack does not override them with custom menus:
 
   * `arcade`: Arcade Mode
   * `versus`: Versus Mode
@@ -49,41 +115,28 @@ Where:
   * `options`: Options
   * `exit`: Exit the game
 
-  The items listed below can be added to implement Ikemen GO exclusive modes in the menu system:
+### Main menu (Ikemen GO extras)
 
+The items listed below can be added to implement Ikemen GO exclusive modes in the menu system:
+  
   * `versuscoop`: Versus Cooperative
-
   * `freebattle`: Quick Match
-
   * `storymode`: Story Mode
-
   * `serverhost`: Host Game
-
   * `serverjoin`: Join Game (reserved submenu)
-
   * `server`: opened automatically by `serverhost`/`serverjoin` (reserved submenu)
-
   * `joinadd`: New IP Address
-
   * `netplayversus`: Online Versus
-
   * `netplayteamcoop`: Online Cooperative
-
   * `netplaysurvivalcoop`: Online Survival
-
   * `timeattack`: Time Attack
-
   * `bonusgames`: Bonus Games (reserved submenu)
-
   * `replay`: Replay
-
   * `back`: back to the previous menu
-
   * `bonus`: used internally (reserved)
-
   * `connect`: used internally (reserved)
 
-  New game modes can be added via external modules. In [this repository](https://github.com/ikemen-engine/modules), we share the following extra modes as a reference for how to use this feature:
+New game modes can be added via external modules. In [this repository](https://github.com/ikemen-engine/modules), we share the following extra modes as a reference for how to use this feature:
 
   * `bossrush`: Boss Rush
   * `vs100kumite`: VS 100 Kumite
@@ -91,7 +144,8 @@ Where:
   * `scorechallenge`: Score Challenge
   * `randomtest`: Endless Watch
 
-  **Options**
+
+### Options
 
   * `language`: Language
   * `difficulty`: Difficulty Level
@@ -172,7 +226,7 @@ Where:
   * `savereturn`: Save and Return
   * `return`: Return Without Saving
 
-  **Key menu**
+### Key menu
 
   * `configall`: Config All
   * `up`: Up
@@ -193,7 +247,8 @@ Where:
   * `bac`: Back
   * `page`: Page
 
-  **Pause menu**
+### Pause menu
+
 
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
@@ -204,7 +259,7 @@ Where:
   * `reset`: Round Reset
   * `reload`: Rematch
 
-  **Training menu**
+### Training menu
 
   Same as the Pause menu, with a few additional training-specific items:
 
@@ -215,6 +270,8 @@ Where:
   * `fallrecovery`: Fall Recovery
   * `distance`: Distance
   * `buttonjam`: Button Jam
+
+---
 
 You can mix and move items into different submenus (including nested ones) without any limitations. The order in which menu items appear on the screen depends on their order in the screenpack DEF file. Submenus should be declared before parameters that refer to items grouped inside those menus. For the Main Menu, if there is only one valid option in a submenu (`back` does not count), then that option will be triggered and the submenu display will be skipped. Itemnames added via [external modules](Miscellaneous-Info/#lua_modules) also work with this system.
 
