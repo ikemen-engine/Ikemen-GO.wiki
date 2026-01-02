@@ -96,8 +96,8 @@ When rebuilding from scratch, do one of these:
 
 ### All menus
 
-* `back` — back to previous menu
-* `spacer` — empty spacer line (use `spacer1`, `spacer2`, …; any value enables it)
+* `back`: back to previous menu
+* `spacer`: empty spacer line (use `spacer1`, `spacer2`, ...; any value enables it)
 
 ### Main menu (MUGEN defaults)
 
