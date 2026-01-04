@@ -6,6 +6,10 @@
 
 `key.cancel`: Button that cancels storyboard playback. (default: a, b, c, x, y, z, m)
 
+## <a name="scenedef_stopmusic">stopmusic</a>
+
+`stopmusic`: Controls if the storyboard should stop the music at the start and end of storyboard playback. (default: 1)
+
 # <a name="scene">[Scene X]</a>
 
 ## <a name="scene_bgmvolume">bgm.volume</a>
