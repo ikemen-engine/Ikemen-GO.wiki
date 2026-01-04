@@ -919,6 +919,17 @@ function modifyGameOption(query, value) end
 -- @raise Raises an error if the query is invalid or cannot be applied.
 function modifyMotif(query, value) end
 
+--- Modify a currently loaded storyboard using a query string path.
+-- @function modifyStoryboard
+-- @tparam string query Parameter path in storyboard (for example `"scenedef.stopmusic"`).
+-- @tparam any value New value:
+--   - `boolean`: stored as boolean  
+--   - `nil`: remove/clear value depending on context  
+--   - `table`: treated as array of strings  
+--   - other: converted to string  
+-- @raise Raises an error if the query is invalid or cannot be applied.
+function modifyStoryboard(query, value) end
+
 --- [redirectable] Set a debug watch character map value.
 -- @function mapSet
 -- @tparam string name Map name to modify.
