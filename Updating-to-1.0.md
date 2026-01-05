@@ -113,7 +113,8 @@ By default the stun bar will now work as the other bars, starting from full and 
 # <a name="other">Other Changes</a>
 
 ## <a name="other_scripts">Deprecated functions</a>
-The following functions have been removed. Use the indicated equivalents instead:
+Deprecated script.go functions have been removed. Direct equivalents are available, and they don't require providing playerno. Like other trigger functions that operate on players during a match, they can be redirected.
+
 - `charChangeAnim` -> `changeAnim`
 - `charChangeState` -> `changeState`
 - `charMapSet` -> `mapSet`
