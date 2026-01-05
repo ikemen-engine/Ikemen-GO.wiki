@@ -1931,7 +1931,7 @@ function textImgSetProjection(ts, projection) end
 -- @function textImgSetFocalLength
 -- @tparam TextSprite ts Text sprite userdata.
 -- @tparam float32 fLength Focal length value.
-function textImgSetfLength(ts, fLength) end
+function textImgSetFocalLength(ts, fLength) end
 
 --- Update a text sprite's internal state (position, delays, etc.).
 -- @function textImgUpdate
