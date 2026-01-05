@@ -367,10 +367,11 @@ function animSetXShear(anim, shear) end
 -- @tparam float32 angle Rotation angle (engine-specific units, usually degrees).
 function animSetAngle(anim, angle) end
 
---- Advance an animation by one tick.
+--- Advance an animation by one tick. By default, only the first call per frame advances the animation.
 -- @function animUpdate
 -- @tparam Anim anim Animation userdata.
-function animUpdate(anim) end
+-- @tparam[opt] bool force Force update; when true, advance the animation even if it was already updated this frame.
+function animUpdate(anim, force) end
 
 --- Queue drawing of many animations in one call.
 -- @function batchDraw
