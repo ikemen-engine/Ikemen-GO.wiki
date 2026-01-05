@@ -294,14 +294,35 @@ StateDizzyBirdsHelper = 6565310
 
 # <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
 
-IKEMEN GO reads controllers through **SDL's "GameController" system**. SDL has a large built-in database of controller mappings (buttons/axes → standard layout).
-If your device (or USB adapter) **doesn't have a matching SDL mapping**, IKEMEN GO may show **"Controller not detected"** in **Options → Input Settings → Joystick Config**, even though OS can see the device.
+IKEMEN GO reads controllers through **SDL's "GameController" system**. SDL converts your device's **raw inputs** (hardware buttons/axes) into a **standardized layout** (A/B/X/Y, Back/Start, L1/R1, etc.) using a controller mapping database.
 
-Some obscure devices may not have a matching SDL mapping, so IKEMEN GO's **Joystick Config** can show **"Controller not detected"** even if OS can see the device.
+Because of this, there are **two different kinds of "remapping"** you can do:
+
+### 1) In-game remap (recommended for normal rebinding)
+
+In **Options → Input Settings → Joystick Config**, you can remap **which standardized SDL buttons** are assigned to **IKEMEN GO actions** (Punch/Kick/Menu/Etc.).
+This is the normal way to change game controls.
+
+### 2) SDL raw remap (for "buttons are wrong" / nonstandard adapters)
+
+If the controller is detected but the **buttons are interpreted incorrectly** (e.g., your physical button is being treated as "B" when you want it to be "A"), you must change the **SDL controller mapping**.
+This is done **externally** and saved into `external/gamecontrollerdb.txt`.
+
+Put simply:
+
+* **Joystick Config** = "Which SDL button triggers which IKEMEN action"
+* **gamecontrollerdb.txt** = "Which physical button counts as A/B/X/Y in the first place"
+
+If your device (or USB adapter) **doesn't have a matching SDL mapping**, IKEMEN GO may show **"Controller not detected"** in **Options → Input Settings → Joystick Config**, even though your OS can see the device.
 
 ---
 
-## <a name="gamepads_fix">Fix: add an SDL controller mapping</a>
+## <a name="gamepads_fix">Fix: add or replace an SDL controller mapping</a>
+
+Use this when:
+
+* IKEMEN GO says **Controller not detected**, **or**
+* The controller is detected, but **buttons/axes are mismatched** (wrong face buttons, swapped triggers, wrong D-pad, etc.)
 
 1. **Connect your controller**
 
@@ -311,23 +332,36 @@ Some obscure devices may not have a matching SDL mapping, so IKEMEN GO's **Joyst
 
    * Run the **SDL Gamepad Tool (Windows)**:
      [https://generalarcade.com/gamepadtool/](https://generalarcade.com/gamepadtool/)
-   * If it detects your adapter/controller, the tool will display a long **mapping string** (a single line of text).
+   * Follow the prompts and press the buttons it asks for.
+   * When finished, it will display a long **mapping string** (a single line of text).
+
+   **Important:** The way you press/confirm buttons in the tool determines what SDL will consider **A/B/X/Y/L1/R1/etc.**
+   So if your layout is "wrong" in IKEMEN GO, generate a new mapping using the tool and ensure you press the buttons in the order that matches your intended standard layout.
 
 3. **Add the mapping to IKEMEN GO**
 
    * Open this file in your IKEMEN GO folder:
      `external/gamecontrollerdb.txt`
-   * Paste the mapping string on a **new line** (don't overwrite existing lines).
+   * Paste the mapping string on a **new line**.
+   * **If you already have a line for the same device**, remove/replace the old one (duplicate mappings for the same device can cause confusion).
    * Save the file.
 
 4. **Restart IKEMEN GO**
 
    * Fully close and re-open IKEMEN GO.
-   * Go to **OPTION → Input Settings → Joystick Config → Config all** again.
 
-If the mapping matches your adapter's device ID, the controller should be detected and configurable.
+5. **Rebind actions in IKEMEN GO (optional but common)**
+
+   * Go to **Options → Input Settings → Joystick Config**
+   * Use **Config all** (or per-button configuration) to assign IKEMEN GO actions to the standardized SDL buttons.
+
+After this:
+
+* `gamecontrollerdb.txt` controls what SDL considers **A/B/X/Y/etc.**
+* Joystick Config controls what IKEMEN GO assigns those to.
 
 ---
+
 ## <a name="gamepads_submit">Submit your mapping to the official SDL database</a>
 
 Once your controller mapping is accepted into SDL's database, **future IKEMEN GO builds** that include updated SDL mappings should recognize it automatically (so you won't need to re-add it).
@@ -338,8 +372,11 @@ Submit it here:
 Include:
 
 * the mapping string from the tool
-* adapter/controller name (ex: "SANWA SUPPLY JY-PSUAD2 + DUALSHOCK 2")
+* adapter/controller name (ex: `"SANWA SUPPLY JY-PSUAD2 + DUALSHOCK 2"`)
 * platform (Windows)
+
+---
+
 
 ---
 
