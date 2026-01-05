@@ -292,39 +292,93 @@ StateDizzyLyingDown = 6565303
 StateDizzyBirdsHelper = 6565310
 ```
 
-# <a name="gamecontrollerdb">GameControllerDb.txt (nightly only)</a>
-I.K.E.M.E.N-GO has support for gamecontrollerdb.txt, loaded through the GameOption Config.GamepadMappings which by default is located at `external/gamecontrollerdb.txt`. This contains additional game controller DB entries for I.K.E.M.E.N-GO not included in the base input implementation.
+# <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
 
-## "Stuck" axes during joystick config
-If your controller is not recognized, use a utility such as [https://generalarcade.com/gamepadtool/](https://generalarcade.com/gamepadtool/) to create a new base controller mapping for this file.
+IKEMEN GO reads controllers through **SDL's "GameController" system**. SDL has a large built-in database of controller mappings (buttons/axes → standard layout).
+If your device (or USB adapter) **doesn't have a matching SDL mapping**, IKEMEN GO may show **"Controller not detected"** in **Options → Input Settings → Joystick Config**, even though OS can see the device.
 
-Additionally, if your controller has "stuck axes", usually denoted by running I.K.E.M.E.N-GO in a terminal/command prompt and observing the output during joystick config. If it's outputting something such as:
+Some obscure devices may not have a matching SDL mapping, so IKEMEN GO's **Joystick Config** can show **"Controller not detected"** even if OS can see the device.
+
+---
+
+## <a name="gamepads_fix">Fix: add an SDL controller mapping</a>
+
+1. **Connect your controller**
+
+   * Plug the **DUALSHOCK 2** into the **PS2→USB adapter**, then plug the adapter into your PC.
+
+2. **Generate a mapping string**
+
+   * Run the **SDL Gamepad Tool (Windows)**:
+     [https://generalarcade.com/gamepadtool/](https://generalarcade.com/gamepadtool/)
+   * If it detects your adapter/controller, the tool will display a long **mapping string** (a single line of text).
+
+3. **Add the mapping to IKEMEN GO**
+
+   * Open this file in your IKEMEN GO folder:
+     `external/gamecontrollerdb.txt`
+   * Paste the mapping string on a **new line** (don't overwrite existing lines).
+   * Save the file.
+
+4. **Restart IKEMEN GO**
+
+   * Fully close and re-open IKEMEN GO.
+   * Go to **OPTION → Input Settings → Joystick Config → Config all** again.
+
+If the mapping matches your adapter's device ID, the controller should be detected and configurable.
+
+---
+## <a name="gamepads_submit">Submit your mapping to the official SDL database</a>
+
+Once your controller mapping is accepted into SDL's database, **future IKEMEN GO builds** that include updated SDL mappings should recognize it automatically (so you won't need to re-add it).
+
+Submit it here:
+[https://github.com/mdqinc/SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB)
+
+Include:
+
+* the mapping string from the tool
+* adapter/controller name (ex: "SANWA SUPPLY JY-PSUAD2 + DUALSHOCK 2")
+* platform (Windows)
+
+---
+
+## <a name="gamepads_troubleshooting">Troubleshooting</a>
+
+### 1) The SDL Gamepad Tool doesn't detect anything
+
+* Check that **Windows sees the controller** first:
+
+  * Press **Win+R**, type `joy.cpl`, press Enter (Game Controllers).
+  * If nothing appears there, IKEMEN GO won't see it either.
+* Try a different USB port (preferably USB 2.0), and avoid unpowered hubs.
+
+### 2) "Stuck axes" during joystick config
+
+Some adapters report an axis as permanently held (often triggers). IKEMEN GO can log this during joystick config if you run it from a terminal/command prompt, showing lines like:
 
 ```
 [input_glfw.go][checkAxisForTrigger] 1.AXIS joy=0 i=2 s:-5 axes[i]=-1, name =
 ```
 
-... then it means it is stuck on an axis (most likely a trigger input).
+If you see repeated messages like this, note the number after `i=` (example: `2`).
+Then edit your mapping entry in `external/gamecontrollerdb.txt` by adding an **AxisSkip** tag to the **controller name field** inside the mapping line.
 
-Make a note of what value it says i is. In this case, there is a 2, so an entry for skipping axis 2 might look something like:
+Example pattern (only the *name* changes):
 
-```
-03000000500000000200000050000000,My Controller AxisSkip_2,platform:Mac OS X,a:b0,b:b1,x:b2,y:b3,back:b10,guide:b9,start:b8,leftstick:b6,rightstick:b7,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:a5,righttrigger:a4,
-```
+* Change:
 
-... keep appending values to AxisSkip, separated by _, for each value of i that produces output similar to the above. So if, after changing it to the above, you get another error:
+  * `...,My Controller,platform:Windows,...`
+* To:
 
-```
-[input_glfw.go][checkAxisForTrigger] 1.AXIS joy=0 i=5 s:-10 axes[i]=-1, name = My Controller AxisSkip_2
-```
+  * `...,My Controller AxisSkip_2,platform:Windows,...`
 
-Again, make note of i. In this case, it is 5, so we must modify the name in our entry to be:
+If it reports another stuck axis later (for example `i=5`), update the name again:
 
-```
-03000000500000000200000050000000,My Controller AxisSkip_2_5,platform:Mac OS X,a:b0,b:b1,x:b2,y:b3,back:b10,guide:b9,start:b8,leftstick:b6,rightstick:b7,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:a5,righttrigger:a4,
-```
+* `My Controller AxisSkip_2_5`
 
-Keep modifying the name for as many stuck axes as your controller has.
+Keep appending indices until the stuck-axis messages stop.
+
 
 # <a name="modes">Game Modes</a>
 
