@@ -165,7 +165,7 @@ textImgSetAngle(ts, angle)
 textImgSetXAngle(ts, xangle)
 textImgSetYAngle(ts, yangle)
 textImgSetProjection(ts, projection)
-textImgSetfLength(ts, fLength)
+textImgSetFocalLength(ts, fLength)
 
 -- Update advances the ts timers responsible for things like applying velocity.
 -- It can be skipped if you are only rendering normal text.
