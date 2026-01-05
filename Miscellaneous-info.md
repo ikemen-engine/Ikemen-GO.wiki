@@ -308,11 +308,6 @@ This is the normal way to change game controls.
 If the controller is detected but the **buttons are interpreted incorrectly** (e.g., your physical button is being treated as "B" when you want it to be "A"), you must change the **SDL controller mapping**.
 This is done **externally** and saved into `external/gamecontrollerdb.txt`.
 
-Put simply:
-
-* **Joystick Config** = "Which SDL button triggers which IKEMEN action"
-* **gamecontrollerdb.txt** = "Which physical button counts as A/B/X/Y in the first place"
-
 If your device (or USB adapter) **doesn't have a matching SDL mapping**, IKEMEN GO may show **"Controller not detected"** in **Options → Input Settings → Joystick Config**, even though your OS can see the device.
 
 ---
