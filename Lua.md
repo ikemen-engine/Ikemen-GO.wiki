@@ -364,8 +364,14 @@ function animSetXShear(anim, shear) end
 --- Set the rotation angle applied when drawing an animation.
 -- @function animSetAngle
 -- @tparam Anim anim Animation userdata.
--- @tparam float32 angle Rotation angle (engine-specific units, usually degrees).
+-- @tparam float32 angle Rotation angle (degrees).
 function animSetAngle(anim, angle) end
+
+--- Set rotation angle around the X axis for an animation.
+-- @function animSetXAngle
+-- @tparam Anim anim Animation userdata.
+-- @tparam float32 xangle X-axis rotation angle (engine-specific units, usually degrees).
+function animSetXAngle(anim, xangle) end
 
 --- Advance an animation by one tick. By default, only the first call per frame advances the animation.
 -- @function animUpdate
@@ -395,7 +401,7 @@ function bgDraw(bg, layer, x, y, scale) end
 --- Load a background definition from a sprite file and configuration.
 -- @function bgNew
 -- @tparam Sff sff Sprite file userdata used by the background.
--- @tparam string defPath Path used for resolving background resources (engine-specific).
+-- @tparam string defPath Path used for resolving background resources.
 -- @tparam string section Name or identifier of the background definition to load.
 -- @tparam Model model Stage/model userdata associated with this background.
 -- @tparam[opt=0] int32 defaultLayer Default layer index assigned to the background elements.
@@ -501,7 +507,7 @@ function commandNew(controllerNo) end
 
 --- Compute and store ranking data for a mode, returning whether it was cleared.
 -- @function computeRanking
--- @tparam string mode Ranking mode identifier (engine-specific).
+-- @tparam string mode Ranking mode identifier.
 -- @treturn boolean cleared `true` if the run cleared the mode's requirements.
 -- @treturn int32 place Ranking position (1-based) or engine-defined value.
 function computeRanking(mode) end
@@ -1638,8 +1644,56 @@ function textImgSetXShear(ts, xshear) end
 --- Set rotation angle for a text sprite.
 -- @function textImgSetAngle
 -- @tparam TextSprite ts Text sprite userdata.
--- @tparam float32 angle Rotation angle in degrees (engine-specific).
+-- @tparam float32 angle Rotation angle in degrees.
 function textImgSetAngle(ts, angle) end
+
+--- Set rotation angle around the X axis for a text sprite.
+-- @function textImgSetXAngle
+-- @tparam TextSprite ts Text sprite userdata.
+-- @tparam float32 xangle X-axis rotation angle.
+function textImgSetXAngle(ts, xangle) end
+
+--- Set rotation angle around the Y axis for an animation.
+-- @function animSetYAngle
+-- @tparam Anim anim Animation userdata.
+-- @tparam float32 yangle Y-axis rotation angle.
+function animSetYAngle(anim, yangle) end
+
+--- Set projection mode for an animation.
+-- @function animSetProjection
+-- @tparam Anim anim Animation userdata.
+-- @tparam int32|string projection Projection mode. Can be a numeric engine constant, or one of:
+--   - `"orthographic"`
+--   - `"perspective"`
+--   - `"perspective2"`
+function animSetProjection(anim, projection) end
+
+--- Set focal length used for perspective projection on an animation.
+-- @function animSetFocalLength
+-- @tparam Anim anim Animation userdata.
+-- @tparam float32 fLength Focal length value.
+function animSetFocalLength(anim, fLength) end
+
+--- Set rotation angle around the Y axis for a text sprite.
+-- @function textImgSetYAngle
+-- @tparam TextSprite ts Text sprite userdata.
+-- @tparam float32 yangle Y-axis rotation angle.
+function textImgSetYAngle(ts, yangle) end
+
+--- Set projection mode for a text sprite.
+-- @function textImgSetProjection
+-- @tparam TextSprite ts Text sprite userdata.
+-- @tparam int32|string projection Projection mode. Can be a numeric engine constant, or one of:
+--   - `"orthographic"`
+--   - `"perspective"`
+--   - `"perspective2"`
+function textImgSetProjection(ts, projection) end
+
+--- Set focal length used for perspective projection on a text sprite.
+-- @function textImgSetFocalLength
+-- @tparam TextSprite ts Text sprite userdata.
+-- @tparam float32 fLength Focal length value.
+function textImgSetfLength(ts, fLength) end
 
 --- Update a text sprite's internal state (position, delays, etc.).
 -- @function textImgUpdate
