@@ -422,12 +422,12 @@ function bgReset(bg) end
 function changeAnim(animNo, elem, ffx) end
 
 --- Validate a requested palette index for a character.
--- @function ValidatePal
+-- @function validatePal
 -- @tparam int32 palReq Requested palette number (1-based).
 -- @tparam int32 charRef Character slot index in the select definition (1-based).
 -- @treturn int32 validPal Engine-validated palette number (may differ from `palReq`
 --   depending on character configuration).
-function ValidatePal(palReq, charRef) end
+function validatePal(palReq, charRef) end
 
 --- Change the active palette mapping for an animation.
 -- @function changeColorPalette
