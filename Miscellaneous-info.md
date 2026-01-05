@@ -1,14 +1,14 @@
 # <a name="arcs">Arcade Paths / Story Mode</a>
 
-By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
+By default Mugen and Ikemen GO offer a rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
 
-This feature offers similar functionality but with much greater flexibility, allowing you to write arcade/story mode logic yourself, using [Lua](Miscellaneous-Info/#lua) programming language. This section explains how to implement:
-- Arcade Paths (Arcade/Team Arcade mode customized on per character basis, for e.g. with rival matches, Simul battles mixed alongside Single, more storyboards, hidden bosses, branching paths etc.)
-- Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
+This feature offers similar functionality but with much greater flexibility, allowing you to write arcade/story mode logic yourself, using the [Lua](Lua#lua_general) programming language. This section explains how to implement:
+- Arcade Paths (Arcade/Team Arcade mode customized on per character basis, for e.g. with rival matches, simul battles mixed alongside single, more storyboards, hidden bosses, branching paths etc.)
+- Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way)
 
-Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `launchFight` (which is [pre-made Lua function](Miscellaneous-Info/#arcs_functions) that simplifies mode logic implementation) arguments for p1 side, just like you do for p2, without relying on default values).
+Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use the select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `launchFight` (which is a [pre-made Lua function](#arcs_functions) that simplifies mode logic implementation) arguments for p1 side, just like you do for p2, without relying on default values).
 
-In-game functionality wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
+Functionality-wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
 
 ## <a name="arcs_basics">Basics</a>
 
@@ -16,13 +16,13 @@ Custom arcade paths can be assigned via character's DEF file [Arcade] section (p
 ```ini
 arcadepath = path_to_lua_file
 ratiopath = path_to_lua_file
-```
+````
 
 `ratiopath` parameter is assigned if p2 team mode has been set to *ratio* (select.def *arcade.ratiomatches* settings, if not set), for other p2 team modes `arcadepath` parameter is used instead (or select.def *arcade.maxmatches* / *team.maxmatches* settings, if parameter is not set).
 
 Story mode arcs can be assigned via select.def, under *[StoryMode]* section. Refer to select.def distributed with engine for more information.
 
-Let's start with a simple arcade path that replicates default mugen arcade *maxmatches* ordering priority system. If you're not already familiar with how arcade mode works in mugen, refer to comments in select.def distributed with the engine.
+Let's start with a simple arcade path that replicates default Mugen arcade *maxmatches* ordering priority system. If you're not already familiar with how arcade mode works in Mugen, refer to comments in select.def distributed with the engine.
 
 ```lua
 launchStoryboard('chars/kfm/intro.def')
@@ -34,9 +34,10 @@ if not launchFight{order = 3} then return end
 launchStoryboard('chars/kfm/ending.def')
 ```
 
-The example above works as follows. First we're starting intro storyboard via premade function called `launchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
+The example above works as follows. First we're starting intro storyboard via premade function called `launchStoryboard`, then we're fighting against 6 enemies with default settings (random selection from characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
 
-Let's say we want the final fight to be against secret boss, but only if player has won all rounds along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
+Let's say we want the final fight to be against a secret boss, but only if player has won all rounds along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
+
 ```lua
 if consecutivewins() == 7 then
 	if not launchFight{p2char = {"SuaveDude"}} then return end
@@ -45,14 +46,16 @@ else
 end
 ```
 
-For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` ["triggers"](Miscellaneous-Info/#lua_triggers)) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of launchFight function below).
+For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` Lua ["triggers"](Lua#lua_triggers)) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of launchFight function below).
 
 Above example implementation, while functional, still needs few more additions to make it work reliably in all situations.
+
 1. Let's say SuaveDude has the same order number as the rest of characters (which makes him valid for random selection like any other character with this order). Usually we don't want rival character to be a possible random opponent. This can be solved by using launchFight function `exclude = {list of characters to exclude}` argument.
 2. Another problem is a situation when character can be changed on continue (at the same time swapping current Lua arcade path with another one). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new Lua file associated with particular character is read from the beginning.
 3. `return` can be used at any point of the script execution, which ends the current script run. In order to mark that there are no more matches left (so that the mode should be considered "cleared") add `setMatchNo(-1)` call before returning (usually at the end of your script, since that's the natural place where basic path without branching is concluded). Only doing so will trigger end credits display as well as hiscores appending.
 
 As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
+
 ```lua
 if matchno() == 1 and not continue() then
 	launchStoryboard('chars/Karin/intro.def')
@@ -102,190 +105,14 @@ While this may seem overwhelming at first, keep in mind that usually your code c
 
 Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
-If you experienced problems refer to [this article](Miscellaneous-Info/#lua_troubleshooting) for information how to troubleshoot Lua scripts.
+If you experienced problems refer to [this article](Lua#lua_troubleshooting) for information how to troubleshoot Lua scripts.
 
 ## <a name="arcs_functions">Functions</a>
 
-### <a name="arcs_functions_launchfight">launchFight</a>
+Full reference for the pre-made Arcade/Story helper functions is documented on the [Lua](Lua#arcs_functions) page:
 
->Format:  
->**launchFight{args}**  
->  
->Required arguments:  
->**none**  
->  
->Return:  
->**bool**  
->Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise *true*  
->  
->Optional arguments:  
->  
->**continue** = *bool* (true or false)  
->Decides if character is allowed to continue and rematch lost or draw fight. If *false* the continue screen won't show up but the lua script execution continues. (this can be useful for example for branching storyline on defeat)  
->- default arcade path: true  
->- default story mode: true  
->  
->**quickcontinue** = *bool* (true or false)  
->Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character.  
->- default arcade path: value heritage from options  
->- default story mode: true regardless of what is set (select screen is disabled in story mode)  
->  
->**order** = *num* (int)  
->Random selection limited to characters with this order.  
->- default arcade path: 1  
->- default story mode: 1  
->  
->**p1char** = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side.  
->- default arcade path: characters chosen in select screen  
->- default story mode: previously assigned chars  
->  
->**p1pal** = *num* (int) (nighty build only)  
->Forces particular pal to p1.  
->  
->**p1numchars** = *num* (int)  
->Forces particular team size.  
->- default arcade path: team size chosen during select screen, but not less than p1char count  
->- default story mode: at least 1, but not less than p1char count  
->  
->**p1numratio** = {*numlist*} (int)  
->List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected. Example for 3 players: *p1numratio = {1, 1, 2}*  
->- default arcade path: same as the ratio chosen during select screen, not assigned otherwise  
->- default story mode: not assigned  
->  
->**p1teammode** = "*mode*" (string)  
->Assigns p1 team mode to `single`, `simul`, `tag` or `turns`.  
->- default arcade path: team mode chosen during select screen  
->- default story mode: single  
->  
->**p1rounds** = *num* (int)  
->Number of rounds p1 has to lose to be considered defeated.  
->- default arcade path: value heritage from options  
->- default story mode: value heritage from options  
->  
->**p1orderselect** = *bool* (true or false)  
->Decides if p1 is allowed to switch [team order](Miscellaneous-Info/#orderselect).  
->- default arcade path: true  
->- default story mode: false  
->  
->**p2char** = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side.  
->- default arcade path: random characters with the particular *order*, up to the team size chosen in the select screen  
->- default story mode: 1 random characters with the particular *order*  
->  
->**p2pal** = *num* (int) (nighty build only)  
->Forces particular pal to p2.  
->  
->**p2numchars** = *num* (int)  
->Forces particular team size.  
->- default arcade path: team size chosen during select screen, but not less than p2char count  
->- default story mode: at least 1, but not less than p2char count  
->  
->**p2numratio** = {*numlist*} (int)  
->List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected. Example for 3 players: *p2numratio = {1, 1, 2}*  
->- default arcade path: follows *arcade.ratiomatches* select.def settings in arcade, if selected, not assigned otherwise  
->- default story mode: not assigned  
->  
->**p2teammode** = "*mode*" (string)  
->Assigns p2 team mode to `single`, `simul`, `tag` or `turns`.  
->- default arcade path: team mode chosen during select screen  
->- default story mode: single  
->  
->**p2rounds** = *num* (int)  
->Number of rounds p2 has to lose to be considered defeated.  
->- default arcade path: rounds assigned as select.def parameter or value heritage from options  
->- default story mode: value heritage from options  
->  
->**p2orderselect** = *bool* (true or false)  
->Decides if p2 is allowed to switch [team order](Miscellaneous-Info/#orderselect).  
->- default arcade path: true  
->- default story mode: false  
->  
->**exclude** = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded.  
->- default arcade path: empty list  
->- default story mode: empty list  
->  
->**music** = {"path", volume, loopstart, loopend} (table)  
->Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values.  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**round\<roundno\>.music** = {"path", volume, loopstart, loopend} (table)  
->Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**final.music** = {"path", volume, loopstart, loopend} (table)  
->Music used at the start of the final round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**life.music** = {"path", volume, loopstart, loopend} (table)  
->Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. path string can be optionally followed by volume, loopstart and loopend values.  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**victory.music** = {"path", volume, loopstart, loopend} (table)  
->Music file that should start right after character scores final round K.O. and continue throughout the victory screen. path string can be optionally followed by volume, loopstart and loopend values, separated by commas.  
->- default arcade path: music assigned as select.def parameter or default stage music  
->- default story mode: default stage music  
->  
->**stage** = "*path*" (string)  
->Path to the stage to be used in this match.  
->- default arcade path: stage assigned as select.def parameter or randomized  
->- default story mode: randomized  
->  
->**ai** = *ailevel* (float)  
->Set a float value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings.  
->- default arcade path: ai assigned as select.def parameter or value following AI ramping settings  
->- default story mode: value heritage from options  
->  
->**time** = *num* (int)  
->Overwrites round time (in seconds) for this match.  
->- default arcade path: value heritage from options, adjusted by tag team size  
->- default story mode: value heritage from options, adjusted by tag team size  
->  
->**vsscreen** = *bool* (true or false)  
->Decides if versus screen should be shown before fight.  
->- default arcade path: true  
->- default story mode: false  
->  
->**victoryscreen** = *bool* (true or false)  
->Decides if victory screen should be shown after fight.  
->- default arcade path: true  
->- default story mode: false  
->  
->**lua** = "*code*" (string)  
->Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers))  
-
-```ini
-launchFight{
-	p2char = {"Juni", "Juli"},
-	p2numchars = 2,
-	p2teammode = "simul",
-	p2rounds = 1,
-	time = 60,
-	stage = "stages/dolls.def",
-	["victory.music"] = {"sound/kfm.mp3", 100, 0, 0}
-}
-```
-
-### <a name="arcs_functions_launchstoryboard">launchStoryboard</a>
-
->Format:  
->launchStoryboard(path)  
->  
->Return:  
->*bool*  
->Returns *false* if storyboard doesn't exist, otherwise *true*  
->  
->Required arguments:  
->path of the storyboard to execute  
-
-```ini
-launchStoryboard('chars/kfm/intro.def')
-```
+- [`launchFight`](Lua#arcs_functions_launchfight)
+- [`launchStoryboard`](Lua#arcs_functions_launchstoryboard)
 
 # <a name="attract">Attract mode</a>
 
