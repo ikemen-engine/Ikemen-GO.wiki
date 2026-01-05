@@ -287,7 +287,7 @@ Since external modules code is loaded after default lua scripts, while having ac
 > * default story mode: false
 >
 > **lua** = "*code*" (string)
-> Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Lua#lua_triggers))
+> Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Lua#functions_triggers))
 
 ```lua
 launchFight{
