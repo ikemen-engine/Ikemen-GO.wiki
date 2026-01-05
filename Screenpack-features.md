@@ -76,7 +76,7 @@ If you disable only the submenu entry:
 menu.itemname.menuvideo =
 ```
 
-…the contents under `menuvideo.*` are **not removed**, only hidden. If you later enable `menuvideo` subgroup again with the **same name**, whatever was previously defined under `menuvideo.*` becomes visible again.
+…the contents under `menuvideo.*` will be also **removed**.
 
 When rebuilding from scratch, do one of these:
 
