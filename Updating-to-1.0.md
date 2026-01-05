@@ -115,6 +115,65 @@ By default the stun bar will now work as the other bars, starting from full and 
 ## <a name="other_scripts">Lua scripts</a>
 Many Lua functions now take fewer/different parameters; some have been removed entirely (e.g., text wrapping is handled natively in font.go). We will not maintain unused Lua utilities. If your module relied on legacy helpers, vendor them inside your module. All embedded Lua functions are documented here: https://github.com/ikemen-engine/Ikemen-GO/wiki/Lua
 
+Here, we'll cover only a practical example of creating a font and text, since the previous helper functions are missing.
+```lua
+-- Font userdata creation (can be skipped if you're using one of the already loaded fonts, e.g., motif.Fnt[1])
+local fnt = fontNew(path)
+
+-- TextSprite userdata creation (can be skipped if you're using one of the existing TextSpriteData entries in the motif table.)
+local ts = textImgNew()
+
+-- Assign font userdata to ts
+textImgSetFont(ts, fnt)
+
+-- This should be done before calling scaling and positioning functions (defaults to 240p).
+textImgSetLocalcoord(ts, width, height)
+
+-- Without assigning text, there is nothing to render.
+textImgSetText(ts, text)
+
+-- Other functions are optional - use them only if you want to change the default values.
+textImgAddPos(ts, dx, dy)
+textImgAddText(ts, text)
+textImgApplyFontTuple(ts, fontTuple)
+textImgApplyVel(ts, source)
+textImgSetAccel(ts, ax, ay)
+textImgSetAlign(ts, align)
+textImgSetBank(ts, bank)
+textImgSetColor(ts, r, g, b, a)
+textImgSetPos(ts, x, y)
+textImgSetFriction(ts, fx, fy)
+textImgSetLayerno(ts, layer)
+textImgSetMaxDist(ts, xDist, yDist)
+textImgSetScale(ts, sx, sy)
+textImgSetTextDelay(ts, delay)
+textImgSetTextSpacing(ts, spacing)
+textImgSetTextWrap(ts, wrap)
+textImgSetVelocity(ts, vx, vy)
+textImgSetWindow(ts, x1, y1, x2, y2)
+textImgSetXShear(ts, xshear)
+textImgSetAngle(ts, angle)
+textImgSetXAngle(ts, xangle)
+textImgSetYAngle(ts, yangle)
+textImgSetProjection(ts, projection)
+textImgSetfLength(ts, fLength)
+
+-- Update advances the ts timers responsible for things like applying velocity.
+-- It can be skipped if you are only rendering normal text.
+textImgUpdate(ts)
+
+-- Actual drawing call; should be called each frame.
+-- The layer argument can be omitted (it will use whatever layer value is currently assigned).
+textImgDraw(ts, layer)
+
+-- Dumps the struct data for debugging purposes.
+textImgDebug(ts, prefix)
+
+-- In default scripts, we often reset only position or text so that changes made by
+-- textImgAddPos and textImgAddText in the current frame are not cumulative.
+textImgReset(ts, parts)
+```
+
 ## <a name="other_hooks">Lua Hooks</a>
 Modules that edited these screens may break or need updates. Old Lua hooks are still available but renamed:
 * start.f_result → game.result
