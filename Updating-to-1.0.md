@@ -112,6 +112,14 @@ By default the stun bar will now work as the other bars, starting from full and 
 
 # <a name="other">Other Changes</a>
 
+## <a name="other_scripts">Deprecated functions</a>
+The following functions have been removed. Use the indicated equivalents instead:
+- `charChangeAnim` -> `changeAnim`
+- `charChangeState` -> `changeState`
+- `charMapSet` -> `mapSet`
+- `charSndPlay` -> `sndPlay`
+- `charSndStop` -> `sndStop`
+
 ## <a name="other_scripts">Lua scripts</a>
 Many Lua functions now take fewer/different parameters; some have been removed entirely (e.g., text wrapping is handled natively in font.go). We will not maintain unused Lua utilities. If your module relied on legacy helpers, vendor them inside your module. All embedded Lua functions are documented here: https://github.com/ikemen-engine/Ikemen-GO/wiki/Lua
 
