@@ -115,11 +115,11 @@ By default the stun bar will now work as the other bars, starting from full and 
 ## <a name="other_scripts">Deprecated functions</a>
 Deprecated script.go functions have been removed. Direct equivalents are available, and they don't require providing playerno. Like other trigger functions that operate on players during a match, they can be redirected, making them more powerful than the old deprecated functions.
 
-- `charChangeAnim` -> `changeAnim`
-- `charChangeState` -> `changeState`
-- `charMapSet` -> `mapSet`
-- `charSndPlay` -> `sndPlay`
-- `charSndStop` -> `sndStop`
+- `charChangeAnim` → `changeAnim`
+- `charChangeState` → `changeState`
+- `charMapSet` → `mapSet`
+- `charSndPlay` → `sndPlay`
+- `charSndStop` → `sndStop`
 
 ## <a name="other_scripts">Lua scripts</a>
 Many Lua functions now take fewer/different parameters; some have been removed entirely (e.g., text wrapping is handled natively in font.go). We will not maintain unused Lua utilities. If your module relied on legacy helpers, vendor them inside your module. All embedded Lua functions are documented here: https://github.com/ikemen-engine/Ikemen-GO/wiki/Lua
@@ -185,11 +185,11 @@ textImgReset(ts, parts)
 
 ## <a name="other_hooks">Lua Hooks</a>
 Modules that edited these screens may break or need updates. Old Lua hooks are still available but renamed:
-* start.f_result → game.result
-* start.f_victory → game.victory
-* start.f_continue → game.continue
-* start.f_hiscore → game.hiscore
-* start.f_challenger → game.challenger
+* `start.f_result` → `game.result`
+* `start.f_victory` → `game.victory`
+* `start.f_continue` → `game.continue`
+* `start.f_hiscore` → `game.hiscore`
+* `start.f_challenger` → `game.challenger`
 
 ## <a name="other_modules">Modules</a>
 Some modules are now obsolete. New native features (e.g., random music selection, layerno draw-order support) supersede prior module-based workarounds. Remove or update such modules accordingly.
