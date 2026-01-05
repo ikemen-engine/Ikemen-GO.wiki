@@ -64,7 +64,7 @@ As above but the select.def `unlock` parameter is assigned as stage parameter.
 
 **Game Mode unlocking**
 
-Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *\<itemname\>* should replaced with [itemname](Screenpack-features/#submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden). Unlike characters and stages, game modes unlocking is runtime permanent (as soon as the mode is unlocked, the condition won't be checked again, until the game is restarted).
+Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *\<itemname\>* should replaced with [itemname](Screenpack-features/#menus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden). Unlike characters and stages, game modes unlocking is runtime permanent (as soon as the mode is unlocked, the condition won't be checked again, until the game is restarted).
 
 # <a name="lua_modules">External modules</a>
 
@@ -80,31 +80,59 @@ Keep in mind that despite external modules making your script changes portable (
 In most cases using modules requires good understanding of scripts distributed with the engine (you need to know how something has been implemented in order to override how it works or expand its current functionality). As an example here is an external module code that adds completely new game mode, without need to edit any of the existing Lua scripts.
 
 ```lua
--- main.t_itemname is a table that stores game mode initialization functions. Each key of this table corresponds to itemname used in screenpack DEF file.
--- The table can be appended like any other Lua table. After doing so your new mode will work correctly with screenpack menu system.
--- Refer to external/script/main.lua to familiarize yourself with how this table looks like (selecting one of the existing modes as a base may be a good idea).
--- Check main.f_default() function that lists pre-made game mode flags that makes mode configuration easier (by default almost all flags that control pre-made functionalities within start.lua are set to false, so they have to be enabled here, if you want to use them).
--- Below code is just an example, not something that is meant to be used as it is.
-main.t_itemname.mynewmode = function()
-	main.f_playerInput(main.playerInput, 1) --keep this in all single player modes
-	main.t_pIn[2] = 1 --keep it like this if you want p1 to have control over p2 side team menu selection
-	main.charparam = {ai = true, music = true, single = true, stage = true, time = true} --which select.def charparam should be used
-	main.lifebar = {match = true, p2ai = true} --which lifebar elements should be rendered
-	main.matchWins = {draw = {0, 0}, simul = {1, 1}, single = {1, 1}, tag = {1, 1}} --amount of rounds to win for each team side and team mode
-	main.storyboard = {credits = true, gameover = true} --which storyboards should be active
-	main.teamMenu = {
-		{ratio = true, simul = true, single = true, tag = true, turns = true}, --which team modes should be selectable by P1 side
-		{ratio = true, simul = true, single = true, tag = true, turns = true}, --which team modes should be selectable by P2 side
-	}
-	main.versusScreen = true --if versus screen should be shown
-	main.txt_mainSelect:update({text = 'Select screen title text'})
-	setGameMode('awesomemode') --change it to string that you want GameMode CNS trigger to return
-	main.luaPath = 'data/myscreenpack/awesomemode.lua' --path to script executed by start.f_selectMode() function. Refer to this article for information how to write script like this: https://github.com/K4thos/Ikemen_GO/wiki/wipMiscellaneous-Info/#arcs
-	return start.f_selectMode --assigns which function should be called after mode initialization (same functions is used by all default modes but it can be overriden, if you prefer to write your own code)
+-- main.t_itemname is a table storing functions with general game mode
+-- configuration (usually ending with start.f_selectMode function call).
+main.t_itemname.vs100kumite = function()
+	main.f_playerInput(main.playerInput, 1)
+	main.t_pIn[2] = 1
+	main.aiRamp = false
+	main.charparam.ai = true
+	main.charparam.music = true
+	main.charparam.single = true
+	main.charparam.stage = true
+	main.charparam.time = true
+	main.dropDefeated = false -- defeated members are not removed from team
+	main.elimination = false -- single lose doesn't stop further lua execution
+	main.exitSelect = true
+	main.forceRosterSize = true -- roster size enforced even if there are not enough characters to fill it
+	--main.lifebar.match = true
+	--main.lifebar.p2ailevel = true
+	main.persistLife = true -- life maintained after match
+	main.persistMusic = true -- don't stop the previous music at the start of the match.
+	main.persistRounds = true -- lifebar uses consecutive wins for round numbers
+	main.makeRoster = true
+	main.motif.continuescreen = false -- no continue screen after we lose the match
+	main.motif.hiscore = true
+	main.motif.losescreen = false -- no lose screen after we lose the match
+	main.motif.winscreen = true
+	main.matchWins.draw = {0, 0}
+	main.matchWins.simul = {1, 1}
+	main.matchWins.single = {1, 1}
+	main.matchWins.tag = {1, 1}
+	main.orderSelect[1] = true
+	main.orderSelect[2] = true
+	main.rotationChars = true
+	main.stageMenu = true
+	main.storyboard.credits = true
+	main.storyboard.gameover = true
+	main.teamMenu[1].ratio = true
+	main.teamMenu[1].simul = true
+	main.teamMenu[1].single = true
+	main.teamMenu[1].tag = true
+	main.teamMenu[1].turns = true
+	main.teamMenu[2].ratio = true
+	main.teamMenu[2].simul = true
+	main.teamMenu[2].single = true
+	main.teamMenu[2].tag = true
+	main.teamMenu[2].turns = true
+	textImgSetText(motif.select_info.title.TextSpriteData, motif.select_info.title.text.vs100kumite)
+	setGameMode('vs100kumite')
+	hook.run("main.t_itemname")
+	return start.f_selectMode
 end
 ```
 
-This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](Screenpack-features/#submenus).
+This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](Screenpack-features/#menus).
 
 Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
 
