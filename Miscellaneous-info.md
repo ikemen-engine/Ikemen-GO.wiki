@@ -294,7 +294,7 @@ StateDizzyBirdsHelper = 6565310
 
 # <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
 
-IKEMEN GO reads controllers through **SDL's "GameController" system**. SDL converts your device's **raw inputs** (hardware buttons/axes) into a **standardized layout** (A/B/X/Y, Back/Start, L1/R1, etc.) using a controller mapping database.
+IKEMEN GO reads controllers through **SDL's "GameController" system**. SDL converts your device's **raw inputs** (hardware buttons/axes) into a **standardized layout** (A/B/X/Y, Back/Menu, L1/R1, etc.) using a controller mapping database.
 
 Because of this, there are **two different kinds of "remapping"** you can do:
 
@@ -326,11 +326,11 @@ Use this when:
 
 1. **Connect your controller**
 
-   * Plug the **DUALSHOCK 2** into the **PS2→USB adapter**, then plug the adapter into your PC.
+   * Plug the controller into your PC.
 
 2. **Generate a mapping string**
 
-   * Run the **SDL Gamepad Tool (Windows)**:
+   * Run the **SDL Gamepad Tool**:
      [https://generalarcade.com/gamepadtool/](https://generalarcade.com/gamepadtool/)
    * Follow the prompts and press the buttons it asks for.
    * When finished, it will display a long **mapping string** (a single line of text).
@@ -374,9 +374,6 @@ Include:
 * the mapping string from the tool
 * adapter/controller name (ex: `"SANWA SUPPLY JY-PSUAD2 + DUALSHOCK 2"`)
 * platform (Windows)
-
----
-
 
 ---
 
