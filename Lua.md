@@ -2246,6 +2246,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `xangle`
 - `xshear`
 - `yangle`
+- `zoomvar`
 
 **Lua/debug only triggers**
 - `animelemcount`
@@ -2267,7 +2268,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `stateownername`
 - `stateownerplayerno`
 - `winnerteam`
-- `zoomvar`
 
 # <a name="lua_troubleshooting">Troubleshooting scripts</a>
 
