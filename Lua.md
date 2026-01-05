@@ -1,6 +1,6 @@
 # <a name="lua_general">General information</a>
 
-Ikemen GO engine is written in [golang](#https://golang.org/) programming language. On top of it the engine uses [Lua](#https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](#https://en.wikipedia.org/wiki/Software_build).
+Ikemen GO engine is written in [golang](https://golang.org/) programming language. On top of it the engine uses [Lua](https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](https://en.wikipedia.org/wiki/Software_build).
 
 Among others, Lua scripts are responsible for following tasks:
 - Logic behind everything that is displayed outside fight (including screenpack logic, which controls interface rendering)
@@ -107,6 +107,215 @@ end
 This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](Screenpack-features/#submenus).
 
 Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
+
+## <a name="arcs_functions">Functions</a>
+
+### <a name="arcs_functions_launchfight">launchFight</a>
+
+> Format:
+> **launchFight{args}**
+>
+> Required arguments:
+> **none**
+>
+> Return:
+> **bool**
+> Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise *true*
+>
+> Optional arguments:
+>
+> **continue** = *bool* (true or false)
+> Decides if character is allowed to continue and rematch lost or draw fight. If *false* the continue screen won't show up but the lua script execution continues. (this can be useful for example for branching storyline on defeat)
+>
+> * default arcade path: true
+> * default story mode: true
+>
+> **quickcontinue** = *bool* (true or false)
+> Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character.
+>
+> * default arcade path: value heritage from options
+> * default story mode: true regardless of what is set (select screen is disabled in story mode)
+>
+> **order** = *num* (int)
+> Random selection limited to characters with this order.
+>
+> * default arcade path: 1
+> * default story mode: 1
+>
+> **p1char** = {*list*} (table)
+> List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side.
+>
+> * default arcade path: characters chosen in select screen
+> * default story mode: previously assigned chars
+>
+> **p1pal** = *num* (int) (nightly build only)
+> Forces particular pal to p1.
+>
+> **p1numchars** = *num* (int)
+> Forces particular team size.
+>
+> * default arcade path: team size chosen during select screen, but not less than p1char count
+> * default story mode: at least 1, but not less than p1char count
+>
+> **p1numratio** = {*numlist*} (int)
+> List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected. Example for 3 players: *p1numratio = {1, 1, 2}*
+>
+> * default arcade path: same as the ratio chosen during select screen, not assigned otherwise
+> * default story mode: not assigned
+>
+> **p1teammode** = "*mode*" (string)
+> Assigns p1 team mode to `single`, `simul`, `tag` or `turns`.
+>
+> * default arcade path: team mode chosen during select screen
+> * default story mode: single
+>
+> **p1rounds** = *num* (int)
+> Number of rounds p1 has to lose to be considered defeated.
+>
+> * default arcade path: value heritage from options
+> * default story mode: value heritage from options
+>
+> **p1orderselect** = *bool* (true or false)
+> Decides if p1 is allowed to switch [team order](Miscellaneous-Info#orderselect).
+>
+> * default arcade path: true
+> * default story mode: false
+>
+> **p2char** = {*list*} (table)
+> List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side.
+>
+> * default arcade path: random characters with the particular *order*, up to the team size chosen in the select screen
+> * default story mode: 1 random characters with the particular *order*
+>
+> **p2pal** = *num* (int) (nightly build only)
+> Forces particular pal to p2.
+>
+> **p2numchars** = *num* (int)
+> Forces particular team size.
+>
+> * default arcade path: team size chosen during select screen, but not less than p2char count
+> * default story mode: at least 1, but not less than p2char count
+>
+> **p2numratio** = {*numlist*} (int)
+> List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected. Example for 3 players: *p2numratio = {1, 1, 2}*
+>
+> * default arcade path: follows *arcade.ratiomatches* select.def settings in arcade, if selected, not assigned otherwise
+> * default story mode: not assigned
+>
+> **p2teammode** = "*mode*" (string)
+> Assigns p2 team mode to `single`, `simul`, `tag` or `turns`.
+>
+> * default arcade path: team mode chosen during select screen
+> * default story mode: single
+>
+> **p2rounds** = *num* (int)
+> Number of rounds p2 has to lose to be considered defeated.
+>
+> * default arcade path: rounds assigned as select.def parameter or value heritage from options
+> * default story mode: value heritage from options
+>
+> **p2orderselect** = *bool* (true or false)
+> Decides if p2 is allowed to switch [team order](Miscellaneous-Info#orderselect).
+>
+> * default arcade path: true
+> * default story mode: false
+>
+> **exclude** = {*list*} (table)
+> List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fought against in the current arcade run with this character are automatically excluded.
+>
+> * default arcade path: empty list
+> * default story mode: empty list
+>
+> **music** = {"path", volume, loopstart, loopend} (table)
+> Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values.
+>
+> * default arcade path: music assigned as select.def parameter or default stage music
+> * default story mode: default stage music
+>
+> **round<roundno>.music** = {"path", volume, loopstart, loopend} (table)
+> Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played
+>
+> * default arcade path: music assigned as select.def parameter or default stage music
+> * default story mode: default stage music
+>
+> **final.music** = {"path", volume, loopstart, loopend} (table)
+> Music used at the start of the final round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played
+>
+> * default arcade path: music assigned as select.def parameter or default stage music
+> * default story mode: default stage music
+>
+> **life.music** = {"path", volume, loopstart, loopend} (table)
+> Music that should be used when player's controlled character has (by default) less than 30% life during deciding round. Further adjustments available via stage DEF file. path string can be optionally followed by volume, loopstart and loopend values.
+>
+> * default arcade path: music assigned as select.def parameter or default stage music
+> * default story mode: default stage music
+>
+> **victory.music** = {"path", volume, loopstart, loopend} (table)
+> Music file that should start right after character scores final round K.O. and continue throughout the victory screen. path string can be optionally followed by volume, loopstart and loopend values, separated by commas.
+>
+> * default arcade path: music assigned as select.def parameter or default stage music
+> * default story mode: default stage music
+>
+> **stage** = "*path*" (string)
+> Path to the stage to be used in this match.
+>
+> * default arcade path: stage assigned as select.def parameter or randomized
+> * default story mode: randomized
+>
+> **ai** = *ailevel* (float)
+> Set a float value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings.
+>
+> * default arcade path: ai assigned as select.def parameter or value following AI ramping settings
+> * default story mode: value heritage from options
+>
+> **time** = *num* (int)
+> Overwrites round time (in seconds) for this match.
+>
+> * default arcade path: value heritage from options, adjusted by tag team size
+> * default story mode: value heritage from options, adjusted by tag team size
+>
+> **vsscreen** = *bool* (true or false)
+> Decides if versus screen should be shown before fight.
+>
+> * default arcade path: true
+> * default story mode: false
+>
+> **victoryscreen** = *bool* (true or false)
+> Decides if victory screen should be shown after fight.
+>
+> * default arcade path: true
+> * default story mode: false
+>
+> **lua** = "*code*" (string)
+> Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Lua#lua_triggers))
+
+```lua
+launchFight{
+	p2char = {"Juni", "Juli"},
+	p2numchars = 2,
+	p2teammode = "simul",
+	p2rounds = 1,
+	time = 60,
+	stage = "stages/dolls.def",
+	["victory.music"] = {"sound/kfm.mp3", 100, 0, 0}
+}
+```
+
+### <a name="arcs_functions_launchstoryboard">launchStoryboard</a>
+
+> Format:
+> launchStoryboard(path)
+>
+> Return:
+> *bool*
+> Returns *false* if storyboard doesn't exist, otherwise *true*
+>
+> Required arguments:
+> path of the storyboard to execute
+
+```lua
+launchStoryboard('chars/kfm/intro.def')
+```
 
 # <a name="lua_functions">Lua functions</a>
 Below are the documented embedded Lua functions exposed by the engine.
