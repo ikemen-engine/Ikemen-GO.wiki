@@ -35,7 +35,7 @@ Above code will return *true* if condition is met, unlocking SuaveDude as a resu
 
 ***example 2***
 
-Let's say we want to make SuaveDude available in all modes, but not in "Boss Rush". In such case the unlock condition can look like this (using one of the [listed functions](Miscellaneous-Info/#lua_triggers) that returns the same data as [GameMode](Triggers/#new_gamemode) trigger)
+Let's say we want to make SuaveDude available in all modes, but not in "Boss Rush". In such case the unlock condition can look like this (using one of the functions that returns the same data as [GameMode](Triggers/#new_gamemode) trigger)
 ```lua
 gamemode() ~= "bossrush"
 ```
@@ -108,9 +108,9 @@ This is enough to make your external mode functional within engine. Don't forget
 
 Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
 
-## <a name="arcs_functions">Functions</a>
+# <a name="functions">Functions</a>
 
-### <a name="arcs_functions_launchfight">launchFight</a>
+## <a name="functions_launchfight">launchFight</a>
 
 > Format:
 > **launchFight{args}**
@@ -317,7 +317,7 @@ launchFight{
 launchStoryboard('chars/kfm/intro.def')
 ```
 
-### <a name="functions_embedded">Embedded functions</a>
+## <a name="functions_embedded">Embedded functions</a>
 
 Below are the documented embedded Lua functions exposed by the engine.
 
@@ -1980,7 +1980,7 @@ function wavePlay(s, group, number) end
 
 ```
 
-### <a name="functions_triggers">Lua "triggers"</a>
+## <a name="functions_triggers">Lua "triggers"</a>
 
 Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them for now). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](Miscellaneous-Info/#arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
 
