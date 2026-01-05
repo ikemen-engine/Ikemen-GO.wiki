@@ -68,7 +68,7 @@ menu.itemname.extras.freebattle = "QUICK MATCH"
 menu.itemname.extras.back       = "BACK"
 ```
 
-### Disabling a submenu (important)
+### Disabling a submenu
 
 If you disable only the submenu entry:
 
@@ -76,7 +76,7 @@ If you disable only the submenu entry:
 menu.itemname.menuvideo =
 ```
 
-…the contents under `menuvideo.*` are **not removed**. If you later enable `menuvideo` again with the **same name**, whatever was previously defined under `menuvideo.*` becomes visible again.
+…the contents under `menuvideo.*` are **not removed**, only hidden. If you later enable `menuvideo` subgroup again with the **same name**, whatever was previously defined under `menuvideo.*` becomes visible again.
 
 When rebuilding from scratch, do one of these:
 
