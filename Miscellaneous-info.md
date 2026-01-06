@@ -431,7 +431,7 @@ Because of this change and to maintain backward compatibility, Mugen characters 
 
 **Note:** For these reasons, frame data scripts developed for Mugen may be off by 1 frame when used in Ikemen GO.
 
-````md
+
 # <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
 
 IKEMEN GO uses **SDL's GameController system** for gamepads. SDL turns your device's **raw hardware inputs** into a **standardized controller layout** (A/B/X/Y, Back/Start, L1/R1, etc.) using a mapping database.
