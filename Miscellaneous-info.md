@@ -292,121 +292,6 @@ StateDizzyLyingDown = 6565303
 StateDizzyBirdsHelper = 6565310
 ```
 
-# <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
-
-IKEMEN GO reads controllers through **SDL's "GameController" system**. SDL converts your device's **raw inputs** (hardware buttons/axes) into a **standardized layout** (A/B/X/Y, Back/Menu, L1/R1, etc.) using a controller mapping database.
-
-Because of this, there are **two different kinds of "remapping"** you can do:
-
-### 1) In-game remap (recommended for normal rebinding)
-
-In **Options → Input Settings → Joystick Config**, you can remap **which standardized SDL buttons** are assigned to **IKEMEN GO actions** (Punch/Kick/Menu/Etc.).
-This is the normal way to change game controls.
-
-### 2) SDL raw remap (for "buttons are wrong" / nonstandard adapters)
-
-If the controller is detected but the **buttons are interpreted incorrectly** (e.g., your physical button is being treated as "B" when you want it to be "A"), you must change the **SDL controller mapping**.
-This is done **externally** and saved into `external/gamecontrollerdb.txt`.
-
-If your device (or USB adapter) **doesn't have a matching SDL mapping**, IKEMEN GO may show **"Controller not detected"** in **Options → Input Settings → Joystick Config**, even though your OS can see the device.
-
----
-
-## <a name="gamepads_fix">Fix: add or replace an SDL controller mapping</a>
-
-Use this when:
-
-* IKEMEN GO says **Controller not detected**, **or**
-* The controller is detected, but **buttons/axes are mismatched** (wrong face buttons, swapped triggers, wrong D-pad, etc.)
-
-1. **Connect your controller**
-
-   * Plug the controller into your PC.
-
-2. **Generate a mapping string**
-
-   * Run the **SDL Gamepad Tool**:
-     [https://generalarcade.com/gamepadtool/](https://generalarcade.com/gamepadtool/)
-   * Follow the prompts and press the buttons it asks for.
-   * When finished, it will display a long **mapping string** (a single line of text).
-
-   **Important:** The way you press/confirm buttons in the tool determines what SDL will consider **A/B/X/Y/L1/R1/etc.**
-   So if your layout is "wrong" in IKEMEN GO, generate a new mapping using the tool and ensure you press the buttons in the order that matches your intended standard layout.
-
-3. **Add the mapping to IKEMEN GO**
-
-   * Open this file in your IKEMEN GO folder:
-     `external/gamecontrollerdb.txt`
-   * Paste the mapping string on a **new line**.
-   * **If you already have a line for the same device**, remove/replace the old one (duplicate mappings for the same device can cause confusion).
-   * Save the file.
-
-4. **Restart IKEMEN GO**
-
-   * Fully close and re-open IKEMEN GO.
-
-5. **Rebind actions in IKEMEN GO (optional but common)**
-
-   * Go to **Options → Input Settings → Joystick Config**
-   * Use **Config all** (or per-button configuration) to assign IKEMEN GO actions to the standardized SDL buttons.
-
-After this:
-
-* `gamecontrollerdb.txt` controls what SDL considers **A/B/X/Y/etc.**
-* Joystick Config controls what IKEMEN GO assigns those to.
-
----
-
-## <a name="gamepads_submit">Submit your mapping to the official SDL database</a>
-
-Once your controller mapping is accepted into SDL's database, **future IKEMEN GO builds** that include updated SDL mappings should recognize it automatically (so you won't need to re-add it).
-
-Submit it here:
-[https://github.com/mdqinc/SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB)
-
-Include:
-
-* the mapping string from the tool
-* adapter/controller name (ex: `"SANWA SUPPLY JY-PSUAD2 + DUALSHOCK 2"`)
-* platform (Windows)
-
----
-
-## <a name="gamepads_troubleshooting">Troubleshooting</a>
-
-### 1) The SDL Gamepad Tool doesn't detect anything
-
-* Check that **Windows sees the controller** first:
-
-  * Press **Win+R**, type `joy.cpl`, press Enter (Game Controllers).
-  * If nothing appears there, IKEMEN GO won't see it either.
-* Try a different USB port (preferably USB 2.0), and avoid unpowered hubs.
-
-### 2) "Stuck axes" during joystick config
-
-Some adapters report an axis as permanently held (often triggers). IKEMEN GO can log this during joystick config if you run it from a terminal/command prompt, showing lines like:
-
-```
-[input_glfw.go][checkAxisForTrigger] 1.AXIS joy=0 i=2 s:-5 axes[i]=-1, name =
-```
-
-If you see repeated messages like this, note the number after `i=` (example: `2`).
-Then edit your mapping entry in `external/gamecontrollerdb.txt` by adding an **AxisSkip** tag to the **controller name field** inside the mapping line.
-
-Example pattern (only the *name* changes):
-
-* Change:
-
-  * `...,My Controller,platform:Windows,...`
-* To:
-
-  * `...,My Controller AxisSkip_2,platform:Windows,...`
-
-If it reports another stuck axis later (for example `i=5`), update the name again:
-
-* `My Controller AxisSkip_2_5`
-
-Keep appending indices until the stuck-axis messages stop.
 
 
 # <a name="modes">Game Modes</a>
@@ -545,6 +430,142 @@ In Ikemen GO, a character's states will be processed before checking if the char
 Because of this change and to maintain backward compatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
 
 **Note:** For these reasons, frame data scripts developed for Mugen may be off by 1 frame when used in Ikemen GO.
+
+````md
+# <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
+
+IKEMEN GO uses **SDL's GameController system** for gamepads. SDL turns your device's **raw hardware inputs** into a **standardized controller layout** (A/B/X/Y, Back/Start, L1/R1, etc.) using a mapping database.
+
+That means there are **two separate layers** you can change:
+
+1) **IKEMEN GO bindings** (what action Light Kick / Menu / etc. is bound to)  
+2) **SDL controller mapping** (what your physical button is considered: A vs B vs X vs Y, which axis is "left stick", etc.)
+
+---
+
+## In-game bindings
+
+Use this when the controller works and the buttons are *basically correct*, but you want different actions.
+
+* Go to **Options → Input Settings → Joystick Config**
+* Bind IKEMEN GO actions to the standardized SDL buttons.
+
+This does **not** fix a controller whose physical buttons are being interpreted as the wrong SDL buttons.
+
+---
+
+## <a name="gamepads_fix">SDL raw remapping (fix wrong buttons / controller not detected)</a>
+
+Use this when:
+
+* IKEMEN GO shows **Controller not detected**, or
+* The controller is detected but **face buttons / triggers / d-pad / axes are wrong** (swapped, mismatched, inverted, etc.)
+
+SDL mappings are stored/overridden here:
+
+* `external/gamecontrollerdb.txt`
+
+### Steps
+
+1) **Connect the controller**
+   * Plug it in and make sure the OS sees it (see troubleshooting if needed).
+
+2) **Generate an SDL mapping line**
+   * Use the SDL Gamepad Tool:  
+     https://generalarcade.com/gamepadtool/
+   * Follow the prompts and copy the resulting **single-line mapping string**.
+
+3) **Add/replace the mapping in IKEMEN GO**
+   * Open: `external/gamecontrollerdb.txt`
+   * Paste the mapping on a **new line**.
+   * If a line already exists for the same device, **remove the old one** (duplicates can cause confusing results).
+   * Save.
+
+4) **Restart IKEMEN GO**
+   * Fully close and re-open.
+
+5) **Rebind actions (optional)**
+   * Back to **Options → Input Settings → Joystick Config** to bind game actions.
+
+
+### <a name="gamepads_submit">Submit your mapping upstream</a>
+
+If your mapping is accepted into SDL's community database, future Ikemen GO builds (that always ship latest SDL mappings) will recognize your controller without manual edits.
+
+Submit here:
+https://github.com/mdqinc/SDL_GameControllerDB
+
+Include:
+* the mapping line from the tool
+* adapter/controller name (example: `"SANWA SUPPLY JY-PSUAD2 + DUALSHOCK 2"`)
+* platform (Windows)
+
+---
+
+## <a name="gamepads_troubleshooting">Troubleshooting</a>
+
+### 1) Steam Input / "Non-Game Controller Layouts" (wrong buttons, taunts on A, double inputs in menus)
+
+Steam can apply **Desktop / Non-Game Controller Layouts** to your controller even if IKEMEN GO isn't launched through Steam. This commonly causes:
+* wrong actions from face buttons in-game (e.g. "A" sometimes triggers Taunt)
+* extra/double inputs in menus (mapping jumps to the next item and overwrites)
+* generally "bananas" UI behavior
+
+**Fix**
+1. Open **Steam → Settings → Controller**
+2. Find **Non-Game Controller Layouts**
+3. Open **Desktop Layout** (and any other non-game layouts you use)
+4. Set to **Disabled / empty bindings** (or disable Steam Input for that layout)
+5. Restart IKEMEN GO
+
+
+---
+
+### 2) Menu scrolling repeats too fast / jittery analog (AnalogDeadTime)
+
+IKEMEN GO can rate-limit analog-axis menu scrolling via `config.ini`:
+
+```ini
+[Input]
+; Dead time (in ms) used to limit gamepad analog-axis scrolling behavior.
+AnalogDeadTime             = 20
+````
+
+* Increase it if menus "skip" entries (try **50–150**).
+* Decrease it if you want faster analog scrolling.
+
+---
+
+### 3) SDL Gamepad Tool doesn't detect the controller
+
+1. Verify Windows sees it:
+
+   * **Win+R → `joy.cpl`** (Game Controllers)
+2. Try a different USB port (prefer USB 2.0) and avoid unpowered hubs.
+
+---
+
+### 4) "Stuck axis" during joystick config (AxisSkip)
+
+Some adapters report an axis as permanently held (often triggers). If IKEMEN GO logs lines like:
+
+```txt
+[input_glfw.go][checkAxisForTrigger] 1.AXIS joy=0 i=2 s:-5 axes[i]=-1, name =
+```
+
+Note the number after `i=` (example: `2`). Then edit your line in `external/gamecontrollerdb.txt` and add an `AxisSkip` tag **inside the controller name field**.
+
+Pattern:
+
+* Before:
+  * `...,My Controller,platform:Windows,...`
+* After:
+  * `...,My Controller AxisSkip_2,platform:Windows,...`
+
+If another stuck axis appears later (e.g. `i=5`), append it:
+* `My Controller AxisSkip_2_5`
+
+Repeat until the stuck-axis messages stop.
 
 
 # <a name="jugglesystem">Juggle system</a> (nightly build only)
