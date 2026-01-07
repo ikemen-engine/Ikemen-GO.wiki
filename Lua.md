@@ -784,21 +784,25 @@ function exitNetPlay() end
 -- @function exitReplay
 function exitReplay() end
 
+---NOTE: currently unused in Lua (commented out)
 --- Check whether the global fade-in effect is active.
 -- @function fadeInActive
 -- @treturn boolean active `true` if a fade-in is currently running.
 function fadeInActive() end
 
+---NOTE: currently unused in Lua (commented out)
 --- Initialize the global fade-in effect using motif settings.
 -- @function fadeInInit
 -- @tparam Fade fade Fade userdata to initialize.
 function fadeInInit(fade) end
 
+---NOTE: currently unused in Lua (commented out)
 --- Check whether the global fade-out effect is active.
 -- @function fadeOutActive
 -- @treturn boolean active `true` if a fade-out is currently running.
 function fadeOutActive() end
 
+---NOTE: currently unused in Lua (commented out)
 --- Initialize the global fade-out effect using motif settings.
 -- @function fadeOutInit
 -- @tparam Fade fade Fade userdata to initialize.
