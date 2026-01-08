@@ -458,10 +458,11 @@ function animLoadPalettes(anim, param) end
 -- @function animNew
 -- @tparam[opt] Sff sff Sprite file userdata to use. If omitted or invalid,
 --   a new empty SFF is created internally.
--- @tparam string act Definition of the animation to load (for example an action number
---   or an identifier understood by `NewAnim`).
+-- @tparam string|Animation actOrAnim Either:
+--   - a string definition of the animation to load, or
+--   - an `Animation` userdata (for example from `motif.AnimTable[...]`).
 -- @treturn Anim anim Newly created animation userdata.
-function animNew(sff, act) end
+function animNew(sff, actOrAnim) end
 
 --- Prepare an animation so that each character can apply its own palette.
 -- @function animPrepare
@@ -497,6 +498,14 @@ function animSetAccel(anim, ax, ay) end
 -- @tparam int16 src Source alpha factor (0–256, engine-specific).
 -- @tparam int16 dst Destination alpha factor (0–256, engine-specific).
 function animSetAlpha(anim, src, dst) end
+
+--- Replace an animation's underlying `Animation` data.
+-- @function animSetAnimation
+-- @tparam Anim anim Animation userdata to modify.
+-- @tparam string|Animation actOrAnim Either:
+--   - a string definition of the animation to load, or
+--   - an `Animation` userdata (for example from `Motif.AnimTable[...]`).
+function animSetAnimation(anim, actOrAnim) end
 
 --- Set friction applied to an animation's velocity.
 -- @function animSetFriction
