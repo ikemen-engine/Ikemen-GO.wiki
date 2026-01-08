@@ -1535,7 +1535,7 @@ Text controller is used for displaying text on screen.
 >Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
 >
 >textspacing = *x_spacing, y_spacing*` (float, float) (nightly build only)  
->Specifies extra spacing between letters (*x_spacing*) and extra spacing between lines when `\n` is used to break lines (*y_spacing*). These values are added on top of the font’s DEF Spacing values. *x_spacing* is ignored for TTF fonts (*y_spacing* still applies).  
+>Specifies extra spacing between letters (*x_spacing*) and extra spacing between lines when `\n` is used to break lines (*y_spacing*). These values are added on top of the font’s DEF Spacing values.  
 >
 >textdelay = *time* (float) (nightly build only)  
 >Adjusts the text typing time, the longer the time the longer the delay between each letter typed.  
