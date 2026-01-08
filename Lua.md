@@ -848,14 +848,6 @@ function findHelperById(helperId) end
 --   - `offset` (int32[2]) `{x, y}` base drawing offset  
 function fontGetDef(font) end
 
---- Measure the width of a text string for a font.
--- @function fontGetTextWidth
--- @tparam Fnt font Font userdata.
--- @tparam string text Text to measure.
--- @tparam[opt=0] int32 bank Bank index used for measurement.
--- @treturn int32 width Width of the rendered text in pixels.
-function fontGetTextWidth(font, text, bank) end
-
 --- Load a font from file.
 -- @function fontNew
 -- @tparam string filename Font filename (searched in `font/`, motif folder, current dir, `data/`).
@@ -1742,6 +1734,13 @@ function textImgDebug(ts, prefix) end
 -- @tparam TextSprite ts Text sprite userdata.
 -- @tparam[opt] int16 layer Layer to draw on (defaults to `ts.layerno`).
 function textImgDraw(ts, layer) end
+
+--- Measure the width of a text string for a font.
+-- @function textImgGetTextWidth
+-- @tparam TextSprite ts Text sprite userdata.
+-- @tparam string text Text to measure.
+-- @treturn int32 width Width of the rendered text in pixels.
+function textImgGetTextWidth(ts, text) end
 
 --- Create a new empty text sprite.
 -- @function textImgNew
