@@ -1110,6 +1110,15 @@ function loadGameOption(filename) end
 -- @treturn boolean loading `true` if the loader is in `LS_Loading` state.
 function loading() end
 
+--- Load an AIR/animation definition file and return an animation table.
+-- @function loadAnimTable
+-- @tparam string path Animation file path (typically a .air file).
+-- @tparam[opt] Sff sff Sprite file userdata used to resolve sprites while parsing.
+--   If omitted or invalid, an empty SFF is created internally.
+-- @treturn table animTable Table mapping action numbers (int32) to `Animation` userdata.
+--   Each value is a parsed `*Animation` (usable with `animNew` and `animSetAnimation`).
+function loadAnimTable(path, sff) end
+
 --- Load an INI file and convert it to a nested Lua table.
 -- @function loadIni
 -- @tparam string filename INI file path.
