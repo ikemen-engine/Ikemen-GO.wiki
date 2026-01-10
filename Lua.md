@@ -2125,8 +2125,8 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `guardcount`
 - `guardpoints`
 - `guardpointsmax`
-- `helperid`
 - `helperindexexist`
+- `helpervar`
 - `hitbyattr`
 - `hitcount`
 - `hitdefattr`
@@ -2148,7 +2148,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `inputtime`
 - `introstate`
 - `isasserted`
-- `isclsnproxy`
 - `ishelper`
 - `ishometeam`
 - `ishost`
