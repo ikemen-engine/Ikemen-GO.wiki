@@ -380,6 +380,7 @@ Sample CommonFx .def file:
 [Info]
 prefix = KFMGO 
 fx.scale = 1
+localcoord = 320, 240
 
 [Files]
 sff = kfm_gofx.sff 
