@@ -236,6 +236,7 @@ Common files can be defined in dedicated *save/config.json* arrays. Files path l
 [Info]
 prefix = MK
 fx.scale = 1
+localcoord = 320, 240
 
 [Files]
 sff = mk.sff
