@@ -276,6 +276,11 @@ While asserted, disables displaying powerbars by this playerno (with team power 
 While asserted, player won't be affected by HitDef *redlife*.
 
 
+#### <a name="changed_assertspecial_flag_noredlifedamage">NoScore</a> (nightly build only)
+
+While asserted, player won't be affected by HitDef *score* and `ScoreAdd` / `TargetScoreAdd sctrls.
+
+
 #### <a name="changed_assertspecial_flag_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`.
