@@ -276,7 +276,7 @@ While asserted, disables displaying powerbars by this playerno (with team power 
 While asserted, player won't be affected by HitDef *redlife*.
 
 
-#### <a name="changed_assertspecial_flag_noredlifedamage">NoScore</a> (nightly build only)
+#### <a name="changed_assertspecial_flag_noscore">NoScore</a> (nightly build only)
 
 While asserted, player won't be affected by HitDef *score* and `ScoreAdd` / `TargetScoreAdd sctrls.
 
