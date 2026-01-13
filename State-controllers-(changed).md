@@ -278,7 +278,7 @@ While asserted, player won't be affected by HitDef *redlife*.
 
 #### <a name="changed_assertspecial_flag_noscore">NoScore</a> (nightly build only)
 
-While asserted, player won't be affected by HitDef *score* and `ScoreAdd` / `TargetScoreAdd sctrls.
+While asserted, player won't be affected by HitDef *score* and `ScoreAdd` / `TargetScoreAdd` sctrls.
 
 
 #### <a name="changed_assertspecial_flag_nostand">NoStand</a>
