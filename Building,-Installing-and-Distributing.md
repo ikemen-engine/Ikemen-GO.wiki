@@ -73,6 +73,15 @@ As of today only new [lifebar features](Lifebar-features) have been fully docume
 
 Updating to new version (if you use content that follows guidance present in this article) is a matter of moving over your motif subdirectory, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. About a minute of work total.
 
+## <a name="installing_android">Installing additional content (Android)</a>
+
+Additional content can be installed to the Android version by either plugging it in File Transfer mode on supported devices, or by issuing ADB commands to the `/sdcard/Android/data/org.ikemen_engine.ikemen_go/files/` and its respective directories (all typical folders from the Nightly such as `data`, `chars`, `stages`, etc. will be located here). (Note: `/sdcard/` is a special folder on Android, the device does not need to have an SD card to have this folder)
+
+For example, to push a new options.lua using adb:
+```bash
+adb push /path/to/external/script/options.lua /sdcard/Android/data/org.ikemen_engine.ikemen_go/files/external/script/options.lua
+```
+
 # <a name="linux_compatibility">Linux Distro Compatibility</a>
 
 Linux distro compatibility as of 2024-03-26
