@@ -323,7 +323,8 @@ round2.bgmvolume    = 100,   90,   100
 
 ### <a name="music_bgmusicfinal">final.bgmusic</a>
 
-Behaves like bgmusic, but refers to a track that should play on the final round.
+Behaves like bgmusic, but refers to a track that should play on the final round.  
+Note: A round is considered "final" when even a draw game will end the match. So it may vary with the maximum draw games setting.  
 
 Optional adjustments:
 * `final.bgmloopstart`
