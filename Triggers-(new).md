@@ -1001,25 +1001,6 @@ trigger1 = GuardPoints < GuardPointsMax / 2
 ```
 
 
-## <a name="new_helperid">HelperID</a> (nightly build only)
-
-Returns the helper's ID (assigned via `Helper` ID parameter).  
-Not to be confused with plain `ID`.
-
->Format:  
->HelperID  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = HelperID = 1005
-```
-
-
 ## <a name="new_helperindexexist">HelperIndexExist(n)</a> (nightly build only)
 
 Returns 1 if a player's helper with the specified index number exists, or 0 otherwise.
@@ -1049,6 +1030,35 @@ Returns the helper's name (assigned via helper's name parameter, which defaults 
 
 ```ini
 trigger1 = HelperName = "Fireball"
+```
+
+
+## <a name="new_helpervar">HelperVar</a> (nightly build only)
+
+Returns a helper's unique properties. If called from a root player, the return is always invalid.  
+
+>Format:  
+>helpervar(param)
+>  
+>Arguments:  
+>param  
+>The parameter to check. See details  
+>  
+>Return type:  
+>Varies. See details  
+
+Details:
+* `clsnproxy`: Returns clsnproxy `ID` parameter (bool)
+* `helpertype`: Returns the `helpertype` parameter as an int. Returns 1 for `normal`, 2 for `player` and 3 for `projectile` (int)
+* `ID`: Returns the `ID` parameter (int)
+* `keyctrl`: Returns the `keyctrl` parameter (bool)
+* `ownclsnscale`: Returns the `ownclsnscale` parameter (bool)
+* `ownpal`: Returns the `ownpal` parameter (bool)
+* `preserve`: Returns the `preserve` parameter (bool)
+
+Example:  
+```ini
+trigger1 = Helper(1000), HelperVar(keyctrl)
 ```
 
 
@@ -1966,13 +1976,18 @@ Returns the specified projectile parameter. Use -1 for ID to iterate over all pr
 >Expression 2  
 >  
 >param  
->Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, drawpal group, drawpal index, highbound, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
+>Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, attr, drawpal group, drawpal index, guardflag, highbound, hitflag, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
 >  
 >Return type:  
 >int or float  
 
+Note:  
+`attr`, `guardflag` and `hitflag` require a comparison against known flags.  
+
 ```ini
-fvar(0) = ProjVar(1000, 0, vel X)
+trigger1 = ProjVar(1000, 0, vel Y) > 0
+trigger2 = ProjVar(2000, 0, attr) = SCA, HP
+trigger3 = ProjVar(3000, 0, guardflag) = L
 ```
 
 ## <a name="new_rad">Rad (Math)</a> (nightly build only)
