@@ -308,7 +308,8 @@ round.single.snd = 0, 11
 
 ### <a name="existing_round_final">Final round elements</a>
 
-If it exists, the `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
+If it exists, the `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.  
+Note: A round is considered "final" when even a draw game will end the match. So it may vary with the maximum draw games setting.  
 
 
 ### <a name="existing_bg_top_layers_roundanims">Background and top layers for all round animations</a>
