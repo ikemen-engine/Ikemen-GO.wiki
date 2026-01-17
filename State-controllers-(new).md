@@ -817,7 +817,7 @@ This state controller allows modifying the stage's BG elements. Refer to stage d
 >Changes the animation for anim type elements.  
 >  
 >alpha = *source, destination* (int, int)  
->Changes the transparency's alpha parameters.  
+>Changes the transparency's alpha parameters. Requires trans parameter.  
 >  
 >angle = *angle* (int)   
 >Changes the angle parameter.   
