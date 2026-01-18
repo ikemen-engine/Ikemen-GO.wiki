@@ -148,10 +148,12 @@ Returns the literal value specified in the HitDef.
 
 ### <a name="changed_gethitvar_attr">attr</a> (nightly build only)
 
-Returns the last HitDef `attr` assignment. (string)
+Returns the last HitDef `attr` assignment. Requires a comparison to known flags. (string)  
+
 ```ini
 trigger1 = getHitVar(attr) = SCA, HA
 ```
+
 
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
 
@@ -208,9 +210,32 @@ Returns how many hits the player has guarded without a chance to fight back. (in
 Returns the second value of the last HitDef's `damage` parameter. (int)
 
 
+### <a name="changed_gethitvar_guardflag">guardflag</a> (nightly build only)
+
+Returns the `guardflag` parameter of the last HitDef that hit the player. Requires a comparison to known flags. (string)  
+
+```ini
+trigger1 = getHitVar(guardflag) = L
+```
+
+
+### <a name="changed_gethitvar_guardko">guardko</a> (nightly build only)
+
+Returns 1 if the player was KO'd by guard damage. (bool)
+
+
 ### <a name="changed_gethitvar_guardpower">guardpower</a>
 
 Returns the second value of the last HitDef's `givepower` parameter. In other words, the power received when guarding. (int)
+
+
+### <a name="changed_gethitvar_hitflag">hitflag</a> (nightly build only)
+
+Returns the `hitflag` parameter of the last HitDef that hit the player. Requires a comparison to known flags. (string)  
+
+```ini
+trigger1 = getHitVar(hitflag) = MA
+```
 
 
 ### <a name="changed_gethitvar_hitpower">hitpower</a>
@@ -223,14 +248,15 @@ Returns the first value of the last HitDef's `givepower` parameter. In other wor
 Returns the first value of the last HitDef's `damage` parameter. (int)
 
 
-### <a name="changed_gethitvar_id">id</a>
-
-Returns the ID of the last character that hit the player. (int)
-
-
 ### <a name="changed_gethitvar_kill">kill</a>
 
 Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
+
+
+### <a name="changed_gethitvar_playerid">playerid</a>
+
+Returns the ID of the last character that hit the player. (int)  
+Note: Up until Ikemen GO version 0.99, this trigger used `ID` syntax instead of `playerID`. That syntax is still valid, but it's deprecated.  
 
 
 ### <a name="changed_gethitvar_playerno">playerno</a>
@@ -246,6 +272,11 @@ Returns how much power the player received from the last hit, regardless of gett
 ### <a name="changed_gethitvar_priority">priority</a> (nightly build only)
 
 Returns the numerical value of the attack priority of the last HitDef. (int)
+
+
+### <a name="changed_gethitvar_projid">projid</a> (nightly build only)
+
+Returns the `projID` of the last projectile that hit the player. Returns -1 if not hit by a projectile. (int)
 
 
 ### <a name="changed_gethitvar_redlife">redlife</a>
