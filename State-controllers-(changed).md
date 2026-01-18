@@ -140,6 +140,11 @@ Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command
 While asserted, disables displaying combo counter by this playerno (the flag has to be asserted on team leader to disable combo counter rendering for the teamside).
 
 
+#### <a name="changed_assertspecial_flag_nocornerpush">NoCornerPush</a> (nightly build only)
+
+While asserted, the player won't be affected by HitDef `cornerpush.veloff`.
+
+
 #### <a name="changed_assertspecial_flag_nocrouch">NoCrouch</a>
 
 Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`.
