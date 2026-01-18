@@ -1581,20 +1581,20 @@ This trigger works even if that hit acquired no `target`.
 >Arguments:  
 >parameter  
 >The name of the hit parameter to check. Valid values are:  
->cornerpush, frame, id, overridden, playerno, sparkx, sparky, uniqhit  
+>cornerpush.veloff, frame, overridden, playerid, playerno, sparkx, sparky, uniqhit  
 >  
 >Return type:  
 >Varies. See details
 
 Details:
-* `cornerpush`: Returns the velocity offset inflicted by cornerpush. (float)  
+* `cornerpush.veloff`: Returns the stored velocity offset used for cornerpush. (float)  
 * `frame`: Returns true only during the same frame where the player connected an attack. (bool)  
-* `id`: Returns ID of the last player hit by the HitDef. (int)  
 * `overridden`: Returns true if the last hit encountered a HitOverride. (bool)  
+* `playerid`: Returns ID of the last player hit by the HitDef. (int)  
 * `playerno`: Returns the player number of the last player hit by the HitDef. (int)  
 * `sparkx`: Returns the horizontal offset of the hitsparks created by the Hitdef. (float)  
 * `sparky`: Returns the vertical offset of the hitsparks created by the Hitdef. (float)  
-* `uniqhit`: Returns the number of players the last hit connected against. (int)  
+* `uniqhit`: Returns the number of players the last HitDef connected against. (int)  
 
 Notes:
 * Unlike `MoveHit`, `MoveHitVar(frame)` updates during a hitpause.
