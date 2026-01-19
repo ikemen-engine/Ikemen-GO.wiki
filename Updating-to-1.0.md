@@ -45,6 +45,16 @@ trigger1 = GetHitVar(attr) = A, SP; new syntax
 ```
 
 
+### <a name="char_triggers_gethitvar_id">GetHitVar(ID)</a>
+
+The `ID` syntax for this trigger has been deprecated in favor of `playerID`, for the sake of clarity.  
+
+```ini
+;trigger1 = GetHitVar(ID) = 100; old syntax
+trigger1 = GetHitVar(playerID) = 100; new syntax
+```
+
+
 ### <a name="char_triggers_getplayerid">GetPlayerID</a>
 
 `GetPlayerID` was removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
