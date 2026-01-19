@@ -60,8 +60,10 @@ trigger1 = GetHitVar(playerID) = 100; new syntax
 `GetPlayerID` was removed in Ikemen GO 1.0. It can be replaced with a cleaner `Player` redirection.
 
 ```ini
-trigger1 = GetPlayerID(5) = Player(5), ID
-trigger2 = PlayerID(GetPlayerID(5)), Life = Player(5), Life
+;trigger1 = GetPlayerID(5); old syntax
+trigger1 = Player(5), ID; new syntax
+;trigger2 = PlayerID(GetPlayerID(5)), Life; old syntax
+trigger2 = Player(5), Life; new syntax
 ```
 
 
