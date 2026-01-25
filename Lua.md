@@ -1465,6 +1465,7 @@ function selectStart() end
 --- Load an SFF file or create an empty SFF.
 -- @function sffNew
 -- @tparam[opt] string filename SFF file path. If omitted, an empty SFF is created.
+-- @tparam[opt] bool. If true. Prepares SFFv1 to receive ACT Palettes. If omitted defaults to false.
 -- @treturn Sff sff SFF userdata.
 function sffNew(filename) end
 
