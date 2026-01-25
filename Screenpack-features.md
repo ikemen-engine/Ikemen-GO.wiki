@@ -131,6 +131,7 @@ The items listed below can be added to implement Ikemen GO exclusive modes in th
 * `netplaysurvivalcoop`: Online Survival
 * `timeattack`: Time Attack
 * `bonusgames`: Bonus Games (reserved submenu)
+* `randomtest`: Endless Watch
 * `replay`: Replay
 * `back`: back to the previous menu
 * `bonus`: used internally (reserved)
@@ -142,7 +143,6 @@ New game modes can be added via external modules. In [this repository](https://g
 * `vs100kumite`: VS 100 Kumite
 * `timechallenge`: Time Challenge
 * `scorechallenge`: Score Challenge
-* `randomtest`: Endless Watch
 
 ### Options
 
