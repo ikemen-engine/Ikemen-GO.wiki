@@ -1730,12 +1730,6 @@ function textImgAddPos(ts, dx, dy) end
 -- @tparam string text Text to append (no automatic newline).
 function textImgAddText(ts, text) end
 
---- Apply a font tuple to a text sprite.
--- @function textImgApplyFontTuple
--- @tparam TextSprite ts Text sprite userdata.
--- @tparam table fontTuple Array-like table with up to 8 entries (int32) matching the engine font tuple format.
-function textImgApplyFontTuple(ts, fontTuple) end
-
 --- Copy velocity settings from another text sprite.
 -- @function textImgApplyVel
 -- @tparam TextSprite ts Text sprite userdata to modify.
