@@ -201,6 +201,7 @@ Returns the value of the player's yangle applied with AngleDraw/AngleSet/AngleAd
 trigger1 = YAngle >= 90
 ```
 
+
 ## <a name="new_animelemvar">AnimElemVar</a> (nightly build only)
 
 Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
@@ -2234,6 +2235,7 @@ Returns the score points gained in this round by all team members.
 trigger1 = Score > 10000
 ```
 
+
 ## <a name="new_scoretotal">ScoreTotal</a>
 
 Returns the total score points value. Takes into account all team members, previous rounds and previous matches since the start of this game mode.
@@ -2250,6 +2252,7 @@ Returns the total score points value. Takes into account all team members, previ
 ```ini
 trigger1 = ScoreTotal > 1000000
 ```
+
 
 ## <a name="new_selfcommand">SelfCommand</a> (nightly build only)
 
@@ -2274,6 +2277,7 @@ trigger1 = !SelfStatenoExist(200)
   ;Triggers if the player is missing state 200.
 ```
 
+
 ## <a name="new_sign">Sign (Math)</a> (nightly build only)
 
 Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. if value > 0 return 1.
@@ -2291,6 +2295,7 @@ Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. 
 ```ini
 var(0) = var(0)*Sign(vel x)
 ```
+
 
 ## <a name="new_soundvar">SoundVar</a> (nightly build only)
 
@@ -2315,6 +2320,27 @@ Returns the specified sound channel parameter. Use -1 for channelNo to find the 
 var(0) = SoundVar(0, IsPlaying)
 fvar(1) = SoundVar(1, VolumeScale)
 ```
+
+
+## <a name="new_spritevar">SpriteVar</a> (nightly build only)
+
+Returns information about the player's current sprite.  
+
+>Format:  
+>SpriteVar(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the parameter to check. Valid values are:  
+>Group, Height, Image, Width, XOffset, YOffset
+
+```ini
+; top left corner of sprite
+pos = -SpriteVar(xoffset), -SpriteVar(yoffset)
+; lower right corner of sprite
+pos = -SpriteVar(xoffset) + SpriteVar(width), -SpriteVar(yoffset) + SpriteVar(height)
+```
+
 
 ## <a name="new_sprpriority">SprPriority</a>
 
