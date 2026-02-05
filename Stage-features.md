@@ -103,6 +103,20 @@ Below are new parameters exclusive to Ikemen GO.
 
 ## <a name="new_camera">[Camera]</a>
 
+### <a name="new_camera_autozoom">AutoZoom</a> (nightly build only)
+
+An automatic zoomout is applied and the behavior of the stage changes.
+
+* A default zoomout value is automatically calculated based on the stage bounds. While a zoomout value can be specified, it will be limited to prevent showing empty space.
+* Values equivalent to zoomdelta are automatically applied based on delta values.
+* The default values ​​for zoomindelay, zoomoutspeed, zoominspeed are changed.
+* The default boundhighzoomdelta is 1.
+* The default zoomanchor is bottom.
+* autoresizeparallax is enabled by default.
+* The boundleft, boundright and boundhigh values ​​are not affected by the zoomout value.
+
+This function is a replicate the zoom behavior of the legacy IKEMEN engine.
+
 ### <a name="new_camera_autocenter">AutoCenter</a> (nightly build only)
 
 Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
