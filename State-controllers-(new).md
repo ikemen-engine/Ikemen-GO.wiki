@@ -456,7 +456,19 @@ Reset the round or match and resume. By default (when no optional parameters are
 >Path of the stage def file to read when reloading. *stage_path* can be relative to the folder of character that triggered MatchRestart or top ikemen directory.  
 >  
 >reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
->This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)  
+>This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)   
+>Note: Reloading files does not work during netplay due to synchronization limitations.
+>
+>resetmatch = "*flag*" (int) (nightly build only)  
+>If set to 1, the match will restart from Round 1 instead of the current round. Unlike standard reloading, this allows restarting the match without reloading assets (reload=0), making it compatible with netplay. Defaults to 0.  
+>Note: This parameter will be ignored in Turns mode if the active characters have already switched and reload is not enabled, as the original characters are no longer in memory.
+>
+>preservevars = *p1, p2, p3, p4, p5, p6, p7, p8* (int) (nightly build only)  
+>This parameter specifies whether to preserve variables (var, fvar, map) for a particular character after the restart. Defaults to 0.  
+>Note: In the first round, the default common state will have all var and fvar reset by the varRangeSet in StateDef 5900. If you want to carry over variables to the first round, you will need to overwrite the StateDef 5900.
+>
+>pXpalette = *pal_no* (int) (nightly build only)  
+>Specifies the palette number (1-12) to be used for player X (replace X with player number) upon restarting. If not specified, the character retains the currently selected palette.
 
 ```ini
 [State Test]
