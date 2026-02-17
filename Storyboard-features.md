@@ -44,6 +44,6 @@ Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.h
 
 `layerX.textwindow`: x1, y1, x2, y2 dimensions of the text rendering area. If window is set, text will automatically wrap within it, just like in victory screen text field.
 
-## <a name="scene_vel">layerX.vel</a>
+## <a name="scene_velocity">layerX.velocity</a>
 
-`layerX.vel`: x, y velocity of the text layer, for scrolltexts and similar effects (default: 0, 0). See [this pull request](https://github.com/ikemen-engine/Ikemen-GO/pull/544) for an example.
+`layerX.velocity`: x, y velocity of the text layer, for scrolltexts and similar effects (default: 0, 0).
