@@ -6,6 +6,17 @@ Character files have the following new features.
 The character's animations file (referenced to as `anim` in the character's DEF file) has the following new features.  
 
 
+## <a name="air_copyaction">Copy Action</a> (nightly build only)
+
+Animations can be duplicated by using `Copy Action`. This prevents having to manually copy the contents of one `[Begin Action]` into another.
+
+Example
+```ini
+; Use Walk Forward animation for running
+[Begin Action 100]
+Copy Action 20
+```
+
 ## <a name="air_transparency">Transparency</a> (nightly build only)
 
 ### <a name="air_transparency_sub">Sub</a>
