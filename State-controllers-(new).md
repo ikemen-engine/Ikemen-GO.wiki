@@ -1366,6 +1366,9 @@ Makes the P1 and/or the specified partner exit `Standby` state. If no parameters
 >  
 >partnerctrl = *partnerctrl_flag* (int)  
 >Sets the *partner_no* control flag.  
+>  
+>memberno = *player_memberno* (int)  
+>Changes the player's position in the team. (nightly build only)  
 
 **Example:**
 ```ini
@@ -1401,6 +1404,9 @@ The main purpose of the `Standby` flag is to put a player away so it won't inter
 >  
 >partnerstateno = *partnerstate_no* (int)  
 >The number of the state to change *partner_no* to.  
+>  
+>memberno = *player_memberno* (int)  
+>Changes the player's position in the team. (nightly build only)  
 
 **Example:**
 ```ini
