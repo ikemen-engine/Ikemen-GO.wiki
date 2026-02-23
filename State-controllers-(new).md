@@ -1413,6 +1413,7 @@ The main purpose of the `Standby` flag is to put a player away so it won't inter
 [State]
 type = TagOut
 trigger1 = Time = 0
+memberNo = 3
 ```
 
 
