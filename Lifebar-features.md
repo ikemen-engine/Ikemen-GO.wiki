@@ -496,6 +496,7 @@ Additional parameters for displaying turns mode teammates names. Defeated teamma
 
 * `pX.teammate.pos`
 * `pX.teammate.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `pX.teammate.ko.hide`: if set to 1, hide the name of a defeated teammate. Defaults to 0. (nightly build only)
 * `pX.teammate.name`: followed by usual suffixes to control font and text layout settings (offset, facing, layerno, scale, window)
 * `pX.teammate.spacing`: x, y spacing between teammate names
 
