@@ -1479,7 +1479,7 @@ trigger1 = Max(var(3), 10)
 
 ## <a name="new_memberno">MemberNo</a>
 
-Returns character's team member position. Team leader is 1, partners receive successive numbers.
+Returns character's team member position. Team leader is 1, while partners receive successive numbers. In Tag mode this value is dynamic.  
 
 >Format:  
 >MemberNo  
