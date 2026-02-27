@@ -271,13 +271,20 @@ Changes the rounding of `p#.value.text`.
 
 * `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)~
 
-### <a name="existing_powerbar_front">Multiple fonts</a> (nightly build only)
+### <a name="existing_powerbar_count">Multiple fonts</a> (nightly build only)
 
 *counter.font* element can store additional value in its name, using following format:
 
 `counter.font<power_value>`
 
 font assigned like this replaces default *counter.font* element, if power value is higher or equals the *\<power_value\>*. For example *pX.counter3000.font* means that powerbar will use this font if player's power reaches level 3 (3000), otherwise default *pX.counter.font* is used. There can be multiple font assignments with extra value (no hard limits).
+
+### <a name="existing_powerbar_front">Max Params for elements </a> (nightly build only)
+
+`<elem>Max.`
+
+Elements assigned like this replaces default element, if power value is at the *\<power_max\>*. For example
+*pX.frontMax.anim* means that powerbar will use this front.anim if player's power reaches max level, otherwise default *pX.front.anim* is used.
 
 ## <a name="existing_round">[Round]</a>
 
