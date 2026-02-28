@@ -1625,6 +1625,13 @@ layerno = -1
 ```
 
 
+## <a name="changed_stopsnd">StopSnd parameters</a>
+
+### <a name="changed_stopsnd_channel">Channel</a>
+
+Mugen allowed stopping all sounds for all players with `channel = -1`, but had no way to stop only the player's own sound channels. Using `channel = -2` will now do just that.  
+
+
 ## <a name="changed_superpause">SuperPause</a>
 
 ### <a name="changed_superpause_brightness">Brightness</a> (nightly build only)
