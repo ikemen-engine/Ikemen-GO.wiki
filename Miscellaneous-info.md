@@ -147,6 +147,14 @@ For example, when both P1 and P2 are idle, P1 will be processed before P2. If P2
 
 This order serves to minimize the mechanical differences between characters fighting in the left or right side of the screen.
 
+# <a name="challenger">Challenger match</a>
+
+During Arcade or Team Arcade, another player can interrupt the current run by pressing Start on a different controller. This triggers a challenger match, where the original Arcade player stays on the P1 side and the interrupting player joins as P2.
+
+After the challenger match ends, the winner takes control of the Arcade run. They are sent back through the appropriate selection flow (Character Select for Arcade, or Team/Character Select for Team Arcade), and then the run resumes from the exact point where it was interrupted.
+
+All Arcade progress is preserved, including match number, score, roster, and upcoming opponents. Only control of the run changes hands.
+
 # <a name="cmd">Command line arguments</a>
 
 Ikemen GO accepts optional command line parameters for Quick-VS mode.
