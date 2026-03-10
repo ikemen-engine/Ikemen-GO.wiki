@@ -369,30 +369,44 @@ value = 0, -30
 
 Displays text/sprites/anims synchronized with each other, using [lifebar data](Lifebar-features/#new_action). The intended use case is implementation of messages, often found in commercial fighting games.
 
->Required parameters:  
->none  
->  
->Optional parameters:  
->top = *top_flag* (int)  
->Set to nonzero to move the message on top of the messages queue (by default new messages is appended as the end).  
->  
->time = *time_set* (int)  
->Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.  
->  
->timemul = *time_mul* (float)  
->Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.
->  
->anim = *anim_no* (int)  
->Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
->  
->spr = *group_no*, *sprite_no* (int, int)  
->Values correspond to the identifying pair assigned to sprite in the lifebar sff file.  
->  
->snd = *group_no*, *sound_no* (int, int)  
->Values correspond to the identifying pair assigned to sound in the lifebar snd file.  
->  
->text = *"message"* (string)  
->Text to be rendered as a message.  
+> Required parameters:  
+> none  
+>
+> Optional parameters:  
+> top = *top_flag* (int)  
+> Set to nonzero to move the message on top of the messages queue (by default new messages are appended to the end).  
+>
+> time = *time_set* (int)  
+> Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.  
+>
+> timemul = *time_mul* (float)  
+> Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.  
+>
+> anim = *anim_no* (int)  
+> Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
+>
+> spr = *group_no*, *sprite_no* (int, int)  
+> Values correspond to the identifying pair assigned to sprite in the lifebar sff file.  
+>
+> snd = *group_no*, *sound_no* (int, int)  
+> Values correspond to the identifying pair assigned to sound in the lifebar snd file.  
+>
+> text = *"message"* (string)  
+> Text to be rendered as a message.  
+>
+> font.no = *font_no* (int)  
+> *font_no* specifies the number of the lifebar font to use for text rendering. Defaults to the font assigned by lifebar DEF file.  
+>
+> font.bank = *bank_no* (int)  
+> Color bank of the font to use. Refer to the font for what color banks it has. Defaults to the bank assigned by lifebar DEF file.  
+>
+> font.align = *alignment* (int)  
+> *alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to the alignment assigned by lifebar DEF file.  
+>
+> font.color = *r, g, b, a* (int, int, int, int)  
+> Color adjustment values for the font. Defaults to values assigned by lifebar DEF file. Alpha is optional.  
+>
+> palfx.key = LifebarAction can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) for message text rendering (only for sprite fonts). Defaults to values assigned by lifebar DEF file.  
 
 Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
 
