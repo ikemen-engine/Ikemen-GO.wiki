@@ -406,7 +406,7 @@ Displays text/sprites/anims synchronized with each other, using [lifebar data](L
 > font.color = *r, g, b, a* (int, int, int, int)  
 > Color adjustment values for the font. Defaults to values assigned by lifebar DEF file. Alpha is optional.  
 >
-> palfx.key = LifebarAction can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) for message text rendering (only for sprite fonts). Defaults to values assigned by lifebar DEF file.  
+> palfx.key = LifebarAction can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) for message text rendering (only for sprite fonts).  
 
 Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
 
