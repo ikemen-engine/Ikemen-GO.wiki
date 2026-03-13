@@ -495,6 +495,12 @@ font assigned like this replaces default *counter.font* element, if round time i
 
 * `pX.teammate.ko.hide`: if set to 1, hide the portrait of a defeated teammate. Defaults to 0.
 
+
+### <a name="existing_turnsface_palshare">Teammates palette share</a> (nightly build only)
+
+`pX.teammate.face.palshare`: Enables displaying the teammate portraits with their respective selected colors. Defaults to 1.
+
+
 ## <a name="existing_turnsname">[Turns Name]</a>
 
 ### <a name="existing_turnsname_teammates">Teammates names</a>
