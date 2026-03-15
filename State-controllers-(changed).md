@@ -109,7 +109,6 @@ While asserted, makes the player sprites be drawn with the same properties of Ex
 
 While asserted all players won't die from taking damage.
 
-
 #### <a name="changed_assertspecial_flag_noaibuttonjam">NoAIButtonJam</a> (nightly build only)
 
 While asserted, disables the random direction and button jamming of Ikemen's default AI.
@@ -149,6 +148,9 @@ While asserted, the player won't be affected by HitDef `cornerpush.veloff`.
 
 Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`.
 
+#### <a name="changed_assertspecial_flag_nodestroyself">NoDestroySelf</a> (nightly build only)
+
+While asserted, disables `destroyself` sctrl.
 
 #### <a name="changed_assertspecial_flag_nodizzypointsdamage">NoDizzyPointsDamage</a>
 
@@ -1443,12 +1445,20 @@ Similliar to "sinadd" parameter but instead it creates effect related to "hue" p
 
 
 
-## <a name="changed_playerpush">PlayerPush</a> (nightly build only)
+## <a name="changed_playerpush">PlayerPush</a>
 
-### <a name="changed_playerpush_priority">Priority</a>
+### <a name="changed_playerpush_priority">Priority</a> (nightly build only)
 
 `PlayerPush` now accepts a `priority` parameter. A player with a higher priority can't be pushed by a player with a lower priority and will also push them out of a stage corner. Priority is reset to 0 every frame.  
 
+### <a name="changed_playerpush_affectteam">AffectTeam</a> (nightly build only)
+>affectteam = *team_type* (string)  
+
+specifies which team's players can be push.
+
+ - F : Allows only allies to be pushed out (enemies will pass through)
+ - B : Pushes both allies and enemies
+ - E : Pushes only enemies (default)
 
 ## <a name="changed_playsnd">PlaySnd parameters</a>
 
