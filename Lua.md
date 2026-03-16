@@ -4750,9 +4750,10 @@ Play a sound from a `Sound` object on the shared sound channel pool.
 | 2 | `group`* | `int32` | Optional. Default: `0`. Optional group number. |
 | 3 | `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
 <!-- AUTOGEN:END embedded-functions -->
+
 ## <a name="functions_triggers">Lua "triggers"</a>
 
-Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them for now). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](Miscellaneous-Info/#arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
+Trigger functions externalized by the engine into Lua are not documented at this point. Below is just a list of all of them in alpabetical order. They either work pretty much the same way as CNS/ZSS trigger equivalents or are mostly self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
 
 **Trigger Redirection**
 
@@ -4773,6 +4774,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `stateOwner`
 - `target`
 <!-- AUTOGEN:END trigger-redirection -->
+
 **Trigger Functions**
 
 <!-- AUTOGEN:START trigger-functions -->
@@ -5021,6 +5023,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `yAngle`
 - `zoomVar`
 <!-- AUTOGEN:END trigger-functions -->
+
 # <a name="lua_troubleshooting">Troubleshooting scripts</a>
 
 Regardless of what kind of Lua code you're working on it's useful to have a way to dynamically print the result of it on screen. In order to do so start Ikemen Go with any command-line interpreter ([Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe) on Windows, Terminal on unix, etc.). On Windows the easiest way to do it is creating a [batch file](https://en.wikipedia.org/wiki/Batch_file).
