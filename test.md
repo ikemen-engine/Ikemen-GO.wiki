@@ -16,10 +16,10 @@ Add a character definition to the select screen.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `defpath` | `string` | Path to the character `.def` file (relative to `chars/` or absolute). |
-| `params`* | `string` | Optional. Optional comma-separated parameter string (from select.def) |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defpath` | `string` | Path to the character `.def` file (relative to `chars/` or absolute). |
+| 2 | `params`* | `string` | Optional. Optional comma-separated parameter string (from select.def) |
 
 **Returns**
 
@@ -37,15 +37,15 @@ Register a global keyboard shortcut that runs Lua code.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `key` | `string` | Key name as used by the engine (for example `"F1"`, `"C"`, etc.). |
-| `ctrl`* | `boolean` | Optional. Default: `false`. If `true`, the Ctrl key must be held. |
-| `alt`* | `boolean` | Optional. Default: `false`. If `true`, the Alt key must be held. |
-| `shift`* | `boolean` | Optional. Default: `false`. If `true`, the Shift key must be held. |
-| `allowDuringPause`* | `boolean` | Optional. Default: `false`. If `true`, the hotkey also works while the game is paused. |
-| `debugOnly`* | `boolean` | Optional. Default: `false`. If `true`, the hotkey is treated as a debug key and only works when debug input is allowed. |
-| `script` | `string` | Lua code to execute when the shortcut is pressed. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `key` | `string` | Key name as used by the engine (for example `"F1"`, `"C"`, etc.). |
+| 2 | `ctrl`* | `boolean` | Optional. Default: `false`. If `true`, the Ctrl key must be held. |
+| 3 | `alt`* | `boolean` | Optional. Default: `false`. If `true`, the Alt key must be held. |
+| 4 | `shift`* | `boolean` | Optional. Default: `false`. If `true`, the Shift key must be held. |
+| 5 | `allowDuringPause`* | `boolean` | Optional. Default: `false`. If `true`, the hotkey also works while the game is paused. |
+| 6 | `debugOnly`* | `boolean` | Optional. Default: `false`. If `true`, the hotkey is treated as a debug key and only works when debug input is allowed. |
+| 7 | `script` | `string` | Lua code to execute when the shortcut is pressed. |
 
 **Returns**
 
@@ -63,10 +63,10 @@ Add a stage definition to the select screen.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `defpath` | `string` | Path to the stage `.def` file (relative to `stages/` or absolute). |
-| `params`* | `string` | Optional. Optional comma-separated parameter string (from select.def) |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defpath` | `string` | Path to the stage `.def` file (relative to `stages/` or absolute). |
+| 2 | `params`* | `string` | Optional. Optional comma-separated parameter string (from select.def) |
 
 **Returns**
 
@@ -84,11 +84,11 @@ Add an offset to an animation's current position.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `dx` | `float32` | Offset to add on the X axis. |
-| `dy` | `float32` | Offset to add on the Y axis. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `dx` | `float32` | Offset to add on the X axis. |
+| 3 | `dy` | `float32` | Offset to add on the Y axis. |
 
 ### `animApplyVel`
 
@@ -100,10 +100,10 @@ Copy velocity parameters from one animation to another.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `target` | `Anim` | Target animation userdata to modify. |
-| `source` | `Anim` | Source animation userdata whose velocity/accel settings are copied. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `target` | `Anim` | Target animation userdata to modify. |
+| 2 | `source` | `Anim` | Source animation userdata whose velocity/accel settings are copied. |
 
 ### `animCopy`
 
@@ -115,9 +115,9 @@ Create a copy of an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
 
 **Returns**
 
@@ -135,10 +135,10 @@ Print debug information about an animation to the console.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
 
 ### `animDraw`
 
@@ -150,10 +150,10 @@ Queue drawing of an animation on a render layer.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `layer`* | `int16` | Optional. Render layer index; if omitted, the animation's own `layerno` is used. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `layer`* | `int16` | Optional. Render layer index; if omitted, the animation's own `layerno` is used. |
 
 ### `animGetLength`
 
@@ -165,9 +165,9 @@ Get timing information for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
 
 **Returns**
 
@@ -186,12 +186,12 @@ Get a preloaded character animation by sprite group/number.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
-| `group` | `int32` | Sprite group number. |
-| `number` | `int32` | Sprite number. |
-| `keepLoop`* | `boolean` | Optional. Default: `true`. If `true`, keep the original loop timing. If `false` and the animation's `totaltime` equals `looptime`, convert it to an infinite loop (`totaltime = -1`, `looptime = 0`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
+| 2 | `group` | `int32` | Sprite group number. |
+| 3 | `number` | `int32` | Sprite number. |
+| 4 | `keepLoop`* | `boolean` | Optional. Default: `true`. If `true`, keep the original loop timing. If `false` and the animation's `totaltime` equals `looptime`, convert it to an infinite loop (`totaltime = -1`, `looptime = 0`). |
 
 **Returns**
 
@@ -209,12 +209,12 @@ Get a preloaded stage animation by sprite group/number.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `stageRef` | `int` | Stage reference used by the select system. Positive values are 1-based stage slots. `0` is the random-stage sentinel. |
-| `group` | `int32` | Sprite group number. |
-| `number` | `int32` | Sprite number. |
-| `keepLoop`* | `boolean` | Optional. Default: `true`. If `true`, keep the original loop timing. If `false` and the animation's `totaltime` equals `looptime`, convert it to an infinite loop (`totaltime = -1`, `looptime = 0`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stageRef` | `int` | Stage reference used by the select system. Positive values are 1-based stage slots. `0` is the random-stage sentinel. |
+| 2 | `group` | `int32` | Sprite group number. |
+| 3 | `number` | `int32` | Sprite number. |
+| 4 | `keepLoop`* | `boolean` | Optional. Default: `true`. If `true`, keep the original loop timing. If `false` and the animation's `totaltime` equals `looptime`, convert it to an infinite loop (`totaltime = -1`, `looptime = 0`). |
 
 **Returns**
 
@@ -232,11 +232,11 @@ Get information about a sprite used by an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `group`* | `uint16` | Optional. Explicit sprite group number. |
-| `number`* | `uint16` | Optional. Explicit sprite number. These are only used when both `group` and `number` are provided; otherwise the animation's current sprite is used. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `group`* | `uint16` | Optional. Explicit sprite group number. |
+| 3 | `number`* | `uint16` | Optional. Explicit sprite number. These are only used when both `group` and `number` are provided; otherwise the animation's current sprite is used. |
 
 **Returns**
 
@@ -254,10 +254,10 @@ Load palettes for an animation's underlying sprite file, if palette usage is ena
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `param` | `int` | Palette parameter passed to `loadCharPalettes` (engine-specific semantics). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `param` | `int` | Palette parameter passed to `loadCharPalettes` (engine-specific semantics). |
 
 ### `animNew`
 
@@ -269,10 +269,10 @@ Create a new animation from a sprite file and action definition.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `sff`* | `Sff` | Optional. Sprite file userdata to use. If omitted or invalid, a new empty SFF is created internally. |
-| `actOrAnim` | `string\|Animation` | Either:<br>- a string definition of the animation to load, or<br>- an `Animation` userdata (for example from `motif.AnimTable[...]`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `sff`* | `Sff` | Optional. Sprite file userdata to use. If omitted or invalid, a new empty SFF is created internally. |
+| 2 | `actOrAnim` | `string\|Animation` | Either:<br>- a string definition of the animation to load, or<br>- an `Animation` userdata (for example from `motif.AnimTable[...]`). |
 
 **Returns**
 
@@ -290,10 +290,10 @@ Get a palette from an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `paletteId` | `int` | 1-based palette index. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `paletteId` | `int` | 1-based palette index. |
 
 **Returns**
 
@@ -311,11 +311,11 @@ Set colors in an animation palette.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `paletteId` | `int` | 1-based palette index. |
-| `palette` | `table` | Array-like table where each entry is `{r, g, b, a}`. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `paletteId` | `int` | 1-based palette index. |
+| 3 | `palette` | `table` | Array-like table where each entry is `{r, g, b, a}`. |
 
 ### `animPrepare`
 
@@ -327,10 +327,10 @@ Prepare an animation so that each character can apply its own palette.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Source animation userdata. |
-| `charRef` | `int32` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Source animation userdata. |
+| 2 | `charRef` | `int32` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -348,10 +348,10 @@ Reset an animation to its initial state, fully or partially.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `parts`* | `table` | Optional.<br>If omitted or `nil`, resets everything. If provided, must be an array-like table of strings, each one of:<br>- `"anim"`: reset the underlying `Animation`<br>- `"pos"`: reset position to the initial offset<br>- `"scale"`: reset scale to the initial values<br>- `"window"`: reset the clipping window to the initial value<br>- `"velocity"`: reset velocity to the initial value<br>- `"palfx"`: clear PalFX |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `parts`* | `table` | Optional.<br>If omitted or `nil`, resets everything. If provided, must be an array-like table of strings, each one of:<br>- `"anim"`: reset the underlying `Animation`<br>- `"pos"`: reset position to the initial offset<br>- `"scale"`: reset scale to the initial values<br>- `"window"`: reset the clipping window to the initial value<br>- `"velocity"`: reset velocity to the initial value<br>- `"palfx"`: clear PalFX |
 
 ### `animSetAccel`
 
@@ -363,11 +363,11 @@ Set gravity/acceleration applied to an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `ax` | `float32` | Horizontal acceleration. |
-| `ay` | `float32` | Vertical acceleration. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `ax` | `float32` | Horizontal acceleration. |
+| 3 | `ay` | `float32` | Vertical acceleration. |
 
 ### `animSetAlpha`
 
@@ -379,11 +379,11 @@ Set alpha blending for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `src` | `int16` | Source alpha factor (0–256, engine-specific). |
-| `dst` | `int16` | Destination alpha factor (0–256, engine-specific). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `src` | `int16` | Source alpha factor (0–256, engine-specific). |
+| 3 | `dst` | `int16` | Destination alpha factor (0–256, engine-specific). |
 
 ### `animSetAngle`
 
@@ -395,10 +395,10 @@ Set rotation angle for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `angle` | `float32` | Rotation angle. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `angle` | `float32` | Rotation angle. |
 
 ### `animSetAnimation`
 
@@ -410,10 +410,10 @@ Replace an animation's underlying `Animation` data.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata to modify. |
-| `actOrAnim` | `string\|Animation` | Either:<br>- a string definition of the animation to load, or<br>- an `Animation` userdata (for example from `motif.AnimTable[...]`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata to modify. |
+| 2 | `actOrAnim` | `string\|Animation` | Either:<br>- a string definition of the animation to load, or<br>- an `Animation` userdata (for example from `motif.AnimTable[...]`). |
 
 ### `animSetColorKey`
 
@@ -425,10 +425,10 @@ Set the color key (transparent index) used by an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `index` | `int16` | Palette index used as the transparency key. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `index` | `int16` | Palette index used as the transparency key. |
 
 ### `animSetColorPalette`
 
@@ -440,10 +440,10 @@ Change the active palette mapping for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `paletteId` | `int` | 1-based palette identifier to map to. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `paletteId` | `int` | 1-based palette identifier to map to. |
 
 **Returns**
 
@@ -461,10 +461,10 @@ Set the facing (horizontal flip) of an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `facing` | `float32` | Facing multiplier, usually `1` or `-1`. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `facing` | `float32` | Facing multiplier, usually `1` or `-1`. |
 
 ### `animSetFocalLength`
 
@@ -476,10 +476,10 @@ Set focal length used for perspective projection on an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `fLength` | `float32` | Focal length value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `fLength` | `float32` | Focal length value. |
 
 ### `animSetFriction`
 
@@ -491,11 +491,11 @@ Set friction applied to an animation's velocity.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `fx` | `float32` | Horizontal friction. |
-| `fy` | `float32` | Vertical friction. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `fx` | `float32` | Horizontal friction. |
+| 3 | `fy` | `float32` | Vertical friction. |
 
 ### `animSetLayerno`
 
@@ -507,10 +507,10 @@ Set the render layer used by an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `layer` | `int16` | Layer index to draw this animation on. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `layer` | `int16` | Layer index to draw this animation on. |
 
 ### `animSetLocalcoord`
 
@@ -522,11 +522,11 @@ Set the local coordinate system for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `width` | `float32` | Local coordinate width. |
-| `height` | `float32` | Local coordinate height. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `width` | `float32` | Local coordinate width. |
+| 3 | `height` | `float32` | Local coordinate height. |
 
 ### `animSetMaxDist`
 
@@ -538,11 +538,11 @@ Set maximum drawing distance (clipping bounds) for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `maxX` | `float32` | Maximum horizontal distance. |
-| `maxY` | `float32` | Maximum vertical distance. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `maxX` | `float32` | Maximum horizontal distance. |
+| 3 | `maxY` | `float32` | Maximum vertical distance. |
 
 ### `animSetPalFX`
 
@@ -554,10 +554,10 @@ Configure palette effects for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `palfx` | `table` | Table of palette effect fields:<br>- `time` (int32): duration in ticks<br>- `add` (table int32[3]): additive RGB components<br>- `mul` (table int32[3]): multiplicative RGB components<br>- `sinadd` (table int32[4]): sinusoidal add `{r, g, b, period}`; negative period flips sign<br>- `sinmul` (table int32[4]): sinusoidal mul `{r, g, b, period}`; negative period flips sign<br>- `sincolor` (table int32[2]): sinusoidal color shift `{amount, period}`<br>- `sinhue` (table int32[2]): sinusoidal hue shift `{amount, period}`<br>- `invertall` (int32): set to `1` to invert all colors<br>- `invertblend` (int32): invert blend mode index<br>- `color` (float32): color saturation factor (`0–256` scaled to `0.0–1.0`)<br>- `hue` (float32): hue adjustment factor (`0–256` scaled to `0.0–1.0`) |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `palfx` | `table` | Table of palette effect fields:<br>- `time` (int32): duration in ticks<br>- `add` (table int32[3]): additive RGB components<br>- `mul` (table int32[3]): multiplicative RGB components<br>- `sinadd` (table int32[4]): sinusoidal add `{r, g, b, period}`; negative period flips sign<br>- `sinmul` (table int32[4]): sinusoidal mul `{r, g, b, period}`; negative period flips sign<br>- `sincolor` (table int32[2]): sinusoidal color shift `{amount, period}`<br>- `sinhue` (table int32[2]): sinusoidal hue shift `{amount, period}`<br>- `invertall` (int32): set to `1` to invert all colors<br>- `invertblend` (int32): invert blend mode index<br>- `color` (float32): color saturation factor (`0–256` scaled to `0.0–1.0`)<br>- `hue` (float32): hue adjustment factor (`0–256` scaled to `0.0–1.0`) |
 
 ### `animSetPos`
 
@@ -569,11 +569,11 @@ Set animation position, optionally overriding only one axis.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `x`* | `float32` | Optional. New X position; if omitted, initial X offset is used. |
-| `y`* | `float32` | Optional. New Y position; if omitted, initial Y offset is used. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `x`* | `float32` | Optional. New X position; if omitted, initial X offset is used. |
+| 3 | `y`* | `float32` | Optional. New Y position; if omitted, initial Y offset is used. |
 
 ### `animSetProjection`
 
@@ -585,10 +585,10 @@ Set projection mode for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `projection` | `int32\|string` | Projection mode. Can be a numeric engine constant, or one of:<br>- `"orthographic"`<br>- `"perspective"`<br>- `"perspective2"` |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `projection` | `int32\|string` | Projection mode. Can be a numeric engine constant, or one of:<br>- `"orthographic"`<br>- `"perspective"`<br>- `"perspective2"` |
 
 ### `animSetScale`
 
@@ -600,11 +600,11 @@ Set the scale of an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `sx` | `float32` | Horizontal scale factor. |
-| `sy` | `float32` | Vertical scale factor. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `sx` | `float32` | Horizontal scale factor. |
+| 3 | `sy` | `float32` | Vertical scale factor. |
 
 ### `animSetTile`
 
@@ -616,13 +616,13 @@ Configure tiling for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `tileX` | `boolean` | If `true`, tile horizontally. |
-| `tileY` | `boolean` | If `true`, tile vertically. |
-| `spacingX`* | `int32` | Optional. Horizontal tile spacing in pixels. |
-| `spacingY`* | `int32` | Optional. Vertical tile spacing in pixels (defaults to `spacingX` if omitted). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `tileX` | `boolean` | If `true`, tile horizontally. |
+| 3 | `tileY` | `boolean` | If `true`, tile vertically. |
+| 4 | `spacingX`* | `int32` | Optional. Horizontal tile spacing in pixels. |
+| 5 | `spacingY`* | `int32` | Optional. Vertical tile spacing in pixels (defaults to `spacingX` if omitted). |
 
 ### `animSetVelocity`
 
@@ -634,11 +634,11 @@ Set the base velocity of an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `vx` | `float32` | Horizontal velocity. |
-| `vy` | `float32` | Vertical velocity. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `vx` | `float32` | Horizontal velocity. |
+| 3 | `vy` | `float32` | Vertical velocity. |
 
 ### `animSetWindow`
 
@@ -650,13 +650,13 @@ Set the clipping window for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `x1` | `float32` | Left coordinate of the clipping window. |
-| `y1` | `float32` | Top coordinate of the clipping window. |
-| `x2` | `float32` | Right coordinate of the clipping window. |
-| `y2` | `float32` | Bottom coordinate of the clipping window. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `x1` | `float32` | Left coordinate of the clipping window. |
+| 3 | `y1` | `float32` | Top coordinate of the clipping window. |
+| 4 | `x2` | `float32` | Right coordinate of the clipping window. |
+| 5 | `y2` | `float32` | Bottom coordinate of the clipping window. |
 
 ### `animSetXAngle`
 
@@ -668,10 +668,10 @@ Set rotation angle around the X axis for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `xangle` | `float32` | X-axis rotation angle (engine-specific units, usually degrees). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `xangle` | `float32` | X-axis rotation angle (engine-specific units, usually degrees). |
 
 ### `animSetXShear`
 
@@ -683,10 +683,10 @@ Set the X shear factor applied when drawing an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `shear` | `float32` | X shear factor. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `shear` | `float32` | X shear factor. |
 
 ### `animSetYAngle`
 
@@ -698,10 +698,10 @@ Set rotation angle around the Y axis for an animation.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `yangle` | `float32` | Y-axis rotation angle. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `yangle` | `float32` | Y-axis rotation angle. |
 
 ### `animUpdate`
 
@@ -713,10 +713,10 @@ Advance an animation by one tick. By default, only the first call per frame adva
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `anim` | `Anim` | Animation userdata. |
-| `force`* | `boolean` | Optional. Default: `false`. If `true`, advance the animation even if it was already updated this frame. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `force`* | `boolean` | Optional. Default: `false`. If `true`, advance the animation even if it was already updated this frame. |
 
 ### `batchDraw`
 
@@ -728,9 +728,9 @@ Queue drawing of many animations in one call.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `batch` | `table` | Array-like table of draw items. Each item is a table:<br>- `anim` (Anim) animation userdata<br>- `x` (float32) X position<br>- `y` (float32) Y position<br>- `facing` (float32) facing multiplier (usually `1` or `-1`)<br>- `scale` (table float32[2], optional) `{sx, sy}` scale override<br>- `xshear` (float32, optional) X shear override<br>- `angle` (float32, optional) rotation angle override<br>- `xangle` (float32, optional) X-axis rotation override<br>- `yangle` (float32, optional) Y-axis rotation override<br>- `projection` (int32\|string, optional) projection override; accepts a numeric<br>engine constant or `"orthographic"`, `"perspective"`, `"perspective2"`<br>- `focallength` (float32, optional) focal length override<br>- `layerno` (int16, optional) layer override; defaults to `anim.layerno` |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `batch` | `table` | Array-like table of draw items. Each item is a table:<br>- `anim` (Anim) animation userdata<br>- `x` (float32) X position<br>- `y` (float32) Y position<br>- `facing` (float32) facing multiplier (usually `1` or `-1`)<br>- `scale` (table float32[2], optional) `{sx, sy}` scale override<br>- `xshear` (float32, optional) X shear override<br>- `angle` (float32, optional) rotation angle override<br>- `xangle` (float32, optional) X-axis rotation override<br>- `yangle` (float32, optional) Y-axis rotation override<br>- `projection` (int32\|string, optional) projection override; accepts a numeric<br>engine constant or `"orthographic"`, `"perspective"`, `"perspective2"`<br>- `focallength` (float32, optional) focal length override<br>- `layerno` (int16, optional) layer override; defaults to `anim.layerno` |
 
 ### `bgDebug`
 
@@ -742,10 +742,10 @@ Print debug information about a background definition.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `bg` | `BGDef` | Background definition userdata. |
-| `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `bg` | `BGDef` | Background definition userdata. |
+| 2 | `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
 
 ### `bgDraw`
 
@@ -757,13 +757,13 @@ Queue drawing of a background definition.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `bg` | `BGDef` | Background definition userdata. |
-| `layer`* | `int32` | Optional. Default: `0`. `0` for back layer, `1` for front layer. |
-| `x`* | `float32` | Optional. Default: `0`. Global X offset applied when drawing. |
-| `y`* | `float32` | Optional. Default: `0`. Global Y offset applied when drawing. |
-| `scale`* | `float32` | Optional. Default: `1.0`. Uniform global scale multiplier. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `bg` | `BGDef` | Background definition userdata. |
+| 2 | `layer`* | `int32` | Optional. Default: `0`. `0` for back layer, `1` for front layer. |
+| 3 | `x`* | `float32` | Optional. Default: `0`. Global X offset applied when drawing. |
+| 4 | `y`* | `float32` | Optional. Default: `0`. Global Y offset applied when drawing. |
+| 5 | `scale`* | `float32` | Optional. Default: `1.0`. Uniform global scale multiplier. |
 
 ### `bgNew`
 
@@ -775,13 +775,13 @@ Load a background definition from a sprite file and configuration.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `sff` | `Sff` | Sprite file userdata used by the background. |
-| `defPath` | `string` | Path used for resolving background resources. |
-| `section` | `string` | Name or identifier of the background definition to load. |
-| `model`* | `Model` | Optional. Stage/model userdata associated with this background. |
-| `defaultLayer`* | `int32` | Optional. Default: `0`. Default layer index assigned to the background elements. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `sff` | `Sff` | Sprite file userdata used by the background. |
+| 2 | `defPath` | `string` | Path used for resolving background resources. |
+| 3 | `section` | `string` | Name or identifier of the background definition to load. |
+| 4 | `model`* | `Model` | Optional. Stage/model userdata associated with this background. |
+| 5 | `defaultLayer`* | `int32` | Optional. Default: `0`. Default layer index assigned to the background elements. |
 
 **Returns**
 
@@ -799,9 +799,9 @@ Reset a background definition to its initial state.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `bg` | `BGDef` | Background definition userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `bg` | `BGDef` | Background definition userdata. |
 
 ### `changeAnim`
 
@@ -813,11 +813,11 @@ changeAnim(animNo, elem, ffx)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `animNo` | `int32` | Animation number to switch to. |
-| `elem`* | `int32` | Optional. Optional animation element index to start from. |
-| `ffx`* | `boolean` | Optional. Default: `false`. If `true`, use the `"f"` animation prefix (FFX animation). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `animNo` | `int32` | Animation number to switch to. |
+| 2 | `elem`* | `int32` | Optional. Optional animation element index to start from. |
+| 3 | `ffx`* | `boolean` | Optional. Default: `false`. If `true`, use the `"f"` animation prefix (FFX animation). |
 
 **Returns**
 
@@ -835,9 +835,9 @@ changeState(stateNo)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `stateNo` | `int32` | State number to switch to, or `-1` to disable the character. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stateNo` | `int32` | State number to switch to, or `-1` to disable the character. |
 
 **Returns**
 
@@ -871,12 +871,12 @@ Fill the screen with a solid color (with optional alpha).
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `r` | `int32` | Red component (0–255). |
-| `g` | `int32` | Green component (0–255). |
-| `b` | `int32` | Blue component (0–255). |
-| `alpha`* | `int32` | Optional. Default: `255`. Alpha value (0–255); `255` is fully opaque. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `r` | `int32` | Red component (0–255). |
+| 2 | `g` | `int32` | Green component (0–255). |
+| 3 | `b` | `int32` | Blue component (0–255). |
+| 4 | `alpha`* | `int32` | Optional. Default: `255`. Alpha value (0–255); `255` is fully opaque. |
 
 ### `clearConsole`
 
@@ -904,15 +904,15 @@ Register a UI command definition.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `name` | `string` | Command name (used in triggers). |
-| `command` | `string` | Command string in engine input notation. |
-| `time`* | `int32` | Optional. Command input time window in ticks. |
-| `bufferTime`* | `int32` | Optional. Buffer time in ticks. |
-| `bufferHitpause`* | `boolean` | Optional. Whether inputs are buffered during hitpause. |
-| `bufferPauseend`* | `boolean` | Optional. Whether inputs are buffered during pause end. |
-| `stepTime`* | `int32` | Optional. Step granularity in ticks. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `name` | `string` | Command name (used in triggers). |
+| 2 | `command` | `string` | Command string in engine input notation. |
+| 3 | `time`* | `int32` | Optional. Command input time window in ticks. |
+| 4 | `bufferTime`* | `int32` | Optional. Buffer time in ticks. |
+| 5 | `bufferHitpause`* | `boolean` | Optional. Whether inputs are buffered during hitpause. |
+| 6 | `bufferPauseend`* | `boolean` | Optional. Whether inputs are buffered during pause end. |
+| 7 | `stepTime`* | `int32` | Optional. Step granularity in ticks. |
 
 ### `commandBufReset`
 
@@ -924,9 +924,9 @@ Reset command input buffers.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo`* | `int` | Optional. 1-based player/controller index. If omitted, all command buffers are reset. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo`* | `int` | Optional. 1-based player/controller index. If omitted, all command buffers are reset. |
 
 ### `commandDebug`
 
@@ -938,10 +938,10 @@ Print debug information about a command list.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int` | 1-based player/controller index. |
-| `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int` | 1-based player/controller index. |
+| 2 | `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
 
 ### `commandGetState`
 
@@ -953,10 +953,10 @@ Query the current state of a named command.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int` | 1-based player/controller index. |
-| `name` | `string` | Command name to query. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int` | 1-based player/controller index. |
+| 2 | `name` | `string` | Command name to query. |
 
 **Returns**
 
@@ -974,9 +974,9 @@ Compute and store ranking data for a mode, returning whether it was cleared.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `mode` | `string` | Ranking mode identifier. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `mode` | `string` | Ranking mode identifier. |
 
 **Returns**
 
@@ -1031,9 +1031,9 @@ Enter netplay as client or host.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `host` | `string` | Host address (IP or hostname). If an empty string, listen for an incoming connection; otherwise connect to the given host. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `host` | `string` | Host address (IP or hostname). If an empty string, listen for an incoming connection; otherwise connect to the given host. |
 
 ### `enterReplay`
 
@@ -1045,9 +1045,9 @@ Enter replay playback mode from a replay file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | Path to the replay file. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | Path to the replay file. |
 
 **Returns**
 
@@ -1065,9 +1065,9 @@ Get or set the global escape flag.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `value`* | `boolean` | Optional. If provided, sets the escape flag. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `value`* | `boolean` | Optional. If provided, sets the escape flag. |
 
 **Returns**
 
@@ -1115,9 +1115,9 @@ Initialize a `Fade` object using motif fade-in settings.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `fade` | `Fade` | Fade userdata to initialize. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `fade` | `Fade` | Fade userdata to initialize. |
 
 ### `fadeOutActive`
 
@@ -1143,9 +1143,9 @@ Initialize a `Fade` object using motif fade-out settings.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `fade` | `Fade` | Fade userdata to initialize. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `fade` | `Fade` | Fade userdata to initialize. |
 
 ### `fadeColor`
 
@@ -1157,14 +1157,14 @@ Draw a timed screen fade overlay.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `mode` | `string` | Fade mode: `"fadein"` or `"fadeout"`. |
-| `startFrame` | `int32` | Frame on which the fade starts. |
-| `length` | `float64` | Fade duration used in the alpha interpolation. |
-| `r`* | `int32` | Optional. Default: `0`. Red component. Custom color is only applied when `r`, `g`, and `b` are all provided. |
-| `g`* | `int32` | Optional. Default: `0`. Green component. |
-| `b`* | `int32` | Optional. Default: `0`. Blue component. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `mode` | `string` | Fade mode: `"fadein"` or `"fadeout"`. |
+| 2 | `startFrame` | `int32` | Frame on which the fade starts. |
+| 3 | `length` | `float64` | Fade duration used in the alpha interpolation. |
+| 4 | `r`* | `int32` | Optional. Default: `0`. Red component. Custom color is only applied when `r`, `g`, and `b` are all provided. |
+| 5 | `g`* | `int32` | Optional. Default: `0`. Green component. |
+| 6 | `b`* | `int32` | Optional. Default: `0`. Blue component. |
 
 **Returns**
 
@@ -1182,9 +1182,9 @@ Test whether a file exists, after engine path resolution.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | File path to test (relative or absolute). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | File path to test (relative or absolute). |
 
 **Returns**
 
@@ -1202,9 +1202,9 @@ Find the next entity whose name contains the given text.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `text` | `string` | Case-insensitive substring to search in entity names. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `text` | `string` | Case-insensitive substring to search in entity names. |
 
 ### `findEntityByPlayerId`
 
@@ -1216,9 +1216,9 @@ Find the next entity with the given player ID.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerId` | `int32` | Target entity `id` to search for. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerId` | `int32` | Target entity `id` to search for. |
 
 ### `findHelperById`
 
@@ -1230,9 +1230,9 @@ Find the next helper with the given helper ID.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `helperId` | `int32` | Target helper `helperId` to search for. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `helperId` | `int32` | Target helper `helperId` to search for. |
 
 ### `fontGetDef`
 
@@ -1244,9 +1244,9 @@ Get basic font definition information.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `font` | `Fnt` | Font userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `font` | `Fnt` | Font userdata. |
 
 **Returns**
 
@@ -1264,10 +1264,10 @@ Load a font from file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename` | `string` | Font filename (searched in `font/`, motif folder, current dir, `data/`). |
-| `height`* | `int32` | Optional. Default: `-1`. Override font height; `-1` uses the height defined in the font file. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | Font filename (searched in `font/`, motif folder, current dir, `data/`). |
+| 2 | `height`* | `int32` | Optional. Default: `-1`. Override font height; `-1` uses the height defined in the font file. |
 
 **Returns**
 
@@ -1350,9 +1350,9 @@ Resolve and read basic information from a character definition file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `def` | `string` | Character identifier or `.def` path. If no extension is given, `"chars/<def>/<def>.def"` is assumed. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `def` | `string` | Character identifier or `.def` path. If no extension is given, `"chars/<def>/<def>.def"` is assumed. |
 
 **Returns**
 
@@ -1370,9 +1370,9 @@ Get the definition file path for a character slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -1390,9 +1390,9 @@ Get detailed information about a character slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -1410,9 +1410,9 @@ Get the movelist file path for a character slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -1430,9 +1430,9 @@ Get the display name of a character slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -1450,9 +1450,9 @@ Get a random valid palette number for a character slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -1470,9 +1470,9 @@ Get parsed select parameters for a character entry.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -1518,9 +1518,9 @@ Get the value of a specific command-line flag.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `flagName` | `string` | Exact flag key as stored in `sys.cmdFlags` |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `flagName` | `string` | Exact flag key as stored in `sys.cmdFlags` |
 
 **Returns**
 
@@ -1538,9 +1538,9 @@ Get the number of consecutive wins for a team.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
 
 **Returns**
 
@@ -1572,9 +1572,9 @@ Recursively list all paths under a directory.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rootPath` | `string` | Starting directory path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rootPath` | `string` | Starting directory path. |
 
 **Returns**
 
@@ -1676,10 +1676,10 @@ Check raw UI input for one or more players.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `players` | `number\|table` | 1-based player/controller index, or an array-like table of indexes. Passing `-1` checks all players. |
-| `...` | `string\|table` | One or more key/button tokens, or array-like tables of tokens. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `players` | `number\|table` | 1-based player/controller index, or an array-like table of indexes. Passing `-1` checks all players. |
+| 2 | `...` | `string\|table` | One or more key/button tokens, or array-like tables of tokens. |
 
 **Returns**
 
@@ -1697,10 +1697,10 @@ Get the hold time of a raw input token for one or more players.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `players` | `number\|table` | 1-based player/controller index, or an array-like table of indexes. Passing `-1` checks all players. |
-| `...` | `string\|table` | One or more key/button tokens, or array-like tables of tokens. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `players` | `number\|table` | 1-based player/controller index, or an array-like table of indexes. Passing `-1` checks all players. |
+| 2 | `...` | `string\|table` | One or more key/button tokens, or array-like tables of tokens. |
 
 **Returns**
 
@@ -1718,9 +1718,9 @@ Get a joystick's GUID string.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `index` | `int` | Joystick index (0-based). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `index` | `int` | Joystick index (0-based). |
 
 **Returns**
 
@@ -1738,9 +1738,9 @@ Poll joystick input and return the corresponding key string.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `controllerIdx`* | `int` | Optional. Joystick index (0-based). If omitted, listens on any joystick. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `controllerIdx`* | `int` | Optional. Joystick index (0-based). If omitted, listens on any joystick. |
 
 **Returns**
 
@@ -1759,9 +1759,9 @@ Get a joystick's display name.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `index` | `int` | Joystick index (0-based). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `index` | `int` | Joystick index (0-based). |
 
 **Returns**
 
@@ -1779,9 +1779,9 @@ Check whether a joystick is present.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `index` | `int` | Joystick index (0-based). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `index` | `int` | Joystick index (0-based). |
 
 **Returns**
 
@@ -1799,9 +1799,9 @@ Query or compare the last pressed key.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `key`* | `string` | Optional. If omitted, the last key name is returned. If a non-empty string is given, returns whether it matches the last key. If an empty string is given, always returns `false`. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `key`* | `string` | Optional. If omitted, the last key name is returned. If a non-empty string is given, returns whether it matches the last key. If an empty string is given, always returns `false`. |
 
 **Returns**
 
@@ -1875,9 +1875,9 @@ Get the input remap target for a player.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int` | 1-based player/controller index. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int` | 1-based player/controller index. |
 
 **Returns**
 
@@ -1951,9 +1951,9 @@ Get information about a stage slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `stageRef` | `int` | Stage reference used by the select system. Positive values are 1-based stage slots. `0` is the random-stage sentinel. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stageRef` | `int` | Stage reference used by the select system. Positive values are 1-based stage slots. `0` is the random-stage sentinel. |
 
 **Returns**
 
@@ -1985,9 +1985,9 @@ Get parsed select parameters for a stage entry.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `stageRef` | `int` | Stage index as used by the select system. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stageRef` | `int` | Stage index as used by the select system. |
 
 **Returns**
 
@@ -2061,9 +2061,9 @@ Get a formatted timestamp string.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `format`* | `string` | Optional. Default: `"2006-01-02 15:04:05.000"`. Go-style time format layout. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `format`* | `string` | Optional. Default: `"2006-01-02 15:04:05.000"`. Go-style time format layout. |
 
 **Returns**
 
@@ -2095,9 +2095,9 @@ Check whether a UI action name is currently active.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `action` | `string` | UI action name. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `action` | `string` | UI action name. |
 
 **Returns**
 
@@ -2115,9 +2115,9 @@ Decode a JSON file into Lua values.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | Path to the JSON file. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | Path to the JSON file. |
 
 **Returns**
 
@@ -2135,10 +2135,10 @@ Encode a Lua value to JSON and save it to a file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `value` | `any` | Lua value to encode (tables, numbers, strings, booleans, or `nil`). |
-| `path` | `string` | Output JSON file path (parent directories are created as needed). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `value` | `any` | Lua value to encode (tables, numbers, strings, booleans, or `nil`). |
+| 2 | `path` | `string` | Output JSON file path (parent directories are created as needed). |
 
 ### `loadAnimTable`
 
@@ -2150,10 +2150,10 @@ Load an AIR/animation definition file and return an animation table.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | Animation file path (typically a .air file). |
-| `sff`* | `Sff` | Optional. Sprite file userdata used to resolve sprites while parsing. If omitted, an empty SFF is created internally. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | Animation file path (typically a .air file). |
+| 2 | `sff`* | `Sff` | Optional. Sprite file userdata used to resolve sprites while parsing. If omitted, an empty SFF is created internally. |
 
 **Returns**
 
@@ -2171,10 +2171,10 @@ Load and set the font used by the debug overlay.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename` | `string` | Font filename. |
-| `scale`* | `float32` | Optional. Default: `1.0`. Uniform scale applied to debug text (both X and Y). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | Font filename. |
+| 2 | `scale`* | `float32` | Optional. Default: `1.0`. Uniform scale applied to debug text (both X and Y). |
 
 ### `loadDebugInfo`
 
@@ -2186,9 +2186,9 @@ Register Lua functions to be called for debug info display.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `funcs` | `table` | Array-like table of global function names (string). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `funcs` | `table` | Array-like table of global function names (string). |
 
 ### `loadDebugStatus`
 
@@ -2200,9 +2200,9 @@ Register the Lua function used to draw debug status.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `funcName` | `string` | Global Lua function name used for debug status. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `funcName` | `string` | Global Lua function name used for debug status. |
 
 ### `loadGameOption`
 
@@ -2214,9 +2214,9 @@ Load game options from a config file and return the current config as a table.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename`* | `string` | Optional. Config file path. If omitted, current config is kept. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename`* | `string` | Optional. Config file path. If omitted, current config is kept. |
 
 **Returns**
 
@@ -2248,9 +2248,9 @@ Load an INI file and convert it to a nested Lua table.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename` | `string` | INI file path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | INI file path. |
 
 **Returns**
 
@@ -2268,9 +2268,9 @@ Load the lifebar definition.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `defPath`* | `string` | Optional. Lifebar def file path. If empty or omitted, uses default. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defPath`* | `string` | Optional. Lifebar def file path. If empty or omitted, uses default. |
 
 ### `loadMotif`
 
@@ -2282,9 +2282,9 @@ Load a motif and return its configuration as a table.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `defPath`* | `string` | Optional. Motif def file path. If empty or omitted, uses default. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defPath`* | `string` | Optional. Motif def file path. If empty or omitted, uses default. |
 
 **Returns**
 
@@ -2302,9 +2302,9 @@ Validate selection and start asynchronous loading of characters and stage.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `params`* | `string` | Optional. Optional comma-separated parameter string (from launchFight and quickvs options) |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `params`* | `string` | Optional. Optional comma-separated parameter string (from launchFight and quickvs options) |
 
 ### `loadState`
 
@@ -2324,9 +2324,9 @@ Load a storyboard and set it as the current storyboard.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `defPath` | `string` | Storyboard def file path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defPath` | `string` | Storyboard def file path. |
 
 **Returns**
 
@@ -2344,9 +2344,9 @@ Load a text file and return its contents.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | Text file path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | Text file path. |
 
 **Returns**
 
@@ -2364,11 +2364,11 @@ mapSet(name, value, mapType)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `name` | `string` | Map name to modify. |
-| `value` | `float32` | Map value to set. |
-| `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `name` | `string` | Map name to modify. |
+| 2 | `value` | `float32` | Map value to set. |
+| 3 | `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
 
 ### `modelNew`
 
@@ -2380,9 +2380,9 @@ Load a 3D model (glTF) as a Model object.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename` | `string` | glTF model file path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | glTF model file path. |
 
 **Returns**
 
@@ -2400,10 +2400,10 @@ Modify a game option using a query string path.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `query` | `string` | Option path in config (for example `"GameSpeed.Value"`). |
-| `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `query` | `string` | Option path in config (for example `"GameSpeed.Value"`). |
+| 2 | `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
 
 ### `modifyMotif`
 
@@ -2415,10 +2415,10 @@ Modify a motif using a query string path.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `query` | `string` | Parameter path in motif (for example `"attract_mode.credits.snd"`). |
-| `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `query` | `string` | Parameter path in motif (for example `"attract_mode.credits.snd"`). |
+| 2 | `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
 
 ### `modifyStoryboard`
 
@@ -2430,10 +2430,10 @@ Modify a currently loaded storyboard using a query string path.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `query` | `string` | Parameter path in storyboard (for example `"scenedef.stopmusic"`). |
-| `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `query` | `string` | Parameter path in storyboard (for example `"scenedef.stopmusic"`). |
+| 2 | `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
 
 ### `netPlay`
 
@@ -2459,9 +2459,9 @@ Raise an immediate Lua error with a custom message.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `message` | `string` | Error message. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `message` | `string` | Error message. |
 
 ### `paused`
 
@@ -2487,9 +2487,9 @@ playBgm(params)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `params` | `table` | Parameter table (keys are case-insensitive):<br>- `source` (string, opt) preset to use, formatted as `"<origin>.<key>"`<br>- `origin` = `"stagedef"`, `"stageparams"`, `"launchparams"`, `"motif"`, `"match"`, `"charparams"`<br>- `key` is origin-specific (for example `"bgm"`, `"win"` etc.)<br>- `bgm` (string, opt) BGM filename; searched relative to the current motif, current directory, and `sound/`<br>- `loop` (int, opt) Loop flag/mode (see engine BGM semantics)<br>- `volume` (int, opt) BGM volume (0–100, clamped to config MaxBGMVolume)<br>- `loopstart` (int, opt) Loop start position (samples/frames, engine-specific)<br>- `loopend` (int, opt) Loop end position<br>- `startposition` (int, opt) Initial playback position<br>- `freqmul` (float32, opt) Frequency multiplier (pitch)<br>- `loopcount` (int, opt) Loop count (`-1` for infinite)<br>- `interrupt` (boolean, opt) If `true`, always restart playback; if `false`, only update volume;<br>if omitted, interruption is decided automatically based on whether the file changed. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `params` | `table` | Parameter table (keys are case-insensitive):<br>- `source` (string, opt) preset to use, formatted as `"<origin>.<key>"`<br>- `origin` = `"stagedef"`, `"stageparams"`, `"launchparams"`, `"motif"`, `"match"`, `"charparams"`<br>- `key` is origin-specific (for example `"bgm"`, `"win"` etc.)<br>- `bgm` (string, opt) BGM filename; searched relative to the current motif, current directory, and `sound/`<br>- `loop` (int, opt) Loop flag/mode (see engine BGM semantics)<br>- `volume` (int, opt) BGM volume (0–100, clamped to config MaxBGMVolume)<br>- `loopstart` (int, opt) Loop start position (samples/frames, engine-specific)<br>- `loopend` (int, opt) Loop end position<br>- `startposition` (int, opt) Initial playback position<br>- `freqmul` (float32, opt) Frequency multiplier (pitch)<br>- `loopcount` (int, opt) Loop count (`-1` for infinite)<br>- `interrupt` (boolean, opt) If `true`, always restart playback; if `false`, only update volume;<br>if omitted, interruption is decided automatically based on whether the file changed. |
 
 ### `playerBufReset`
 
@@ -2501,9 +2501,9 @@ Reset player input buffers and disable hardcoded keys.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo`* | `int` | Optional. Player index (1-based). If omitted, resets all players. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo`* | `int` | Optional. Player index (1-based). If omitted, resets all players. |
 
 ### `playSnd`
 
@@ -2515,24 +2515,24 @@ playSnd
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `group`* | `int32` | Optional. Default: `-1`. Sound group number. Negative values mean no sound is played. |
-| `sound`* | `int32` | Optional. Default: `0`. Sound number within the group. |
-| `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
-| `commonSnd`* | `boolean` | Optional. Default: `false`. If `true`, use the `"f"` fight/common FX sound prefix. |
-| `channel`* | `int32` | Optional. Default: `-1`. Sound channel (`-1` = auto). |
-| `lowpriority`* | `boolean` | Optional. Default: `false`. If `true`, sound can be overridden by higher-priority sounds. |
-| `freqmul`* | `float32` | Optional. Default: `1.0`. Frequency multiplier (pitch). |
-| `loop`* | `boolean` | Optional. Default: `false`. If `true`, sound loops (ignored if `loopcount` is non-zero). |
-| `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range, usually -1.0 to 1.0). |
-| `priority`* | `int32` | Optional. Default: `0`. Priority level (higher plays over lower). |
-| `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
-| `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
-| `startposition`* | `int` | Optional. Default: `0`. Initial playback position. |
-| `loopcount`* | `int32` | Optional. Default: `0`. Loop count: `0` uses `loop` flag, positive = exact loops, negative = infinite. |
-| `stopOnGetHit`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character is hit. |
-| `stopOnChangeState`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character changes state. function playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loop, pan, priority, loopstart, loopend, startposition, loopcount, stopOnGetHit, stopOnChangeState) end |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `group`* | `int32` | Optional. Default: `-1`. Sound group number. Negative values mean no sound is played. |
+| 2 | `sound`* | `int32` | Optional. Default: `0`. Sound number within the group. |
+| 3 | `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
+| 4 | `commonSnd`* | `boolean` | Optional. Default: `false`. If `true`, use the `"f"` fight/common FX sound prefix. |
+| 5 | `channel`* | `int32` | Optional. Default: `-1`. Sound channel (`-1` = auto). |
+| 6 | `lowpriority`* | `boolean` | Optional. Default: `false`. If `true`, sound can be overridden by higher-priority sounds. |
+| 7 | `freqmul`* | `float32` | Optional. Default: `1.0`. Frequency multiplier (pitch). |
+| 8 | `loop`* | `boolean` | Optional. Default: `false`. If `true`, sound loops (ignored if `loopcount` is non-zero). |
+| 9 | `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range, usually -1.0 to 1.0). |
+| 10 | `priority`* | `int32` | Optional. Default: `0`. Priority level (higher plays over lower). |
+| 11 | `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
+| 12 | `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
+| 13 | `startposition`* | `int` | Optional. Default: `0`. Initial playback position. |
+| 14 | `loopcount`* | `int32` | Optional. Default: `0`. Loop count: `0` uses `loop` flag, positive = exact loops, negative = infinite. |
+| 15 | `stopOnGetHit`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character is hit. |
+| 16 | `stopOnChangeState`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character changes state. function playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loop, pan, priority, loopstart, loopend, startposition, loopcount, stopOnGetHit, stopOnChangeState) end |
 
 ### `postMatch`
 
@@ -2558,10 +2558,10 @@ Mark a character sprite or animation for preloading.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `id` | `int32\|uint16` | Action number, or sprite group number when `number` is provided. |
-| `number`* | `uint16` | Optional. If provided, `id` and `number` are used as sprite group/number keys; otherwise `id` is treated as an animation/action number (`int32`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `id` | `int32\|uint16` | Action number, or sprite group number when `number` is provided. |
+| 2 | `number`* | `uint16` | Optional. If provided, `id` and `number` are used as sprite group/number keys; otherwise `id` is treated as an animation/action number (`int32`). |
 
 ### `preloadListStage`
 
@@ -2573,10 +2573,10 @@ Mark a stage sprite or animation for preloading.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `id` | `int32\|uint16` | Action number, or sprite group number when `number` is provided. |
-| `number`* | `uint16` | Optional. If provided, `id` and `number` are used as sprite group/number keys; otherwise `id` is treated as an animation/action number (`int32`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `id` | `int32\|uint16` | Action number, or sprite group number when `number` is provided. |
+| 2 | `number`* | `uint16` | Optional. If provided, `id` and `number` are used as sprite group/number keys; otherwise `id` is treated as an animation/action number (`int32`). |
 
 ### `printConsole`
 
@@ -2588,10 +2588,10 @@ Print text to the in-game console and standard output.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `text` | `string` | Text to print. |
-| `appendLast`* | `boolean` | Optional. Default: `false`. If `true`, appends to the last console line; otherwise starts a new line. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `text` | `string` | Text to print. |
+| 2 | `appendLast`* | `boolean` | Optional. Default: `false`. If `true`, appends to the last console line; otherwise starts a new line. |
 
 ### `puts`
 
@@ -2603,9 +2603,9 @@ Print text to standard output (stdout) only.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `text` | `string` | Text to print. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `text` | `string` | Text to print. |
 
 ### `rectDebug`
 
@@ -2617,10 +2617,10 @@ Print a rectangle's debug information.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `prefix`* | `string` | Optional. Optional text printed before the rectangle. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `prefix`* | `string` | Optional. Optional text printed before the rectangle. |
 
 ### `rectDraw`
 
@@ -2632,10 +2632,10 @@ Queue drawing of a rectangle.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `layer`* | `int16` | Optional. Layer number to draw on (defaults to `rect.layerno`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `layer`* | `int16` | Optional. Layer number to draw on (defaults to `rect.layerno`). |
 
 ### `rectNew`
 
@@ -2661,9 +2661,9 @@ Reset rectangle parameters to defaults.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
 
 ### `rectSetAlpha`
 
@@ -2675,11 +2675,11 @@ Set rectangle alpha blending values.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `src` | `int32` | Source alpha. |
-| `dst` | `int32` | Destination alpha. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `src` | `int32` | Source alpha. |
+| 3 | `dst` | `int32` | Destination alpha. |
 
 ### `rectSetAlphaPulse`
 
@@ -2691,12 +2691,12 @@ Enable pulsing alpha effect for a rectangle.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `min` | `int32` | Minimum alpha. |
-| `max` | `int32` | Maximum alpha. |
-| `time` | `int32` | Pulse period (frames). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `min` | `int32` | Minimum alpha. |
+| 3 | `max` | `int32` | Maximum alpha. |
+| 4 | `time` | `int32` | Pulse period (frames). |
 
 ### `rectSetColor`
 
@@ -2708,12 +2708,12 @@ Set rectangle RGB color.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `r` | `int32` | Red component (0–255). |
-| `g` | `int32` | Green component (0–255). |
-| `b` | `int32` | Blue component (0–255). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `r` | `int32` | Red component (0–255). |
+| 3 | `g` | `int32` | Green component (0–255). |
+| 4 | `b` | `int32` | Blue component (0–255). |
 
 ### `rectSetLayerno`
 
@@ -2725,10 +2725,10 @@ Set the rectangle's drawing layer.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `layer` | `int16` | Layer number. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `layer` | `int16` | Layer number. |
 
 ### `rectSetLocalcoord`
 
@@ -2740,11 +2740,11 @@ Set the rectangle's local coordinate system.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `x` | `float32` | Local coordinate width. |
-| `y` | `float32` | Local coordinate height. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `x` | `float32` | Local coordinate width. |
+| 3 | `y` | `float32` | Local coordinate height. |
 
 ### `rectSetWindow`
 
@@ -2756,13 +2756,13 @@ Set the rectangle's clipping window.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
-| `x1` | `float32` | Left coordinate. |
-| `y1` | `float32` | Top coordinate. |
-| `x2` | `float32` | Right coordinate. |
-| `y2` | `float32` | Bottom coordinate. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `x1` | `float32` | Left coordinate. |
+| 3 | `y1` | `float32` | Top coordinate. |
+| 4 | `x2` | `float32` | Right coordinate. |
+| 5 | `y2` | `float32` | Bottom coordinate. |
 
 ### `rectUpdate`
 
@@ -2774,9 +2774,9 @@ Update rectangle animation (alpha pulse, etc.).
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `rect` | `Rect` | Rectangle userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
 
 ### `refresh`
 
@@ -2804,10 +2804,10 @@ Remap logical player input to another player slot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `srcPlayer` | `int32` | Source player number (1-based). |
-| `dstPlayer` | `int32` | Destination player number (1-based). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `srcPlayer` | `int32` | Source player number (1-based). |
+| 2 | `dstPlayer` | `int32` | Destination player number (1-based). |
 
 ### `removeDizzy`
 
@@ -2827,9 +2827,9 @@ Start recording rollback/netplay input to a file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | Output file path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | Output file path. |
 
 ### `replayStop`
 
@@ -2873,9 +2873,9 @@ Reset match-related runtime data.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `fullReset` | `boolean` | If `true`, perform a full match data reset. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `fullReset` | `boolean` | If `true`, perform a full match data reset. |
 
 ### `resetRemapInput`
 
@@ -2903,9 +2903,9 @@ Reset a team's score to zero.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
 
 ### `resetTokenGuard`
 
@@ -2953,14 +2953,14 @@ Run the high-score screen for one frame.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `mode`* | `string` | Optional. Optional hiscore mode identifier. |
-| `place`* | `int32` | Optional. Optional ranking position to highlight. |
-| `endtime`* | `int32` | Optional. Optional override for the hiscore screen duration. |
-| `nofade`* | `boolean` | Optional. Default: `false`. If `true`, disable fade-in and fade-out effects. |
-| `nobgs`* | `boolean` | Optional. Default: `false`. If `true`, disable background rendering. |
-| `nooverlay`* | `boolean` | Optional. Default: `false`. If `true`, disable overlay rendering. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `mode`* | `string` | Optional. Optional hiscore mode identifier. |
+| 2 | `place`* | `int32` | Optional. Optional ranking position to highlight. |
+| 3 | `endtime`* | `int32` | Optional. Optional override for the hiscore screen duration. |
+| 4 | `nofade`* | `boolean` | Optional. Default: `false`. If `true`, disable fade-in and fade-out effects. |
+| 5 | `nobgs`* | `boolean` | Optional. Default: `false`. If `true`, disable background rendering. |
+| 6 | `nooverlay`* | `boolean` | Optional. Default: `false`. If `true`, disable overlay rendering. |
 
 **Returns**
 
@@ -2992,9 +2992,9 @@ Save current game options to file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path`* | `string` | Optional. Config file path. Defaults to the current config's `Def` path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path`* | `string` | Optional. Config file path. Defaults to the current config's `Def` path. |
 
 ### `saveState`
 
@@ -3022,10 +3022,10 @@ Search for a file in a list of directories.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename` | `string` | Filename to search for. |
-| `dirs` | `table` | Array-like table of directory paths (string). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | Filename to search for. |
+| 2 | `dirs` | `table` | Array-like table of directory paths (string). |
 
 **Returns**
 
@@ -3043,11 +3043,11 @@ Add a character to a team's selection.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
-| `charRef` | `int` | 0-based character index in the select list. |
-| `palette` | `int` | Palette number. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
+| 2 | `charRef` | `int` | 0-based character index in the select list. |
+| 3 | `palette` | `int` | Palette number. |
 
 **Returns**
 
@@ -3065,9 +3065,9 @@ Select a stage by index.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `stageRef` | `int` | Stage reference used by the select system. `0` selects the random stage sentinel; positive values are 1-based stage slots. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stageRef` | `int` | Stage reference used by the select system. `0` selects the random stage sentinel; positive values are 1-based stage slots. |
 
 ### `selectStart`
 
@@ -3087,9 +3087,9 @@ selfState(stateNo)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `stateNo` | `int32` | Target state number. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stateNo` | `int32` | Target state number. |
 
 ### `setAccel`
 
@@ -3101,9 +3101,9 @@ Set debug time acceleration.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `accel` | `float32` | Time acceleration multiplier. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `accel` | `float32` | Time acceleration multiplier. |
 
 ### `setAILevel`
 
@@ -3115,9 +3115,9 @@ setAILevel(level)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `level` | `float32` | AI level (`0` = human control, >0 = AI). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `level` | `float32` | AI level (`0` = human control, >0 = AI). |
 
 ### `setCom`
 
@@ -3129,10 +3129,10 @@ Set AI level for a specific player.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int` | Player number (1-based). |
-| `level` | `float32` | AI level (`0` = off, >0 = AI). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int` | Player number (1-based). |
+| 2 | `level` | `float32` | AI level (`0` = off, >0 = AI). |
 
 ### `setConsecutiveWins`
 
@@ -3144,10 +3144,10 @@ Set the number of consecutive wins for a team.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
-| `wins` | `int32` | Number of consecutive wins. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
+| 2 | `wins` | `int32` | Number of consecutive wins. |
 
 ### `setCredits`
 
@@ -3159,9 +3159,9 @@ Set the number of credits.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `credits` | `int32` | Credit count. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `credits` | `int32` | Credit count. |
 
 ### `setDefaultConfig`
 
@@ -3173,11 +3173,11 @@ Apply default key or joystick bindings for a player.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `configType` | `string` | Configuration type: `"Keys"` or `"Joystick"`. |
-| `playerNo` | `int` | Player number (1-based). |
-| `enabled`* | `table` | Optional.<br>Optional table limiting which bindings are set. Can be either:<br>- an array-like table of binding names, or<br>- a map-like table `{bindingName = true, ...}`. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `configType` | `string` | Configuration type: `"Keys"` or `"Joystick"`. |
+| 2 | `playerNo` | `int` | Player number (1-based). |
+| 3 | `enabled`* | `table` | Optional.<br>Optional table limiting which bindings are set. Can be either:<br>- an array-like table of binding names, or<br>- a map-like table `{bindingName = true, ...}`. |
 
 ### `setDizzyPoints`
 
@@ -3189,9 +3189,9 @@ setDizzyPoints(value)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `value` | `int32` | Dizzy points value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `value` | `int32` | Dizzy points value. |
 
 ### `setGameMode`
 
@@ -3203,9 +3203,9 @@ Set current game mode identifier.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `mode` | `string` | Game mode name (for example `"arcade"`, `"versus"`, `"training"`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `mode` | `string` | Game mode name (for example `"arcade"`, `"versus"`, `"training"`). |
 
 ### `setGameSpeed`
 
@@ -3217,9 +3217,9 @@ Set global game speed option.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `speed` | `int` | Game speed value (engine-specific range). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `speed` | `int` | Game speed value (engine-specific range). |
 
 ### `setGameStatsJson`
 
@@ -3231,9 +3231,9 @@ Restore accumulated game statistics from a JSON snapshot.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `json` | `string` | JSON string previously produced by `getGameStatsJson()`. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `json` | `string` | JSON string previously produced by `getGameStatsJson()`. |
 
 ### `setGuardPoints`
 
@@ -3245,9 +3245,9 @@ setGuardPoints(value)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `value` | `int32` | Guard points value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `value` | `int32` | Guard points value. |
 
 ### `setHomeTeam`
 
@@ -3259,9 +3259,9 @@ Set which team is the home team.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
 
 ### `setKeyConfig`
 
@@ -3273,11 +3273,11 @@ Configure keyboard or joystick bindings for a player.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int` | Player number (1-based). |
-| `controllerId` | `int` | Input config target selector: `-1` updates keyboard bindings, any value `>= 0` updates joystick bindings. |
-| `mapping` | `table` | Table mapping button indices (`1`–`14`) to key/button names (string). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int` | Player number (1-based). |
+| 2 | `controllerId` | `int` | Input config target selector: `-1` updates keyboard bindings, any value `>= 0` updates joystick bindings. |
+| 3 | `mapping` | `table` | Table mapping button indices (`1`–`14`) to key/button names (string). |
 
 ### `setLastInputController`
 
@@ -3289,9 +3289,9 @@ Set the last UI input controller.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int` | 1-based player/controller index. Values less than `1` clear it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int` | 1-based player/controller index. Values less than `1` clear it. |
 
 ### `setLife`
 
@@ -3303,9 +3303,9 @@ setLife(life)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `life` | `int32` | New life value (only applied if the character is alive). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `life` | `int32` | New life value (only applied if the character is alive). |
 
 ### `setLifebarElements`
 
@@ -3317,9 +3317,9 @@ Force enable/disable of lifebar elements.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `active` (boolean) enable lifebar drawing<br>- `bars` (boolean) main life bars<br>- `guardbar` (boolean) guard bar<br>- `hidebars` (boolean) hide bars during dialogue<br>- `match` (boolean) match info<br>- `mode` (boolean) mode display<br>- `p1ailevel`, `p2ailevel` (boolean) AI level displays<br>- `p1score`, `p2score` (boolean) score displays<br>- `p1wincount`, `p2wincount` (boolean) win count displays<br>- `redlifebar` (boolean) red life bar<br>- `stunbar` (boolean) stun bar<br>- `timer` (boolean) round timer |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `active` (boolean) enable lifebar drawing<br>- `bars` (boolean) main life bars<br>- `guardbar` (boolean) guard bar<br>- `hidebars` (boolean) hide bars during dialogue<br>- `match` (boolean) match info<br>- `mode` (boolean) mode display<br>- `p1ailevel`, `p2ailevel` (boolean) AI level displays<br>- `p1score`, `p2score` (boolean) score displays<br>- `p1wincount`, `p2wincount` (boolean) win count displays<br>- `redlifebar` (boolean) red life bar<br>- `stunbar` (boolean) stun bar<br>- `timer` (boolean) round timer |
 
 ### `setLifebarScore`
 
@@ -3331,10 +3331,10 @@ Set initial lifebar scores for both teams.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `p1Score` | `float32` | Starting score for team 1. |
-| `p2Score`* | `float32` | Optional. Starting score for team 2 (defaults to 0 if omitted). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `p1Score` | `float32` | Starting score for team 1. |
+| 2 | `p2Score`* | `float32` | Optional. Starting score for team 2 (defaults to 0 if omitted). |
 
 ### `setLifebarTimer`
 
@@ -3346,9 +3346,9 @@ Set initial round timer value displayed on the lifebar.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `time` | `int32` | Initial timer value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `time` | `int32` | Initial timer value. |
 
 ### `setMatchMaxDrawGames`
 
@@ -3360,10 +3360,10 @@ Set maximum number of draw games allowed for a team.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
-| `count` | `int32` | Maximum draw games. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
+| 2 | `count` | `int32` | Maximum draw games. |
 
 ### `setMatchNo`
 
@@ -3375,9 +3375,9 @@ Set the current match number.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `matchNo` | `int32` | Match index/number. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `matchNo` | `int32` | Match index/number. |
 
 ### `setMatchWins`
 
@@ -3389,10 +3389,10 @@ Set number of round wins required to win the match for a team.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
-| `wins` | `int32` | Required wins. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
+| 2 | `wins` | `int32` | Required wins. |
 
 ### `setMotifElements`
 
@@ -3404,9 +3404,9 @@ Enable/disable major motif elements.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `challenger` (boolean) challenger screen<br>- `continuescreen` (boolean) continue screen<br>- `demo` (boolean) demo/attract mode<br>- `dialogue` (boolean) dialogue system<br>- `hiscore` (boolean) hiscore screen<br>- `losescreen` (boolean) lose screen<br>- `versusscreen` (boolean) versus screen<br>- `versusmatchno` (boolean) versus screen match number<br>- `victoryscreen` (boolean) victory screen<br>- `winscreen` (boolean) win screen<br>- `menu` (boolean) main menu |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `challenger` (boolean) challenger screen<br>- `continuescreen` (boolean) continue screen<br>- `demo` (boolean) demo/attract mode<br>- `dialogue` (boolean) dialogue system<br>- `hiscore` (boolean) hiscore screen<br>- `losescreen` (boolean) lose screen<br>- `versusscreen` (boolean) versus screen<br>- `versusmatchno` (boolean) versus screen match number<br>- `victoryscreen` (boolean) victory screen<br>- `winscreen` (boolean) win screen<br>- `menu` (boolean) main menu |
 
 ### `setPlayers`
 
@@ -3426,9 +3426,9 @@ setPower(power)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `power` | `int32` | Power value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `power` | `int32` | Power value. |
 
 ### `setRedLife`
 
@@ -3440,9 +3440,9 @@ setRedLife(value)
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `value` | `int32` | Red life value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `value` | `int32` | Red life value. |
 
 ### `setRoundTime`
 
@@ -3454,9 +3454,9 @@ Set maximum round time (in ticks/counts).
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `time` | `int32` | Maximum round time. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `time` | `int32` | Maximum round time. |
 
 ### `setTeamMode`
 
@@ -3468,11 +3468,11 @@ Configure a team's mode and team size.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
-| `mode` | `int32` | Team mode (for example `TM_Single`, `TM_Simul`, `TM_Turns`, `TM_Tag`). |
-| `teamSize` | `int32` | Number of members (for non-turns: `1..MaxSimul`, for turns: `>=1`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
+| 2 | `mode` | `int32` | Team mode (for example `TM_Single`, `TM_Simul`, `TM_Turns`, `TM_Tag`). |
+| 3 | `teamSize` | `int32` | Number of members (for non-turns: `1..MaxSimul`, for turns: `>=1`). |
 
 ### `setTime`
 
@@ -3484,9 +3484,9 @@ Set the current round time value.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `time` | `int32` | Current timer value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `time` | `int32` | Current timer value. |
 
 ### `setTimeFramesPerCount`
 
@@ -3498,9 +3498,9 @@ Set how many frames correspond to one timer count.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `frames` | `int32` | Frames per timer count. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `frames` | `int32` | Frames per timer count. |
 
 ### `setWinCount`
 
@@ -3512,10 +3512,10 @@ Set win count for a team.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `teamSide` | `int` | Team side (`1` or `2`). |
-| `wins` | `int32` | Win count. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `teamSide` | `int` | Team side (`1` or `2`). |
+| 2 | `wins` | `int32` | Win count. |
 
 ### `sffNew`
 
@@ -3527,10 +3527,10 @@ Load an SFF file or create an empty SFF.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename`* | `string` | Optional. SFF file path. If omitted, an empty SFF is created. |
-| `isActPal`* | `boolean` | Optional. Default: `false`. If `true`, prepare SFFv1 to receive ACT palettes. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename`* | `string` | Optional. SFF file path. If omitted, an empty SFF is created. |
+| 2 | `isActPal`* | `boolean` | Optional. Default: `false`. If `true`, prepare SFFv1 to receive ACT palettes. |
 
 **Returns**
 
@@ -3562,9 +3562,9 @@ Block the current script for a number of seconds.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `seconds` | `number` | Time to sleep, in seconds. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `seconds` | `number` | Time to sleep, in seconds. |
 
 ### `sndNew`
 
@@ -3576,9 +3576,9 @@ Load a SND file.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `filename` | `string` | SND file path. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | SND file path. |
 
 **Returns**
 
@@ -3596,16 +3596,16 @@ Play a sound from a SND object.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `snd` | `Snd` | SND userdata. |
-| `group` | `int32` | Sound group number. |
-| `number` | `int32` | Sound number within the group. |
-| `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
-| `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range). |
-| `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
-| `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
-| `startposition`* | `int` | Optional. Default: `0`. Start position. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `snd` | `Snd` | SND userdata. |
+| 2 | `group` | `int32` | Sound group number. |
+| 3 | `number` | `int32` | Sound number within the group. |
+| 4 | `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
+| 5 | `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range). |
+| 6 | `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
+| 7 | `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
+| 8 | `startposition`* | `int` | Optional. Default: `0`. Start position. |
 
 ### `sndPlaying`
 
@@ -3617,11 +3617,11 @@ Check if a given sound is currently playing.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `snd` | `Snd` | SND userdata. |
-| `group` | `int32` | Sound group number. |
-| `number` | `int32` | Sound number within the group. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `snd` | `Snd` | SND userdata. |
+| 2 | `group` | `int32` | Sound group number. |
+| 3 | `number` | `int32` | Sound number within the group. |
 
 **Returns**
 
@@ -3639,11 +3639,11 @@ Stop a sound from a SND object.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `snd` | `Snd` | SND userdata. |
-| `group` | `int32` | Sound group number. |
-| `number` | `int32` | Sound number within the group. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `snd` | `Snd` | SND userdata. |
+| 2 | `group` | `int32` | Sound group number. |
+| 3 | `number` | `int32` | Sound number within the group. |
 
 ### `stopAllCharSounds`
 
@@ -3693,11 +3693,11 @@ Offset a text sprite's position by the given amounts.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `dx` | `float32` | X offset to add. |
-| `dy` | `float32` | Y offset to add. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `dx` | `float32` | X offset to add. |
+| 3 | `dy` | `float32` | Y offset to add. |
 
 ### `textImgAddText`
 
@@ -3709,10 +3709,10 @@ Append text to an existing text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `text` | `string` | Text to append (no automatic newline). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `text` | `string` | Text to append (no automatic newline). |
 
 ### `textImgApplyVel`
 
@@ -3724,10 +3724,10 @@ Copy velocity settings from another text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata to modify. |
-| `source` | `TextSprite` | Source text sprite whose velocity is copied. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata to modify. |
+| 2 | `source` | `TextSprite` | Source text sprite whose velocity is copied. |
 
 ### `textImgDebug`
 
@@ -3739,10 +3739,10 @@ Print debug information about a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `prefix`* | `string` | Optional. Optional text printed before the debug info. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `prefix`* | `string` | Optional. Optional text printed before the debug info. |
 
 ### `textImgDraw`
 
@@ -3754,10 +3754,10 @@ Queue drawing of a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `layer`* | `int16` | Optional. Layer to draw on (defaults to `ts.layerno`). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `layer`* | `int16` | Optional. Layer to draw on (defaults to `ts.layerno`). |
 
 ### `textImgGetTextWidth`
 
@@ -3769,10 +3769,10 @@ Measure the width of a text string for a font.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `text` | `string` | Text to measure. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `text` | `string` | Text to measure. |
 
 **Returns**
 
@@ -3804,10 +3804,10 @@ Reset a text sprite to its initial values.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `parts`* | `table` | Optional.<br>If omitted or `nil`, resets everything. If provided, must be an array-like table of strings, each one of:<br>- `"pos"` – reset position to initial<br>- `"scale"` – reset scale to initial<br>- `"window"` – reset window to initial<br>- `"velocity"` – reset velocity to initial<br>- `"text"` – reset text to initial<br>- `"palfx"` – clear PalFX<br>- `"delay"` – reset text delay timer |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `parts`* | `table` | Optional.<br>If omitted or `nil`, resets everything. If provided, must be an array-like table of strings, each one of:<br>- `"pos"` – reset position to initial<br>- `"scale"` – reset scale to initial<br>- `"window"` – reset window to initial<br>- `"velocity"` – reset velocity to initial<br>- `"text"` – reset text to initial<br>- `"palfx"` – clear PalFX<br>- `"delay"` – reset text delay timer |
 
 ### `textImgSetAccel`
 
@@ -3819,11 +3819,11 @@ Set per-frame acceleration for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `ax` | `float32` | X acceleration. |
-| `ay` | `float32` | Y acceleration. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `ax` | `float32` | X acceleration. |
+| 3 | `ay` | `float32` | Y acceleration. |
 
 ### `textImgSetAlign`
 
@@ -3835,10 +3835,10 @@ Set text alignment for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `align` | `int32` | Alignment value (engine-specific constants, e.g. left/center/right). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `align` | `int32` | Alignment value (engine-specific constants, e.g. left/center/right). |
 
 ### `textImgSetAngle`
 
@@ -3850,10 +3850,10 @@ Set rotation angle for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `angle` | `float32` | Rotation angle in degrees. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `angle` | `float32` | Rotation angle in degrees. |
 
 ### `textImgSetBank`
 
@@ -3865,10 +3865,10 @@ Set the font bank index for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `bank` | `int32` | Font bank index. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `bank` | `int32` | Font bank index. |
 
 ### `textImgSetColor`
 
@@ -3880,13 +3880,13 @@ Set the RGBA color for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `r` | `int32` | Red component (0–255). |
-| `g` | `int32` | Green component (0–255). |
-| `b` | `int32` | Blue component (0–255). |
-| `a`* | `int32` | Optional. Default: `255`. Alpha component (0–255). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `r` | `int32` | Red component (0–255). |
+| 3 | `g` | `int32` | Green component (0–255). |
+| 4 | `b` | `int32` | Blue component (0–255). |
+| 5 | `a`* | `int32` | Optional. Default: `255`. Alpha component (0–255). |
 
 ### `textImgSetFocalLength`
 
@@ -3898,10 +3898,10 @@ Set focal length used for perspective projection on a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `fLength` | `float32` | Focal length value. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `fLength` | `float32` | Focal length value. |
 
 ### `textImgSetFont`
 
@@ -3913,10 +3913,10 @@ Assign a font object to a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `fnt` | `Fnt` | Font userdata to use. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `fnt` | `Fnt` | Font userdata to use. |
 
 ### `textImgSetFriction`
 
@@ -3928,11 +3928,11 @@ Set friction applied to a text sprite's velocity each update.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `fx` | `float32` | X friction factor. |
-| `fy` | `float32` | Y friction factor. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `fx` | `float32` | X friction factor. |
+| 3 | `fy` | `float32` | Y friction factor. |
 
 ### `textImgSetLayerno`
 
@@ -3944,10 +3944,10 @@ Set the drawing layer for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `layer` | `int16` | Layer number. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `layer` | `int16` | Layer number. |
 
 ### `textImgSetLocalcoord`
 
@@ -3959,11 +3959,11 @@ Set the local coordinate space for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `width` | `float32` | Local coordinate width. |
-| `height` | `float32` | Local coordinate height. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `width` | `float32` | Local coordinate width. |
+| 3 | `height` | `float32` | Local coordinate height. |
 
 ### `textImgSetMaxDist`
 
@@ -3975,11 +3975,11 @@ Set the maximum visible distance for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `xDist` | `float32` | Maximum X distance. |
-| `yDist` | `float32` | Maximum Y distance. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `xDist` | `float32` | Maximum X distance. |
+| 3 | `yDist` | `float32` | Maximum Y distance. |
 
 ### `textImgSetPos`
 
@@ -3991,11 +3991,11 @@ Set the position of a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `x`* | `float32` | Optional. X position; if omitted, uses the initial X offset. |
-| `y`* | `float32` | Optional. Y position; if omitted, uses the initial Y offset. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `x`* | `float32` | Optional. X position; if omitted, uses the initial X offset. |
+| 3 | `y`* | `float32` | Optional. Y position; if omitted, uses the initial Y offset. |
 
 ### `textImgSetProjection`
 
@@ -4007,10 +4007,10 @@ Set projection mode for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `projection` | `int32\|string` | Projection mode. Can be a numeric engine constant, or one of:<br>- `"orthographic"`<br>- `"perspective"`<br>- `"perspective2"` |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `projection` | `int32\|string` | Projection mode. Can be a numeric engine constant, or one of:<br>- `"orthographic"`<br>- `"perspective"`<br>- `"perspective2"` |
 
 ### `textImgSetScale`
 
@@ -4022,11 +4022,11 @@ Set the scale of a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `sx` | `float32` | X scale. |
-| `sy` | `float32` | Y scale. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `sx` | `float32` | X scale. |
+| 3 | `sy` | `float32` | Y scale. |
 
 ### `textImgSetText`
 
@@ -4038,10 +4038,10 @@ Set the text content of a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `text` | `string` | Text to display. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `text` | `string` | Text to display. |
 
 ### `textImgSetTextDelay`
 
@@ -4053,10 +4053,10 @@ Set per-character text delay for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `delay` | `float32` | Delay between characters (frames, engine-specific). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `delay` | `float32` | Delay between characters (frames, engine-specific). |
 
 ### `textImgSetTextSpacing`
 
@@ -4068,11 +4068,11 @@ Set text spacing for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `xSpacing` | `float32` | Horizontal text spacing. |
-| `ySpacing` | `float32` | Vertical text spacing. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `xSpacing` | `float32` | Horizontal text spacing. |
+| 3 | `ySpacing` | `float32` | Vertical text spacing. |
 
 ### `textImgSetTextWrap`
 
@@ -4084,10 +4084,10 @@ Enable or disable word wrapping for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `wrap` | `boolean` | If `true`, enables text wrapping. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `wrap` | `boolean` | If `true`, enables text wrapping. |
 
 ### `textImgSetVelocity`
 
@@ -4099,11 +4099,11 @@ Set velocity for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `vx` | `float32` | X velocity. |
-| `vy` | `float32` | Y velocity. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `vx` | `float32` | X velocity. |
+| 3 | `vy` | `float32` | Y velocity. |
 
 ### `textImgSetWindow`
 
@@ -4115,13 +4115,13 @@ Set the clipping window for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `x1` | `float32` | Left coordinate. |
-| `y1` | `float32` | Top coordinate. |
-| `x2` | `float32` | Right coordinate. |
-| `y2` | `float32` | Bottom coordinate. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `x1` | `float32` | Left coordinate. |
+| 3 | `y1` | `float32` | Top coordinate. |
+| 4 | `x2` | `float32` | Right coordinate. |
+| 5 | `y2` | `float32` | Bottom coordinate. |
 
 ### `textImgSetXAngle`
 
@@ -4133,10 +4133,10 @@ Set rotation angle around the X axis for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `xangle` | `float32` | X-axis rotation angle. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `xangle` | `float32` | X-axis rotation angle. |
 
 ### `textImgSetXShear`
 
@@ -4148,10 +4148,10 @@ Set X shear (italic-style slant) for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `xshear` | `float32` | Shear value along X. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `xshear` | `float32` | Shear value along X. |
 
 ### `textImgSetYAngle`
 
@@ -4163,10 +4163,10 @@ Set rotation angle around the Y axis for a text sprite.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
-| `yangle` | `float32` | Y-axis rotation angle. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `yangle` | `float32` | Y-axis rotation angle. |
 
 ### `textImgUpdate`
 
@@ -4178,9 +4178,9 @@ Update a text sprite's internal state (position, delays, etc.).
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `ts` | `TextSprite` | Text sprite userdata. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
 
 ### `toggleClsnDisplay`
 
@@ -4192,9 +4192,9 @@ Toggle display of collision boxes.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `state`* | `boolean` | Optional. If provided, sets collision box display on/off; otherwise toggles it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `state`* | `boolean` | Optional. If provided, sets collision box display on/off; otherwise toggles it. |
 
 ### `toggleDebugDisplay`
 
@@ -4206,9 +4206,9 @@ Toggle or cycle debug display.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `mode`* | `any` | Optional. If provided, simply toggles the debug display. If omitted, cycles the debug display through characters and eventually disables it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `mode`* | `any` | Optional. If provided, simply toggles the debug display. If omitted, cycles the debug display through characters and eventually disables it. |
 
 ### `toggleFullscreen`
 
@@ -4220,9 +4220,9 @@ Toggle fullscreen mode.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `state`* | `boolean` | Optional. If provided, sets fullscreen on/off; otherwise toggles it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `state`* | `boolean` | Optional. If provided, sets fullscreen on/off; otherwise toggles it. |
 
 ### `toggleLifebarDisplay`
 
@@ -4234,9 +4234,9 @@ Toggle lifebar visibility.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `hide`* | `boolean` | Optional. If provided, hides (`true`) or shows (`false`) the lifebar; otherwise toggles. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `hide`* | `boolean` | Optional. If provided, hides (`true`) or shows (`false`) the lifebar; otherwise toggles. |
 
 ### `toggleMaxPowerMode`
 
@@ -4248,9 +4248,9 @@ Toggle "max power" cheat mode.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `state`* | `boolean` | Optional. If provided, sets max power mode on/off; otherwise toggles it. When enabled, all root players' power is set to their maximum. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `state`* | `boolean` | Optional. If provided, sets max power mode on/off; otherwise toggles it. When enabled, all root players' power is set to their maximum. |
 
 ### `toggleNoSound`
 
@@ -4262,9 +4262,9 @@ Toggle global sound output.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `state`* | `boolean` | Optional. If provided, sets mute on/off; otherwise toggles it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `state`* | `boolean` | Optional. If provided, sets mute on/off; otherwise toggles it. |
 
 ### `togglePause`
 
@@ -4276,9 +4276,9 @@ Toggle game pause.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `state`* | `boolean` | Optional. If provided, sets pause on/off; otherwise toggles it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `state`* | `boolean` | Optional. If provided, sets pause on/off; otherwise toggles it. |
 
 ### `togglePlayer`
 
@@ -4290,9 +4290,9 @@ Enable or disable all instances of a given player.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `playerNo` | `int32` | Player number (1-based). |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerNo` | `int32` | Player number (1-based). |
 
 ### `toggleVSync`
 
@@ -4304,9 +4304,9 @@ Toggle vertical sync (VSync).
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `mode`* | `int` | Optional. If provided, sets the swap interval directly; otherwise toggles between `0` and `1`. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `mode`* | `int` | Optional. If provided, sets the swap interval directly; otherwise toggles between `0` and `1`. |
 
 ### `toggleWireframeDisplay`
 
@@ -4318,9 +4318,9 @@ Toggle wireframe rendering mode (debug only).
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `state`* | `boolean` | Optional. If provided, sets wireframe display on/off; otherwise toggles it. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `state`* | `boolean` | Optional. If provided, sets wireframe display on/off; otherwise toggles it. |
 
 ### `updateVolume`
 
@@ -4340,10 +4340,10 @@ Validate a requested palette index for a character.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `palReq` | `int` | Requested palette number (1-based). |
-| `charRef` | `int` | 0-based character index in the select list. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `palReq` | `int` | Requested palette number (1-based). |
+| 2 | `charRef` | `int` | 0-based character index in the select list. |
 
 **Returns**
 
@@ -4375,12 +4375,12 @@ Load a sound from an SND file using a group/sound pair.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `path` | `string` | Path to the SND container. |
-| `group` | `int32` | Group number in the SND. |
-| `sound` | `int32` | Sound number in the SND. |
-| `max`* | `uint32` | Optional. Default: `0`. Maximum scan limit passed to SND loading. If non-zero, loading stops after the first matching entry and also gives up after scanning that many entries without a match. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `path` | `string` | Path to the SND container. |
+| 2 | `group` | `int32` | Group number in the SND. |
+| 3 | `sound` | `int32` | Sound number in the SND. |
+| 4 | `max`* | `uint32` | Optional. Default: `0`. Maximum scan limit passed to SND loading. If non-zero, loading stops after the first matching entry and also gives up after scanning that many entries without a match. |
 
 **Returns**
 
@@ -4398,11 +4398,11 @@ Play a sound from a `Sound` object on the shared sound channel pool.
 
 **Parameters**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `s` | `Sound` | Sound userdata. |
-| `group`* | `int32` | Optional. Default: `0`. Optional group number. |
-| `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `s` | `Sound` | Sound userdata. |
+| 2 | `group`* | `int32` | Optional. Default: `0`. Optional group number. |
+| 3 | `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
 
 ## Entries from `triggerRedirection`
 
