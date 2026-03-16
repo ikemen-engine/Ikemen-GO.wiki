@@ -1,0 +1,4672 @@
+# Lua Script API (autogen test)
+
+> This page is generated from `src/script.go`.
+
+## Documented entries from `systemScriptInit`
+
+`*` marks an optional parameter.
+
+### `addChar`
+
+```lua
+addChar(defpath, params)
+```
+
+Add a character definition to the select screen.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `defpath` | `string` | Path to the character `.def` file (relative to `chars/` or absolute). |
+| `params`* | `string` | Optional. Optional comma-separated parameter string (from select.def) |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if the character was added successfully, `false` otherwise. |
+
+### `addHotkey`
+
+```lua
+addHotkey(key, ctrl, alt, shift, allowDuringPause, debugOnly, script)
+```
+
+Register a global keyboard shortcut that runs Lua code.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Key name as used by the engine (for example `"F1"`, `"C"`, etc.). |
+| `ctrl`* | `boolean` | Optional. Default: `false`. If `true`, the Ctrl key must be held. |
+| `alt`* | `boolean` | Optional. Default: `false`. If `true`, the Alt key must be held. |
+| `shift`* | `boolean` | Optional. Default: `false`. If `true`, the Shift key must be held. |
+| `allowDuringPause`* | `boolean` | Optional. Default: `false`. If `true`, the hotkey also works while the game is paused. |
+| `debugOnly`* | `boolean` | Optional. Default: `false`. If `true`, the hotkey is treated as a debug key and only works when debug input is allowed. |
+| `script` | `string` | Lua code to execute when the shortcut is pressed. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if the shortcut was registered, `false` if the key name is invalid. |
+
+### `addStage`
+
+```lua
+addStage(defpath, params)
+```
+
+Add a stage definition to the select screen.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `defpath` | `string` | Path to the stage `.def` file (relative to `stages/` or absolute). |
+| `params`* | `string` | Optional. Optional comma-separated parameter string (from select.def) |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if the stage was added successfully, `false` otherwise. |
+
+### `animAddPos`
+
+```lua
+animAddPos(anim, dx, dy)
+```
+
+Add an offset to an animation's current position.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `dx` | `float32` | Offset to add on the X axis. |
+| `dy` | `float32` | Offset to add on the Y axis. |
+
+### `animApplyVel`
+
+```lua
+animApplyVel(target, source)
+```
+
+Copy velocity parameters from one animation to another.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `target` | `Anim` | Target animation userdata to modify. |
+| `source` | `Anim` | Source animation userdata whose velocity/accel settings are copied. |
+
+### `animCopy`
+
+```lua
+animCopy(anim)
+```
+
+Create a copy of an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `copy` | `Anim\|nil` | New `Anim` userdata containing a copy of `anim`, or `nil` if `anim` is `nil`. |
+
+### `animDebug`
+
+```lua
+animDebug(anim, prefix)
+```
+
+Print debug information about an animation to the console.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
+
+### `animDraw`
+
+```lua
+animDraw(anim, layer)
+```
+
+Queue drawing of an animation on a render layer.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `layer`* | `int16` | Optional. Render layer index; if omitted, the animation's own `layerno` is used. |
+
+### `animGetLength`
+
+```lua
+animGetLength(anim)
+```
+
+Get timing information for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `length` | `int32` | Effective animation length in ticks (as returned by `Anim.GetLength()`). |
+| `totaltime` | `int32` | Raw `totaltime` field from the underlying `Animation`. |
+
+### `animGetPreloadedCharData`
+
+```lua
+animGetPreloadedCharData(charRef, group, number, keepLoop)
+```
+
+Get a preloaded character animation by sprite group/number.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+| `group` | `int32` | Sprite group number. |
+| `number` | `int32` | Sprite number. |
+| `keepLoop`* | `boolean` | Optional. Default: `true`. If `true`, keep the original loop timing. If `false` and the animation's `totaltime` equals `looptime`, convert it to an infinite loop (`totaltime = -1`, `looptime = 0`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim\|nil` | A new `Anim` userdata wrapping the preloaded animation, or `nil` if no matching animation exists. |
+
+### `animGetPreloadedStageData`
+
+```lua
+animGetPreloadedStageData(stageRef, group, number, keepLoop)
+```
+
+Get a preloaded stage animation by sprite group/number.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stageRef` | `int` | Stage reference used by the select system. Positive values are 1-based stage slots. `0` is the random-stage sentinel. |
+| `group` | `int32` | Sprite group number. |
+| `number` | `int32` | Sprite number. |
+| `keepLoop`* | `boolean` | Optional. Default: `true`. If `true`, keep the original loop timing. If `false` and the animation's `totaltime` equals `looptime`, convert it to an infinite loop (`totaltime = -1`, `looptime = 0`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim\|nil` | A new `Anim` userdata wrapping the preloaded animation, or `nil` if no matching animation exists. |
+
+### `animGetSpriteInfo`
+
+```lua
+animGetSpriteInfo(anim, group, number)
+```
+
+Get information about a sprite used by an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `group`* | `uint16` | Optional. Explicit sprite group number. |
+| `number`* | `uint16` | Optional. Explicit sprite number. These are only used when both `group` and `number` are provided; otherwise the animation's current sprite is used. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `info` | `table\|nil` | Table with:<br>- `Group` (uint16) sprite group number<br>- `Number` (uint16) sprite number<br>- `Size` (uint16[2]) `{width, height}`<br>- `Offset` (int16[2]) `{x, y}`<br>- `palidx` (int) palette index used for this sprite,<br>or `nil` if no sprite is available. |
+
+### `animLoadPalettes`
+
+```lua
+animLoadPalettes(anim, param)
+```
+
+Load palettes for an animation's underlying sprite file, if palette usage is enabled.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `param` | `int` | Palette parameter passed to `loadCharPalettes` (engine-specific semantics). |
+
+### `animNew`
+
+```lua
+animNew(sff, actOrAnim)
+```
+
+Create a new animation from a sprite file and action definition.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `sff`* | `Sff` | Optional. Sprite file userdata to use. If omitted or invalid, a new empty SFF is created internally. |
+| `actOrAnim` | `string\|Animation` | Either:<br>- a string definition of the animation to load, or<br>- an `Animation` userdata (for example from `motif.AnimTable[...]`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Newly created animation userdata. |
+
+### `animPaletteGet`
+
+```lua
+animPaletteGet(anim, paletteId)
+```
+
+Get a palette from an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `paletteId` | `int` | 1-based palette index. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `palette` | `table` | Array-like table where each entry is `{r, g, b, a}`. |
+
+### `animPaletteSet`
+
+```lua
+animPaletteSet(anim, paletteId, palette)
+```
+
+Set colors in an animation palette.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `paletteId` | `int` | 1-based palette index. |
+| `palette` | `table` | Array-like table where each entry is `{r, g, b, a}`. |
+
+### `animPrepare`
+
+```lua
+animPrepare(anim, charRef)
+```
+
+Prepare an animation so that each character can apply its own palette.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Source animation userdata. |
+| `charRef` | `int32` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `preparedAnim` | `Anim` | Either a copy with adjusted palette data (when palette usage is enabled) or the original `anim` when palette handling is disabled. |
+
+### `animReset`
+
+```lua
+animReset(anim, parts)
+```
+
+Reset an animation to its initial state, fully or partially.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `parts`* | `table` | Optional.<br>If omitted or `nil`, resets everything. If provided, must be an array-like table of strings, each one of:<br>- `"anim"`: reset the underlying `Animation`<br>- `"pos"`: reset position to the initial offset<br>- `"scale"`: reset scale to the initial values<br>- `"window"`: reset the clipping window to the initial value<br>- `"velocity"`: reset velocity to the initial value<br>- `"palfx"`: clear PalFX |
+
+### `animSetAccel`
+
+```lua
+animSetAccel(anim, ax, ay)
+```
+
+Set gravity/acceleration applied to an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `ax` | `float32` | Horizontal acceleration. |
+| `ay` | `float32` | Vertical acceleration. |
+
+### `animSetAlpha`
+
+```lua
+animSetAlpha(anim, src, dst)
+```
+
+Set alpha blending for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `src` | `int16` | Source alpha factor (0–256, engine-specific). |
+| `dst` | `int16` | Destination alpha factor (0–256, engine-specific). |
+
+### `animSetAngle`
+
+```lua
+animSetAngle(anim, angle)
+```
+
+Set rotation angle for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `angle` | `float32` | Rotation angle. |
+
+### `animSetAnimation`
+
+```lua
+animSetAnimation(anim, actOrAnim)
+```
+
+Replace an animation's underlying `Animation` data.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata to modify. |
+| `actOrAnim` | `string\|Animation` | Either:<br>- a string definition of the animation to load, or<br>- an `Animation` userdata (for example from `motif.AnimTable[...]`). |
+
+### `animSetColorKey`
+
+```lua
+animSetColorKey(anim, index)
+```
+
+Set the color key (transparent index) used by an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `index` | `int16` | Palette index used as the transparency key. |
+
+### `animSetColorPalette`
+
+```lua
+animSetColorPalette(anim, paletteId)
+```
+
+Change the active palette mapping for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `paletteId` | `int` | 1-based palette identifier to map to. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | The same animation userdata (for chaining). |
+
+### `animSetFacing`
+
+```lua
+animSetFacing(anim, facing)
+```
+
+Set the facing (horizontal flip) of an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `facing` | `float32` | Facing multiplier, usually `1` or `-1`. |
+
+### `animSetFocalLength`
+
+```lua
+animSetFocalLength(anim, fLength)
+```
+
+Set focal length used for perspective projection on an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `fLength` | `float32` | Focal length value. |
+
+### `animSetFriction`
+
+```lua
+animSetFriction(anim, fx, fy)
+```
+
+Set friction applied to an animation's velocity.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `fx` | `float32` | Horizontal friction. |
+| `fy` | `float32` | Vertical friction. |
+
+### `animSetLayerno`
+
+```lua
+animSetLayerno(anim, layer)
+```
+
+Set the render layer used by an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `layer` | `int16` | Layer index to draw this animation on. |
+
+### `animSetLocalcoord`
+
+```lua
+animSetLocalcoord(anim, width, height)
+```
+
+Set the local coordinate system for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `width` | `float32` | Local coordinate width. |
+| `height` | `float32` | Local coordinate height. |
+
+### `animSetMaxDist`
+
+```lua
+animSetMaxDist(anim, maxX, maxY)
+```
+
+Set maximum drawing distance (clipping bounds) for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `maxX` | `float32` | Maximum horizontal distance. |
+| `maxY` | `float32` | Maximum vertical distance. |
+
+### `animSetPalFX`
+
+```lua
+animSetPalFX(anim, palfx)
+```
+
+Configure palette effects for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `palfx` | `table` | Table of palette effect fields:<br>- `time` (int32): duration in ticks<br>- `add` (table int32[3]): additive RGB components<br>- `mul` (table int32[3]): multiplicative RGB components<br>- `sinadd` (table int32[4]): sinusoidal add `{r, g, b, period}`; negative period flips sign<br>- `sinmul` (table int32[4]): sinusoidal mul `{r, g, b, period}`; negative period flips sign<br>- `sincolor` (table int32[2]): sinusoidal color shift `{amount, period}`<br>- `sinhue` (table int32[2]): sinusoidal hue shift `{amount, period}`<br>- `invertall` (int32): set to `1` to invert all colors<br>- `invertblend` (int32): invert blend mode index<br>- `color` (float32): color saturation factor (`0–256` scaled to `0.0–1.0`)<br>- `hue` (float32): hue adjustment factor (`0–256` scaled to `0.0–1.0`) |
+
+### `animSetPos`
+
+```lua
+animSetPos(anim, x, y)
+```
+
+Set animation position, optionally overriding only one axis.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `x`* | `float32` | Optional. New X position; if omitted, initial X offset is used. |
+| `y`* | `float32` | Optional. New Y position; if omitted, initial Y offset is used. |
+
+### `animSetProjection`
+
+```lua
+animSetProjection(anim, projection)
+```
+
+Set projection mode for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `projection` | `int32\|string` | Projection mode. Can be a numeric engine constant, or one of:<br>- `"orthographic"`<br>- `"perspective"`<br>- `"perspective2"` |
+
+### `animSetScale`
+
+```lua
+animSetScale(anim, sx, sy)
+```
+
+Set the scale of an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `sx` | `float32` | Horizontal scale factor. |
+| `sy` | `float32` | Vertical scale factor. |
+
+### `animSetTile`
+
+```lua
+animSetTile(anim, tileX, tileY, spacingX, spacingY)
+```
+
+Configure tiling for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `tileX` | `boolean` | If `true`, tile horizontally. |
+| `tileY` | `boolean` | If `true`, tile vertically. |
+| `spacingX`* | `int32` | Optional. Horizontal tile spacing in pixels. |
+| `spacingY`* | `int32` | Optional. Vertical tile spacing in pixels (defaults to `spacingX` if omitted). |
+
+### `animSetVelocity`
+
+```lua
+animSetVelocity(anim, vx, vy)
+```
+
+Set the base velocity of an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `vx` | `float32` | Horizontal velocity. |
+| `vy` | `float32` | Vertical velocity. |
+
+### `animSetWindow`
+
+```lua
+animSetWindow(anim, x1, y1, x2, y2)
+```
+
+Set the clipping window for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `x1` | `float32` | Left coordinate of the clipping window. |
+| `y1` | `float32` | Top coordinate of the clipping window. |
+| `x2` | `float32` | Right coordinate of the clipping window. |
+| `y2` | `float32` | Bottom coordinate of the clipping window. |
+
+### `animSetXAngle`
+
+```lua
+animSetXAngle(anim, xangle)
+```
+
+Set rotation angle around the X axis for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `xangle` | `float32` | X-axis rotation angle (engine-specific units, usually degrees). |
+
+### `animSetXShear`
+
+```lua
+animSetXShear(anim, shear)
+```
+
+Set the X shear factor applied when drawing an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `shear` | `float32` | X shear factor. |
+
+### `animSetYAngle`
+
+```lua
+animSetYAngle(anim, yangle)
+```
+
+Set rotation angle around the Y axis for an animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `yangle` | `float32` | Y-axis rotation angle. |
+
+### `animUpdate`
+
+```lua
+animUpdate(anim, force)
+```
+
+Advance an animation by one tick. By default, only the first call per frame advances the animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim` | Animation userdata. |
+| `force`* | `boolean` | Optional. Default: `false`. If `true`, advance the animation even if it was already updated this frame. |
+
+### `batchDraw`
+
+```lua
+batchDraw(batch)
+```
+
+Queue drawing of many animations in one call.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `batch` | `table` | Array-like table of draw items. Each item is a table:<br>- `anim` (Anim) animation userdata<br>- `x` (float32) X position<br>- `y` (float32) Y position<br>- `facing` (float32) facing multiplier (usually `1` or `-1`)<br>- `scale` (table float32[2], optional) `{sx, sy}` scale override<br>- `xshear` (float32, optional) X shear override<br>- `angle` (float32, optional) rotation angle override<br>- `xangle` (float32, optional) X-axis rotation override<br>- `yangle` (float32, optional) Y-axis rotation override<br>- `projection` (int32\|string, optional) projection override; accepts a numeric<br>engine constant or `"orthographic"`, `"perspective"`, `"perspective2"`<br>- `focallength` (float32, optional) focal length override<br>- `layerno` (int16, optional) layer override; defaults to `anim.layerno` |
+
+### `bgDebug`
+
+```lua
+bgDebug(bg, prefix)
+```
+
+Print debug information about a background definition.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `bg` | `BGDef` | Background definition userdata. |
+| `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
+
+### `bgDraw`
+
+```lua
+bgDraw(bg, layer, x, y, scale)
+```
+
+Queue drawing of a background definition.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `bg` | `BGDef` | Background definition userdata. |
+| `layer`* | `int32` | Optional. Default: `0`. `0` for back layer, `1` for front layer. |
+| `x`* | `float32` | Optional. Default: `0`. Global X offset applied when drawing. |
+| `y`* | `float32` | Optional. Default: `0`. Global Y offset applied when drawing. |
+| `scale`* | `float32` | Optional. Default: `1.0`. Uniform global scale multiplier. |
+
+### `bgNew`
+
+```lua
+bgNew(sff, defPath, section, model, defaultLayer)
+```
+
+Load a background definition from a sprite file and configuration.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `sff` | `Sff` | Sprite file userdata used by the background. |
+| `defPath` | `string` | Path used for resolving background resources. |
+| `section` | `string` | Name or identifier of the background definition to load. |
+| `model`* | `Model` | Optional. Stage/model userdata associated with this background. |
+| `defaultLayer`* | `int32` | Optional. Default: `0`. Default layer index assigned to the background elements. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `bg` | `BGDef` | Loaded background definition userdata. |
+
+### `bgReset`
+
+```lua
+bgReset(bg)
+```
+
+Reset a background definition to its initial state.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `bg` | `BGDef` | Background definition userdata. |
+
+### `changeAnim`
+
+```lua
+changeAnim(animNo, elem, ffx)
+```
+
+[redirectable] Change the character's current animation.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `animNo` | `int32` | Animation number to switch to. |
+| `elem`* | `int32` | Optional. Optional animation element index to start from. |
+| `ffx`* | `boolean` | Optional. Default: `false`. If `true`, use the `"f"` animation prefix (FFX animation). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if the animation exists and was changed, `false` otherwise. |
+
+### `changeState`
+
+```lua
+changeState(stateNo)
+```
+
+[redirectable] Change the character's current state or disable it.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stateNo` | `int32` | State number to switch to, or `-1` to disable the character. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if an existing state was entered, `false` otherwise. Passing `-1` disables the character and returns `false`. |
+
+### `clear`
+
+```lua
+clear()
+```
+
+Clear all characters' clipboard text buffers.
+
+### `clearAllSound`
+
+```lua
+clearAllSound()
+```
+
+Stop all currently playing sounds.
+
+### `clearColor`
+
+```lua
+clearColor(r, g, b, alpha)
+```
+
+Fill the screen with a solid color (with optional alpha).
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `r` | `int32` | Red component (0–255). |
+| `g` | `int32` | Green component (0–255). |
+| `b` | `int32` | Blue component (0–255). |
+| `alpha`* | `int32` | Optional. Default: `255`. Alpha value (0–255); `255` is fully opaque. |
+
+### `clearConsole`
+
+```lua
+clearConsole()
+```
+
+Clear text printed to the in-engine console.
+
+### `clearSelected`
+
+```lua
+clearSelected()
+```
+
+Clear all current select-screen choices (characters, stages, music, game params).
+
+### `commandAdd`
+
+```lua
+commandAdd(name, command, time, bufferTime, bufferHitpause, bufferPauseend, stepTime)
+```
+
+Register a UI command definition.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Command name (used in triggers). |
+| `command` | `string` | Command string in engine input notation. |
+| `time`* | `int32` | Optional. Command input time window in ticks. |
+| `bufferTime`* | `int32` | Optional. Buffer time in ticks. |
+| `bufferHitpause`* | `boolean` | Optional. Whether inputs are buffered during hitpause. |
+| `bufferPauseend`* | `boolean` | Optional. Whether inputs are buffered during pause end. |
+| `stepTime`* | `int32` | Optional. Step granularity in ticks. |
+
+### `commandBufReset`
+
+```lua
+commandBufReset(playerNo)
+```
+
+Reset command input buffers.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo`* | `int` | Optional. 1-based player/controller index. If omitted, all command buffers are reset. |
+
+### `commandDebug`
+
+```lua
+commandDebug(playerNo, prefix)
+```
+
+Print debug information about a command list.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | 1-based player/controller index. |
+| `prefix`* | `string` | Optional. Optional text prefix printed before the debug info. |
+
+### `commandGetState`
+
+```lua
+commandGetState(playerNo, name)
+```
+
+Query the current state of a named command.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | 1-based player/controller index. |
+| `name` | `string` | Command name to query. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if the command is currently active, `false` otherwise. |
+
+### `computeRanking`
+
+```lua
+computeRanking(mode)
+```
+
+Compute and store ranking data for a mode, returning whether it was cleared.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mode` | `string` | Ranking mode identifier. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `cleared` | `boolean` | `true` if the run cleared the mode's requirements. |
+| `place` | `int32` | Ranking position (1-based), or `0` if unranked / skipped / not visible. |
+
+### `connected`
+
+```lua
+connected()
+```
+
+Check if the main menu network connection is established.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `connected` | `boolean` | `true` if connected to a netplay peer, `false` otherwise. |
+
+### `continued`
+
+```lua
+continued()
+```
+
+Check whether the current run used a continue.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `continued` | `boolean` | `true` if the continue flag is set. |
+
+### `endMatch`
+
+```lua
+endMatch()
+```
+
+Signal that the current match should end (using menu fade-out settings).
+
+### `enterNetPlay`
+
+```lua
+enterNetPlay(host)
+```
+
+Enter netplay as client or host.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `host` | `string` | Host address (IP or hostname). If an empty string, listen for an incoming connection; otherwise connect to the given host. |
+
+### `enterReplay`
+
+```lua
+enterReplay(path)
+```
+
+Enter replay playback mode from a replay file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Path to the replay file. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if the replay file was opened and playback started, `false` otherwise. |
+
+### `esc`
+
+```lua
+esc(value)
+```
+
+Get or set the global escape flag.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value`* | `boolean` | Optional. If provided, sets the escape flag. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `esc` | `boolean` | Current value of the escape flag. |
+
+### `exitNetPlay`
+
+```lua
+exitNetPlay()
+```
+
+Exit netplay mode and close any active netplay connection.
+
+### `exitReplay`
+
+```lua
+exitReplay()
+```
+
+Exit replay mode and restore normal video settings.
+
+### `fadeInActive`
+
+```lua
+fadeInActive()
+```
+
+Check whether the global fade-in effect is active.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if a fade-in is currently running. |
+
+### `fadeInInit`
+
+```lua
+fadeInInit(fade)
+```
+
+Initialize a `Fade` object using motif fade-in settings.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fade` | `Fade` | Fade userdata to initialize. |
+
+### `fadeOutActive`
+
+```lua
+fadeOutActive()
+```
+
+Check whether the global fade-out effect is active.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if a fade-out is currently running. |
+
+### `fadeOutInit`
+
+```lua
+fadeOutInit(fade)
+```
+
+Initialize a `Fade` object using motif fade-out settings.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fade` | `Fade` | Fade userdata to initialize. |
+
+### `fadeColor`
+
+```lua
+fadeColor(mode, startFrame, length, r, g, b)
+```
+
+Draw a timed screen fade overlay.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mode` | `string` | Fade mode: `"fadein"` or `"fadeout"`. |
+| `startFrame` | `int32` | Frame on which the fade starts. |
+| `length` | `float64` | Fade duration used in the alpha interpolation. |
+| `r`* | `int32` | Optional. Default: `0`. Red component. Custom color is only applied when `r`, `g`, and `b` are all provided. |
+| `g`* | `int32` | Optional. Default: `0`. Green component. |
+| `b`* | `int32` | Optional. Default: `0`. Blue component. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` while the fade is scheduled or active, `false` when finished. |
+
+### `fileExists`
+
+```lua
+fileExists(path)
+```
+
+Test whether a file exists, after engine path resolution.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | File path to test (relative or absolute). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `exists` | `boolean` | `true` if the file exists, `false` otherwise. |
+
+### `findEntityByName`
+
+```lua
+findEntityByName(text)
+```
+
+Find the next entity whose name contains the given text.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | Case-insensitive substring to search in entity names. |
+
+### `findEntityByPlayerId`
+
+```lua
+findEntityByPlayerId(playerId)
+```
+
+Find the next entity with the given player ID.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerId` | `int32` | Target entity `id` to search for. |
+
+### `findHelperById`
+
+```lua
+findHelperById(helperId)
+```
+
+Find the next helper with the given helper ID.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `helperId` | `int32` | Target helper `helperId` to search for. |
+
+### `fontGetDef`
+
+```lua
+fontGetDef(font)
+```
+
+Get basic font definition information.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `font` | `Fnt` | Font userdata. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `def` | `table` | A table:<br>- `Type` (string) font type identifier<br>- `Size` (uint16[2]) `{width, height}` in pixels<br>- `Spacing` (int32[2]) `{x, y}` spacing in pixels<br>- `offset` (int32[2]) `{x, y}` base drawing offset |
+
+### `fontNew`
+
+```lua
+fontNew(filename, height)
+```
+
+Load a font from file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `string` | Font filename (searched in `font/`, motif folder, current dir, `data/`). |
+| `height`* | `int32` | Optional. Default: `-1`. Override font height; `-1` uses the height defined in the font file. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `font` | `Fnt` | Loaded font userdata. If loading fails, a fallback font is returned. |
+
+### `frameStep`
+
+```lua
+frameStep()
+```
+
+Enable single-frame stepping mode.
+
+### `game`
+
+```lua
+game()
+```
+
+Execute a full match using the current configuration.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `winSide` | `int32` | Winning side index (`1` or `2`), `0` for draw, `-1` if the game was ended externally. |
+| `controllerNo` | `int` | 1-based controller index used for post-match menu control. |
+
+### `gameRunning`
+
+```lua
+gameRunning()
+```
+
+Check whether a match is currently running.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `running` | `boolean` | `true` if gameplay is currently active. |
+
+### `getAnimElemCount`
+
+```lua
+getAnimElemCount()
+```
+
+[redirectable] Get the character's number of elements in the animation.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `count` | `int` | Number of animation elements. |
+
+### `getAnimTimeSum`
+
+```lua
+getAnimTimeSum()
+```
+
+[redirectable] Get the character's current accumulated time of the animation.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `timeSum` | `int32` | Current animation time value. |
+
+### `getCharAttachedInfo`
+
+```lua
+getCharAttachedInfo(def)
+```
+
+Resolve and read basic information from a character definition file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `def` | `string` | Character identifier or `.def` path. If no extension is given, `"chars/<def>/<def>.def"` is assumed. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `info` | `table\|nil` | A table:<br>- `name` (string) character display name (or internal name as fallback)<br>- `def` (string) resolved `.def` path<br>- `sound` (string) sound file path from the `[Files]` section,<br>or `nil` if the `.def` file cannot be resolved. |
+
+### `getCharFileName`
+
+```lua
+getCharFileName(charRef)
+```
+
+Get the definition file path for a character slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `defPath` | `string` | Resolved `.def` path for this slot. |
+
+### `getCharInfo`
+
+```lua
+getCharInfo(charRef)
+```
+
+Get detailed information about a character slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `info` | `table` | A table:<br>- `name` (string) character display name<br>- `author` (string) author string<br>- `def` (string) definition file path<br>- `sound` (string) sound file path<br>- `intro` (string) intro def path<br>- `ending` (string) ending def path<br>- `arcadepath` (string) arcade path override<br>- `ratiopath` (string) ratio path override<br>- `localcoord` (float32) base localcoord width<br>- `portraitscale` (float32) scale applied to portraits<br>- `cns_scale` (float32[]) scale values from the CNS configuration<br>- `pal` (int32[]) available palette numbers (at least `{1}`)<br>- `pal_defaults` (int32[]) default palette numbers (at least `{1}`)<br>- `pal_keymap` (table) palette key remaps, indexed by original palette slot |
+
+### `getCharMovelist`
+
+```lua
+getCharMovelist(charRef)
+```
+
+Get the movelist file path for a character slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `movelist` | `string` | Path or identifier of the movelist file. |
+
+### `getCharName`
+
+```lua
+getCharName(charRef)
+```
+
+Get the display name of a character slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Character display name. |
+
+### `getCharRandomPalette`
+
+```lua
+getCharRandomPalette(charRef)
+```
+
+Get a random valid palette number for a character slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `palNo` | `int32` | Palette number; defaults to `1` if the character has no palette list. |
+
+### `getCharSelectParams`
+
+```lua
+getCharSelectParams(charRef)
+```
+
+Get parsed select parameters for a character entry.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `params` | `table` | Lua table created from the comma-separated `params` string passed to `addChar()`. |
+
+### `getClipboardString`
+
+```lua
+getClipboardString()
+```
+
+Get the current system clipboard string.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | Clipboard contents, or an empty string if unavailable. |
+
+### `getCommandLineFlags`
+
+```lua
+getCommandLineFlags()
+```
+
+Get all command-line flags passed to the engine.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `flags` | `table` | A table mapping raw flag keys to their values (string). |
+
+### `getCommandLineValue`
+
+```lua
+getCommandLineValue(flagName)
+```
+
+Get the value of a specific command-line flag.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `flagName` | `string` | Exact flag key as stored in `sys.cmdFlags` |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `string\|nil` | Value associated with the flag, or `nil` if the flag is not present. |
+
+### `getConsecutiveWins`
+
+```lua
+getConsecutiveWins(teamSide)
+```
+
+Get the number of consecutive wins for a team.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `wins` | `int32` | Number of consecutive wins for the given side. |
+
+### `getCredits`
+
+```lua
+getCredits()
+```
+
+Get the current credit count.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `credits` | `int32` | Current number of credits. |
+
+### `getDirectoryFiles`
+
+```lua
+getDirectoryFiles(rootPath)
+```
+
+Recursively list all paths under a directory.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rootPath` | `string` | Starting directory path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `paths` | `table` | Array-like table of visited paths (files and directories). |
+
+### `getFrameCount`
+
+```lua
+getFrameCount()
+```
+
+Get the global frame counter value.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `frameCount` | `int32` | Number of frames elapsed since engine start. |
+
+### `getGameFPS`
+
+```lua
+getGameFPS()
+```
+
+Get the current measured gameplay FPS.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fps` | `float32` | Current gameplay frames per second. |
+
+### `getGameParams`
+
+```lua
+getGameParams()
+```
+
+Get the current game parameter table.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `params` | `table` | Current game parameters as a Lua table. |
+
+### `getGameSpeed`
+
+```lua
+getGameSpeed()
+```
+
+Get the current game logic speed as a percentage.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `speedPercent` | `int32` | Integer game logic speed relative to `60 FPS` (`100` = normal speed). |
+
+### `getGameStats`
+
+```lua
+getGameStats()
+```
+
+Read accumulated game statistics.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stats` | `table` | Statistics log object as a Lua table. |
+
+### `getGameStatsJson`
+
+```lua
+getGameStatsJson()
+```
+
+Get a JSON snapshot of accumulated game statistics.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `json` | `string` | JSON-encoded snapshot containing stats and related flags. |
+
+### `getInput`
+
+```lua
+getInput(players, ...)
+```
+
+Check raw UI input for one or more players.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `players` | `number\|table` | 1-based player/controller index, or an array-like table of indexes. Passing `-1` checks all players. |
+| `...` | `string\|table` | One or more key/button tokens, or array-like tables of tokens. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `pressed` | `boolean` | `true` if any provided token set is active for any selected player. |
+
+### `getInputTime`
+
+```lua
+getInputTime(players, ...)
+```
+
+Get the hold time of a raw input token for one or more players.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `players` | `number\|table` | 1-based player/controller index, or an array-like table of indexes. Passing `-1` checks all players. |
+| `...` | `string\|table` | One or more key/button tokens, or array-like tables of tokens. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `time` | `int32` | Hold time in ticks for the first active token found, or `0` if none are active. |
+
+### `getJoystickGUID`
+
+```lua
+getJoystickGUID(index)
+```
+
+Get a joystick's GUID string.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `index` | `int` | Joystick index (0-based). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `guid` | `string` | GUID string for the joystick, or an empty string if invalid. |
+
+### `getJoystickKey`
+
+```lua
+getJoystickKey(controllerIdx)
+```
+
+Poll joystick input and return the corresponding key string.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `controllerIdx`* | `int` | Optional. Joystick index (0-based). If omitted, listens on any joystick. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `keyName` | `string` | Engine key string for the pressed control (empty string if none). |
+| `joystickIndex` | `int` | 1-based joystick index that generated the input; `-1` if no input. |
+
+### `getJoystickName`
+
+```lua
+getJoystickName(index)
+```
+
+Get a joystick's display name.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `index` | `int` | Joystick index (0-based). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Human-readable joystick name, or an empty string if invalid. |
+
+### `getJoystickPresent`
+
+```lua
+getJoystickPresent(index)
+```
+
+Check whether a joystick is present.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `index` | `int` | Joystick index (0-based). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `present` | `boolean` | `true` if the joystick is connected, `false` otherwise. |
+
+### `getKey`
+
+```lua
+getKey(key)
+```
+
+Query or compare the last pressed key.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `key`* | `string` | Optional. If omitted, the last key name is returned. If a non-empty string is given, returns whether it matches the last key. If an empty string is given, always returns `false`. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `result` | `string\|boolean` | Last key name when called without arguments, or a boolean match result when `key` is provided. |
+
+### `getKeyText`
+
+```lua
+getKeyText()
+```
+
+Get the last input text associated with the current key event.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | If the last key was Insert, returns the clipboard contents, otherwise returns the textual representation of the last key press. Empty string if none. |
+
+### `getLastInputController`
+
+```lua
+getLastInputController()
+```
+
+Get the last controller that produced UI input.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | 1-based player/controller index, or `-1` if unavailable. |
+
+### `getMatchTime`
+
+```lua
+getMatchTime()
+```
+
+Get the accumulated match time from completed rounds.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `time` | `int32` | Total round time accumulated in ticks. |
+
+### `getRandom`
+
+```lua
+getRandom()
+```
+
+Return a 32-bit random number, updating the global seed.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `int32` | Random value (1 to 2147483646 inclusive). |
+
+### `getRemapInput`
+
+```lua
+getRemapInput(playerNo)
+```
+
+Get the input remap target for a player.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | 1-based player/controller index. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mappedPlayerNo` | `int` | 1-based remapped player/controller index. |
+
+### `getRoundTime`
+
+```lua
+getRoundTime()
+```
+
+Get the configured round time limit.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `time` | `int32` | Round time limit in ticks (or special values as configured). |
+
+### `getRuntimeOS`
+
+```lua
+getRuntimeOS()
+```
+
+Get the current runtime operating system identifier.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `os` | `string` | Runtime OS name as reported by Go (for example `"windows"`, `"linux"`). |
+
+### `getSelectNo`
+
+```lua
+getSelectNo()
+```
+
+[redirectable] Get the character's select slot index.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `selectNo` | `int` | Current select slot index. |
+
+### `getSessionWarning`
+
+```lua
+getSessionWarning()
+```
+
+Pop the current session warning message.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `warning` | `string` | Current session warning message, or an empty string if none. |
+
+### `getStageInfo`
+
+```lua
+getStageInfo(stageRef)
+```
+
+Get information about a stage slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stageRef` | `int` | Stage reference used by the select system. Positive values are 1-based stage slots. `0` is the random-stage sentinel. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `info` | `table\|nil` | A table:<br>- `name` (string) stage display name<br>- `def` (string) definition file path<br>- `localcoord` (float32) base localcoord width<br>- `portraitscale` (float32) scale applied to stage portraits<br>- `attachedchardef` (string[]) list of attached character `.def` paths |
+
+### `getStageNo`
+
+```lua
+getStageNo()
+```
+
+Get the currently selected stage slot index.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stageRef` | `int` | Currently selected stage reference as stored by the select system: `0` means random stage, `-1` means no stage selected, positive values are 1-based stage slots. |
+
+### `getStageSelectParams`
+
+```lua
+getStageSelectParams(stageRef)
+```
+
+Get parsed select parameters for a stage entry.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stageRef` | `int` | Stage index as used by the select system. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `params` | `table` | Lua table created from the comma-separated `params` string passed to `addStage()`. |
+
+### `getStateOwnerId`
+
+```lua
+getStateOwnerId()
+```
+
+[redirectable] Get the character's player ID.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerId` | `int32` | Player ID of the current state owner. |
+
+### `getStateOwnerName`
+
+```lua
+getStateOwnerName()
+```
+
+[redirectable] Get the character's name of the current state owner.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Name of the current state owner. |
+
+### `getStateOwnerPlayerNo`
+
+```lua
+getStateOwnerPlayerNo()
+```
+
+[redirectable] Get the character's player number of the current state owner.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | 1-based player number of the current state owner. |
+
+### `getStoryboardScene`
+
+```lua
+getStoryboardScene()
+```
+
+Get the current storyboard scene index.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `sceneIndex` | `int\|nil` | Current storyboard scene index, or `nil` if no storyboard is active. |
+
+### `getTimestamp`
+
+```lua
+getTimestamp(format)
+```
+
+Get a formatted timestamp string.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `format`* | `string` | Optional. Default: `"2006-01-02 15:04:05.000"`. Go-style time format layout. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `timestamp` | `string` | Current time formatted according to `format`. |
+
+### `getWinnerTeam`
+
+```lua
+getWinnerTeam()
+```
+
+Get the winning team side of the current or last match.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int32` | Winning team side (`1` or `2`), `0` for draw/undecided, or `-1` when unavailable. |
+
+### `isUIKeyAction`
+
+```lua
+isUIKeyAction(action)
+```
+
+Check whether a UI action name is currently active.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `action` | `string` | UI action name. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if the action is currently active. |
+
+### `jsonDecode`
+
+```lua
+jsonDecode(path)
+```
+
+Decode a JSON file into Lua values.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Path to the JSON file. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `any` | Decoded JSON root value (Lua `string`, `number`, `boolean`, `table` or `nil`). |
+
+### `jsonEncode`
+
+```lua
+jsonEncode(value, path)
+```
+
+Encode a Lua value to JSON and save it to a file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `any` | Lua value to encode (tables, numbers, strings, booleans, or `nil`). |
+| `path` | `string` | Output JSON file path (parent directories are created as needed). |
+
+### `loadAnimTable`
+
+```lua
+loadAnimTable(path, sff)
+```
+
+Load an AIR/animation definition file and return an animation table.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Animation file path (typically a .air file). |
+| `sff`* | `Sff` | Optional. Sprite file userdata used to resolve sprites while parsing. If omitted, an empty SFF is created internally. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `animTable` | `table` | Table mapping action numbers (int32) to `Animation` userdata. Each value is a parsed `*Animation` (usable with `animNew` and `animSetAnimation`). |
+
+### `loadDebugFont`
+
+```lua
+loadDebugFont(filename, scale)
+```
+
+Load and set the font used by the debug overlay.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `string` | Font filename. |
+| `scale`* | `float32` | Optional. Default: `1.0`. Uniform scale applied to debug text (both X and Y). |
+
+### `loadDebugInfo`
+
+```lua
+loadDebugInfo(funcs)
+```
+
+Register Lua functions to be called for debug info display.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `funcs` | `table` | Array-like table of global function names (string). |
+
+### `loadDebugStatus`
+
+```lua
+loadDebugStatus(funcName)
+```
+
+Register the Lua function used to draw debug status.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `funcName` | `string` | Global Lua function name used for debug status. |
+
+### `loadGameOption`
+
+```lua
+loadGameOption(filename)
+```
+
+Load game options from a config file and return the current config as a table.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename`* | `string` | Optional. Config file path. If omitted, current config is kept. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `cfg` | `table` | Table representation of the current game configuration. |
+
+### `loading`
+
+```lua
+loading()
+```
+
+Check whether resources are currently being loaded.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `loading` | `boolean` | `true` if the loader is in `LS_Loading` state. |
+
+### `loadIni`
+
+```lua
+loadIni(filename)
+```
+
+Load an INI file and convert it to a nested Lua table.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `string` | INI file path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ini` | `table` | Table of sections; each section is a table of keys to strings. Dotted keys are converted to nested subtables. |
+
+### `loadLifebar`
+
+```lua
+loadLifebar(defPath)
+```
+
+Load the lifebar definition.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `defPath`* | `string` | Optional. Lifebar def file path. If empty or omitted, uses default. |
+
+### `loadMotif`
+
+```lua
+loadMotif(defPath)
+```
+
+Load a motif and return its configuration as a table.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `defPath`* | `string` | Optional. Motif def file path. If empty or omitted, uses default. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `motif` | `table` | Motif configuration table (includes menus, fonts, sounds, etc.). |
+
+### `loadStart`
+
+```lua
+loadStart(params)
+```
+
+Validate selection and start asynchronous loading of characters and stage.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `params`* | `string` | Optional. Optional comma-separated parameter string (from launchFight and quickvs options) |
+
+### `loadState`
+
+```lua
+loadState()
+```
+
+Request loading of a previously saved state on the next frame.
+
+### `loadStoryboard`
+
+```lua
+loadStoryboard(defPath)
+```
+
+Load a storyboard and set it as the current storyboard.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `defPath` | `string` | Storyboard def file path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `storyboard` | `table\|nil` | Storyboard configuration table on success, or `nil` if no path is given or loading fails (a warning is printed). |
+
+### `loadText`
+
+```lua
+loadText(path)
+```
+
+Load a text file and return its contents.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Text file path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `content` | `string\|nil` | File contents on success, or `nil` if the file cannot be read. |
+
+### `mapSet`
+
+```lua
+mapSet(name, value, mapType)
+```
+
+[redirectable] Set the character's map value.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Map name to modify. |
+| `value` | `float32` | Map value to set. |
+| `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
+
+### `modelNew`
+
+```lua
+modelNew(filename)
+```
+
+Load a 3D model (glTF) as a Model object.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `string` | glTF model file path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `model` | `Model` | Model userdata. |
+
+### `modifyGameOption`
+
+```lua
+modifyGameOption(query, value)
+```
+
+Modify a game option using a query string path.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `query` | `string` | Option path in config (for example `"GameSpeed.Value"`). |
+| `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
+
+### `modifyMotif`
+
+```lua
+modifyMotif(query, value)
+```
+
+Modify a motif using a query string path.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `query` | `string` | Parameter path in motif (for example `"attract_mode.credits.snd"`). |
+| `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
+
+### `modifyStoryboard`
+
+```lua
+modifyStoryboard(query, value)
+```
+
+Modify a currently loaded storyboard using a query string path.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `query` | `string` | Parameter path in storyboard (for example `"scenedef.stopmusic"`). |
+| `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
+
+### `netPlay`
+
+```lua
+netPlay()
+```
+
+Check whether the current session is running in netplay mode.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if netplay is currently active. |
+
+### `panicError`
+
+```lua
+panicError(message)
+```
+
+Raise an immediate Lua error with a custom message.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `message` | `string` | Error message. |
+
+### `paused`
+
+```lua
+paused()
+```
+
+Check whether gameplay is currently paused.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `paused` | `boolean` | `true` if the game is paused and not currently frame-stepping. |
+
+### `playBgm`
+
+```lua
+playBgm(params)
+```
+
+[redirectable] Control background music playback.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `params` | `table` | Parameter table (keys are case-insensitive):<br>- `source` (string, opt) preset to use, formatted as `"<origin>.<key>"`<br>- `origin` = `"stagedef"`, `"stageparams"`, `"launchparams"`, `"motif"`, `"match"`, `"charparams"`<br>- `key` is origin-specific (for example `"bgm"`, `"win"` etc.)<br>- `bgm` (string, opt) BGM filename; searched relative to the current motif, current directory, and `sound/`<br>- `loop` (int, opt) Loop flag/mode (see engine BGM semantics)<br>- `volume` (int, opt) BGM volume (0–100, clamped to config MaxBGMVolume)<br>- `loopstart` (int, opt) Loop start position (samples/frames, engine-specific)<br>- `loopend` (int, opt) Loop end position<br>- `startposition` (int, opt) Initial playback position<br>- `freqmul` (float32, opt) Frequency multiplier (pitch)<br>- `loopcount` (int, opt) Loop count (`-1` for infinite)<br>- `interrupt` (boolean, opt) If `true`, always restart playback; if `false`, only update volume;<br>if omitted, interruption is decided automatically based on whether the file changed. |
+
+### `playerBufReset`
+
+```lua
+playerBufReset(playerNo)
+```
+
+Reset player input buffers and disable hardcoded keys.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo`* | `int` | Optional. Player index (1-based). If omitted, resets all players. |
+
+### `playSnd`
+
+```lua
+playSnd
+```
+
+[redirectable] Play the character's sound.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `group`* | `int32` | Optional. Default: `-1`. Sound group number. Negative values mean no sound is played. |
+| `sound`* | `int32` | Optional. Default: `0`. Sound number within the group. |
+| `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
+| `commonSnd`* | `boolean` | Optional. Default: `false`. If `true`, use the `"f"` fight/common FX sound prefix. |
+| `channel`* | `int32` | Optional. Default: `-1`. Sound channel (`-1` = auto). |
+| `lowpriority`* | `boolean` | Optional. Default: `false`. If `true`, sound can be overridden by higher-priority sounds. |
+| `freqmul`* | `float32` | Optional. Default: `1.0`. Frequency multiplier (pitch). |
+| `loop`* | `boolean` | Optional. Default: `false`. If `true`, sound loops (ignored if `loopcount` is non-zero). |
+| `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range, usually -1.0 to 1.0). |
+| `priority`* | `int32` | Optional. Default: `0`. Priority level (higher plays over lower). |
+| `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
+| `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
+| `startposition`* | `int` | Optional. Default: `0`. Initial playback position. |
+| `loopcount`* | `int32` | Optional. Default: `0`. Loop count: `0` uses `loop` flag, positive = exact loops, negative = infinite. |
+| `stopOnGetHit`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character is hit. |
+| `stopOnChangeState`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character changes state. function playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loop, pan, priority, loopstart, loopend, startposition, loopcount, stopOnGetHit, stopOnChangeState) end |
+
+### `postMatch`
+
+```lua
+postMatch()
+```
+
+Check whether post-match processing is active.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if the engine is in post-match state. |
+
+### `preloadListChar`
+
+```lua
+preloadListChar(id, number)
+```
+
+Mark a character sprite or animation for preloading.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | `int32\|uint16` | Action number, or sprite group number when `number` is provided. |
+| `number`* | `uint16` | Optional. If provided, `id` and `number` are used as sprite group/number keys; otherwise `id` is treated as an animation/action number (`int32`). |
+
+### `preloadListStage`
+
+```lua
+preloadListStage(id, number)
+```
+
+Mark a stage sprite or animation for preloading.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | `int32\|uint16` | Action number, or sprite group number when `number` is provided. |
+| `number`* | `uint16` | Optional. If provided, `id` and `number` are used as sprite group/number keys; otherwise `id` is treated as an animation/action number (`int32`). |
+
+### `printConsole`
+
+```lua
+printConsole(text, appendLast)
+```
+
+Print text to the in-game console and standard output.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | Text to print. |
+| `appendLast`* | `boolean` | Optional. Default: `false`. If `true`, appends to the last console line; otherwise starts a new line. |
+
+### `puts`
+
+```lua
+puts(text)
+```
+
+Print text to standard output (stdout) only.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `text` | `string` | Text to print. |
+
+### `rectDebug`
+
+```lua
+rectDebug(rect, prefix)
+```
+
+Print a rectangle's debug information.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `prefix`* | `string` | Optional. Optional text printed before the rectangle. |
+
+### `rectDraw`
+
+```lua
+rectDraw(rect, layer)
+```
+
+Queue drawing of a rectangle.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `layer`* | `int16` | Optional. Layer number to draw on (defaults to `rect.layerno`). |
+
+### `rectNew`
+
+```lua
+rectNew()
+```
+
+Create a new rectangle object.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Newly created rectangle userdata. |
+
+### `rectReset`
+
+```lua
+rectReset(rect)
+```
+
+Reset rectangle parameters to defaults.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+
+### `rectSetAlpha`
+
+```lua
+rectSetAlpha(rect, src, dst)
+```
+
+Set rectangle alpha blending values.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `src` | `int32` | Source alpha. |
+| `dst` | `int32` | Destination alpha. |
+
+### `rectSetAlphaPulse`
+
+```lua
+rectSetAlphaPulse(rect, min, max, time)
+```
+
+Enable pulsing alpha effect for a rectangle.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `min` | `int32` | Minimum alpha. |
+| `max` | `int32` | Maximum alpha. |
+| `time` | `int32` | Pulse period (frames). |
+
+### `rectSetColor`
+
+```lua
+rectSetColor(rect, r, g, b)
+```
+
+Set rectangle RGB color.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `r` | `int32` | Red component (0–255). |
+| `g` | `int32` | Green component (0–255). |
+| `b` | `int32` | Blue component (0–255). |
+
+### `rectSetLayerno`
+
+```lua
+rectSetLayerno(rect, layer)
+```
+
+Set the rectangle's drawing layer.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `layer` | `int16` | Layer number. |
+
+### `rectSetLocalcoord`
+
+```lua
+rectSetLocalcoord(rect, x, y)
+```
+
+Set the rectangle's local coordinate system.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `x` | `float32` | Local coordinate width. |
+| `y` | `float32` | Local coordinate height. |
+
+### `rectSetWindow`
+
+```lua
+rectSetWindow(rect, x1, y1, x2, y2)
+```
+
+Set the rectangle's clipping window.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+| `x1` | `float32` | Left coordinate. |
+| `y1` | `float32` | Top coordinate. |
+| `x2` | `float32` | Right coordinate. |
+| `y2` | `float32` | Bottom coordinate. |
+
+### `rectUpdate`
+
+```lua
+rectUpdate(rect)
+```
+
+Update rectangle animation (alpha pulse, etc.).
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `rect` | `Rect` | Rectangle userdata. |
+
+### `refresh`
+
+```lua
+refresh()
+```
+
+Advance one frame: process logic, drawing and fades.
+
+### `reload`
+
+```lua
+reload()
+```
+
+Schedule reloading of characters, stage and lifebar.
+
+### `remapInput`
+
+```lua
+remapInput(srcPlayer, dstPlayer)
+```
+
+Remap logical player input to another player slot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `srcPlayer` | `int32` | Source player number (1-based). |
+| `dstPlayer` | `int32` | Destination player number (1-based). |
+
+### `removeDizzy`
+
+```lua
+removeDizzy()
+```
+
+[redirectable] Clear the character's dizzy state.
+
+### `replayRecord`
+
+```lua
+replayRecord(path)
+```
+
+Start recording rollback/netplay input to a file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Output file path. |
+
+### `replayStop`
+
+```lua
+replayStop()
+```
+
+Stop input replay recording.
+
+### `resetAILevel`
+
+```lua
+resetAILevel()
+```
+
+Reset AI level for all players to 0 (human control).
+
+### `resetGameStats`
+
+```lua
+resetGameStats()
+```
+
+Clear all accumulated game statistics.
+
+### `resetKey`
+
+```lua
+resetKey()
+```
+
+Clear the last captured key and text input.
+
+### `resetMatchData`
+
+```lua
+resetMatchData(fullReset)
+```
+
+Reset match-related runtime data.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fullReset` | `boolean` | If `true`, perform a full match data reset. |
+
+### `resetRemapInput`
+
+```lua
+resetRemapInput()
+```
+
+Reset all input remapping to defaults.
+
+### `resetRound`
+
+```lua
+resetRound()
+```
+
+Request a round reset.
+
+### `resetScore`
+
+```lua
+resetScore(teamSide)
+```
+
+Reset a team's score to zero.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+
+### `resetTokenGuard`
+
+```lua
+resetTokenGuard()
+```
+
+Reset the UI input token guard.
+
+### `roundOver`
+
+```lua
+roundOver()
+```
+
+Check whether the current round is over.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `over` | `boolean` | `true` if the current round is over. |
+
+### `roundStart`
+
+```lua
+roundStart()
+```
+
+Check whether the current frame is the start of the round.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `start` | `boolean` | `true` on the first tick of the round. |
+
+### `runHiscore`
+
+```lua
+runHiscore(mode, place, endtime, nofade, nobgs, nooverlay)
+```
+
+Run the high-score screen for one frame.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mode`* | `string` | Optional. Optional hiscore mode identifier. |
+| `place`* | `int32` | Optional. Optional ranking position to highlight. |
+| `endtime`* | `int32` | Optional. Optional override for the hiscore screen duration. |
+| `nofade`* | `boolean` | Optional. Default: `false`. If `true`, disable fade-in and fade-out effects. |
+| `nobgs`* | `boolean` | Optional. Default: `false`. If `true`, disable background rendering. |
+| `nooverlay`* | `boolean` | Optional. Default: `false`. If `true`, disable overlay rendering. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` while the hiscore screen is active. |
+
+### `runStoryboard`
+
+```lua
+runStoryboard()
+```
+
+Run the currently loaded storyboard for one frame.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` while the storyboard is active. |
+
+### `saveGameOption`
+
+```lua
+saveGameOption(path)
+```
+
+Save current game options to file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path`* | `string` | Optional. Config file path. Defaults to the current config's `Def` path. |
+
+### `saveState`
+
+```lua
+saveState()
+```
+
+Request saving of the current state on the next frame.
+
+### `screenshot`
+
+```lua
+screenshot()
+```
+
+Take a screenshot on the next frame.
+
+### `searchFile`
+
+```lua
+searchFile(filename, dirs)
+```
+
+Search for a file in a list of directories.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `string` | Filename to search for. |
+| `dirs` | `table` | Array-like table of directory paths (string). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Resolved file path, or empty string if not found. |
+
+### `selectChar`
+
+```lua
+selectChar(teamSide, charRef, palette)
+```
+
+Add a character to a team's selection.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+| `charRef` | `int` | 0-based character index in the select list. |
+| `palette` | `int` | Palette number. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `status` | `int` | Selection status:<br>- `0` – character not added<br>- `1` – added, team is not yet full<br>- `2` – added, team is now full |
+
+### `selectStage`
+
+```lua
+selectStage(stageRef)
+```
+
+Select a stage by index.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stageRef` | `int` | Stage reference used by the select system. `0` selects the random stage sentinel; positive values are 1-based stage slots. |
+
+### `selectStart`
+
+```lua
+selectStart()
+```
+
+Clear current selection and start loading the match.
+
+### `selfState`
+
+```lua
+selfState(stateNo)
+```
+
+[redirectable] Force the character into a specified state.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `stateNo` | `int32` | Target state number. |
+
+### `setAccel`
+
+```lua
+setAccel(accel)
+```
+
+Set debug time acceleration.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `accel` | `float32` | Time acceleration multiplier. |
+
+### `setAILevel`
+
+```lua
+setAILevel(level)
+```
+
+[redirectable] Set the character's AI level.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `level` | `float32` | AI level (`0` = human control, >0 = AI). |
+
+### `setCom`
+
+```lua
+setCom(playerNo, level)
+```
+
+Set AI level for a specific player.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | Player number (1-based). |
+| `level` | `float32` | AI level (`0` = off, >0 = AI). |
+
+### `setConsecutiveWins`
+
+```lua
+setConsecutiveWins(teamSide, wins)
+```
+
+Set the number of consecutive wins for a team.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+| `wins` | `int32` | Number of consecutive wins. |
+
+### `setCredits`
+
+```lua
+setCredits(credits)
+```
+
+Set the number of credits.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `credits` | `int32` | Credit count. |
+
+### `setDefaultConfig`
+
+```lua
+setDefaultConfig(configType, playerNo, enabled)
+```
+
+Apply default key or joystick bindings for a player.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `configType` | `string` | Configuration type: `"Keys"` or `"Joystick"`. |
+| `playerNo` | `int` | Player number (1-based). |
+| `enabled`* | `table` | Optional.<br>Optional table limiting which bindings are set. Can be either:<br>- an array-like table of binding names, or<br>- a map-like table `{bindingName = true, ...}`. |
+
+### `setDizzyPoints`
+
+```lua
+setDizzyPoints(value)
+```
+
+[redirectable] Set the character's dizzy points.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `int32` | Dizzy points value. |
+
+### `setGameMode`
+
+```lua
+setGameMode(mode)
+```
+
+Set current game mode identifier.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mode` | `string` | Game mode name (for example `"arcade"`, `"versus"`, `"training"`). |
+
+### `setGameSpeed`
+
+```lua
+setGameSpeed(speed)
+```
+
+Set global game speed option.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `speed` | `int` | Game speed value (engine-specific range). |
+
+### `setGameStatsJson`
+
+```lua
+setGameStatsJson(json)
+```
+
+Restore accumulated game statistics from a JSON snapshot.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `json` | `string` | JSON string previously produced by `getGameStatsJson()`. |
+
+### `setGuardPoints`
+
+```lua
+setGuardPoints(value)
+```
+
+[redirectable] Set the character's guard points.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `int32` | Guard points value. |
+
+### `setHomeTeam`
+
+```lua
+setHomeTeam(teamSide)
+```
+
+Set which team is the home team.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+
+### `setKeyConfig`
+
+```lua
+setKeyConfig(playerNo, controllerId, mapping)
+```
+
+Configure keyboard or joystick bindings for a player.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | Player number (1-based). |
+| `controllerId` | `int` | Input config target selector: `-1` updates keyboard bindings, any value `>= 0` updates joystick bindings. |
+| `mapping` | `table` | Table mapping button indices (`1`–`14`) to key/button names (string). |
+
+### `setLastInputController`
+
+```lua
+setLastInputController(playerNo)
+```
+
+Set the last UI input controller.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int` | 1-based player/controller index. Values less than `1` clear it. |
+
+### `setLife`
+
+```lua
+setLife(life)
+```
+
+[redirectable] Set the character's life.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `life` | `int32` | New life value (only applied if the character is alive). |
+
+### `setLifebarElements`
+
+```lua
+setLifebarElements(elements)
+```
+
+Force enable/disable of lifebar elements.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `active` (boolean) enable lifebar drawing<br>- `bars` (boolean) main life bars<br>- `guardbar` (boolean) guard bar<br>- `hidebars` (boolean) hide bars during dialogue<br>- `match` (boolean) match info<br>- `mode` (boolean) mode display<br>- `p1ailevel`, `p2ailevel` (boolean) AI level displays<br>- `p1score`, `p2score` (boolean) score displays<br>- `p1wincount`, `p2wincount` (boolean) win count displays<br>- `redlifebar` (boolean) red life bar<br>- `stunbar` (boolean) stun bar<br>- `timer` (boolean) round timer |
+
+### `setLifebarScore`
+
+```lua
+setLifebarScore(p1Score, p2Score)
+```
+
+Set initial lifebar scores for both teams.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `p1Score` | `float32` | Starting score for team 1. |
+| `p2Score`* | `float32` | Optional. Starting score for team 2 (defaults to 0 if omitted). |
+
+### `setLifebarTimer`
+
+```lua
+setLifebarTimer(time)
+```
+
+Set initial round timer value displayed on the lifebar.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `time` | `int32` | Initial timer value. |
+
+### `setMatchMaxDrawGames`
+
+```lua
+setMatchMaxDrawGames(teamSide, count)
+```
+
+Set maximum number of draw games allowed for a team.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+| `count` | `int32` | Maximum draw games. |
+
+### `setMatchNo`
+
+```lua
+setMatchNo(matchNo)
+```
+
+Set the current match number.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `matchNo` | `int32` | Match index/number. |
+
+### `setMatchWins`
+
+```lua
+setMatchWins(teamSide, wins)
+```
+
+Set number of round wins required to win the match for a team.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+| `wins` | `int32` | Required wins. |
+
+### `setMotifElements`
+
+```lua
+setMotifElements(elements)
+```
+
+Enable/disable major motif elements.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `challenger` (boolean) challenger screen<br>- `continuescreen` (boolean) continue screen<br>- `demo` (boolean) demo/attract mode<br>- `dialogue` (boolean) dialogue system<br>- `hiscore` (boolean) hiscore screen<br>- `losescreen` (boolean) lose screen<br>- `versusscreen` (boolean) versus screen<br>- `versusmatchno` (boolean) versus screen match number<br>- `victoryscreen` (boolean) victory screen<br>- `winscreen` (boolean) win screen<br>- `menu` (boolean) main menu |
+
+### `setPlayers`
+
+```lua
+setPlayers()
+```
+
+Resize player input configuration data to match `config.Players`.
+
+### `setPower`
+
+```lua
+setPower(power)
+```
+
+[redirectable] Set the character's power.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `power` | `int32` | Power value. |
+
+### `setRedLife`
+
+```lua
+setRedLife(value)
+```
+
+[redirectable] Set the character's red life.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `int32` | Red life value. |
+
+### `setRoundTime`
+
+```lua
+setRoundTime(time)
+```
+
+Set maximum round time (in ticks/counts).
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `time` | `int32` | Maximum round time. |
+
+### `setTeamMode`
+
+```lua
+setTeamMode(teamSide, mode, teamSize)
+```
+
+Configure a team's mode and team size.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+| `mode` | `int32` | Team mode (for example `TM_Single`, `TM_Simul`, `TM_Turns`, `TM_Tag`). |
+| `teamSize` | `int32` | Number of members (for non-turns: `1..MaxSimul`, for turns: `>=1`). |
+
+### `setTime`
+
+```lua
+setTime(time)
+```
+
+Set the current round time value.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `time` | `int32` | Current timer value. |
+
+### `setTimeFramesPerCount`
+
+```lua
+setTimeFramesPerCount(frames)
+```
+
+Set how many frames correspond to one timer count.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `frames` | `int32` | Frames per timer count. |
+
+### `setWinCount`
+
+```lua
+setWinCount(teamSide, wins)
+```
+
+Set win count for a team.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `teamSide` | `int` | Team side (`1` or `2`). |
+| `wins` | `int32` | Win count. |
+
+### `sffNew`
+
+```lua
+sffNew(filename, isActPal)
+```
+
+Load an SFF file or create an empty SFF.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename`* | `string` | Optional. SFF file path. If omitted, an empty SFF is created. |
+| `isActPal`* | `boolean` | Optional. Default: `false`. If `true`, prepare SFFv1 to receive ACT palettes. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `sff` | `Sff` | SFF userdata. |
+
+### `shutdown`
+
+```lua
+shutdown()
+```
+
+Check whether shutdown has been requested.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `shutdown` | `boolean` | `true` if the global shutdown flag is set. |
+
+### `sleep`
+
+```lua
+sleep(seconds)
+```
+
+Block the current script for a number of seconds.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `seconds` | `number` | Time to sleep, in seconds. |
+
+### `sndNew`
+
+```lua
+sndNew(filename)
+```
+
+Load a SND file.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `string` | SND file path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `snd` | `Snd` | SND userdata. |
+
+### `sndPlay`
+
+```lua
+sndPlay(snd, group, number, volumescale, pan, loopstart, loopend, startposition)
+```
+
+Play a sound from a SND object.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `snd` | `Snd` | SND userdata. |
+| `group` | `int32` | Sound group number. |
+| `number` | `int32` | Sound number within the group. |
+| `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
+| `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range). |
+| `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
+| `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
+| `startposition`* | `int` | Optional. Default: `0`. Start position. |
+
+### `sndPlaying`
+
+```lua
+sndPlaying(snd, group, number)
+```
+
+Check if a given sound is currently playing.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `snd` | `Snd` | SND userdata. |
+| `group` | `int32` | Sound group number. |
+| `number` | `int32` | Sound number within the group. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playing` | `boolean` | `true` if the sound is playing. |
+
+### `sndStop`
+
+```lua
+sndStop(snd, group, number)
+```
+
+Stop a sound from a SND object.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `snd` | `Snd` | SND userdata. |
+| `group` | `int32` | Sound group number. |
+| `number` | `int32` | Sound number within the group. |
+
+### `stopAllCharSounds`
+
+```lua
+stopAllCharSounds()
+```
+
+Stop all character sounds.
+
+### `stopBgm`
+
+```lua
+stopBgm()
+```
+
+Stop background music playback.
+
+### `stopSnd`
+
+```lua
+stopSnd()
+```
+
+[redirectable] Stop all character's sounds.
+
+### `synchronize`
+
+```lua
+synchronize()
+```
+
+Synchronize with external systems (e.g. netplay).
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` if synchronization succeeded, `false` if a non-fatal session warning occurred. |
+
+### `textImgAddPos`
+
+```lua
+textImgAddPos(ts, dx, dy)
+```
+
+Offset a text sprite's position by the given amounts.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `dx` | `float32` | X offset to add. |
+| `dy` | `float32` | Y offset to add. |
+
+### `textImgAddText`
+
+```lua
+textImgAddText(ts, text)
+```
+
+Append text to an existing text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `text` | `string` | Text to append (no automatic newline). |
+
+### `textImgApplyVel`
+
+```lua
+textImgApplyVel(ts, source)
+```
+
+Copy velocity settings from another text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata to modify. |
+| `source` | `TextSprite` | Source text sprite whose velocity is copied. |
+
+### `textImgDebug`
+
+```lua
+textImgDebug(ts, prefix)
+```
+
+Print debug information about a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `prefix`* | `string` | Optional. Optional text printed before the debug info. |
+
+### `textImgDraw`
+
+```lua
+textImgDraw(ts, layer)
+```
+
+Queue drawing of a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `layer`* | `int16` | Optional. Layer to draw on (defaults to `ts.layerno`). |
+
+### `textImgGetTextWidth`
+
+```lua
+textImgGetTextWidth(ts, text)
+```
+
+Measure the width of a text string for a font.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `text` | `string` | Text to measure. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `width` | `int32` | Width of the rendered text in pixels. |
+
+### `textImgNew`
+
+```lua
+textImgNew()
+```
+
+Create a new empty text sprite.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Newly created text sprite userdata. |
+
+### `textImgReset`
+
+```lua
+textImgReset(ts, parts)
+```
+
+Reset a text sprite to its initial values.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `parts`* | `table` | Optional.<br>If omitted or `nil`, resets everything. If provided, must be an array-like table of strings, each one of:<br>- `"pos"` – reset position to initial<br>- `"scale"` – reset scale to initial<br>- `"window"` – reset window to initial<br>- `"velocity"` – reset velocity to initial<br>- `"text"` – reset text to initial<br>- `"palfx"` – clear PalFX<br>- `"delay"` – reset text delay timer |
+
+### `textImgSetAccel`
+
+```lua
+textImgSetAccel(ts, ax, ay)
+```
+
+Set per-frame acceleration for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `ax` | `float32` | X acceleration. |
+| `ay` | `float32` | Y acceleration. |
+
+### `textImgSetAlign`
+
+```lua
+textImgSetAlign(ts, align)
+```
+
+Set text alignment for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `align` | `int32` | Alignment value (engine-specific constants, e.g. left/center/right). |
+
+### `textImgSetAngle`
+
+```lua
+textImgSetAngle(ts, angle)
+```
+
+Set rotation angle for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `angle` | `float32` | Rotation angle in degrees. |
+
+### `textImgSetBank`
+
+```lua
+textImgSetBank(ts, bank)
+```
+
+Set the font bank index for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `bank` | `int32` | Font bank index. |
+
+### `textImgSetColor`
+
+```lua
+textImgSetColor(ts, r, g, b, a)
+```
+
+Set the RGBA color for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `r` | `int32` | Red component (0–255). |
+| `g` | `int32` | Green component (0–255). |
+| `b` | `int32` | Blue component (0–255). |
+| `a`* | `int32` | Optional. Default: `255`. Alpha component (0–255). |
+
+### `textImgSetFocalLength`
+
+```lua
+textImgSetFocalLength(ts, fLength)
+```
+
+Set focal length used for perspective projection on a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `fLength` | `float32` | Focal length value. |
+
+### `textImgSetFont`
+
+```lua
+textImgSetFont(ts, fnt)
+```
+
+Assign a font object to a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `fnt` | `Fnt` | Font userdata to use. |
+
+### `textImgSetFriction`
+
+```lua
+textImgSetFriction(ts, fx, fy)
+```
+
+Set friction applied to a text sprite's velocity each update.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `fx` | `float32` | X friction factor. |
+| `fy` | `float32` | Y friction factor. |
+
+### `textImgSetLayerno`
+
+```lua
+textImgSetLayerno(ts, layer)
+```
+
+Set the drawing layer for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `layer` | `int16` | Layer number. |
+
+### `textImgSetLocalcoord`
+
+```lua
+textImgSetLocalcoord(ts, width, height)
+```
+
+Set the local coordinate space for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `width` | `float32` | Local coordinate width. |
+| `height` | `float32` | Local coordinate height. |
+
+### `textImgSetMaxDist`
+
+```lua
+textImgSetMaxDist(ts, xDist, yDist)
+```
+
+Set the maximum visible distance for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `xDist` | `float32` | Maximum X distance. |
+| `yDist` | `float32` | Maximum Y distance. |
+
+### `textImgSetPos`
+
+```lua
+textImgSetPos(ts, x, y)
+```
+
+Set the position of a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `x`* | `float32` | Optional. X position; if omitted, uses the initial X offset. |
+| `y`* | `float32` | Optional. Y position; if omitted, uses the initial Y offset. |
+
+### `textImgSetProjection`
+
+```lua
+textImgSetProjection(ts, projection)
+```
+
+Set projection mode for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `projection` | `int32\|string` | Projection mode. Can be a numeric engine constant, or one of:<br>- `"orthographic"`<br>- `"perspective"`<br>- `"perspective2"` |
+
+### `textImgSetScale`
+
+```lua
+textImgSetScale(ts, sx, sy)
+```
+
+Set the scale of a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `sx` | `float32` | X scale. |
+| `sy` | `float32` | Y scale. |
+
+### `textImgSetText`
+
+```lua
+textImgSetText(ts, text)
+```
+
+Set the text content of a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `text` | `string` | Text to display. |
+
+### `textImgSetTextDelay`
+
+```lua
+textImgSetTextDelay(ts, delay)
+```
+
+Set per-character text delay for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `delay` | `float32` | Delay between characters (frames, engine-specific). |
+
+### `textImgSetTextSpacing`
+
+```lua
+textImgSetTextSpacing(ts, xSpacing, ySpacing)
+```
+
+Set text spacing for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `xSpacing` | `float32` | Horizontal text spacing. |
+| `ySpacing` | `float32` | Vertical text spacing. |
+
+### `textImgSetTextWrap`
+
+```lua
+textImgSetTextWrap(ts, wrap)
+```
+
+Enable or disable word wrapping for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `wrap` | `boolean` | If `true`, enables text wrapping. |
+
+### `textImgSetVelocity`
+
+```lua
+textImgSetVelocity(ts, vx, vy)
+```
+
+Set velocity for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `vx` | `float32` | X velocity. |
+| `vy` | `float32` | Y velocity. |
+
+### `textImgSetWindow`
+
+```lua
+textImgSetWindow(ts, x1, y1, x2, y2)
+```
+
+Set the clipping window for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `x1` | `float32` | Left coordinate. |
+| `y1` | `float32` | Top coordinate. |
+| `x2` | `float32` | Right coordinate. |
+| `y2` | `float32` | Bottom coordinate. |
+
+### `textImgSetXAngle`
+
+```lua
+textImgSetXAngle(ts, xangle)
+```
+
+Set rotation angle around the X axis for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `xangle` | `float32` | X-axis rotation angle. |
+
+### `textImgSetXShear`
+
+```lua
+textImgSetXShear(ts, xshear)
+```
+
+Set X shear (italic-style slant) for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `xshear` | `float32` | Shear value along X. |
+
+### `textImgSetYAngle`
+
+```lua
+textImgSetYAngle(ts, yangle)
+```
+
+Set rotation angle around the Y axis for a text sprite.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+| `yangle` | `float32` | Y-axis rotation angle. |
+
+### `textImgUpdate`
+
+```lua
+textImgUpdate(ts)
+```
+
+Update a text sprite's internal state (position, delays, etc.).
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ts` | `TextSprite` | Text sprite userdata. |
+
+### `toggleClsnDisplay`
+
+```lua
+toggleClsnDisplay(state)
+```
+
+Toggle display of collision boxes.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state`* | `boolean` | Optional. If provided, sets collision box display on/off; otherwise toggles it. |
+
+### `toggleDebugDisplay`
+
+```lua
+toggleDebugDisplay(dummy)
+```
+
+Toggle or cycle debug display.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mode`* | `any` | Optional. If provided, simply toggles the debug display. If omitted, cycles the debug display through characters and eventually disables it. |
+
+### `toggleFullscreen`
+
+```lua
+toggleFullscreen(state)
+```
+
+Toggle fullscreen mode.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state`* | `boolean` | Optional. If provided, sets fullscreen on/off; otherwise toggles it. |
+
+### `toggleLifebarDisplay`
+
+```lua
+toggleLifebarDisplay(hide)
+```
+
+Toggle lifebar visibility.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `hide`* | `boolean` | Optional. If provided, hides (`true`) or shows (`false`) the lifebar; otherwise toggles. |
+
+### `toggleMaxPowerMode`
+
+```lua
+toggleMaxPowerMode(state)
+```
+
+Toggle "max power" cheat mode.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state`* | `boolean` | Optional. If provided, sets max power mode on/off; otherwise toggles it. When enabled, all root players' power is set to their maximum. |
+
+### `toggleNoSound`
+
+```lua
+toggleNoSound(state)
+```
+
+Toggle global sound output.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state`* | `boolean` | Optional. If provided, sets mute on/off; otherwise toggles it. |
+
+### `togglePause`
+
+```lua
+togglePause(state)
+```
+
+Toggle game pause.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state`* | `boolean` | Optional. If provided, sets pause on/off; otherwise toggles it. |
+
+### `togglePlayer`
+
+```lua
+togglePlayer(playerNo)
+```
+
+Enable or disable all instances of a given player.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `playerNo` | `int32` | Player number (1-based). |
+
+### `toggleVSync`
+
+```lua
+toggleVSync(mode)
+```
+
+Toggle vertical sync (VSync).
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `mode`* | `int` | Optional. If provided, sets the swap interval directly; otherwise toggles between `0` and `1`. |
+
+### `toggleWireframeDisplay`
+
+```lua
+toggleWireframeDisplay(state)
+```
+
+Toggle wireframe rendering mode (debug only).
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state`* | `boolean` | Optional. If provided, sets wireframe display on/off; otherwise toggles it. |
+
+### `updateVolume`
+
+```lua
+updateVolume()
+```
+
+Update background music volume to match current settings.
+
+### `validatePal`
+
+```lua
+validatePal(palReq, charRef)
+```
+
+Validate a requested palette index for a character.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `palReq` | `int` | Requested palette number (1-based). |
+| `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `validPal` | `int` | Engine-validated palette number (may differ from `palReq` depending on character configuration). |
+
+### `version`
+
+```lua
+version()
+```
+
+Get the engine version string.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ver` | `string` | Engine version and build time. |
+
+### `waveNew`
+
+```lua
+waveNew(path, group, sound, maxLoops)
+```
+
+Load a sound from an SND file using a group/sound pair.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Path to the SND container. |
+| `group` | `int32` | Group number in the SND. |
+| `sound` | `int32` | Sound number in the SND. |
+| `max`* | `uint32` | Optional. Default: `0`. Maximum scan limit passed to SND loading. If non-zero, loading stops after the first matching entry and also gives up after scanning that many entries without a match. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `sound` | `Sound` | Sound userdata containing the loaded sound data. |
+
+### `wavePlay`
+
+```lua
+wavePlay(s, group, number)
+```
+
+Play a sound from a `Sound` object on the shared sound channel pool.
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `s` | `Sound` | Sound userdata. |
+| `group`* | `int32` | Optional. Default: `0`. Optional group number. |
+| `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
+
+## Entries from `triggerRedirection`
+
+These are currently listed by name only.
+
+- `enemy`
+- `enemyNear`
+- `helper`
+- `helperIndex`
+- `p2`
+- `parent`
+- `partner`
+- `player`
+- `playerId`
+- `playerIndex`
+- `root`
+- `stateOwner`
+- `target`
+
+## Entries from `triggerFunctions`
+
+These are currently listed by name only.
+
+- `aiLevel`
+- `airJumpCount`
+- `alive`
+- `alpha`
+- `angle`
+- `anim`
+- `animElemNo`
+- `animElemTime`
+- `animElemVar`
+- `animExist`
+- `animLength`
+- `animPlayerNo`
+- `animTime`
+- `attack`
+- `attackMul`
+- `authorName`
+- `backEdge`
+- `backEdgeBodyDist`
+- `backEdgeDist`
+- `bgmVar`
+- `botBoundBodyDist`
+- `botBoundDist`
+- `bottomEdge`
+- `cameraPosX`
+- `cameraPosY`
+- `cameraZoom`
+- `canRecover`
+- `clamp`
+- `clsnOverlap`
+- `clsnVar`
+- `comboCount`
+- `command`
+- `consecutiveWins`
+- `const`
+- `const1080p`
+- `const240p`
+- `const480p`
+- `const720p`
+- `ctrl`
+- `debugMode`
+- `decisiveRound`
+- `defence`
+- `defenceMul`
+- `displayName`
+- `dizzy`
+- `dizzyPoints`
+- `dizzyPointsMax`
+- `drawGame`
+- `drawPal`
+- `envShakeVar`
+- `explodVar`
+- `facing`
+- `fightScreenState`
+- `fightScreenVar`
+- `fightTime`
+- `firstAttack`
+- `frontEdge`
+- `frontEdgeBodyDist`
+- `frontEdgeDist`
+- `fvar`
+- `gameHeight`
+- `gameMode`
+- `gameOption`
+- `gameTime`
+- `gameVar`
+- `gameWidth`
+- `getHitVar`
+- `groundLevel`
+- `guardBreak`
+- `guardCount`
+- `guardPoints`
+- `guardPointsMax`
+- `helperIndexExist`
+- `helperVar`
+- `hitByAttr`
+- `hitCount`
+- `hitDefAttr`
+- `hitDefVar`
+- `hitFall`
+- `hitOver`
+- `hitOverridden`
+- `hitPauseTime`
+- `hitShakeOver`
+- `hitVelX`
+- `hitVelY`
+- `hitVelZ`
+- `id`
+- `ikemenVersion`
+- `inCustomAnim`
+- `inCustomState`
+- `index`
+- `inGuardDist`
+- `inputTime`
+- `introState`
+- `isAsserted`
+- `isHelper`
+- `isHomeTeam`
+- `isHost`
+- `jugglePoints`
+- `lastPlayerId`
+- `layerNo`
+- `leftEdge`
+- `lerp`
+- `life`
+- `lifeMax`
+- `localCoordX`
+- `localCoordY`
+- `lose`
+- `loseKO`
+- `loseTime`
+- `map`
+- `matchNo`
+- `matchOver`
+- `memberNo`
+- `motifState`
+- `motifVar`
+- `moveContact`
+- `moveCountered`
+- `moveGuarded`
+- `moveHit`
+- `moveHitVar`
+- `moveReversed`
+- `moveType`
+- `mugenVersion`
+- `name`
+- `numEnemy`
+- `numExplod`
+- `numHelper`
+- `numPartner`
+- `numPlayer`
+- `numProj`
+- `numProjId`
+- `numStageBg`
+- `numTarget`
+- `numText`
+- `offsetX`
+- `offsetY`
+- `outroState`
+- `p2BodyDistX`
+- `p2BodyDistY`
+- `p2BodyDistZ`
+- `p2DistX`
+- `p2DistY`
+- `p2DistZ`
+- `p2Life`
+- `p2MoveType`
+- `p2StateNo`
+- `p2StateType`
+- `palFxVar`
+- `palNo`
+- `parentDistX`
+- `parentDistY`
+- `parentDistZ`
+- `pauseTime`
+- `physics`
+- `playerIdExist`
+- `playerIndexExist`
+- `playerNo`
+- `playerNoExist`
+- `posX`
+- `posY`
+- `posZ`
+- `power`
+- `powerMax`
+- `prevAnim`
+- `prevMoveType`
+- `prevStateNo`
+- `prevStateType`
+- `projCancelTime`
+- `projClsnOverlap`
+- `projContactTime`
+- `projGuardedTime`
+- `projHitTime`
+- `projVar`
+- `ratioLevel`
+- `receivedDamage`
+- `receivedHits`
+- `redLife`
+- `reversalDefAttr`
+- `rightEdge`
+- `rootDistX`
+- `rootDistY`
+- `rootDistZ`
+- `roundNo`
+- `roundsExisted`
+- `roundState`
+- `roundsWon`
+- `roundTime`
+- `runOrder`
+- `scaleX`
+- `scaleY`
+- `scaleZ`
+- `score`
+- `scoreTotal`
+- `screenHeight`
+- `screenPosX`
+- `screenPosY`
+- `screenWidth`
+- `selfAnimExist`
+- `selfStateNoExist`
+- `sign`
+- `soundVar`
+- `spriteVar`
+- `sprPriority`
+- `stageBackEdgeDist`
+- `stageBgVar`
+- `stageConst`
+- `stageFrontEdgeDist`
+- `stageTime`
+- `stageVar`
+- `standby`
+- `stateNo`
+- `stateType`
+- `sysFvar`
+- `sysVar`
+- `teamLeader`
+- `teamMode`
+- `teamSide`
+- `teamSize`
+- `ticksPerSecond`
+- `time`
+- `timeElapsed`
+- `timeMod`
+- `timeRemaining`
+- `timeTotal`
+- `topBoundBodyDist`
+- `topBoundDist`
+- `topEdge`
+- `uniqHitCount`
+- `var`
+- `velX`
+- `velY`
+- `velZ`
+- `win`
+- `winClutch`
+- `winHyper`
+- `winKO`
+- `winPerfect`
+- `winSpecial`
+- `winTime`
+- `xAngle`
+- `xShear`
+- `yAngle`
+- `zoomVar`
