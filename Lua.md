@@ -2046,7 +2046,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `stateowner()`
 - `helperindex(n)`
 
-**Trigger with CNS equivalents**
+**Trigger Functions**
 
 - `ailevel`
 - `airjumpcount`
