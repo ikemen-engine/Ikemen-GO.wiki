@@ -938,7 +938,7 @@ size.depth = 10, 10
 Helpers inherit standby flag from root characters. By using this parameter, a character can force a specific standby for its helper, regardless of the standby value of the character itself.
 
 
-## <a name="changed_hitby">HitBy</a>
+## <a name="changed_hitby">HitBy parameters</a>
 
 ### <a name="changed_hitby_ikemenversion">IkemenVersion</a>
 
@@ -1398,7 +1398,7 @@ Modifies the `space` parameter of an existing Explod. Requires `ikemenversion`.
 Modifies the `under` parameter of an existing Explod.
 
 
-## <a name="changed_nothitby">NotHitBy</a>
+## <a name="changed_nothitby">NotHitBy parameters</a>
 
 See HitBy.
 
@@ -1445,7 +1445,7 @@ Similliar to "sinadd" parameter but instead it creates effect related to "hue" p
 
 
 
-## <a name="changed_playerpush">PlayerPush</a>
+## <a name="changed_playerpush">PlayerPush parameters</a>
 
 ### <a name="changed_playerpush_priority">Priority</a> (nightly build only)
 
