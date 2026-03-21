@@ -443,6 +443,27 @@ Adds value to player's map.
 >*expr* is the value to add to the map.  
 
 
+## <a name="new_mapreset">MapReset</a> (nightly build only)
+
+Clears all of the player's maps, except those containing the specified strings.  
+Maps that are defined in the character's DEF file will be reset to the value specified there.  
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>exclude = "*exception_string*" (string)  
+>If a map's name contains this string, it won't be cleared.
+>  
+>exclude2 = "*exception_string*" (string)  
+>Extra filter parameters. Up to exclude8.
+
+Example:
+```
+mapReset{exclude: "level_"; exclude2: "experience_"; exclude3: "score_"}
+```
+
+
 ## <a name="new_mapset">MapSet</a>
 
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
