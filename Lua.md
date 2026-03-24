@@ -3752,7 +3752,7 @@ Enable/disable major motif elements.
 
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
-| 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `challenger` (boolean) challenger screen<br>- `continuescreen` (boolean) continue screen<br>- `demo` (boolean) demo/attract mode<br>- `dialogue` (boolean) dialogue system<br>- `hiscore` (boolean) hiscore screen<br>- `losescreen` (boolean) lose screen<br>- `versusscreen` (boolean) versus screen<br>- `versusmatchno` (boolean) versus screen match number<br>- `victoryscreen` (boolean) victory screen<br>- `winscreen` (boolean) win screen<br>- `menu` (boolean) main menu |
+| 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `challenger` (boolean) challenger screen<br>- `continuescreen` (boolean) continue screen<br>- `demo` (boolean) demo/attract mode<br>- `dialogue` (boolean) dialogue system<br>- `hiscore` (boolean) hiscore screen<br>- `losescreen` (boolean) lose screen<br>- `vsscreen` (boolean) versus screen<br>- `vsmatchno` (boolean) versus screen match number<br>- `victoryscreen` (boolean) victory screen<br>- `winscreen` (boolean) win screen<br>- `menu` (boolean) main menu |
 
 ### `setPlayers`
 
