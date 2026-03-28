@@ -135,9 +135,21 @@ Lifebars now accept an author name parameter like characters and stages. It allo
 
 Some "D4" (high-resolution) lifebars made for the 2002 version of MUGEN require the Doubleres = 4 parameter in mugen.cfg. Mugen 1.0 replaced the Doubleres functionality with coordinate spaces. Setting this option to 1 replicates the Doubleres = 4 lifebar behavior (all fonts are scaled down by 50%). The default setting is 0.
 
+
+### <a name="existing_info_ikemenversion">ikemenversion</a> (nightly build only)
+
+An `ikemenversion` parameter can now be added to the section. It may affect the behavior of certain parameters.  
+At the moment, defining any `ikemenversion` will disable the hardcoded delay on KO, Double KO and Time Over screens.  
+
+
 ### <a name="existing_info_localcoord">localcoord</a>
 
 `localcoord` sets the width and height of the local coordinate space, which is the same as the screenpack's localcoord by default. In MUGEN, lifebars always use the same localcoord as the screenpack. This parameter allows you to set a coordinate space for the lifebar that is independent of the screenpack.
+
+
+### <a name="existing_info_mugenversion">mugenversion</a> (nightly build only)
+
+For completeness sake, a `mugenversion` entry will also be parsed.  
 
 
 ### <a name="existing_info_name">name</a> (nightly build only)
@@ -425,7 +437,7 @@ In mugen time between `round` element is triggered and the `fight` is called is 
 When a round ends, Mugen has a hidden timer of 900 frames after which players will be forcibly sent to their win/lose states even if they are somehow frozen. In Ikemen this timer can be adjusted with the `over.forcewintime` parameter.
 
 
-### <a name="existing_round_dko_time">Unique timing for Time Over and Double KO</a>
+### <a name="existing_round_dko_time">Unique timing for Time Over and Double KO</a> (nightly build only)
 
 These announcements no longer necessarily share `KO.time` and `KO.sndtime`. Unique timing can be specified with `DKO.time`, `DKO.sndtime`, `TO.time` and `TO.sndtime`.
 
