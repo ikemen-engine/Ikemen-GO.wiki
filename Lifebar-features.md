@@ -219,7 +219,6 @@ Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (be
 spr / anim added like this replaces default *red* element, if red life value is higher or equals the *\<redlife_value\>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 
-
 ### <a name="existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
 * `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
@@ -232,11 +231,13 @@ spr / anim added like this replaces default *red* element, if red life value is 
 
 ## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
 
+
 ### <a name="existing_powerbar_counter">Counter text</a>
 
 In mugen `counter` element is used for printing current powerbar level. Ikemen GO unhardcodes string used by this element.
 
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with power level)
+
 
 ### <a name="existing_powerbar_shift">Front / mid element shifting</a>
 
@@ -244,6 +245,12 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
+
+
+### <a name="existing_powerbar_levelsnd">Level sound assignment for each player</a>
+
+`levelX.snd` parameter from now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player by assigning dummy sound entry).
+
 
 ### <a name="existing_powerbar_front">Multiple front elements</a>
 
@@ -286,11 +293,19 @@ font assigned like this replaces default *counter.font* element, if power value 
 Elements assigned like this replaces default element, if power value is at the *\<power_max\>*. For example
 *pX.frontMax.anim* means that powerbar will use this front.anim if player's power reaches max level, otherwise default *pX.front.anim* is used.
 
+
 ## <a name="existing_round">[Round]</a>
+
 
 ### <a name="existing_round_defaultsound">Default sound for round start</a>
 
 In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
+
+
+### <a name="existing_round_dko_showdraw">DKO.showdraw</a> (nightly build only)
+
+Enabling this parameter will also display the draw game announcement for a double KO.  
+
 
 ### <a name="existing_round_defaultsound">Fadein/Fadeout anim and snd</a>
 
@@ -374,10 +389,6 @@ fight
 fight.top
 ```
 
-### <a name="existing_round_powerbarsound"> Powerbar sound assignment for each player</a>
-
-`levelX.snd` parameter from [Powerbar] section now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player) by assigning dummy sound entry).
-
 ### <a name="existing_round_slowdown">Unhardcoded KO slowdown</a>
 
 * `slow.fadetime`: KO slowdown fade length (default: 75% of `slow.time`)
@@ -392,6 +403,7 @@ slow.fadetime = 45
 ```
 It works as follows: KO slowdown starts as soon as the opponent team is defeated. Total KO slowdown duation is equal *slow.time* amount of frames (60). The game speed is multiplied by *slow.speed* value (25%), which in this example lasts for 15 frames (with default speed affected by *slow.speed* it ends up being 1s), and than is linearly restored to 100% of the original speed in the duration of *slow.fadetime* (45 frames).
 
+
 ### <a name="existing_round_fade">Unhardcoded match fade</a>
 
 * `fadein.time`: round start fade time (default: 30)
@@ -400,6 +412,7 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 * `fadeout.col`: round end fade color (default: 0,0,0)
 * `shutter.time`: skip intro fade time (default: 15, whole anim is twice as long)
 * `shutter.col`: skip intro fade color (default: 0,0,0)
+
 
 ### <a name="existing_round_callfight">Unhardcoded time before fight is called</a>
 
@@ -410,6 +423,11 @@ In mugen time between `round` element is triggered and the `fight` is called is 
 ### <a name="existing_round_forcewintime">Unhardcoded win pose safety timeout</a> (nightly build only)
 
 When a round ends, Mugen has a hidden timer of 900 frames after which players will be forcibly sent to their win/lose states even if they are somehow frozen. In Ikemen this timer can be adjusted with the `over.forcewintime` parameter.
+
+
+### <a name="existing_round_dko_time">Unique timing for Time Over and Double KO</a>
+
+These announcements no longer necessarily share `KO.time` and `KO.sndtime`. Unique timing can be specified with `DKO.time`, `DKO.sndtime`, `TO.time` and `TO.sndtime`.
 
 
 ### <a name="existing_round_winsound">Win and drawn elements sound support</a>
