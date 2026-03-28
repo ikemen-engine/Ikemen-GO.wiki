@@ -298,7 +298,7 @@ Sets the amount of dizzy points that the player has.
 
 Changes a player's `GetHitVar` directly, without requiring a hit.  
   
-Supported parameters: airtype, animtype, attr, chainid, ctrltime, damage, dizzypoints, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guardcount, guarded, guardpoints, hitcount, hitshaketime, hittime, ID, playerno, recovertime, redlife, slidetime, xvel, yaccel, yvel
+Supported parameters: airtype, animtype, attr, chainid, ctrltime, damage, dizzypoints, down.recovertime, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guardcount, guarded, guardpoints, hitcount, hitshaketime, hittime, ID, playerno, redlife, slidetime, xvel, yaccel, yvel
 
 ```ini
 [State Test]
