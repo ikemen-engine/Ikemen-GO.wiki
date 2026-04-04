@@ -2604,19 +2604,19 @@ Load an INI file and convert it to a nested Lua table.
 | --- | --- | --- |
 | `ini` | `table` | Table of sections; each section is a table of keys to strings. Dotted keys are converted to nested subtables. |
 
-### `loadLifebar`
+### `loadFightScreen`
 
 ```lua
-loadLifebar(defPath)
+loadFightScreen(defPath)
 ```
 
-Load the lifebar definition.
+Load the fight screen definition.
 
 **Parameters**
 
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
-| 1 | `defPath`* | `string` | Optional. Lifebar def file path. If empty or omitted, uses default. |
+| 1 | `defPath`* | `string` | Optional. FightScreen def file path. If empty or omitted, uses default. |
 
 ### `loadMotif`
 
@@ -3138,7 +3138,7 @@ Advance one frame: process logic, drawing and fades.
 reload()
 ```
 
-Schedule reloading of characters, stage and lifebar.
+Schedule reloading of characters, stage and fight screen.
 
 ### `remapInput`
 
@@ -3653,13 +3653,13 @@ setLife(life)
 | --- | --- | --- | --- |
 | 1 | `life` | `int32` | New life value (only applied if the character is alive). |
 
-### `setLifebarElements`
+### `setFightScreenElements`
 
 ```lua
-setLifebarElements(elements)
+setFightScreenElements(elements)
 ```
 
-Force enable/disable of lifebar elements.
+Force enable/disable of fight screen elements.
 
 **Parameters**
 
@@ -3667,13 +3667,13 @@ Force enable/disable of lifebar elements.
 | --- | --- | --- | --- |
 | 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `active` (boolean) enable lifebar drawing<br>- `bars` (boolean) main life bars<br>- `guardbar` (boolean) guard bar<br>- `hidebars` (boolean) hide bars during dialogue<br>- `match` (boolean) match info<br>- `mode` (boolean) mode display<br>- `p1ailevel`, `p2ailevel` (boolean) AI level displays<br>- `p1score`, `p2score` (boolean) score displays<br>- `p1wincount`, `p2wincount` (boolean) win count displays<br>- `redlifebar` (boolean) red life bar<br>- `stunbar` (boolean) stun bar<br>- `timer` (boolean) round timer |
 
-### `setLifebarScore`
+### `setFightScreenScore`
 
 ```lua
-setLifebarScore(p1Score, p2Score)
+setFightScreenScore(p1Score, p2Score)
 ```
 
-Set initial lifebar scores for both teams.
+Set initial fight screen scores for both teams.
 
 **Parameters**
 
@@ -3682,13 +3682,13 @@ Set initial lifebar scores for both teams.
 | 1 | `p1Score` | `float32` | Starting score for team 1. |
 | 2 | `p2Score`* | `float32` | Optional. Starting score for team 2 (defaults to 0 if omitted). |
 
-### `setLifebarTimer`
+### `setFightScreenTimer`
 
 ```lua
-setLifebarTimer(time)
+setFightScreenTimer(time)
 ```
 
-Set initial round timer value displayed on the lifebar.
+Set initial round timer value displayed on the fight screen.
 
 **Parameters**
 
