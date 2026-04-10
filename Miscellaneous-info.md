@@ -39,14 +39,14 @@ The example above works as follows. First we're starting intro storyboard via pr
 Let's say we want the final fight to be against a secret boss, but only if player has won all rounds along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
 
 ```lua
-if consecutivewins() == 7 then
+if getConsecutiveWins() == 7 then
 	if not launchFight{p2char = {"SuaveDude"}} then return end
 else
 	if not launchFight{order = 3} then return end
 end
 ```
 
-For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` Lua ["triggers"](Lua#lua_triggers)) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of launchFight function below).
+For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` Lua ["triggers"](Lua#lua_triggers)) or run actual lua code during fight to dynamically store everything you need.
 
 Above example implementation, while functional, still needs few more additions to make it work reliably in all situations.
 
@@ -57,23 +57,23 @@ Above example implementation, while functional, still needs few more additions t
 As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 
 ```lua
-if matchno() == 1 and not continue() then
+if matchNo() == 1 and not continue() then
 	launchStoryboard('chars/Karin/intro.def')
 end
 
-for i = matchno(), 4 do
+for i = matchNo(), 4 do
     if not launchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}} then return end
 end
 
-if matchno() == 5 then
+if matchNo() == 5 then
 	if not launchFight{p2char = {"Blanka"}} then return end
 end
 
-for i = matchno(), 8 do
+for i = matchNo(), 8 do
     if not launchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}} then return end
 end
 
-if matchno() == 9 then
+if matchNo() == 9 then
 	local ok = launchFight{
 		p2char = {"Sakura"},
 		exclude = {"Juni", "Juli", "Final Bison"}, --since we're not forcing single mode
@@ -81,7 +81,7 @@ if matchno() == 9 then
 	if not ok then return end
 end
 
-if matchno() == 10 then
+if matchNo() == 10 then
 	local ok = launchFight{
 		p2char = {"Juni", "Juli"},
 		p2numchars = 2, --prevents appending additional chars in case of larger default team size
@@ -101,7 +101,7 @@ launchStoryboard('chars/Karin/ending.def')
 setMatchNo(-1)
 ```
 
-While this may seem overwhelming at first, keep in mind that usually your code can be reused among different characters with very little changes. For example adopting above Karin arcade path to [every other SFA3 character](https://streetfighter.fandom.com/wiki/List_of_rival_battles#Street_Fighter_Alpha_3) is a matter of changing rival names and in some cases removing or swapping Juni/Juli fight with Balrog (so it's not much work at all)
+While this may seem overwhelming at first, keep in mind that usually your code can be reused among different characters with very little changes. For example adopting above Karin arcade path to [every other SFA3 character](https://streetfighter.fandom.com/wiki/List_of_rival_battles#Street_Fighter_Alpha_3) is a matter of changing rival names and in some cases removing or swapping mid-boss opponent.
 
 Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
