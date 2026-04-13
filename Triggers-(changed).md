@@ -289,6 +289,11 @@ Returns last HitDef `redlife` value. (int)
 Returns last HitDef `score` value. (float)
 
 
+### <a name="changed_gethitvar_teamside">teamside</a> (nightly build only)
+
+Returns the `teamside` of the last HitDef that hit the player. (int)
+
+
 ### <a name="changed_gethitvar_type">type</a>
 
 Returns the value of either groundtype or airtype, depending on the character's StateType upon being hit. Such a trigger was documented in Mugen but did not work.
