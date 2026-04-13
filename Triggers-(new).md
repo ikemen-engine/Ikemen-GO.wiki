@@ -1805,6 +1805,18 @@ trigger1 = PalFXVar(add.r) != 0
   ;triggers when red has been added to the player via PalFX
 ```
 
+
+## <a name="new_parentexist">ParentExist</a> (nightly build only)
+
+Returns true if the helper's parent is still present in the game.
+
+```
+if parentExist {
+    bindToParent{}
+}
+```
+
+
 ## <a name="new_pausetime">PauseTime</a>
 
 Returns the time until the active Pause and/or SuperPause effect expires (whichever lasts longer). The non 0 value is returned only after movetime parameter of these sctrls expires (player can no longer move).
