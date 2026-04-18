@@ -4931,6 +4931,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `parentDistX`
 - `parentDistY`
 - `parentDistZ`
+- `parentExist`
 - `pauseTime`
 - `physics`
 - `playerIdExist`
