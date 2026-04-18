@@ -1437,19 +1437,19 @@ exitReplay()
 
 Exit replay mode and restore normal video settings.
 
-### `fadeInActive`
+### `fadeActive`
 
 ```lua
-fadeInActive()
+fadeActive()
 ```
 
-Check whether the global fade-in effect is active.
+Check whether any global motif fade is active.
 
 **Returns**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `active` | `boolean` | `true` if a fade-in is currently running. |
+| `active` | `boolean` | `true` if fade-in or fade-out is currently running. |
 
 ### `fadeInInit`
 
@@ -1465,20 +1465,6 @@ Initialize a `Fade` object using motif fade-in settings.
 | --- | --- | --- | --- |
 | 1 | `fade` | `Fade` | Fade userdata to initialize. |
 
-### `fadeOutActive`
-
-```lua
-fadeOutActive()
-```
-
-Check whether the global fade-out effect is active.
-
-**Returns**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `active` | `boolean` | `true` if a fade-out is currently running. |
-
 ### `fadeOutInit`
 
 ```lua
@@ -1493,30 +1479,13 @@ Initialize a `Fade` object using motif fade-out settings.
 | --- | --- | --- | --- |
 | 1 | `fade` | `Fade` | Fade userdata to initialize. |
 
-### `fadeColor`
+### `fadeSkip`
 
 ```lua
-fadeColor(mode, startFrame, length, r, g, b)
+fadeSkip()
 ```
 
-Draw a timed screen fade overlay.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `mode` | `string` | Fade mode: `"fadein"` or `"fadeout"`. |
-| 2 | `startFrame` | `int32` | Frame on which the fade starts. |
-| 3 | `length` | `float64` | Fade duration used in the alpha interpolation. |
-| 4 | `r`* | `int32` | Optional. Default: `0`. Red component. Custom color is only applied when `r`, `g`, and `b` are all provided. |
-| 5 | `g`* | `int32` | Optional. Default: `0`. Green component. |
-| 6 | `b`* | `int32` | Optional. Default: `0`. Blue component. |
-
-**Returns**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `active` | `boolean` | `true` while the fade is scheduled or active, `false` when finished. |
+Immediately stop any running global motif fade.
 
 ### `fileExists`
 
