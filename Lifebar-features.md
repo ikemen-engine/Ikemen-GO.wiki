@@ -108,6 +108,12 @@ font assigned like this replaces default *counter.font* or *text.font* element, 
 
 Works just like turns mode pX.teammate.ko, with an overlay rendered on top of the defeated party member.
 
+
+### <a name="existing_face_leaderontop">leaderOnTop</a> (nightly build only)
+
+Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
+
+
 ### <a name="existing_face_palshare">Palette share</a>
 
 `pX.face.palshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, WinMugen and MUGEN 1.0 behavior)
@@ -115,6 +121,7 @@ Works just like turns mode pX.teammate.ko, with an overlay rendered on top of th
 ### <a name="existing_face_palfxshare">PalFX share</a>
 
 `pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behavior)
+
 
 ## <a name="existing_files">[Files]</a>
 
@@ -165,6 +172,12 @@ Parameters are used to shift from one sprite/animation (front and mid elements) 
 
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
+
+
+### <a name="existing_lifebar_leaderontop">leaderOnTop</a> (nightly build only)
+
+Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
+
 
 ### <a name="existing_lifebar_warn">Lifebar warning range and element</a>
 
@@ -241,6 +254,13 @@ spr / anim added like this replaces default *red* element, if red life value is 
 * `px.range.y`: defines a vertical range for the bar, allowing it to deplete vertically when used instead of range.x (nightly build only)
 
 
+## <a name="existing_name">[Name] *(all variants)*</a>
+
+### <a name="existing_name_leaderontop">leaderOnTop</a> (nightly build only)
+
+Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
+
+
 ## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
 
 
@@ -249,6 +269,11 @@ spr / anim added like this replaces default *red* element, if red life value is 
 In mugen `counter` element is used for printing current powerbar level. Ikemen GO unhardcodes string used by this element.
 
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with power level)
+
+
+### <a name="existing_powerbar_leaderontop">leaderOnTop</a> (nightly build only)
+
+Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
 
 
 ### <a name="existing_powerbar_shift">Front / mid element shifting</a>
