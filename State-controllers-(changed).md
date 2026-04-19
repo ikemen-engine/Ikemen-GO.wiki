@@ -1730,25 +1730,36 @@ Specifies the value to set the target's z-velocity to.
 
 Zoom was a beta feature in Mugen 1.1. It is a fully functional state controller in Ikemen GO.  
 
+
 ### <a name="changed_zoom_camerabound">CameraBound</a>
 
 If set to 1, the zoom position is restricted to the current camera position. Defaults to 1.
 
+
+### <a name="changed_zoom_endlag">EndLag</a> (nightly build only)
+
+Like the `lag` parameter, but it applies after the Zoom effect ends.
+
+
 ### <a name="changed_zoom_lag">Lag</a>
 
-Controls the smoothing effect for camera position and scale transitions during zoom, with smaller values leading to quicker adjustments and larger values causing more gradual changes. Defaults to 0 (camera snaps instantly)
+Controls the smoothing effect for camera position and scale transitions during zoom, with smaller values leading to quicker adjustments and larger values causing more gradual changes. Valid values are between 0 and 1. Defaults to 0, which makes the camera snap instantly.
+
 
 ### <a name="changed_zoom_pos">Pos</a>
 
 The position on screen to bind the zoom, relative to the center of the screen. A value of Pos X, Pos Y will zoom in on P1.
 
+
 ### <a name="changed_zoom_scale">Scale</a>
 
 The camera zoom factor as a float. Values greater than 1 zoom in, while values between 0 and 1 zoom out. For example, a value of 2 doubles the size of the sprites.
 
+
 ### <a name="changed_zoom_stagebound">StageBound</a>
 
 If set to 1, the zoom position is restricted to the stage boundaries. Defaults to 1.
+
 
 ### <a name="changed_zoom_time">Time</a>
 
