@@ -893,6 +893,10 @@ Details:
 * `pausetime`: Returns the time that the game is under the effect of `Pause`. (int)
 * `slowtime`: Returns the time that the game is under the effect of KO slowdown. (int)
 * `superpausetime`: Returns the time that the game is under the effect of `SuperPause`. (int)
+* `persistrounds`: Returns `1` if the round persist flag is active. (int)
+* `persistlife`: Returns `1` if the life persist flag is active. (int)
+* `persistmusic`: Returns `1` if the music persist flag is active. (int)
+* `hidebars`: Returns `1` if the hidebars flag is active. (int)
 
 Example:  
 ```ini
