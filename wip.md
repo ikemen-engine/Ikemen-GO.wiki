@@ -343,6 +343,17 @@ Called once for each side during `start.f_selectReset()`.
 
 Use this to reset module-owned side state.
 
+### `start.f_selectChallenger.resume`
+
+> Format: `hook.add("start.f_selectChallenger.resume", name, func)`  
+>  
+> Callback arguments:  
+> `resume` = table Resume snapshot that will be restored.  
+> `winnerSide` = int Winning side from challenger match.  
+> `challengerState` = table Challenger select state snapshot.  
+
+Lets modules preserve additional winner-side state when a challenger interrupts arcade flow and control returns to the resumed run.
+
 ### `start.f_selectMode.luaPath`
 
 > Format: `hook.add("start.f_selectMode.luaPath", name, func)`  
@@ -496,19 +507,6 @@ Called through `hook.runFirst()`.
 Return a value to override the default between-match life recovery formula.
 
 Return `nil` to keep default behavior.
-
-## <a name="hook_list_challenger">Challenger resume hook</a>
-
-### `start.f_selectChallenger.resume`
-
-> Format: `hook.add("start.f_selectChallenger.resume", name, func)`  
->  
-> Callback arguments:  
-> `resume` = table Resume snapshot that will be restored.  
-> `winnerSide` = int Winning side from challenger match.  
-> `challengerState` = table Challenger select state snapshot.  
-
-Lets modules preserve additional winner-side state when a challenger interrupts arcade flow and control returns to the resumed run.
 
 ## <a name="hook_list_challenger">Post-match screen hooks</a>
 
