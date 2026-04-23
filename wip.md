@@ -136,7 +136,27 @@ hook.stop("main.f_default", "mymodule_defaults")
 
 Below is the list of hook entry points currently exposed by default scripts.
 
-## <a name="hook_list_general">General loop hooks</a>
+## <a name="hook_list_general">General hooks</a>
+
+### `launchFight`
+
+> Format: `hook.add("launchFight", name, func)`  
+>  
+> Callback arguments:  
+> `common` = table Temporary Common lists for this match.  
+> `t` = table Resolved `launchFight()` data.  
+> `data` = table Original argument table passed to `launchFight()`.  
+
+Called right before `start.f_selectLoading()` / `loadStart()`.
+
+This hook can modify `common` in place. It is the correct place to append per-match `Common.*` entries from Lua.
+
+```lua
+hook.add("launchFight", "my_common_lua", function(common)
+	common.lua = common.lua or {}
+	table.insert(common.lua, "external/mods/my_module/common.lua")
+end)
+```
 
 ### `loop`
 
@@ -282,28 +302,6 @@ Useful for parsing custom module parameters.
 Called after default select.def option values are assigned.
 
 Useful for injecting fallback values when custom options are missing.
-
-## <a name="hook_list_launch">Match launch hooks</a>
-
-### `launchFight`
-
-> Format: `hook.add("launchFight", name, func)`  
->  
-> Callback arguments:  
-> `common` = table Temporary Common lists for this match.  
-> `t` = table Resolved `launchFight()` data.  
-> `data` = table Original argument table passed to `launchFight()`.  
-
-Called right before `start.f_selectLoading()` / `loadStart()`.
-
-This hook can modify `common` in place. It is the correct place to append per-match `Common.*` entries from Lua.
-
-```lua
-hook.add("launchFight", "my_common_lua", function(common)
-	common.lua = common.lua or {}
-	table.insert(common.lua, "external/mods/my_module/common.lua")
-end)
-```
 
 ## <a name="hook_list_select">Select screen / team menu hooks</a>
 
