@@ -10,11 +10,15 @@ There are 3 ways to load external modules. Modules are loaded after all default 
 2. Paths to Lua files can be added through `Common.Modules` in config.
 3. A screenpack can load its own Lua file from `[Files]` via `module = path_to_lua_file`.
 
+A module directory can also contain a `+system.def` file. If present, it will be appended to the main `system.def`, making it possible to add screenpack definitions from the module itself.
+
+This should only be used for official motif parameters recognized by the engine. For new custom parameters, it is recommended to keep them in a dedicated `.def` or `.json` file and load them through dedicated embedded Lua helper functions. The goal is for modules to stay self-contained and work standalone.
+
 Since external modules are loaded after default scripts, while still having access to everything initialized before them, they are portable and easy to share. They also avoid the problem of engine updates overwriting local edits.
 
 Keep in mind however that modules are not guaranteed to stay forward compatible between stable releases. Functions, tables and script flow may change over time. The more intrusive the module is, the higher the chance that it will stop working after an update.
 
-Because of this, it is usually better to target stable releases instead of trying to keep complex modules in sync with nightly builds. Nightly Lua scripts can change often, so maintaining compatibility there tends to require more work.
+Because of this, it is usually better to target stable releases instead of trying to keep complex modules in sync with nightly builds.
 
 Whenever possible, prefer hooks over direct overwrites. Hook-based extensions are usually easier to maintain and less likely to break than replacing large parts of default logic.
 
