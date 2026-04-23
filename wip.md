@@ -285,8 +285,7 @@ Useful for resolving custom file fields.
 >  
 > Callback arguments:  
 > `t_selOptions` = table Parsed select.def options table.  
-> `line` = string Original line.  
-> `lineCase` = string Lowercased version of the line.  
+> `lineCase` = string Lowercased version of the parsed line.  
 
 Called for each `[Options]` line in `select.def`.
 
