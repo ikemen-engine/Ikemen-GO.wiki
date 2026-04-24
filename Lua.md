@@ -2250,7 +2250,7 @@ Get detailed information about a character slot.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `info` | `table` | A table:<br>- `name` (string) character display name<br>- `author` (string) author string<br>- `def` (string) definition file path<br>- `sound` (string) sound file path<br>- `intro` (string) intro def path<br>- `ending` (string) ending def path<br>- `arcadepath` (string) arcade path override<br>- `ratiopath` (string) ratio path override<br>- `localcoord` (float32) base localcoord width<br>- `portraitscale` (float32) scale applied to portraits<br>- `cns_scale` (float32[]) scale values from the CNS configuration<br>- `pal` (int32[]) available palette numbers (at least `{1}`)<br>- `pal_defaults` (int32[]) default palette numbers (at least `{1}`)<br>- `pal_keymap` (table) palette key remaps, indexed by original palette slot |
+| `info` | `table` | A table:<br>- `name` (string) character display name<br>- `author` (string) author string<br>- `def` (string) definition file path<br>- `sound` (string) sound file path<br>- `intro` (string) intro def path<br>- `ending` (string) ending def path<br>- `arcadepath` (string) arcade path override<br>- `localcoord` (float32) base localcoord width<br>- `portraitscale` (float32) scale applied to portraits<br>- `cns_scale` (float32[]) scale values from the CNS configuration<br>- `pal` (int32[]) available palette numbers (at least `{1}`)<br>- `pal_defaults` (int32[]) default palette numbers (at least `{1}`)<br>- `pal_keymap` (table) palette key remaps, indexed by original palette slot |
 
 ### `getCharMovelist`
 
@@ -3093,7 +3093,7 @@ Check whether resources are currently being loaded.
 ### `loadIni`
 
 ```lua
-loadIni(filename)
+loadIni(filename, normalizeSections, keepMeta)
 ```
 
 Load an INI file and convert it to a nested Lua table.
@@ -3103,6 +3103,8 @@ Load an INI file and convert it to a nested Lua table.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `filename` | `string` | INI file path. |
+| 2 | `normalizeSections`* | `boolean` | Optional. Default: `true`. If `true`, section names are normalized: leading/trailing whitespace removed, letters lowercased, internal whitespace collapsed to `_`. |
+| 3 | `keepMeta`* | `boolean` | Optional. Default: `false`. If `true`, each nested table receives an `__order` array preserving INI key order, and scalar values promoted to parent tables are preserved as `__value`. |
 
 **Returns**
 
@@ -3847,6 +3849,21 @@ Save current game options to file.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `path`* | `string` | Optional. Config file path. Defaults to the current config's `Def` path. |
+
+### `saveIni`
+
+```lua
+saveIni(iniTable, filename)
+```
+
+Save a Lua table to an INI file.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `iniTable` | `table` | Table of sections to save. Each top-level key is the section name and each value must be a table. Nested tables inside a section are flattened using dotted keys. Array-like tables are saved as comma-separated lists. |
+| 2 | `filename` | `string` | Output INI file path. |
 
 ### `saveState`
 
@@ -5459,7 +5476,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `projGuardedTime`
 - `projHitTime`
 - `projVar`
-- `ratioLevel`
 - `receivedDamage`
 - `receivedHits`
 - `redLife`
