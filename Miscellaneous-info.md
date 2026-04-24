@@ -15,10 +15,7 @@ Functionality-wise, this feature makes front ends like [Mugen Story Mode](https:
 Custom arcade paths can be assigned via character's DEF file [Arcade] section (path file relative to folder of character) and/or as select.def character's parameter (path file relative to game folder), using this format:
 ```ini
 arcadepath = path_to_lua_file
-ratiopath = path_to_lua_file
 ````
-
-`ratiopath` parameter is assigned if p2 team mode has been set to *ratio* (select.def *arcade.ratiomatches* settings, if not set), for other p2 team modes `arcadepath` parameter is used instead (or select.def *arcade.maxmatches* / *team.maxmatches* settings, if parameter is not set).
 
 Story mode arcs can be assigned via select.def, under *[StoryMode]* section. Refer to select.def distributed with engine for more information.
 
@@ -193,8 +190,6 @@ Quick VS Options:
 * `-p<n>.power <power>`: Sets player n's power to *\<power\>*
 * `-p<n>.life <life>`: Sets player n's life to *\<life\>*
 * `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to *\<lifeMax\>*
-* `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](Miscellaneous-Info/#ratio) to *\<lifeRatio\>*
-* `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](Miscellaneous-Info/#ratio) to *\<attackRatio\>*
 * `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](Miscellaneous-Info/#dizzy) to *\<dizzyPoints\>*
 * `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](Miscellaneous-Info/#guardbreak) to *\<guardPoints\>*
 * `-p<n>.input <pn>`: Sets player n's controls to use *\<pn\>*'s input settings
@@ -783,31 +778,6 @@ Rankings are displayed in following situations:
 - in modes that can be "cleared" when there are no more matches left (either due to losing and not having any credits left, or finishing whole mode), after results screen
 - as part of the [attract mode](Miscellaneous-Info/#attract) loop
 - by pressing start button when any of the modes that produces rankings is higlighted in main menu (needs at least 1 hiscore data already logged, key can be changed or disabled via `menu.hiscore.key` parameter under screenpack *[Title Info]*)
-
-# <a name="ratio">Ratio Team mode</a>
-
-New team mode option that works exactly the same as Ratio Battle team mode in Capcom VS SNK 2:
-
->Ratio mode allows each team to select up to 3 characters and distribute 4 "ratio levels" amongst them, which affects character's life and damage (percentages adjustable in options). On Team selection screen, when Ratio mode is highlighted, you can hit Left or Right to switch between all the possible ratio configurations. Life regeneration between rounds uses values set for Turns and Survival modes (adjustable in options).  
->  
->Default values:  
->Ratio 1: Health: -20% Damage: -18%  
->Ratio 2: Health:  +0% Damage:  +0%  
->Ratio 3: Health: +17% Damage: +17%  
->Ratio 4: Health: +40% Damage: +30%  
->  
->Like in CVS2, arcade ratio mode works differently then standard arcade, supporting uneven team counts between fights. Refer to select.def distributed with the engine for more info.  
-
-*TeamMode* trigger recognizes this mode as "Turns". *RatioLevel* trigger can be used to return the character's ratio level (from 1 to 4, if the ratio level is set, otherwise it returns 0).
-
-To enable Ratio Mode option add following line to screenpack DEF file, under [Select Info]:
-```ini
-teammenu.itemname.ratio = Ratio ;or other name that you want to display in team selection screen
-```
-
-You will also need to assign icon elements for all possible ratio combinations to be displayed in the team selection screen (refer to default system.def file distributed with the engine for a reference)
-
-In order to display ratio level during match lifebar needs to be updated, as explained in lifebar [[Ratio]](Lifebar-features/#new_ratio) section documentation.
 
 # <a name="redlife">Red Life mechanics</a>
 
