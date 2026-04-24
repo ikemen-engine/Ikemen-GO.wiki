@@ -178,10 +178,6 @@ New game modes can be added via external modules. In [this repository](https://g
 * `turnsrecoverybonus`: Turns Recovery Bonus
 * `minturns`: Min Turns Chars
 * `maxturns`: Max Turns Chars
-* `ratiorecoverybase`: Ratio Recovery Base
-* `ratiorecoverybonus`: Ratio Recovery Bonus
-* `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
-* `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
 * `gl32`: OpenGL 3.2 Renderer
 * `gl21`: OpenGL 2.1 Renderer
 * `vk13`: Vulkan 1.3 Renderer
