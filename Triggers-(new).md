@@ -2075,23 +2075,6 @@ pos = RandomRange(-300, 600), 0
 ```
 
 
-## <a name="new_ratiolevel">RatioLevel</a>
-
-Returns the character's ratio level: from 1 to 4, if the level is set, otherwise it returns 0.
-
->Format:  
->RatioLevel  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = RatioLevel > 0
-```
-
 ## <a name="new_receiveddamage">ReceivedDamage</a>
 
 Returns the total damage dealt by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
