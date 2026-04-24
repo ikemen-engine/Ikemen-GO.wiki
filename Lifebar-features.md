@@ -666,15 +666,6 @@ Allows to render lifebar element that should be unique for particular game mode.
 
 Where `modeName` prefix should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
-## <a name="new_ratio">[Ratio]</a>
-
-Controls ratio mode icons rendering (visible only when ratio team mode is selected). Supported parameters:
-
-* `pX.pos`: x, y coordinates
-* `pX.levelY`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
-
-where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, level3, level4)
-
 ## <a name="new_score">[Score]</a>
 
 Controls score counter element rendering (used by default in modes like Arcade, Score Challenge). Supported parameters:
