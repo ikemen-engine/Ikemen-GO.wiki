@@ -270,6 +270,17 @@ Called after restoring default option values.
 
 Useful for resetting module-owned config values.
 
+### `options.save`
+
+> Format: `hook.add("options.save", name, func)`  
+>  
+> Callback arguments:  
+> `reload` = bool Whether saving this options change will reload the engine.  
+
+Called from `options.f_saveCfg()` after the main config file is saved and before any reload is triggered.
+
+Useful for external modules that keep their own config files and should save them only when the user chooses to save settings from the Options menu.
+
 ## <a name="hook_list_select">Character / select.def hooks</a>
 
 ### `main.f_addChar.files`
