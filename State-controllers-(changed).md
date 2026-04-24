@@ -627,6 +627,13 @@ Sets the element where the explod's animation should start. Defaults to 1.
 This parameter lets a explod use the specified animation from another character. Defaults to own playerno.
 
 
+### <a name="changed_explod_hideonpausemenu">HideOnPauseMenu</a> (nightly build only)
+
+>hideonpausemenu = *bvalue* (boolean int)  
+
+This parameter hides the explod when pause menu is active. Defaults to 0.
+
+
 ### <a name="changed_explod_spriteplayerno">SpritePlayerNo</a> (nightly build only)
 
 >spriteplayerno = *playerno* (int)  
