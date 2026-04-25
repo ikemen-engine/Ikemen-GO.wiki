@@ -38,9 +38,30 @@ Starting from the latest nightly, text elements that use sprite fonts (sff or fn
 round.default.palfx.mul = 256, 64, 64
 ```
 
-### <a name="texts_angle">Angle for texts </a>(nightly build only)
 
-Starting from the latest nightly, text elements that use sprite fonts (sff or fnt) also support Angle
+### <a name="existing_all_prefix_opperators">Prefix operators</a> (nightly build only)
+
+Parameters starting with "pX" or "teamX" can now use `*` and `|` operators, allowing the same parameter to be used by multiple players.  
+The `*` (any) operator will apply the parameter to all players/teams, while the `|` (or) operator will do it for the specified ones only. See examples.
+
+*Example:*
+
+```
+;p1.bg0.anim = 10
+;p3.bg0.anim = 10
+;p5.bg0.anim = 10
+;p7.bg0.anim = 10
+p1|p3|p5|p7.bg0.anim = 10
+
+;team1.text.layerno = 2
+;team2.text.layerno = 2
+team*.text.layerno = 2
+```
+
+
+### <a name="existing_all_text_angle">Text angle</a> (nightly build only)
+
+Text elements now also support angle parameters.
 
 *Example:*
 
