@@ -5501,6 +5501,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `screenWidth`
 - `selfAnimExist`
 - `selfStateNoExist`
+- `shader`
 - `sign`
 - `soundVar`
 - `spriteVar`
