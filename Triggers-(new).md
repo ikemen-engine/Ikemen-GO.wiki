@@ -709,7 +709,7 @@ Returns the specified explod parameter. Use -1 for ID to iterate over all explod
 >Expression 2  
 >  
 >param  
->Valid values are accel x, accel y, anim, animelem, animelemtime, angle, angle x, angle y, bindtime, facing, drawpal group, drawpal index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, sprpriority, time, vel x, vel y  
+>Valid values are accel x, accel y, anim, animelem, animelemtime, angle, angle x, angle y, bindid, bindtime, facing, drawpal group, drawpal index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, sprpriority, time, vel x, vel y  
 >  
 >Return type:  
 >int or float  
