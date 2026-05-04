@@ -665,7 +665,7 @@ Note: This state controller was briefly named `ModifyChar` during development. A
 >teamside = *side* (int)  
 >Changes the character's team side.  
 >  
->helperID = *id* (int)  
+>helpervar.ID = *id* (int)  
 >Changes a helper's helper ID.  
 >  
 >helpername = *name* (string)  
