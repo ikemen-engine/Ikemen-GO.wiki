@@ -1634,8 +1634,8 @@ Apply certain deformations to the char's sprite.
 >At least one of the optional parameters  
 >  
 >Optional parameters:  
->window = *x, y, width, height* (float, float, float, float)  
->The window parameter forms a rectangle relative to the char, outside of which pixels will not be drawn.  
+>window = *x1, y1, x2, y2* (float, float, float, float)  
+>The window parameter forms a rectangle (similar to clsn) relative to the char, outside of which pixels will not be drawn.  
 >  
 >xshear = *xshear* (float)  
 >Specifies the amount of horizontal shearing to apply to the char. Defaults to 0.  
