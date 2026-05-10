@@ -923,6 +923,12 @@ If set to 1, the helper will be affected by increased KO Velocity (defeated char
 A helper with this parameter will have its collision box scale be based on its own `size.xscale` and `size.yscale` constants rather than its root's.
 
 
+### <a name="changed_helper_ownprojectile">OwnProjectile</a> (nightly build only)
+
+A helper with this parameter can own its own projectiles instead of the root player.  
+Note: If a helper is destroyed while a projectile is still active, the orphaned projectile loses its ability to interact with other players.
+
+
 ### <a name="changed_helper_preserve">Preserve</a>
 
 If set to 1, the helper won't be destroyed after skipping round 1 intro and will move over to the next round, just like normal player. Defaults to 0.
@@ -1203,11 +1209,20 @@ Specifies which of the player's sound channels the guardsound should play on. If
 
 Specifies which of the player's sound channels the hitsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
+
+### <a name="changed_hitdef_ignorereversaldef">ignorereversaldef</a> (nightly build only)
+
+>ignorereversaldef = *value* (bool)
+
+If set to 1, this HitDef will ignore any active ReversalDef on the opponent, hitting them normally. Defaults to 0.
+
+
 ### <a name="changed_hitdef_keepstate">keepstate</a> (nightly build only)
 
 >keepstate = *value* (bool)
 
 If set to 1, the hit will apply effects (damage, hitpause, etc.) but the opponent will not change to a gethit state. Defaults to 0.
+
 
 ### <a name="changed_hitdef_mindist">maxdist (changed)</a> (nightly build only)
 
@@ -1225,20 +1240,15 @@ This parameter now takes a third value. It specifies the Z mindist.
 This parameter allows you to choose whether or not a HitDef will miss if it would be overridden(HitOverride), by default, it missing only if P1StateNo, P2StateNo, or P2GetP1State is specified.
 P1StateNo and P2StateNo both do not apply if the hit is overridden.
 
-### <a name="changed_hitdef_ignorereversaldef">ignorereversaldef</a> (nightly build only)
-
->ignorereversaldef = *value* (bool)
-
-If set to 1, this HitDef will ignore any active ReversalDef on the opponent, hitting them normally. Defaults to 0.
-
-### <a name="changed_hitdef_snap">snap (changed)</a> (nightly build only)
-
-This parameter now actually uses the third value. It specifies the P2 Pos Z.
-snap takes 4 arguments the 4th one being snaptime.
 
 ### <a name="changed_hitdef_nochainid">nochainID (changed)</a> (nightly build only)
 
 This parameter now accepts up to 8 values, up from 2. 
+
+
+### <a name="changed_hitdef_p1sprpriority">p1sprpriority</a> (nightly build only)
+
+In Mugen, the default value for this parameter was not intuitive and often became a problem. In Ikemen, it defaults to no change.
 
 
 ### <a name="changed_hitdef_p2clsncheck">p2clsncheck</a> (nightly build only)
@@ -1258,6 +1268,11 @@ This parameter prevents a hit from happening if the enemy lacks a particular typ
 Note: All Mugen characters were created on the assumption that lacking `Clsn2` makes them invulnerable. Therefore, if a character is designed for compatibility with other Mugen characters, this parameter should be used when checking hits against other types of collision boxes.  
 
 
+### <a name="changed_hitdef_p2sprpriority">p2sprpriority</a> (nightly build only)
+
+See `p1sprpriority`.
+
+
 ### <a name="changed_hitdef_redlife">redlife</a>
 
 >redlife = *hit_value*, *guard_value* (int)  
@@ -1270,6 +1285,12 @@ Specifies the amount of red life to give P2 if this HitDef connects successfully
 >score = *p1_value*, *p2_value* (float)  
 
 Specifies the score value added to P1 and P2 score count.
+
+
+### <a name="changed_hitdef_snap">snap</a> (nightly build only)
+
+This parameter now actually uses the third value. It specifies the P2 Pos Z.
+`snap` takes 4 arguments the 4th one being snaptime.
 
 
 ### <a name="changed_hitdef_sparkangle">sparkangle</a>
