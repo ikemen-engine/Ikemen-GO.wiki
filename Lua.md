@@ -1,133 +1,304 @@
 # <a name="lua_general">General information</a>
 
-Ikemen GO engine is written in [golang](https://golang.org/) programming language. On top of it the engine uses [Lua](https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](https://en.wikipedia.org/wiki/Software_build).
+Ikemen GO is written in [Go](https://golang.org/). On top of the engine code, it uses [Lua](https://www.lua.org/) as an embedded scripting language. Lua scripts make it possible to adjust parts of the application after the engine has been [built](https://en.wikipedia.org/wiki/Software_build), without recompiling it.
 
-Among others, Lua scripts are responsible for following tasks:
-- Logic behind everything that is displayed outside fight (including screenpack logic, which controls interface rendering)
-- Features expanding match functionality: Stuff like continue screen, pause menu etc.)
-- Game modes logic: The engine is responsible for actual fighting. Who will enter the match and what to do with the match result is handled by external Lua scripts.
-- Game configuration
+Lua is used for, among other things:
 
-Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as a Mugen replacement, but for full game makers who decide to branch off to tailor the scripts to work exactly as they need (or don't mind extra work in case of code conflicts).
+* logic for screens outside the fight, including screenpack/menu flow;
+* game mode flow, such as deciding who enters a match and what happens after the match result;
+* features around match flow, such as continue screens, pause menus and post-match screens;
+* game configuration and helper logic exposed to screenpacks, modules and custom mode scripts.
 
-Following sections briefly showcase some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Article dedicated to [Arcade Paths / Story Mode arcs](Miscellaneous-Info/#arcs) also brings up the topic of external Lua scripts.
+Default Lua scripts are available in `external/script`. These files are updated and expanded between engine versions. Editing them directly is usually not recommended for normal engine users, because local changes may conflict with future updates. Direct edits are mainly useful for full-game authors who intentionally maintain their own script branch.
 
-Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article. Refer to [Lua 5.1 reference manual](http://www.lua.org/manual/5.1/) and dedicated sites specializing in teaching programming languages instead (e.g. [1](https://somedudesays.com/2019/07/lua-tutorial-basics/), [2](https://www.tutorialspoint.com/lua/)).
+For most extensions, prefer one of the supported external Lua entry points documented on this page:
+
+* [Arcade Paths / Story Mode arcs](#arcs), for custom arcade and story progression;
+* [Content unlocking](#lua_unlock), for Lua conditions in `select.def` and screenpack menus;
+* [External modules](#modules), for loading standalone Lua files without editing default scripts;
+* [Hooks](#modules_hook), for attaching module code to selected points in the default scripts.
+
+This page does not teach the Lua language itself. For Lua syntax and general programming concepts, refer to the [Lua 5.1 reference manual](http://www.lua.org/manual/5.1/) or beginner tutorials such as [Lua tutorial basics](https://somedudesays.com/2019/07/lua-tutorial-basics/) and [Tutorialspoint Lua](https://www.tutorialspoint.com/lua/).
+
+# <a name="arcs">Arcade Paths / Story Mode arcs</a>
+
+By default, Mugen and Ikemen GO provide a classic arcade mode with relatively simple progression. This is enough for traditional arcade paths, such as fighting a number of random opponents and then a boss, but it gives limited control over special cases. Standard arcade setup is mostly restricted to select.def character parameters, opponent order, maxmatches-style settings and fixed team-mode behavior.
+
+Arcade Paths / Story Mode arcs let authors write progression logic in Lua. This makes it possible to create:
+
+* character-specific arcade routes;
+* rival battles;
+* hidden bosses;
+* branching paths;
+* forced single, simul, tag or turns battles in the same run;
+* custom storyboards before, between or after matches;
+* selectable Story Mode arcs where the author decides exactly who the player controls and who they fight.
+
+Functionality-wise, this makes external front ends such as [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) unnecessary for this use case.
+
+## <a name="arcs_arcade_vs_story">Arcade paths vs. Story Mode arcs</a>
+
+Arcade paths and Story Mode arcs use the same Lua helper functions. The practical difference is how the mode starts.
+
+In an arcade path, the player normally chooses a character, team mode and team size on the select screen. Because of that, `launchFight{}` can often use default values for the player side.
+
+In Story Mode, there is no normal select screen. There is no default player character, team mode, team size, or character switching after continue. For that reason, Story Mode scripts should usually define the player side explicitly with `launchFight` arguments such as `p1char`, `p1teammode` and `p1numchars`, just like they define the opponent side.
+
+## <a name="arcs_basics">Assigning a path</a>
+
+Custom arcade paths can be assigned in either of these ways:
+
+* in a character DEF file, under the `[Arcade]` section, with a path relative to the character folder;
+* in `select.def`, as a character parameter, with a path relative to the game folder.
+
+Format:
+
+```ini
+arcadepath = path_to_lua_file
+```
+
+Story Mode arcs are assigned in `select.def`, under the `[StoryMode]` section. Refer to the `select.def` distributed with the engine for a working example and the available parameters.
+
+## <a name="arcs_simple_example">Simple arcade path</a>
+
+The following example recreates a simple Mugen-style arcade order: an intro storyboard, six random order-1 fights, one order-2 fight, one order-3 fight, then an ending storyboard.
+
+```lua
+launchStoryboard('chars/kfm/intro.def')
+
+for i = 1, 6 do
+	if not launchFight{} then return end
+end
+
+if not launchFight{order = 2} then return end
+if not launchFight{order = 3} then return end
+
+launchStoryboard('chars/kfm/ending.def')
+setMatchNo(-1)
+```
+
+`launchStoryboard` starts a storyboard. `launchFight` starts a match and returns `false` when the script should stop, for example after losing without continuing or when the mode flow is interrupted.
+
+`setMatchNo(-1)` marks the run as cleared. Use it before ending a completed route so that clear-related behavior, such as credits and hiscore appending, can run.
+
+## <a name="arcs_conditions">Conditional fights and branching</a>
+
+Lua can decide what happens next based on match results or other available data. For example, this code sends the player to a secret boss only if they reached seven consecutive wins. Otherwise, it uses a normal order-3 opponent.
+
+```lua
+if getConsecutiveWins(1) == 7 then
+	if not launchFight{p2char = {"SuaveDude"}} then return end
+else
+	if not launchFight{order = 3} then return end
+end
+```
+
+For simple post-match checks, helper functions and Lua trigger functions are usually enough. For more complicated conditions, such as counting perfect rounds or custom story flags, store the needed data during the fight. This can be done with character variables, fvars, maps, or Lua code executed during the match through the `lua` argument of `launchFight`.
+
+Lua trigger functions such as `var`, `fvar` and `map` are listed in the [Lua triggers](#functions_triggers) section.
+
+## <a name="arcs_reliable_paths">Writing reliable paths</a>
+
+A basic path can work with only a few `launchFight` calls, but real arcade paths should account for common edge cases.
+
+First, exclude special opponents from random pools when needed. For example, if a rival or boss has the same order as regular characters, they can appear randomly unless excluded:
+
+```lua
+launchFight{exclude = {"Blanka", "Sakura", "Final Bison"}}
+```
+
+Second, use `matchNo()` when the script must resume from the correct point. This matters when continuing a run, or when the selected character can change after continue and the new character has a different arcade path. Since the Lua file is read from the beginning, each section should check whether it still applies to the current match number.
+
+Third, always stop the script when `launchFight` returns `false`:
+
+```lua
+if not launchFight{} then return end
+```
+
+Fourth, call `setMatchNo(-1)` when the route is fully cleared. Without this, the engine will not treat the route as completed.
+
+## <a name="arcs_sfa3_example">Street Fighter Alpha 3-style example</a>
+
+The following example recreates a Street Fighter Alpha 3-style route for Karin. It includes random opponents, rival fights, a forced simul fight and a final boss. It also supports resuming correctly from the current match number.
+
+```lua
+if matchNo() == 1 and not continued() then
+	launchStoryboard('chars/Karin/intro.def')
+end
+
+for i = matchNo(), 4 do
+	if not launchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}} then return end
+end
+
+if matchNo() == 5 then
+	if not launchFight{p2char = {"Blanka"}} then return end
+end
+
+for i = matchNo(), 8 do
+	if not launchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}} then return end
+end
+
+if matchNo() == 9 then
+	local ok = launchFight{
+		p2char = {"Sakura"},
+		exclude = {"Juni", "Juli", "Final Bison"}, -- since single mode is not forced
+	}
+	if not ok then return end
+end
+
+if matchNo() == 10 then
+	local ok = launchFight{
+		p2char = {"Juni", "Juli"},
+		p2numchars = 2, -- prevents extra characters being appended by default team size
+		p2teammode = "simul",
+	}
+	if not ok then return end
+end
+
+local ok = launchFight{
+	p2char = {"Final Bison"},
+	p2teammode = "single",
+}
+if not ok then return end
+
+launchStoryboard('chars/Karin/ending.def')
+setMatchNo(-1)
+```
+
+Although this may look complex at first, most path scripts can be reused between characters with only small changes, such as replacing rival names or mid-bosses.
+
+## <a name="arcs_tips">Tips</a>
+
+* Start with a simple linear route, then add branching once the basics work.
+* Keep rival and boss names in local tables if several characters share the same route structure.
+* Use `matchNo()` around storyboards and fixed fights so a continued run does not replay cleared events.
+* Use `exclude` to keep bosses, rivals or unlockable characters out of normal random pools.
+* For Story Mode arcs, explicitly assign `p1char` and related p1 options instead of relying on select-screen defaults.
+* Use [Troubleshooting scripts](#lua_troubleshooting) when testing conditions or match data.
 
 # <a name="lua_unlock">Content unlocking</a>
 
-Current iteration of Lua scripts support in-game unlocking of characters, stages and game modes via optional *select.def* and screenpack parameters.
+Lua can be used to unlock characters, stages and game modes through optional `select.def` and screenpack parameters.
 
-**Character unlocking**
+## <a name="lua_unlock_characters">Character unlocking</a>
 
-Characters locked via *select.def* `hidden` parameter can be unlocked using `unlock` parameter assigned in the same line. Everything that follows *unlock* parameter is treated as pure Lua code (which means it has to be very last parameter in line). Lua code condition is executed each time the mode is initiated and upon returning to main menu. It should return boolean data type. If the code evaluates to boolean *true* the character locked via select.def *hidden* parameter becomes selectable. If the character has been unlocked, but later on the condition returns *false*, such character becomes locked again.
+Characters hidden with the `hidden` select.def parameter can be unlocked with an `unlock` parameter on the same line.
 
-***example 1***
+Everything after `unlock =` is treated as Lua code. Because of that, `unlock` must be the last parameter in the line. The code is executed each time the mode is initiated and when returning to the main menu. It should return a boolean value.
 
-Below is an example of unlocking SuaveDude character based on data gathered during matches (by default used for generating hiscores).
+If the code returns `true`, the hidden character becomes selectable. If the character was previously unlocked but the condition later returns `false`, the character becomes locked again.
 
-When the game is started, data present within *saves/stats.json* file is read into a Lua [table](https://www.tutorialspoint.com/lua/lua_tables.htm) called `stats` (table structure is the same as in json file). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition (pasted right after `unlock =` parameter in *select.def* line that adds hidden character) can look for example as follows:
+### Example: unlock after clearing arcade once
+
+When the game starts, data from `saves/stats.json` is loaded into a Lua table named `stats`. The following condition unlocks a character after arcade mode has been cleared at least once:
 
 ```lua
 stats.modes ~= nil and stats.modes.arcade ~= nil and stats.modes.arcade.clear >= 1
 ```
-Above code will return *true* if condition is met, unlocking SuaveDude as a result, or *false* if player has not finished arcade mode at least once or deleted old *stats.json* file. Appropriate table existence checks are needed before reading the value - otherwise script execution would crash if the subtable is missing)
 
-***example 2***
+The table checks are needed because reading a missing subtable would produce a Lua error.
 
-Let's say we want to make SuaveDude available in all modes, but not in "Boss Rush". In such case the unlock condition can look like this (using one of the functions that returns the same data as [GameMode](Triggers/#new_gamemode) trigger)
+### Example: hide from one mode
+
+This condition makes a character available in all modes except `bossrush`:
+
 ```lua
-gamemode() ~= "bossrush"
+gameMode() ~= "bossrush"
 ```
 
-***example 3***
+### Example: allow unlocks during netplay
 
-Due to how [online play](Miscellaneous-Info/#netplay_general) works (only inputs being sent over, which means both players essentially need the same game, including exactly the same looking and behaving select screens), having additional condition that ensures that characters and stages are unlocked during netplay is recommended. `network()` function returns *true* only in online modes, so it can be used for this purpose, for example like this:
+Online play sends only inputs, so both players should generally have the same select screen. For that reason, it is recommended to make hidden characters and stages available during netplay:
+
 ```lua
-(--[[here goes normal condition for unlocking, like in example 1 and 2]]) or network()
+(--[[ normal unlock condition here ]]) or netPlay()
 ```
 
-***example 4***
+### Example: move complex logic to a function
 
-As explained in *select.def*, character parameters are defined in the same line as the character itself, which limits complexity of code that can be written there. For this reason, for more complicated conditions, it's worth to prepare Lua [function](https://www.tutorialspoint.com/lua/lua_functions.htm) (loaded via [external modules](Miscellaneous-Info/#lua_modules) functionality) and call it instead.
+Since character parameters are written on one line in `select.def`, complicated conditions are easier to maintain in an external module:
 
 ```lua
---function declared via external module
-function myFunction(myArgument)
-  --any Lua code goes here. The function should return boolean data type (true or false)
+-- function declared in an external module
+function myUnlockCondition(myArgument)
+	-- Any Lua code goes here.
+	-- Return true to unlock or false to keep locked.
 end
 ```
 
-**Stage unlocking**
+Then call the function from the `unlock` parameter.
 
-As above but the select.def `unlock` parameter is assigned as stage parameter.
+## <a name="lua_unlock_stages">Stage unlocking</a>
 
-**Game Mode unlocking**
+Stage unlocking works the same way as character unlocking. Assign an `unlock` parameter as a stage parameter in `select.def`. The condition should return `true` when the stage should be available.
 
-Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *\<itemname\>* should replaced with [itemname](Screenpack-features/#menus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden). Unlike characters and stages, game modes unlocking is runtime permanent (as soon as the mode is unlocked, the condition won't be checked again, until the game is restarted).
+## <a name="lua_unlock_modes">Game mode unlocking</a>
+
+Game modes can be locked in the screenpack DEF file under `[Title Info]` by using:
+
+```ini
+menu.unlock.<itemname> = lua_condition_here
+```
+
+Replace `<itemname>` with the menu item name associated with the mode.
+
+The value is read as Lua code. If the parameter is missing or returns `true`, the mode is visible. If it returns `false`, the mode is hidden.
+
+Unlike character and stage unlocking, game mode unlocking is runtime-permanent. Once the mode is unlocked, the condition is not checked again until the game is restarted.
 
 # <a name="modules">External modules</a>
 
-External Lua scripts (let's call them *modules*) are meant to implement features coded in Lua without directly modifying scripts distributed with the engine.
+External Lua scripts, referred to here as modules, are used to add Lua-coded features without directly modifying scripts distributed with the engine.
 
-Default Lua scripts are available in `external/script`. Since these scripts are regularly updated and expanded between versions, changes made directly to them may not be forward compatible with future engine releases. For this reason, editing default scripts directly is usually not recommended unless you intentionally maintain your own branch of the engine scripts.
+There are three ways to load external modules. Modules are loaded after default scripts, in the following order:
 
-There are 3 ways to load external modules. Modules are loaded after all default scripts, in the following order:
+1. Any `.lua` file placed in `external/mods` is loaded automatically, in alphabetical order.
+2. Lua file paths can be added through `Common.Modules` in the config.
+3. A screenpack can load its own Lua file from `[Files]` using `module = path_to_lua_file`.
 
-1. Any file with `.lua` extension placed in `external/mods` will be loaded automatically, in alphabetical order.
-2. Paths to Lua files can be added through `Common.Modules` in config.
-3. A screenpack can load its own Lua file from `[Files]` via `module = path_to_lua_file`.
+A module directory can also contain a `+system.def` file. If present, it is appended to the main `system.def`, making it possible to add screenpack definitions from the module itself.
 
-A module directory can also contain a `+system.def` file. If present, it will be appended to the main `system.def`, making it possible to add screenpack definitions from the module itself.
+Use `+system.def` only for official motif parameters recognized by the engine. For new custom parameters, prefer a dedicated `.def` or `.json` file and load it with embedded Lua helper functions. This helps modules stay self-contained and reusable.
 
-This should only be used for official motif parameters recognized by the engine. For new custom parameters, it is recommended to keep them in a dedicated `.def` or `.json` file and load them through dedicated embedded Lua helper functions. The goal is for modules to stay self-contained and work standalone.
+Since external modules are loaded after default scripts, they can access data initialized by the engine scripts while avoiding direct edits to those scripts. This makes modules easier to share and less likely to be overwritten by engine updates.
 
-Since external modules are loaded after default scripts, while still having access to everything initialized before them, they are portable and easy to share. They also avoid the problem of engine updates overwriting local edits.
+Modules are not guaranteed to stay forward compatible between stable releases. Functions, tables and script flow may change over time. The more intrusive a module is, the more likely it is to break after an update. Complex modules should usually target stable releases instead of nightly builds.
 
-Keep in mind however that modules are not guaranteed to stay forward compatible between stable releases. Functions, tables and script flow may change over time. The more intrusive the module is, the higher the chance that it will stop working after an update.
+Whenever possible, prefer [hooks](#modules_hook) over direct overwrites. Hook-based extensions are usually easier to maintain than replacing large parts of default logic.
 
-Because of this, it is usually better to target stable releases instead of trying to keep complex modules in sync with nightly builds.
+Reference modules are available here:
 
-Whenever possible, prefer hooks over direct overwrites. Hook-based extensions are usually easier to maintain and less likely to break than replacing large parts of default logic.
+[https://github.com/ikemen-engine/modules](https://github.com/ikemen-engine/modules)
 
-For reference code, see:
-https://github.com/ikemen-engine/modules
-
-This repository contains example external modules that can be used as a reference when structuring your own code, including modules that add new game modes and team mode features.
+This repository contains example modules, including modules that add new game modes and team mode features.
 
 # <a name="modules_hook">Hook system</a>
 
-The hook system lets external modules attach code to selected points in default Lua scripts without editing those scripts directly.
+The hook system lets external modules attach code to selected points in the default Lua scripts without editing those scripts directly.
 
-It is the preferred way to extend built-in scripts. Hooks do not guarantee forward compatibility, but they are usually safer and easier to maintain than directly overwriting engine functions or tables.
+Hooks are the preferred way to extend built-in scripts. They do not guarantee forward compatibility, but they are usually safer and easier to maintain than direct function or table overwrites.
 
-Hook lists are identified by string names. Some lists are provided by default by the engine, but modules can also define and use their own custom lists.
+Hook lists are identified by string names. Some lists are provided by default by the engine. Modules can also define and run their own custom hook lists.
 
 ## <a name="hook_notes">General notes</a>
 
 Hook execution order should be treated as undefined.
 
-Hooks are stored in a Lua table and iterated with `pairs()`, so modules should not rely on one hook running before another unless they handle that explicitly on their own.
+Hooks are stored in a Lua table and iterated with `pairs()`, so modules should not rely on one hook running before another unless they handle that explicitly.
 
-`hook.runFirst()` should be used only with hooks that are designed to act as overrides. Returning `nil` means "not handled", while any non-`nil` value stops further processing and is returned to the caller.
+`hook.runFirst()` should be used only with hooks designed to act as overrides. Returning `nil` means "not handled". Any non-`nil` value stops further processing and is returned to the caller.
 
-More hook entry points may be added in future.
+More hook entry points may be added in the future. If a module needs access to a place that is not currently hookable, it is usually better to request a new hook than to patch default scripts directly.
 
-If your external module needs access to a place that is not currently hookable, it is better to request a new hook than to patch default scripts directly.
-
-Hooks are the preferred extension point. Direct overwrites should be treated as a fallback for cases where no suitable hook exists.
-
-## <a name="hook_functions">Functions</a>
+## <a name="hook_functions">Hook functions</a>
 
 ### `hook.add`
 
 > Format: `hook.add(list, name, func)`  
->  
 > Required arguments:  
-> `list` = string Hook list name.  
-> `name` = string Unique entry name within this list.  
-> `func` = function Function to register.  
->  
+> `list` = string hook list name.  
+> `name` = string unique entry name within this list.  
+> `func` = function to register.  
 > Return: none  
 
 Adds a function to a hook list.
@@ -138,19 +309,17 @@ If another function with the same name already exists in the same list, it is re
 hook.add("main.f_default", "mymodule_defaults", function()
 	main.myflag = true
 end)
-````
+```
 
 ### `hook.run`
 
 > Format: `hook.run(list, ...)`  
->  
 > Required arguments:  
-> `list` = string Hook list name.  
-> `...` = any Extra arguments forwarded to every function in the list.  
->  
+> `list` = string hook list name.  
+> `...` = extra arguments forwarded to every function in the list.  
 > Return: none  
 
-Runs all functions registered in a given hook list.
+Runs all functions registered in a hook list.
 
 If the list does not exist or is empty, nothing happens.
 
@@ -164,19 +333,17 @@ hook.add("main.f_default", "mod_b", function()
 end)
 ```
 
-When `main.f_default` hook is executed, both functions are called.
+When the `main.f_default` hook is executed, both functions are called.
 
 ### `hook.runFirst`
 
 > Format: `hook.runFirst(list, ...)`  
->  
 > Required arguments:  
-> `list` = string Hook list name.  
-> `...` = any Extra arguments forwarded to every function in the list.  
->  
-> Return: any Returns the first non-`nil` value produced by a hook. Returns `nil` if nothing handled the call.  
+> `list` = string hook list name.  
+> `...` = extra arguments forwarded to functions in the list.  
+> Return: first non-`nil` value, or `nil` if nothing handled the call.  
 
-Runs functions from a hook list until one of them returns a non-`nil` value.
+Runs functions from a hook list until one returns a non-`nil` value.
 
 This is meant for override-style entry points.
 
@@ -193,11 +360,9 @@ If this function returns a path, later hooks in the same list are not called.
 ### `hook.stop`
 
 > Format: `hook.stop(list, name)`  
->  
 > Required arguments:  
->  
-> `list` = string Hook list name.  
-> `name` = string Registered hook name.  
+> `list` = string hook list name.  
+> `name` = registered hook name.  
 > Return: none  
 
 Removes a hook from a list.
@@ -213,11 +378,10 @@ Below is the list of hook entry points currently exposed by default scripts.
 ### `launchFight`
 
 > Format: `hook.add("launchFight", name, func)`  
->  
 > Callback arguments:  
-> `common` = table Temporary Common lists for this match.  
-> `t` = table Resolved `launchFight()` data.  
-> `data` = table Original argument table passed to `launchFight()`.  
+> `common` = table temporary Common lists for this match.  
+> `t` = table resolved `launchFight()` data.  
+> `data` = table original argument table passed to `launchFight()`.  
 
 Called right before `start.f_selectLoading()` / `loadStart()`.
 
@@ -233,7 +397,6 @@ end)
 ### `loop`
 
 > Format: `hook.add("loop", name, func)`  
->  
 > Callback arguments: none  
 
 Called at the start of `global.lua` `loop()`.
@@ -241,7 +404,6 @@ Called at the start of `global.lua` `loop()`.
 ### `loop#[gamemode]`
 
 > Format: `hook.add("loop#[gamemode]", name, func)`  
->  
 > Callback arguments: none  
 
 Called at the start of `global.lua` `loop()`, but limited to the current game mode.
@@ -259,26 +421,24 @@ end)
 ### `main.f_commandLine`
 
 > Format: `hook.add("main.f_commandLine", name, func)`  
->  
 > Callback arguments:  
-> `t` = table Parsed quick-vs player entries.  
-> `flags` = table Raw command line flags.  
-> `t_teamMode` = table Team mode values for both sides.  
-> `t_numChars` = table Team sizes for both sides.  
-> `t_matchWins` = table Match win settings.  
-> `t_params` = table Extra `loadStart()` params that will be appended later.  
+> `t` = table parsed quick-vs player entries.  
+> `flags` = table raw command line flags.  
+> `t_teamMode` = table team mode values for both sides.  
+> `t_numChars` = table team sizes for both sides.  
+> `t_matchWins` = table match win settings.  
+> `t_params` = table extra `loadStart()` params that will be appended later.  
 
 Called during command line quick-vs setup, before loading starts.
 
 ### `main.f_commandLine.player`
 
 > Format: `hook.add("main.f_commandLine.player", name, func)`  
->  
 > Callback arguments:  
-> `entry` = table Current parsed player entry.  
-> `flags` = table Raw command line flags.  
-> `num` = int Player number from `-pN`.  
-> `player` = int Team side (`1` or `2`).  
+> `entry` = table current parsed player entry.  
+> `flags` = table raw command line flags.  
+> `num` = int player number from `-pN`.  
+> `player` = int team side, `1` or `2`.  
 
 Called once for every parsed `-pN` quick-vs entry.
 
@@ -287,7 +447,6 @@ Useful for custom command line parameters.
 ### `main.f_default`
 
 > Format: `hook.add("main.f_default", name, func)`  
->  
 > Callback arguments: none  
 
 Called after base mode defaults are initialized.
@@ -295,10 +454,9 @@ Called after base mode defaults are initialized.
 ### `main.t_itemname`
 
 > Format: `hook.add("main.t_itemname", name, func)`  
->  
 > Callback arguments:  
-> `t` = table Current menu table.  
-> `item` = int Selected item index.  
+> `t` = table current menu table.  
+> `item` = int selected item index.  
 
 Called from mode handlers after default mode setup.
 
@@ -307,7 +465,6 @@ Useful for enabling or disabling extra mode-specific behavior from an external m
 ### `main.menu.loop`
 
 > Format: `hook.add("main.menu.loop", name, func)`  
->  
 > Callback arguments: none  
 
 Called at the start of the shared main menu loop.
@@ -315,7 +472,6 @@ Called at the start of the shared main menu loop.
 ### `menu.menu.loop`
 
 > Format: `hook.add("menu.menu.loop", name, func)`  
->  
 > Callback arguments: none  
 
 Called at the start of submenu loops in `menu.lua`.
@@ -323,7 +479,6 @@ Called at the start of submenu loops in `menu.lua`.
 ### `options.menu.loop`
 
 > Format: `hook.add("options.menu.loop", name, func)`  
->  
 > Callback arguments: none  
 
 Called at the start of submenu loops in `options.lua`.
@@ -331,7 +486,6 @@ Called at the start of submenu loops in `options.lua`.
 ### `options.default`
 
 > Format: `hook.add("options.default", name, func)`  
->  
 > Callback arguments: none  
 
 Called after restoring default option values.
@@ -341,22 +495,20 @@ Useful for resetting module-owned config values.
 ### `options.save`
 
 > Format: `hook.add("options.save", name, func)`  
->  
 > Callback arguments:  
-> `reload` = bool Whether saving this options change will reload the engine.  
+> `reload` = bool whether saving this options change will reload the engine.  
 
 Called from `options.f_saveCfg()` after the main config file is saved and before any reload is triggered.
 
-Useful for external modules that keep their own config files and should save them only when the user chooses to save settings from the Options menu.
+Useful for modules that keep their own config files and should save them only when the user chooses to save settings from the Options menu.
 
-## <a name="hook_list_select">Character / select.def hooks</a>
+## <a name="hook_list_select_def">Character / select.def hooks</a>
 
 ### `main.f_addChar.files`
 
 > Format: `hook.add("main.f_addChar.files", name, func)`  
->  
 > Callback arguments:  
-> `char` = table Character data table being appended to `main.t_selChars`.  
+> `char` = table character data table being appended to `main.t_selChars`.  
 
 Called after default file path resolution for a newly added playable character.
 
@@ -365,10 +517,9 @@ Useful for resolving custom file fields.
 ### `main.selectDef.options`
 
 > Format: `hook.add("main.selectDef.options", name, func)`  
->  
 > Callback arguments:  
-> `t_selOptions` = table Parsed select.def options table.  
-> `lineCase` = string Lowercased version of the parsed line.  
+> `t_selOptions` = table parsed select.def options table.  
+> `lineCase` = string lowercased version of the parsed line.  
 
 Called for each `[Options]` line in `select.def`.
 
@@ -377,20 +528,18 @@ Useful for parsing custom module parameters.
 ### `main.selectDef.defaults`
 
 > Format: `hook.add("main.selectDef.defaults", name, func)`  
->  
 > Callback arguments:  
-> `t_selOptions` = table Parsed select.def options table.  
+> `t_selOptions` = table parsed select.def options table.  
 
 Called after default select.def option values are assigned.
 
 Useful for injecting fallback values when custom options are missing.
 
-## <a name="hook_list_select">Select screen / team menu hooks</a>
+## <a name="hook_list_select_screen">Select screen / team menu hooks</a>
 
 ### `start.f_selectScreen`
 
 > Format: `hook.add("start.f_selectScreen", name, func)`  
->  
 > Callback arguments: none  
 
 Called during the select screen loop.
@@ -398,7 +547,6 @@ Called during the select screen loop.
 ### `start.f_selectVersus`
 
 > Format: `hook.add("start.f_selectVersus", name, func)`  
->  
 > Callback arguments: none  
 
 Called during the versus screen loop.
@@ -406,7 +554,6 @@ Called during the versus screen loop.
 ### `start.f_selectReset`
 
 > Format: `hook.add("start.f_selectReset", name, func)`  
->  
 > Callback arguments: none  
 
 Called near the end of `start.f_selectReset()`.
@@ -414,11 +561,10 @@ Called near the end of `start.f_selectReset()`.
 ### `start.f_selectReset.side`
 
 > Format: `hook.add("start.f_selectReset.side", name, func)`  
->
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `hardReset` = bool Whether this is a full reset.  
-> `preserveProgress` = bool Whether mode progress is preserved.  
+> `side` = int team side, `1` or `2`.  
+> `hardReset` = bool whether this is a full reset.  
+> `preserveProgress` = bool whether mode progress is preserved.  
 > `state` = table `start.p[side]` table for this side.  
 
 Called once for each side during `start.f_selectReset()`.
@@ -428,21 +574,18 @@ Use this to reset module-owned side state.
 ### `start.f_selectChallenger.resume`
 
 > Format: `hook.add("start.f_selectChallenger.resume", name, func)`  
->  
 > Callback arguments:  
-> `resume` = table Resume snapshot that will be restored.  
-> `winnerSide` = int Winning side from challenger match.  
-> `challengerState` = table Challenger select state snapshot.  
+> `resume` = table resume snapshot that will be restored.  
+> `winnerSide` = int winning side from challenger match.  
+> `challengerState` = table challenger select state snapshot.  
 
 Lets modules preserve additional winner-side state when a challenger interrupts arcade flow and control returns to the resumed run.
 
 ### `start.f_selectMode.luaPath`
 
 > Format: `hook.add("start.f_selectMode.luaPath", name, func)`  
->  
 > Callback arguments:  
-> `path` = string Current Lua path.  
->  
+> `path` = string current Lua path.  
 > Return: string or `nil`  
 
 Called through `hook.runFirst()`.
@@ -452,12 +595,11 @@ Return a non-`nil` string to override the mode Lua path.
 ### `start.selectScreen.teamMenu`
 
 > Format: `hook.add("start.selectScreen.teamMenu", name, func)`  
->  
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `list` = table Team menu items for this side.  
-> `params` = table Resolved team menu item names.  
-> `itemname_order` = table Resolved item render order.  
+> `side` = int team side, `1` or `2`.  
+> `list` = table team menu items for this side.  
+> `params` = table resolved team menu item names.  
+> `itemname_order` = table resolved item render order.  
 
 Called while building the team menu.
 
@@ -466,13 +608,11 @@ Use this to append custom team mode entries.
 ### `start.f_teamMenu.input`
 
 > Format: `hook.add("start.f_teamMenu.input", name, func)`  
->  
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `t` = table Team menu items.  
-> `t_cmd` = table Command owners for this menu.  
->  
-> Return: any non-`nil` value if input was handled  
+> `side` = int team side, `1` or `2`.  
+> `t` = table team menu items.  
+> `t_cmd` = table command owners for this menu.  
+> Return: any non-`nil` value if input was handled.  
 
 Called through `hook.runFirst()`.
 
@@ -481,16 +621,14 @@ Use it for custom left/right value handling on new team menu items.
 ### `start.f_teamMenu.drawItemValue`
 
 > Format: `hook.add("start.f_teamMenu.drawItemValue", name, func)`  
->  
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `t` = table Team menu items.  
-> `i` = int Current item index.  
-> `x` = number Item draw X offset.  
-> `y` = number Item draw Y offset.  
-> `valueCfg` = table Team menu value config.  
->  
-> Return: any non-`nil` value if drawing was handled  
+> `side` = int team side, `1` or `2`.  
+> `t` = table team menu items.  
+> `i` = int current item index.  
+> `x` = number item draw X offset.  
+> `y` = number item draw Y offset.  
+> `valueCfg` = table team menu value config.  
+> Return: any non-`nil` value if drawing was handled.  
 
 Called through `hook.runFirst()`.
 
@@ -499,12 +637,11 @@ Use it to draw icons or custom values for module-defined team menu entries.
 ### `start.f_teamMenu.confirm`
 
 > Format: `hook.add("start.f_teamMenu.confirm", name, func)`  
->  
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `t` = table Team menu items.  
-> `t_cmd` = table Command owners for this menu.  
-> Return: table or `nil`  
+> `side` = int team side, `1` or `2`.  
+> `t` = table team menu items.  
+> `t_cmd` = table command owners for this menu.  
+> Return: table or `nil`.  
 
 Called through `hook.runFirst()`.
 
@@ -531,35 +668,32 @@ end)
 ### `start.f_selectMenu.selected`
 
 > Format: `hook.add("start.f_selectMenu.selected", name, func)`  
->  
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `member` = int Team member slot.  
-> `entry` = table Newly selected member entry.  
+> `side` = int team side, `1` or `2`.  
+> `member` = int team member slot.  
+> `entry` = table newly selected member entry.  
 > `state` = table `start.p[side]`.  
-> `player` = int Controlling player number.  
+> `player` = int controlling player number.  
 
 Called after a character is confirmed on the select screen.
 
 ### `start.launchFight.selected`
 
 > Format: `hook.add("start.launchFight.selected", name, func)`  
->  
 > Callback arguments:  
-> `side` = int Team side (`1` or `2`).  
-> `member` = int Team member slot.  
-> `entry` = table Newly inserted member entry.  
+> `side` = int team side, `1` or `2`.  
+> `member` = int team member slot.  
+> `entry` = table newly inserted member entry.  
 > `state` = table `start.p[side]`.  
-> `t` = table Resolved `launchFight()` data.  
+> `t` = table resolved `launchFight()` data.  
 
 Called after a character is inserted directly through `launchFight()`.
 
 ### `start.f_selectLoading.member`
 
 > Format: `hook.add("start.f_selectLoading.member", name, func)`  
->  
 > Callback arguments:  
-> `v` = table Per-member loading table.  
+> `v` = table per-member loading table.  
 
 Called for every selected fighter before `loadStart()` params are built.
 
@@ -578,24 +712,20 @@ This produces `loadStart()` params like `p1.1.map.myflag=1`.
 ### `start.f_lifeRecovery`
 
 > Format: `hook.add("start.f_lifeRecovery", name, func)`  
->  
 > Callback arguments:  
-> `lifeMax` = number Fighter max life.  
-> `fighter` = table Fighter stats/state table from match results.  
-> Return: number or `nil`  
+> `lifeMax` = number fighter max life.  
+> `fighter` = table fighter stats/state table from match results.  
+> Return: number or `nil`.  
 
 Called through `hook.runFirst()`.
 
-Return a value to override the default between-match life recovery formula.
+Return a value to override the default between-match life recovery formula. Return `nil` to keep default behavior.
 
-Return `nil` to keep default behavior.
-
-## <a name="hook_list_challenger">Post-match screen hooks</a>
+## <a name="hook_list_post_match">Post-match screen hooks</a>
 
 ### `game.result_init`
 
 > Format: `hook.add("game.result_init", name, func)`  
->  
 > Callback arguments: none  
 
 Called on the first frame of the win / results screen.
@@ -603,7 +733,6 @@ Called on the first frame of the win / results screen.
 ### `game.result`
 
 > Format: `hook.add("game.result", name, func)`  
->  
 > Callback arguments: none  
 
 Called from the second frame onward on the win / results screen.
@@ -611,7 +740,6 @@ Called from the second frame onward on the win / results screen.
 ### `game.victory_init`
 
 > Format: `hook.add("game.victory_init", name, func)`  
->  
 > Callback arguments: none  
 
 Called on the first frame of the victory screen.
@@ -619,7 +747,6 @@ Called on the first frame of the victory screen.
 ### `game.victory`
 
 > Format: `hook.add("game.victory", name, func)`  
->  
 > Callback arguments: none  
 
 Called from the second frame onward on the victory screen.
@@ -627,7 +754,6 @@ Called from the second frame onward on the victory screen.
 ### `game.continue_init`
 
 > Format: `hook.add("game.continue_init", name, func)`  
->  
 > Callback arguments: none  
 
 Called on the first frame of the continue screen.
@@ -635,7 +761,6 @@ Called on the first frame of the continue screen.
 ### `game.continue`
 
 > Format: `hook.add("game.continue", name, func)`  
->  
 > Callback arguments: none  
 
 Called from the second frame onward on the continue screen.
@@ -643,7 +768,6 @@ Called from the second frame onward on the continue screen.
 ### `game.hiscore_init`
 
 > Format: `hook.add("game.hiscore_init", name, func)`  
->  
 > Callback arguments: none  
 
 Called on the first frame of the hiscore screen.
@@ -651,7 +775,6 @@ Called on the first frame of the hiscore screen.
 ### `game.hiscore`
 
 > Format: `hook.add("game.hiscore", name, func)`  
->  
 > Callback arguments: none  
 
 Called from the second frame onward on the hiscore screen.
@@ -659,7 +782,6 @@ Called from the second frame onward on the hiscore screen.
 ### `game.challenger_init`
 
 > Format: `hook.add("game.challenger_init", name, func)`  
->  
 > Callback arguments: none  
 
 Called on the first frame of the challenger screen.
@@ -667,192 +789,206 @@ Called on the first frame of the challenger screen.
 ### `game.challenger`
 
 > Format: `hook.add("game.challenger", name, func)`  
->  
 > Callback arguments: none  
 
 Called from the second frame onward on the challenger screen.
 
-
 # <a name="functions">Functions</a>
 
-## <a name="functions_launchfight">launchFight</a>
+This section documents Lua helper functions available to scripts, modules and custom mode files.
 
-> Format:
-> **launchFight{args}**
->
-> Required arguments:
-> **none**
->
-> Return:
-> **bool**
-> Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise *true*
->
-> Optional arguments:
->
-> **continue** = *bool* (true or false)
-> Decides if character is allowed to continue and rematch lost or draw fight. If *false* the continue screen won't show up but the lua script execution continues. (this can be useful for example for branching storyline on defeat)
->
-> * default arcade path: true
-> * default story mode: true
->
-> **quickcontinue** = *bool* (true or false)
-> Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character.
->
-> * default arcade path: value heritage from options
-> * default story mode: true regardless of what is set (select screen is disabled in story mode)
->
-> **order** = *num* (int)
-> Random selection limited to characters with this order.
->
-> * default arcade path: 1
-> * default story mode: 1
->
-> **p1char** = {*list*} (table)
-> List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side.
->
-> * default arcade path: characters chosen in select screen
-> * default story mode: previously assigned chars
->
-> **p1pal** = *num* (int) (nightly build only)
-> Forces particular pal to p1.
->
-> **p1numchars** = *num* (int)
-> Forces particular team size.
->
-> * default arcade path: team size chosen during select screen, but not less than p1char count
-> * default story mode: at least 1, but not less than p1char count
->
-> **p1numratio** = {*numlist*} (int)
-> List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected. Example for 3 players: *p1numratio = {1, 1, 2}*
->
-> * default arcade path: same as the ratio chosen during select screen, not assigned otherwise
-> * default story mode: not assigned
->
-> **p1teammode** = "*mode*" (string)
-> Assigns p1 team mode to `single`, `simul`, `tag` or `turns`.
->
-> * default arcade path: team mode chosen during select screen
-> * default story mode: single
->
-> **p1rounds** = *num* (int)
-> Number of rounds p1 has to lose to be considered defeated.
->
-> * default arcade path: value heritage from options
-> * default story mode: value heritage from options
->
-> **p1orderselect** = *bool* (true or false)
-> Decides if p1 is allowed to switch [team order](Miscellaneous-Info#orderselect).
->
-> * default arcade path: true
-> * default story mode: false
->
-> **p2char** = {*list*} (table)
-> List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side.
->
-> * default arcade path: random characters with the particular *order*, up to the team size chosen in the select screen
-> * default story mode: 1 random characters with the particular *order*
->
-> **p2pal** = *num* (int) (nightly build only)
-> Forces particular pal to p2.
->
-> **p2numchars** = *num* (int)
-> Forces particular team size.
->
-> * default arcade path: team size chosen during select screen, but not less than p2char count
-> * default story mode: at least 1, but not less than p2char count
->
-> **p2numratio** = {*numlist*} (int)
-> List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected. Example for 3 players: *p2numratio = {1, 1, 2}*
->
-> * default arcade path: follows *arcade.ratiomatches* select.def settings in arcade, if selected, not assigned otherwise
-> * default story mode: not assigned
->
-> **p2teammode** = "*mode*" (string)
-> Assigns p2 team mode to `single`, `simul`, `tag` or `turns`.
->
-> * default arcade path: team mode chosen during select screen
-> * default story mode: single
->
-> **p2rounds** = *num* (int)
-> Number of rounds p2 has to lose to be considered defeated.
->
-> * default arcade path: rounds assigned as select.def parameter or value heritage from options
-> * default story mode: value heritage from options
->
-> **p2orderselect** = *bool* (true or false)
-> Decides if p2 is allowed to switch [team order](Miscellaneous-Info#orderselect).
->
-> * default arcade path: true
-> * default story mode: false
->
-> **exclude** = {*list*} (table)
-> List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fought against in the current arcade run with this character are automatically excluded.
->
-> * default arcade path: empty list
-> * default story mode: empty list
->
-> **music** = {"path", volume, loopstart, loopend} (table)
-> Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values.
->
-> * default arcade path: music assigned as select.def parameter or default stage music
-> * default story mode: default stage music
->
-> **round<roundno>.music** = {"path", volume, loopstart, loopend} (table)
-> Music that should be used at the start of round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played
->
-> * default arcade path: music assigned as select.def parameter or default stage music
-> * default story mode: default stage music
->
-> **final.music** = {"path", volume, loopstart, loopend} (table)
-> Music used at the start of the final round. path string can be optionally followed by volume, loopstart and loopend values. <roundno> (typed as number) portion of key name decides round on which the music will be played
->
-> * default arcade path: music assigned as select.def parameter or default stage music
-> * default story mode: default stage music
->
-> **life.music** = {"path", volume, loopstart, loopend} (table)
-> Music that should be used when player's controlled character has (by default) less than 30% life during deciding round. Further adjustments available via stage DEF file. path string can be optionally followed by volume, loopstart and loopend values.
->
-> * default arcade path: music assigned as select.def parameter or default stage music
-> * default story mode: default stage music
->
-> **victory.music** = {"path", volume, loopstart, loopend} (table)
-> Music file that should start right after character scores final round K.O. and continue throughout the victory screen. path string can be optionally followed by volume, loopstart and loopend values, separated by commas.
->
-> * default arcade path: music assigned as select.def parameter or default stage music
-> * default story mode: default stage music
->
-> **stage** = "*path*" (string)
-> Path to the stage to be used in this match.
->
-> * default arcade path: stage assigned as select.def parameter or randomized
-> * default story mode: randomized
->
-> **ai** = *ailevel* (float)
-> Set a float value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings.
->
-> * default arcade path: ai assigned as select.def parameter or value following AI ramping settings
-> * default story mode: value heritage from options
->
-> **time** = *num* (int)
-> Overwrites round time (in seconds) for this match.
->
-> * default arcade path: value heritage from options, adjusted by tag team size
-> * default story mode: value heritage from options, adjusted by tag team size
->
-> **vsscreen** = *bool* (true or false)
-> Decides if versus screen should be shown before fight.
->
-> * default arcade path: true
-> * default story mode: false
->
-> **victoryscreen** = *bool* (true or false)
-> Decides if victory screen should be shown after fight.
->
-> * default arcade path: true
-> * default story mode: false
->
-> **lua** = "*code*" (string)
-> Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Lua#functions_triggers))
+## <a name="arcs_functions">Arcade / Story helper functions</a>
+
+These pre-made helpers are intended for Arcade Paths and Story Mode arcs.
+
+### <a name="functions_launchfight"></a><a name="arcs_functions_launchfight">`launchFight`</a>
+
+> Format: `launchFight{args}`  
+> Required arguments: none  
+> Return: bool. Returns `false` if further Lua script execution should stop, based on the function parameters and match result. Otherwise returns `true`.  
+
+Optional arguments:
+
+**continue** = bool
+Decides whether the character can continue and rematch after a lost or drawn fight. If `false`, the continue screen is skipped and Lua script execution continues. This can be useful for branching storylines on defeat.
+
+* default arcade path: `true`
+* default story mode: `true`
+
+**quickcontinue** = bool
+Decides whether the player can select a new character after the continue screen. If `false`, the rematch uses the same character.
+
+* default arcade path: inherited from options
+* default story mode: `true`, regardless of options, because the select screen is disabled in Story Mode
+
+**order** = int
+Limits random opponent selection to characters with this order.
+
+* default arcade path: `1`
+* default story mode: `1`
+
+**p1char** = table
+List of characters to assign to p1 team side. Character names or paths should be strings.
+
+* default arcade path: characters chosen on the select screen
+* default story mode: previously assigned characters
+
+**p1pal** = int
+Forces a particular palette for p1.
+
+**p1numchars** = int
+Forces p1 team size.
+
+* default arcade path: team size chosen on the select screen, but not less than `p1char` count
+* default story mode: at least `1`, but not less than `p1char` count
+
+**p1numratio** = table
+List of ratio settings, from 1 to 4, to assign to p1 team side characters when turns team mode is selected.
+
+Example for three players:
+
+```lua
+p1numratio = {1, 1, 2}
+```
+
+* default arcade path: same as the ratio chosen on the select screen, not assigned otherwise
+* default story mode: not assigned
+
+**p1teammode** = string
+Assigns p1 team mode: `single`, `simul`, `tag` or `turns`.
+
+* default arcade path: team mode chosen on the select screen
+* default story mode: `single`
+
+**p1rounds** = int
+Number of rounds p1 has to lose to be considered defeated.
+
+* default arcade path: inherited from options
+* default story mode: inherited from options
+
+**p1orderselect** = bool
+Decides whether p1 can switch [team order](Miscellaneous-Info#orderselect).
+
+* default arcade path: `true`
+* default story mode: `false`
+
+**p2char** = table
+List of characters to assign to p2 team side. Character names or paths should be strings.
+
+* default arcade path: random characters with the selected `order`, up to the team size chosen on the select screen
+* default story mode: one random character with the selected `order`
+
+**p2pal** = int
+Forces a particular palette for p2.
+
+**p2numchars** = int
+Forces p2 team size.
+
+* default arcade path: team size chosen on the select screen, but not less than `p2char` count
+* default story mode: at least `1`, but not less than `p2char` count
+
+**p2numratio** = table
+List of ratio settings, from 1 to 4, to assign to p2 team side characters when turns team mode is selected.
+
+* default arcade path: follows `arcade.ratiomatches` select.def settings in arcade, if selected; not assigned otherwise
+* default story mode: not assigned
+
+**p2teammode** = string
+Assigns p2 team mode: `single`, `simul`, `tag` or `turns`.
+
+* default arcade path: team mode chosen on the select screen
+* default story mode: `single`
+
+**p2rounds** = int
+Number of rounds p2 has to lose to be considered defeated.
+
+* default arcade path: rounds assigned as select.def parameter, or inherited from options
+* default story mode: inherited from options
+
+**p2orderselect** = bool
+Decides whether p2 can switch [team order](Miscellaneous-Info#orderselect).
+
+* default arcade path: `true`
+* default story mode: `false`
+
+**exclude** = table
+List of characters to exclude from random selection for this match. Characters are still available in the next `launchFight` call. Characters already fought in the current arcade run with this character are automatically excluded.
+
+* default arcade path: empty list
+* default story mode: empty list
+
+**music** = table
+Music used at the start of the round. The path string can optionally be followed by volume, loopstart and loopend values.
+
+```lua
+music = {"sound/theme.mp3", 100, 0, 0}
+```
+
+* default arcade path: music assigned as select.def parameter, or default stage music
+* default story mode: default stage music
+
+**round<roundno>.music** = table
+Music used at the start of a specific round. The `<roundno>` part of the key decides the round.
+
+```lua
+["round2.music"] = {"sound/round2.mp3", 100, 0, 0}
+```
+
+* default arcade path: music assigned as select.def parameter, or default stage music
+* default story mode: default stage music
+
+**final.music** = table
+Music used at the start of the final round.
+
+* default arcade path: music assigned as select.def parameter, or default stage music
+* default story mode: default stage music
+
+**life.music** = table
+Music used when the player's controlled character has low life during a deciding round. Further adjustments are available through the stage DEF file.
+
+* default arcade path: music assigned as select.def parameter, or default stage music
+* default story mode: default stage music
+
+**victory.music** = table
+Music that starts after the character scores the final round K.O. and continues through the victory screen.
+
+* default arcade path: music assigned as select.def parameter, or default stage music
+* default story mode: default stage music
+
+**stage** = string
+Path to the stage used in this match.
+
+* default arcade path: stage assigned as select.def parameter, or randomized
+* default story mode: randomized
+
+**ai** = float
+Forces AI level from 1 to 8, regardless of difficulty and AI ramping settings.
+
+* default arcade path: AI assigned as select.def parameter, or value following AI ramping settings
+* default story mode: inherited from options
+
+**time** = int
+Overrides round time, in seconds, for this match.
+
+* default arcade path: inherited from options, adjusted by tag team size
+* default story mode: inherited from options, adjusted by tag team size
+
+**vsscreen** = bool
+Decides whether the versus screen is shown before the fight.
+
+* default arcade path: `true`
+* default story mode: `false`
+
+**victoryscreen** = bool
+Decides whether the victory screen is shown after the fight.
+
+* default arcade path: `true`
+* default story mode: `false`
+
+**lua** = string
+Lua code executed each frame during the match. For example, this can call a custom function that stores match data gathered through Lua trigger functions.
+
+Example:
 
 ```lua
 launchFight{
@@ -866,17 +1002,13 @@ launchFight{
 }
 ```
 
-### <a name="arcs_functions_launchstoryboard">launchStoryboard</a>
+### <a name="arcs_functions_launchstoryboard">`launchStoryboard`</a>
 
-> Format:
-> launchStoryboard(path)
->
-> Return:
-> *bool*
-> Returns *false* if storyboard doesn't exist, otherwise *true*
->
-> Required arguments:
-> path of the storyboard to execute
+> Format: `launchStoryboard(path)`  
+> Required arguments: path of the storyboard to execute.  
+> Return: bool. Returns `false` if the storyboard does not exist, otherwise `true`.  
+
+Example:
 
 ```lua
 launchStoryboard('chars/kfm/intro.def')
@@ -885,6 +1017,8 @@ launchStoryboard('chars/kfm/intro.def')
 ## <a name="functions_embedded">Embedded functions</a>
 
 <!-- AUTOGEN:START embedded-functions -->
+
+
 Below are the documented embedded Lua functions exposed by the engine.
 
 `*` marks an optional parameter.
@@ -5272,17 +5406,21 @@ Play a sound from a `Sound` object on the shared sound channel pool.
 | 1 | `s` | `Sound` | Sound userdata. |
 | 2 | `group`* | `int32` | Optional. Default: `0`. Optional group number. |
 | 3 | `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
+
 <!-- AUTOGEN:END embedded-functions -->
 
 ## <a name="functions_triggers">Lua "triggers"</a>
 
-Trigger functions externalized by the engine into Lua are not documented at this point. Below is just a list of all of them in alpabetical order. They either work pretty much the same way as CNS/ZSS trigger equivalents or are mostly self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
+Trigger functions externalized by the engine into Lua are not documented in detail at this point. Below is a generated list of them in alphabetical order.
 
-**Trigger Redirection**
+They either work similarly to CNS/ZSS trigger equivalents or are mostly self-explanatory. Triggers that return a boolean int in CNS return `true` or `false` in Lua instead of `1` or `0`. All functions are case-sensitive. They work from Lua both in-match and after match.
 
-Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua "trigger" functions code used after redirection will be executed via matched player/helper, as long as new redirection is not used.
+### Trigger redirection
+
+Redirection returns `true` if it successfully finds the requested player/helper, or `false` otherwise. Lua trigger function code used after redirection is executed through the matched player/helper until another redirection is used.
 
 <!-- AUTOGEN:START trigger-redirection -->
+
 - `enemy`
 - `enemyNear`
 - `helper`
@@ -5296,11 +5434,13 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `root`
 - `stateOwner`
 - `target`
+
 <!-- AUTOGEN:END trigger-redirection -->
 
-**Trigger Functions**
+### Trigger functions
 
 <!-- AUTOGEN:START trigger-functions -->
+
 - `aiLevel`
 - `airJumpCount`
 - `alive`
@@ -5546,10 +5686,30 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `xShear`
 - `yAngle`
 - `zoomVar`
+
 <!-- AUTOGEN:END trigger-functions -->
 
 # <a name="lua_troubleshooting">Troubleshooting scripts</a>
 
-Regardless of what kind of Lua code you're working on it's useful to have a way to dynamically print the result of it on screen. In order to do so start Ikemen Go with any command-line interpreter ([Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe) on Windows, Terminal on unix, etc.). On Windows the easiest way to do it is creating a [batch file](https://en.wikipedia.org/wiki/Batch_file).
+When working with Lua code, it is useful to print values while testing.
 
-Use Lua `print()` function to print out values or calculations on those values to command-line window. Basic information how to use it can be found in [this tutorial](https://somedudesays.com/2019/07/lua-tutorial-basics/).
+Start Ikemen GO from a command-line interpreter, such as Command Prompt on Windows or a terminal on Unix-like systems. On Windows, the easiest way is often to create a [batch file](https://en.wikipedia.org/wiki/Batch_file) that launches the engine.
+
+Use Lua `print()` to output values or calculations to the command-line window:
+
+```lua
+print(matchNo())
+print(gameMode())
+print(getConsecutiveWins(1))
+```
+
+If a script fails, check for common issues:
+
+* missing commas inside Lua tables;
+* using `=` instead of `==` in conditions;
+* reading a missing table field without checking whether the parent table exists;
+* using the wrong function name casing;
+* forgetting `return` after `launchFight` returns `false`;
+* forgetting `setMatchNo(-1)` at the end of a cleared Arcade Path or Story Mode arc.
+
+For general Lua syntax, see the Lua learning resources linked in [General information](#lua_general).
