@@ -117,7 +117,7 @@ if not launchFight{} then return end
 
 Fourth, call `setMatchNo(-1)` when the route is fully cleared. Without this, the engine will not treat the route as completed.
 
-## <a name="arcs_sfa3_example">Street Fighter Alpha 3-style example</a>
+## <a name="arcs_example">Example</a>
 
 The following example recreates a Street Fighter Alpha 3-style route for Karin. It includes random opponents, rival fights, a forced simul fight and a final boss. It also supports resuming correctly from the current match number.
 
