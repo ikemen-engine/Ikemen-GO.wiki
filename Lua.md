@@ -2818,7 +2818,7 @@ Get the accumulated match time from completed rounds.
 ### `getMovelist`
 
 ```lua
-getCharMovelist()
+getMovelist()
 ```
 
 [redirectable] Get the character's movelist text.
