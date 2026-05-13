@@ -170,6 +170,26 @@ Changes the camera position and the way players interact with screen and stage e
 >Details:  
 >When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
 
+## <a name="new_changemovelist">ChangeMovelist</a> (nightly build only)
+
+Selects which movelist assigned in the character's DEF file should be displayed in the Pause menu command list.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>value = *movelist_index* (int)  
+>Specifies the index of the movelist to use. Defaults to 0.  
+
+The movelist files are specified in the character's DEF file, under the `[Files]` group. `movelist` and `movelist0` both refer to index 0.
+
+```ini
+[State 5900, Evil Ryu movelist]
+type = ChangeMovelist
+trigger1 = PalNo > 6
+value = 1
+```
+
 ## <a name="new_depth">Depth</a> (nightly build only)
 
 Temporarily changes the depth size of the player's for 1 frame. Similar to Width in function. 
