@@ -339,12 +339,23 @@ The engine will load kfm_effects.def and kfm_gofx.def when this character is loa
 
 ### <a name="def_files_movelist">Movelist</a>
 
-The Ikemen GO Pause menu allows you to view a character's commands during the game. The command data must be assigned via the character's DEF file, under the *Files* section, using the new `movelist` file type (recommended file extension: `dat`).
+The Pause menu command list can display data assigned in the character's DEF file, under the `[Files]` section.
 
 ```ini
 [Files]
 movelist = movelist.dat
 ```
+
+Additional movelists can be assigned with numbered parameters. `movelist` and `movelist0` both refer to index 0. If both are specified, `movelist` takes priority.
+
+```ini
+[Files]
+movelist = normal.dat
+movelist1 = evil.dat
+movelist2 = poweredup.dat
+```
+
+The active movelist can be changed during a match with [ChangeMovelist](State-controllers-(new)/#new_changemovelist). The selected movelist index persists between rounds and resets when the character is loaded or reused for a new match.
 
 ## <a name="def_info">[Info]</a>
 
