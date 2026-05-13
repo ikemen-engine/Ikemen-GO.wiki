@@ -1017,8 +1017,6 @@ launchStoryboard('chars/kfm/intro.def')
 ## <a name="functions_embedded">Embedded functions</a>
 
 <!-- AUTOGEN:START embedded-functions -->
-
-
 Below are the documented embedded Lua functions exposed by the engine.
 
 `*` marks an optional parameter.
@@ -2386,26 +2384,6 @@ Get detailed information about a character slot.
 | --- | --- | --- |
 | `info` | `table` | A table:<br>- `name` (string) character display name<br>- `author` (string) author string<br>- `def` (string) definition file path<br>- `sound` (string) sound file path<br>- `intro` (string) intro def path<br>- `ending` (string) ending def path<br>- `arcadepath` (string) arcade path override<br>- `localcoord` (float32) base localcoord width<br>- `portraitscale` (float32) scale applied to portraits<br>- `cns_scale` (float32[]) scale values from the CNS configuration<br>- `pal` (int32[]) available palette numbers (at least `{1}`)<br>- `pal_defaults` (int32[]) default palette numbers (at least `{1}`)<br>- `pal_keymap` (table) palette key remaps, indexed by original palette slot |
 
-### `getCharMovelist`
-
-```lua
-getCharMovelist(charRef)
-```
-
-Get the movelist file path for a character slot.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `charRef` | `int` | 0-based character index in the select list. |
-
-**Returns**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `movelist` | `string` | Path or identifier of the movelist file. |
-
 ### `getCharName`
 
 ```lua
@@ -2836,6 +2814,20 @@ Get the accumulated match time from completed rounds.
 | Name | Type | Description |
 | --- | --- | --- |
 | `time` | `int32` | Total round time accumulated in ticks. |
+
+### `getMovelist`
+
+```lua
+getCharMovelist()
+```
+
+[redirectable] Get the character's movelist text.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `movelist` | `string` | Movelist text. |
 
 ### `getRandom`
 
@@ -5406,7 +5398,6 @@ Play a sound from a `Sound` object on the shared sound channel pool.
 | 1 | `s` | `Sound` | Sound userdata. |
 | 2 | `group`* | `int32` | Optional. Default: `0`. Optional group number. |
 | 3 | `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
-
 <!-- AUTOGEN:END embedded-functions -->
 
 ## <a name="functions_triggers">Lua "triggers"</a>
@@ -5420,7 +5411,6 @@ They either work similarly to CNS/ZSS trigger equivalents or are mostly self-exp
 Redirection returns `true` if it successfully finds the requested player/helper, or `false` otherwise. Lua trigger function code used after redirection is executed through the matched player/helper until another redirection is used.
 
 <!-- AUTOGEN:START trigger-redirection -->
-
 - `enemy`
 - `enemyNear`
 - `helper`
@@ -5434,13 +5424,11 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `root`
 - `stateOwner`
 - `target`
-
 <!-- AUTOGEN:END trigger-redirection -->
 
 ### Trigger functions
 
 <!-- AUTOGEN:START trigger-functions -->
-
 - `aiLevel`
 - `airJumpCount`
 - `alive`
@@ -5686,7 +5674,6 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `xShear`
 - `yAngle`
 - `zoomVar`
-
 <!-- AUTOGEN:END trigger-functions -->
 
 # <a name="lua_troubleshooting">Troubleshooting scripts</a>
