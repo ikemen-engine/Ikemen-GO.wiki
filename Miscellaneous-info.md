@@ -118,7 +118,8 @@ air = mk.air
 snd = mk.snd
 ```
 
-Note: the letters "F" and "S" are currently reserved and should not be used for your own prefixes.  
+> [!NOTE]
+> The letters "F" and "S" are currently reserved and should not be used for your own prefixes.  
 
 * <a name="CommonStates">`CommonStates`</a>: Common states. These are similar to `common1.cns`, except they will be loaded regardless of the character's `DEF` file.  
   
@@ -304,7 +305,8 @@ In Ikemen GO, a character's states will be processed before checking if the char
 
 Because of this change and to maintain backward compatibility, Mugen characters (without ikemenversion) inflict +1 "hittime" in every Hitdef.
 
-**Note:** For these reasons, frame data scripts developed for Mugen may be off by 1 frame when used in Ikemen GO.
+> [!NOTE]
+> For these reasons, frame data scripts developed for Mugen may be off by 1 frame when used in Ikemen GO.
 
 
 # <a name="gamepads">Gamepads (GameControllerDb.txt)</a>
@@ -453,12 +455,11 @@ The native juggle system used by characters behaves slightly differently from Mu
 
 In addition, when a `StateDef` is not `movetype = A`, its `juggle` parameter will default to 0 rather than inheriting the previous state's value. This behavior currently does not require `ikemenversion`.
 
-
 # <a name="movelists">Movelists</a>
 
-Ikemen GO Pause menu allows viewing character's commands during the game. The command data has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](Character-features/#def_files_movelist) file type.
+Ikemen GO's pause menu allows viewing character's input commands during the game. The command data has to be assigned via th character's DEF file, under the *[Files]* section, using the new [movelist](Character-features/#def_files_movelist) parameter.
 
-The implementation is similar to [command.dat](http://www.progettosnaps.net/command/) functionality known from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
+The implementation is similar to the [command.dat](http://www.progettosnaps.net/command/) format from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
 
 Here is an example movelist declaration:
 ```
@@ -481,27 +482,26 @@ _!Bushin Izuna Otoshi			_)^P
 _!Izuna No Hiji Otoshi			_(^P
 Houzantou				_D_DB_B_+^P
 ```
-which with default screenpack and art resources distributed with engine is automatically converted to look like this in game:
+Which, with default screenpack and art resources distributed with the engine, is automatically converted to look like this in-game:
 ![movelist](https://user-images.githubusercontent.com/8928195/97225259-b8724680-17d2-11eb-833d-0111c3bdce42.png)
 
-As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
+A `movelist.dat` file is a normal text file in which text can be mixed with image references (known as *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match the font height. Enclosing a portion of text between `<#hex_rgba></>` (where `hex_rgba` is an HTML-style RGBA hex color, such as `#ffffffff`) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than that, the file's text is rendered exactly as-is.
 
-Refer to *chars/kfm/movelist.dat* for anather example of movelist declaration.
+Refer to *chars/kfm/movelist.dat* for another example of movelist declaration.
 
-Expected glyph sprite offset in SFF file: x = 0, y = sprite height. Recommended sprite resolution: 64x64. New glyphs can be added into `data/glyphs.sff` file and declared via screenpack DEF file under `[Glyphs]` section, using following format:
-`glyphTextRef = spriteGoup, spriteIndex`
+Glyph sprits in an SFF file are expected to have the offsets: x = 0, y = sprite height. It is recommended to use a resolution of 64x64 for glyphs. New glyphs can be added into an SFF file and declared via a screenpack DEF file under the new `[Glyphs]` section, using the following format:
+`glyphTextRef = spriteGroup, spriteIndex`
 
-Example:
-
+Below is an example declaring two new glyphs, `^3P` and `_QCF`:
 ```ini
 [Glyphs]
 ^3P = 64, 0
 _QCF = 109, 0
 ```
 
-Refer to `[Menu]` section in screenpack DEF file distributed with the engine (*data/system.def*) for list of parameters that can be used to adjust fonts, scale, positioning etc.
+Refer to the `[Menu]` section in the screenpack's DEF file distributed with the engine (*`data/system.def`*) for a list of parameters that can be used to adjust fonts, scale, positioning etc.
 
-List of all glyphs assigned by default
+Below is a list of all the glyphs included with Ikemen GO by default:
 <table class="tftable" border="1">
 <tr><th>Image</th><th>Glyph</th><th>Sprite</th><th>Comment</th></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097003-7202d780-166c-11eb-8768-0972490f29ca.png"</td><td>^A</td><td>1, 0</td><td>A</td></tr>
