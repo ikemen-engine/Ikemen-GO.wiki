@@ -918,6 +918,15 @@ keyctrl = 1, 3
 If set to 1, the helper will be affected by increased KO Velocity (defeated character flying across the screen), just like normal player. Defaults to 0.
 
 
+### <a name="changed_helper_map">Map</a> (nightly build only)
+
+A helper's maps can be set immediately upon its creation via `map.<mapname>` syntax.
+
+```
+helper{...; map.speed: 8; map.angle: 45}
+```
+
+
 ### <a name="changed_helper_ownclsnscale">OwnClsnScale</a> (nightly build only)
 
 A helper with this parameter will have its collision box scale be based on its own `size.xscale` and `size.yscale` constants rather than its root's.
