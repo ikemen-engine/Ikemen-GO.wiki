@@ -159,7 +159,7 @@ While asserted, player won't be affected by a HitDef's dizzypoints parameter.
 
 #### <a name="changed_assertspecial_flag_nofacedisplay">NoFaceDisplay</a> (nightly build only)
 
-While asserted, disables displaying the face icon by this playerno.
+While asserted, disables displaying the face icon for this player.
 
 
 #### <a name="changed_assertspecial_flag_nofacep2">NoFaceP2</a> (nightly build only)
@@ -296,6 +296,11 @@ Disables the hard-coded state transitions to State 12 when `StateType=C && Comma
 #### <a name="changed_assertspecial_flag_nostunbardisplay">NoStunBarDisplay</a> (nightly build only)
 
 While asserted, disables displaying stunbars by this playerno.
+
+
+#### <a name="changed_assertspecial_flag_notimedisplay">NoTimeDisplay</a> (nightly build only)
+
+While asserted, disables displaying the fight screens `[Time]` elements.  
 
 
 #### <a name="changed_assertspecial_flag_noturntarget">NoTurnTarget</a>
@@ -627,11 +632,11 @@ Sets the element where the explod's animation should start. Defaults to 1.
 This parameter lets a explod use the specified animation from another character. Defaults to own playerno.
 
 
-### <a name="changed_explod_hideonpausemenu">HideOnPauseMenu</a> (nightly build only)
+### <a name="changed_explod_hidewithbars">HideWithBars</a> (nightly build only)
 
->hideonpausemenu = *bvalue* (boolean int)  
+>hidewithbars = *bvalue* (boolean int)  
 
-This parameter hides the explod when pause menu is active. Defaults to 0.
+This parameter hides the explod automatically when the fight screen is hidden. Defaults to 0.
 
 
 ### <a name="changed_explod_spriteplayerno">SpritePlayerNo</a> (nightly build only)
