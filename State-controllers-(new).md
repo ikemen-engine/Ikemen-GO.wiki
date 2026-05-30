@@ -442,6 +442,13 @@ Loads the specified data and overrides the data of the execution character. Note
 >path = "*save_path*" (string)  
 >Specifies the path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
 
+>Optional parameters:  
+>maps = *map_1*, *map_2*, *map_3*... (string) (nightly build only)  
+>A list of maps to load. Defaults to empty.  
+>  
+>maps.include = *filter* (string) (nightly build only)  
+>All maps containing this string in their names will be loaded. Defaults to empty.  
+
 ```ini
 [State Test]
 type = LoadFile
@@ -1350,6 +1357,13 @@ Put specified data together and save it as binary. It uses gob, which is a seria
 >path = "*save_path*" (string)  
 >Specifies the save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
 
+>Optional parameters:  
+>maps = *map_1*, *map_2*, *map_3*... (string) (nightly build only)  
+>A list of maps to load. Defaults to empty.  
+>  
+>maps.include = *filter* (string) (nightly build only)  
+>All maps containing this string in their names will be saved. Defaults to empty.  
+
 ```ini
 [State Test]
 type = SaveFile
@@ -1630,6 +1644,9 @@ Text controller is used for displaying text on screen.
 >Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).  
 >
 >palfx.key = the text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) (only for sprite fonts) (nightly build only)  
+>
+>hidewithbars = *bvalue* (bool) (nightly build only)  
+>Enabling this parameter hides the text automatically when the fight screen is hidden.  
 
 ## <a name="new_transformclsn">TransformClsn</a> (nightly build only)
 
