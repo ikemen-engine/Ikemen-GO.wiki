@@ -1272,7 +1272,7 @@ Load palettes for an animation's underlying sprite file, if palette usage is ena
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `anim` | `Anim` | Animation userdata. |
-| 2 | `param` | `int` | Palette parameter passed to `loadCharPalettes` (engine-specific semantics). |
+| 2 | `param` | `int` | Palette parameter passed to `loadActPalettes` (engine-specific semantics). |
 
 ### `animNew`
 
