@@ -76,7 +76,7 @@ General/Debug Options:
 * `-h` / `-?`: Displays help screen listing some of these parameters
 * `-log <logfile>`: Records match data to *\<logfile\>*
 * `-r <path>` / `-rubric <path>`: Loads motif *\<path\>*. eg. -r motifdir or -r motifdir/system.def
-* `-lifebar <path>`: Loads lifebar *\<path\>*. eg. -lifebar data/fight.def
+* `-fight <path>`: Loads fight screen *\<path\>*. eg. -fight data/fight.def
 * `-storyboard <path>`: Loads storyboard *\<path\>*. eg. -storyboard chars/kfm/intro.def
 * `-config <path>`: Loads *\<path\>* config file. eg. -config save/config2.json
 * `-stats <path>`: Loads *\<path\>* stats file. eg. -stats save/stats2.json
