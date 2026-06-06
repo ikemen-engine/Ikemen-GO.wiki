@@ -102,10 +102,48 @@ The combo percentage value can be formatted using the following new parameters:
 * `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown)
 * `format.decimal.separator`: what symbol should be used to separate the decimal points of the value
 
-### <a name="existing_combo_shake">Unhardcoded counter shake intensity</a>
 
-* `teamX.counter.time`: length of the counter shake (default: 7)
-* `teamX.counter.mult`: counter shake intensity multiplier (default: 0.05)
+### <a name="existing_combo_shake_counter">Counter.shake</a> (nightly build only)
+
+The shaking effect of the combo counter number is now configurable. The parameters are similar to the `EnvShake` state controller.  
+
+* `counter.shake.time`: total duration of the shake.
+* `counter.shake.freq`: oscillation frequency (degrees per frame). (default: 60)
+* `counter.shake.phase`: initial phase offset (degrees).
+* `counter.shake.ampl`: amplitude of position offset shake.
+* `counter.shake.scale`: amplitude of scale shake. The scale multiplier oscillates between `scale` and `1/scale`.
+* `counter.shake.dir`: initial angle of the offset shake (degrees).
+* `counter.shake.diradd`: amount added to `dir` each frame (degrees).
+* `counter.shake.decay`: decay exponent: `1` = linear, `0` = constant, `>1` = faster falloff, `<1` = slower falloff.
+
+Note: Older parameters `counter.shake`, `counter.time` and `counter.mult` are deprecated but still supported.  
+
+Example:
+```ini
+[Combo]
+team*.counter.shake.time = 10
+team*.counter.shake.freq = 90
+team*.counter.shake.ampl = 2
+team*.counter.shake.scale = 1.5
+team*.counter.shake.decay = 2
+```
+
+
+### <a name="existing_combo_shake_text">Text.shake</a> (nightly build only)
+
+The combo display text group also supports the same parameters as `counter.shake`.  
+
+Example:
+```ini
+[Combo]
+team*.text.shake.time = 8
+team*.text.shake.freq = 120
+team*.text.shake.ampl = 3
+team*.text.shake.dir = 90
+team*.text.shake.diradd = 15
+team*.text.shake.decay = 1.5
+```
+
 
 ### <a name="existing_combo_speed">Unhardcoded show/hide speed</a>
 
