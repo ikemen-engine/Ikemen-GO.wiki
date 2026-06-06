@@ -71,13 +71,15 @@ for i = 1, 6 do
 end
 
 if not launchFight{order = 2} then return end
-if not launchFight{order = 3} then return end
+if not launchFight{order = 3, winscreen = true} then return end
 
 launchStoryboard('chars/kfm/ending.def')
 setMatchNo(-1)
 ```
 
 `launchStoryboard` starts a storyboard. `launchFight` starts a match and returns `false` when the script should stop, for example after losing without continuing or when the mode flow is interrupted.
+
+`winscreen = true` enables the post-match Win Screen / Results Screen for that fight. In custom arcade paths, use it on the final fight if the route should show that screen before the ending.
 
 `setMatchNo(-1)` marks the run as cleared. Use it before ending a completed route so that clear-related behavior, such as credits and hiscore appending, can run.
 
@@ -116,6 +118,8 @@ if not launchFight{} then return end
 ```
 
 Fourth, call `setMatchNo(-1)` when the route is fully cleared. Without this, the engine will not treat the route as completed.
+
+Fifth, use `winscreen = true` on the final `launchFight` if the route should show the post-match Win Screen / Results Screen. Custom arcade paths are controlled by the Lua script, not by `arcade.maxmatches`.
 
 ## <a name="arcs_example">Example</a>
 
@@ -158,6 +162,7 @@ end
 local ok = launchFight{
 	p2char = {"Final Bison"},
 	p2teammode = "single",
+	winscreen = true,
 }
 if not ok then return end
 
@@ -173,6 +178,7 @@ Although this may look complex at first, most path scripts can be reused between
 * Keep rival and boss names in local tables if several characters share the same route structure.
 * Use `matchNo()` around storyboards and fixed fights so a continued run does not replay cleared events.
 * Use `exclude` to keep bosses, rivals or unlockable characters out of normal random pools.
+* Use `winscreen = true` on the final fight if the route should show the Win Screen / Results Screen.
 * For Story Mode arcs, explicitly assign `p1char` and related p1 options instead of relying on select-screen defaults.
 * Use [Troubleshooting scripts](#lua_troubleshooting) when testing conditions or match data.
 
