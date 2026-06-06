@@ -589,6 +589,43 @@ ignorehitpause = 1
 
 ## <a name="changed_envshake">EnvShake parameters</a>
 
+### <a name="changed_envshake_decay">Decay (nightly build only)</a>
+
+>decay = *exponent* (float)  
+
+Applies an exponential decay to the shake amplitude over time, making it fade out automatically.   
+
+- `decay = 0`: no fading
+- `0 < decay < 1`: fades slow, then fast
+- `decay = 1`: fades linearly
+- `decay > 1`: fades fast, then slow
+
+Example:  
+```ini
+[State Shake]
+type = envshake
+trigger1 = !time
+time = 30
+ampl = 10
+freq = 90
+decay = 1.5
+```
+
+
+### <a name="changed_envshake_dir">Dir (nightly build only)</a>
+
+>dir = *angle* (int)  
+
+Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
+
+
+### <a name="changed_envshake_diradd">DirAdd (nightly build only)</a>
+
+>diradd = *angle* (int)  
+
+Increases the shaking angle by the specified value each frame. Allows the effect to appear more exaggerated and erratic.  
+
+
 ### <a name="changed_envshake_mul">Mul</a>
 
 >mul = *factor* (float)  
@@ -605,13 +642,10 @@ ampl = 5
 freq = 180
 mul = 0.9
 ```
-In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
+In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.  
+  
+Note: This parameter has been superseded by the `decay` parameter.  
 
-### <a name="changed_envshake_dir">Dir (nightly build only)</a>
-
->dir = *angle* (int)  
-
-Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
 ## <a name="changed_explod">Explod parameters</a>
 
