@@ -742,7 +742,7 @@ Interpolation works just as the .air counterpart, interpolating linearly between
 
 The syntax is as follows:
 **Interpolation.**
-Where is one of: **time, animElem, scale, alpha, angle, offset, xshear, focallenght**
+Where is one of: **time, animElem, scale, alpha, angle, offset, xshear, focallength**
 
 
 **Interpolation.Time** is required for any of the parameters to work.
@@ -777,9 +777,9 @@ Interpolation between **Scale** and **Interpolation.Scale.**
 Interpolation between **Xshear** and **Interpolation.Xshear.**
 
 
->FocalLenght = value(float) 
+>FocalLength = value(float) 
 
-Interpolation between **FocalLenght** and **Interpolation.FocalLenght.**
+Interpolation between **FocalLength** and **Interpolation.FocalLength.**
 
 
 Palfx is also compatible with the syntax:
@@ -861,6 +861,10 @@ Affect how the explod is drawn when `xangle` or `yangle` is not zero.
 - orthographic: The default value when Mugen version is not 1.1 or Ikemen version is not 0. The explod is drawn using orthographic projection.
 - perspective: The default value when Mugen version is 1.1 and Ikemen version is 0. The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
 - perspective2: The explod is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
+
+### <a name="changed_explod_reflection">Reflection</a>
+
+If 0, disables reflection on the explod regardless of its shadow color. If 1, enables reflection on the explod regardless of its shadow color. Defaults to showing a reflection if the explod's shadow is not 0, 0, 0.
 
 ### <a name="changed_explod_removeonchangestate">RemoveOnChangeState</a>
 
@@ -1637,6 +1641,10 @@ Affect how the projectile is drawn when xangle or yangle is not zero.
  - perspective: The projectile is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the screen.
  - perspective2: The projectile is drawn using perspective projection. Distortion is affected by the position of the sprite relative to the center of the animation.
 
+
+### <a name="changed_projectile_projreflection">ProjReflection</a>
+
+If 0, disables reflection on the projectile regardless of its shadow color. If 1, enables reflection on the projectile regardless of its shadow color. Defaults to showing a reflection if the projectile's shadow is not 0, 0, 0.
 
 ### <a name="changed_projectile_projwindow">ProjWindow</a> (nightly build only)
 
