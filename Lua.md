@@ -2410,6 +2410,27 @@ Get the display name of a character slot.
 | --- | --- | --- |
 | `name` | `string` | Character display name. |
 
+### `getCharPreloadStatus`
+
+```lua
+getCharPreloadStatus(charRef)
+```
+
+Query the background preload state of a character slot.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state` | `string` | Preload state: `"idle"`, `"queued"`, `"loading"`, `"ready"`, or `"error"`. |
+| `err` | `string` | Error message (empty string if no error). |
+
 ### `getCharRandomPalette`
 
 ```lua
@@ -2959,6 +2980,27 @@ Get the currently selected stage slot index.
 | --- | --- | --- |
 | `stageRef` | `int` | Currently selected stage reference as stored by the select system: `0` means random stage, `-1` means no stage selected, positive values are 1-based stage slots. |
 
+### `getStagePreloadStatus`
+
+```lua
+getStagePreloadStatus(stageRef)
+```
+
+Query the background preload state of a stage slot.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stageRef` | `int` | Stage index as used by the select system. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `state` | `string` | Preload state: `"idle"`, `"queued"`, `"loading"`, `"ready"`, or `"error"`. |
+| `err` | `string` | Error message (empty string if no error). |
+
 ### `getStageSelectParams`
 
 ```lua
@@ -3292,6 +3334,14 @@ Validate selection and start asynchronous loading of characters and stage.
 | --- | --- | --- | --- |
 | 1 | `params`* | `string` | Optional. Optional comma-separated parameter string (from launchFight and quickvs options) |
 
+### `loadCancel`
+
+```lua
+loadCancel()
+```
+
+Cancel an in-progress background load, clean up partially loaded assets, and reset the netplay loading handshake.
+
 ### `loadState`
 
 ```lua
@@ -3355,6 +3405,20 @@ mapSet(name, value, mapType)
 | 1 | `name` | `string` | Map name to modify. |
 | 2 | `value` | `float32` | Map value to set. |
 | 3 | `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
+
+### `storyboardCanceled`
+
+```lua
+storyboardCanceled()
+```
+
+Check whether the most recent storyboard was canceled by the player.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `canceled` | `boolean` | `true` if the storyboard was canceled via Esc or cancel key. |
 
 ### `modelNew`
 
@@ -3434,6 +3498,20 @@ Check whether the current session is running in netplay mode.
 | Name | Type | Description |
 | --- | --- | --- |
 | `active` | `boolean` | `true` if netplay is currently active. |
+
+### `netLoadingReady`
+
+```lua
+netLoadingReady()
+```
+
+Poll the non-blocking netplay loading handshake. Returns `true` when both peers have finished loading, or immediately if not in netplay.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `ready` | `boolean` | `true` if both sides are ready (or no net connection exists). |
 
 ### `panicError`
 
@@ -3534,6 +3612,20 @@ Check whether post-match processing is active.
 | --- | --- | --- |
 | `active` | `boolean` | `true` if the engine is in post-match state. |
 
+### `preloading`
+
+```lua
+preloading()
+```
+
+Check whether resources are currently being preloaded.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+|  | `boolean` | `true` if assets are still being preloaded. |
+
 ### `preloadListChar`
 
 ```lua
@@ -3592,6 +3684,36 @@ Print text to standard output (stdout) only.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `text` | `string` | Text to print. |
+
+### `queueCharPreload`
+
+```lua
+queueCharPreload(charRef, priority)
+```
+
+Queue a character for background preloading of portraits and palettes.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `charRef` | `int` | 0-based character index in the select list. |
+| 2 | `priority`* | `int` | Optional. Default: `1`. Priority level (`1` = low, `2` = high). |
+
+### `queueStagePreload`
+
+```lua
+queueStagePreload(stageRef, priority)
+```
+
+Queue a stage for background preloading of portraits.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `stageRef` | `int` | Stage index as used by the select system. |
+| 2 | `priority`* | `int` | Optional. Default: `1`. Priority level (`1` = low, `2` = high). |
 
 ### `rectDebug`
 
@@ -3841,6 +3963,14 @@ resetGameStats()
 
 Clear all accumulated game statistics.
 
+### `resetGameParams`
+
+```lua
+resetGameParams()
+```
+
+Reset per-match game parameters to motif defaults. Called before `loadStart` when background loading feeds params incrementally via `selectChar`.
+
 ### `resetKey`
 
 ```lua
@@ -4037,7 +4167,7 @@ Search for a file in a list of directories.
 ### `selectChar`
 
 ```lua
-selectChar(teamSide, charRef, palette)
+selectChar(teamSide, charRef, palette, overrideParams)
 ```
 
 Add a character to a team's selection.
@@ -4049,6 +4179,7 @@ Add a character to a team's selection.
 | 1 | `teamSide` | `int` | Team side (`1` or `2`). |
 | 2 | `charRef` | `int` | 0-based character index in the select list. |
 | 3 | `palette` | `int` | Palette number. |
+| 4 | `overrideParams`* | `string` | Optional. Optional comma-separated override parameters. |
 
 **Returns**
 
