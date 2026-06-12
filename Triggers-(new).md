@@ -838,6 +838,7 @@ The following game modes are detectable by default:
 - arcade
 - bonus
 - bossrush
+- challenger
 - demo
 - freebattle
 - netplaysurvivalcoop
