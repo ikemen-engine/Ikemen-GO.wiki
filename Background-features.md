@@ -52,49 +52,49 @@ Make sure the world origin of the model is at the camera starting point.
 
 ### <a name="new_bgdef_scenenumber">SceneNumber</a> (nightly build only)
 
->SceneNumber = *scene_number* (int)
+>SceneNumber = *scene_number* (int)  
 >Scene to use from a 3D model file. 
 
 Defaults to 0. Requires `Model` to be defined.
 
 ### <a name="new_bgdef_fov">FOV</a> (nightly build only)
 
->FOV = *field_of_view* (float)
+>FOV = *field_of_view* (float)  
 >Field of view used for a 3D model.
 
 Defaults to 0. Requires `Model` to be defined.
 
 ### <a name="new_bgdef_near">Near</a> (nightly build only)
 
->near = *near_distance* (float)
+>Near = *near_distance* (float)  
 >The near plane of the view frustum when the 3D model is rendered.
 
 Defaults to 0. It is recommended to set this to a low but non-zero value, such as `0.1`. Requires `Model` to be defined.
 
 ### <a name="new_bgdef_near">Far</a> (nightly build only)
 
->far = *far_distance* (float)
+>Far = *far_distance* (float)  
 >The far plane of the view frustum when the 3D model is rendered.
 
 Defaults to 0. It is recommended to set this to a high value, such as `1000`. Requires `Model` to be defined.
 
 ### <a name="new_bgdef_modeloffset">ModelOffset</a> (nightly build only)
 
->ModelOffset = *offset_x*, *offset_y*, *offset_z* (float, float, float)
+>ModelOffset = *offset_x*, *offset_y*, *offset_z* (float, float, float)  
 >Positional offset of a 3D model
 
 Defaults to 0, 0, 0. Translates the model in 3D space, with (0, 0, 0) being the world origin of the model. Requires `Model` to be defined.
 
 ### <a name="new_bgdef_modelrotate">ModelRotate</a> (nightly build only)
 
->ModelRotate = *rotate_x*, *rotate_y*, *rotate_z* (float, float, float)
+>ModelRotate = *rotate_x*, *rotate_y*, *rotate_z* (float, float, float)  
 >Rotational offset of a 3D model
 
 Defaults to 0, 0, 0. Rotates the model in 3D space around the world origin of the model. Requires `Model` to be defined.
 
 ### <a name="new_bgdef_modelscale">ModelScale</a> (nightly build only)
 
->ModelScale = *scale_x*, *scale_y*, *scale_z* (float, float, float)
+>ModelScale = *scale_x*, *scale_y*, *scale_z* (float, float, float)  
 >Scale factor of a 3D model
 
 Defaults to 1, 1, 1. Scales the model around the world origin of the model. Requires `Model` to be defined.
