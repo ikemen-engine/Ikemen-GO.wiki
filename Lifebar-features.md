@@ -161,6 +161,11 @@ font assigned like this replaces default *counter.font* or *text.font* element, 
 
 ## <a name="existing_face">[Face] *(all variants)*</a>
 
+### <a name="existing_face_darkenshare">Darken share</a>
+
+`pX.face.darkenshare`: set to 1 to make the portrait darken or not like the character during the effect of SuperPause `darken` parameter. If 0, the portrait will darken always. Defaults to 0 (Mugen 1.1 behavior).
+
+
 ### <a name="existing_face_ko">KO overlay</a>
 
 `pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
@@ -177,9 +182,10 @@ Enabling this parameter inverts the drawing order of the members of the team, th
 
 `pX.face.palshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, WinMugen and MUGEN 1.0 behavior)
 
+
 ### <a name="existing_face_palfxshare">PalFX share</a>
 
-`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behavior)
+`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, Mugen 1.1 behavior)
 
 
 ## <a name="existing_files">[Files]</a>
