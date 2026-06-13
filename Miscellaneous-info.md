@@ -713,6 +713,11 @@ StateTagJumpingIn = 6565620
 StateTagLanding = 6565621
 ```
 
+# <a name="verbose_debug">Verbose Debug</a>
+
+Most non-fatal errors that aren't printed to the in-game console will be printed to the command line. Errors such as unknown parameters in CNS, missing sprites or missing BGM files. For this reason it's advised to check it while debugging content.  
+
+
 # <a name="zss">ZSS file format</a>
 
 ZSS (Zantei State Script), added in IKEMEN GO, is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the syntax is significantly different.
@@ -723,6 +728,6 @@ Almost all CNS descriptions can be replaced with ZSS, and local variables and fu
 * Don't like to describe complicated processes many times.
 * Have programming experience.
 
-For a reference check out kfmZ character and default zss files distributed with the engine, located in data directory.
+For a reference, check out `kfm_zss` character and the default ZSS files distributed with the engine, located in data directory.
 
 Full ZSS documentation is available here: https://github.com/ikemen-engine/Ikemen-GO/wiki/ZSS
