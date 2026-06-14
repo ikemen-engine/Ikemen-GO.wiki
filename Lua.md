@@ -2112,6 +2112,26 @@ exitReplay()
 
 Exit replay mode and restore normal video settings.
 
+### `fadeNew`
+
+```lua
+fadeNew(params)
+```
+
+Instantiates a Fade userdata for use with fadeInInit and fadeOutInit.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `params`* | `table` | Optional.<br>Parameter table (keys are case-insenstive) :<br>- `time` (int, opt) Duration in ticks<br>- `color` (int[3], opt) RGB values (0–255)<br>- `anim` (*Anim, opt) Animation to play in the fade. If nil or invalid, will play no animation<br>- `sound` (int[2], opt) Sound to play in the fade. Uses motif SND. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fade` | `Fade` | Fade userdata. |
+
 ### `fadeActive`
 
 ```lua
