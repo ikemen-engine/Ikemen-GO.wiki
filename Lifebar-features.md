@@ -601,7 +601,7 @@ clutch.threshold = 5 ;Threshold at 5% health
 
 ### <a name="ai.win">AI win elements</a> (nightly build only)
 
-If it exists, the `ai.single` group will be used when match is won by a CPU-controlled opponent.
+If it exists, the `ai.single` group will be used when match is won by a AI controlled opponent.
 
 *Example:*
 ```ini
@@ -617,7 +617,7 @@ ai.win.snd = 3, 1
 
 ### <a name="ai.lose">AI lose elements</a> (nightly build only)
 
-If it exists, the `ai.lose` group will be used when match is won by a Player vs a AI controlled opponent.
+If it exists, the `ai.lose` group will be used when match is won by a Player against a AI controlled opponent.
 
 *Example:*
 ```ini
