@@ -589,7 +589,7 @@ p1.perfect.snd = 1,0
 p1.perfect.sndtime = 100
 ```
 
-### <a name="clutch_threshold">Clutch Win Type Threshold</a> (nightly build only)
+### <a name="new_clutch_threshold">Clutch Win Type Threshold</a> (nightly build only)
 
 The threshold required to trigger the clutch win type can be changed using the ``clutch.threshold`` parameter. If the parameter isn't defined, the default is 10%.
 
@@ -684,6 +684,18 @@ In mugen `counter` element is used for printing how many matches have been won (
 
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with win count)
 
+### <a name="new_winicon_clutch">Clutch Win Icon</a> (nightly build only)
+
+This group defines an overlay icon for the clutch win type
+
+*Example*:
+```ini
+; Win by clutch (overlay icon)
+p1.clutch.spr = 108,0
+p1.clutch.scale = 0.5,0.5
+p2.clutch.spr = 108,0
+p2.clutch.scale = 0.5,0.5
+```
 
 # <a name="new">New lifebar DEF file sections</a>
 
