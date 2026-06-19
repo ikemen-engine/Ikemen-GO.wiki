@@ -2629,7 +2629,7 @@ trigger1 = TopBoundDist < 40
 
 ## <a name="new_winclutch">WinClutch</a>
 
-Returns true if the player (or the player's team, in team mode) has won the round with health below the limit set by ``clutch_threshold`` in fight.def. If the parameter isn't defined, the default is under 10%.
+Returns true if the player (or the player's team, in team mode) has won the round with health below the limit set by ``clutch.threshold`` in fight.def. If the parameter isn't defined, the default is under 10%.
 
 >Format:  
 >WinClutch  
