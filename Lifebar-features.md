@@ -684,6 +684,7 @@ In mugen `counter` element is used for printing how many matches have been won (
 
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with win count)
 
+
 # <a name="new">New lifebar DEF file sections</a>
 
 ## <a name="new_action">[Action]</a>
