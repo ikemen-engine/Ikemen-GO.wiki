@@ -2627,6 +2627,19 @@ TopBoundDist gives the distance between the player's z-axis and the `topbound` l
 trigger1 = TopBoundDist < 40
 ```
 
+## <a name="new_winclutch">WinClutch</a>
+
+Returns true if the player (or the player's team, in team mode) has won the round with health below the limit set by ``clutch_threshold`` in fight.def. If the parameter isn't defined, the default is under 10%.
+
+>Format:  
+>WinClutch  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
 ## <a name="new_winhyper">WinHyper</a>
 
 Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a hyper attack.
