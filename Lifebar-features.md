@@ -560,8 +560,10 @@ Following win type events are supported:
 * `suicide`: win by suicide
 * `teammate`: being defeated by your own teammate
 * `perfect`: perfect round
+* `clutch`: clutch round (nightly build only)
 
-`perfect` win type always happens upon round won without taking any damage. Remaining win types are mutually exclusive.
+`perfect` win type always happens upon round won without taking any damage. Remaining win types are mutually exclusive.  
+`clutch` win type always happens upon round won with health below the ``clutch.threshold``. If the parameter isn't defined, the default is under 10% (nightly build only)
 
 Use p1 or p2 prefix, depending on winning team, followed by win type event name, followed by usual parameters:
 * `pos`
@@ -585,6 +587,47 @@ p1.perfect.time = 100
 p1.perfect.displaytime = 200
 p1.perfect.snd = 1,0
 p1.perfect.sndtime = 100
+```
+
+### <a name="clutch_threshold">Clutch Win Type Threshold</a> (nightly build only)
+
+The threshold required to trigger the clutch win type can be changed using the ``clutch.threshold`` parameter. If the parameter isn't defined, the default is 10%.
+
+*Example assignment:*
+
+```ini
+clutch.threshold = 5 ;Threshold at 5% health
+```
+
+### <a name="ai.win">AI win elements</a> (nightly build only)
+
+If it exists, the `ai.single` group will be used when match is won by a CPU-controlled opponent.
+
+*Example:*
+```ini
+ai.win.time = 60
+ai.win.offset = 160, 70
+ai.win.font = 4,0
+ai.win.scale = 0.8, 0.8
+ai.win.text = "You Lose!"
+ai.win.palfx.time = 50
+ai.win.displaytime = 540
+ai.win.snd = 3, 1
+```
+
+### <a name="ai.lose">AI lose elements</a> (nightly build only)
+
+If it exists, the `ai.lose` group will be used when match is won by a Player vs a AI controlled opponent.
+
+*Example:*
+```ini
+ai.lose.time = 60
+ai.lose.offset = 160, 70
+ai.lose.font = 4,0
+ai.lose.scale = 0.8, 0.8
+ai.lose.text = "You Win!"
+ai.lose.displaytime = 540
+ai.lose.snd = 3, 0
 ```
 
 ## <a name="existing_simulface">[Simul Face]</a>
