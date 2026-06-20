@@ -2448,8 +2448,7 @@ Query the background preload state of a character slot.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `state` | `string` | Preload state: `"idle"`, `"queued"`, `"loading"`, `"ready"`, or `"error"`. |
-| `err` | `string` | Error message (empty string if no error). |
+| `state` | `string` | Preload state: `"idle"`, `"queued"`, `"loading"`, or `"ready"`. |
 
 ### `getCharRandomPalette`
 
@@ -3018,8 +3017,7 @@ Query the background preload state of a stage slot.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `state` | `string` | Preload state: `"idle"`, `"queued"`, `"loading"`, `"ready"`, or `"error"`. |
-| `err` | `string` | Error message (empty string if no error). |
+| `state` | `string` | Preload state: `"idle"`, `"queued"`, `"loading"`, or `"ready"`. |
 
 ### `getStageSelectParams`
 
