@@ -1810,6 +1810,32 @@ The index of the target to be affected. Defaults to -1 (all).
 Specifies the value to set the target's z-velocity to.
 
 
+## <a name="changed_trans">Trans parameters</a>
+
+Ikemen GO has some expanded transparency options.  
+Note: Applies to all `trans` definitions (e.g. explods, backgrounds, etc).
+
+
+### <a name="changed_trans_sub">Sub</a>
+
+The `sub` transparency now also supports alpha values.
+
+```
+trans{trans: sub; alpha: 192, 64}
+```
+
+
+### <a name="changed_trans_subadd">SubAdd</a>
+
+The `subadd` transparency mode was added. It draws the sprite in grayscale subtractive transparency, then draws it again in full color additive transparency. The result is a transparent effect that looks more solid and is easier to see against bright backgrounds.  
+The `alpha` source parameter controls the intensity of the additive layer, while destination controls the subtractive layer.  
+Native implementation of a classic Mugen trick.  
+
+```
+trans{trans: subAlpha; alpha: 256, 256}
+```
+
+
 ## <a name="changed_zoom">Zoom parameters</a>
 
 Zoom was a beta feature in Mugen 1.1. It is a fully functional state controller in Ikemen GO.  
