@@ -32,6 +32,20 @@ Interpolate Blend
 ```
 
 
+### <a name="air_transparency_sub">SubAdd</a>
+
+The `subAdd` transparency mode can also be used in animations.  
+
+Example
+```ini
+[Begin Action 150]
+150,0, 0,0, 60, , SA
+150,0, 0,0, 59, , SAS256D256
+Interpolate Blend
+150,0, 0,0, 1, , SAS0D0
+```
+
+
 # <a name="cmd">Commands</a>
 
 The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
