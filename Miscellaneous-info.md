@@ -666,7 +666,7 @@ Red Life can be optionally visualized under [LifeBar] section, via [pX.red](Life
 
 # <a name="save">Save files</a>
 
-Configuration, game stats and replays are stored in save directory.
+Configuration, game stats, replays and error logs are stored in the `save` directory.
 
 # <a name="score">Score system</a>
 
