@@ -48,7 +48,9 @@ Interpolate Blend
 
 # <a name="cmd">Commands</a>
 
-The character's Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
+Ikemen's input parser fixes several longstanding issues Mugen's had, such as proper direction charging and steady input delay.  
+The command syntax also supports things that looked like they should've worked in Mugen but didn't, such as `~x+~y` triggering when both buttons are released at the same time.  
+In addition, the Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
 
 ## <a name="cmd_defaultparameters">Default Parameters</a> (nightly build only)
 
