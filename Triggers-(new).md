@@ -2348,6 +2348,25 @@ fvar(1) = SoundVar(1, VolumeScale)
 ```
 
 
+## <a name="new_spriteplayerno">SpritePlayerNo</a> (nightly build only)
+
+Returns the player number of the owner of the player's current sprite.  
+Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that sprite.  
+
+>Format:  
+>SpritePlayerNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int
+
+```ini
+trigger1 = Player(SpritePlayerNo), SelfAnimExist(1234)
+```
+
+
 ## <a name="new_spritevar">SpriteVar</a> (nightly build only)
 
 Returns information about the player's current sprite.  
