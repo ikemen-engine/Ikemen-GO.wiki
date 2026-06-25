@@ -1320,11 +1320,6 @@ This parameter prevents a hit from happening if the enemy lacks a particular typ
 Note: All Mugen characters were created on the assumption that lacking `Clsn2` makes them invulnerable. Therefore, if a character is designed for compatibility with other Mugen characters, this parameter should be used when checking hits against other types of collision boxes.  
 
 
-### <a name="changed_hitdef_p2sprpriority">p2sprpriority</a> (nightly build only)
-
-See `p1sprpriority`.
-
-
 ### <a name="changed_hitdef_redlife">redlife</a>
 
 >redlife = *hit_value*, *guard_value* (int)  
