@@ -3248,6 +3248,27 @@ Register the Lua function used to draw debug status.
 | --- | --- | --- | --- |
 | 1 | `funcName` | `string` | Global Lua function name used for debug status. |
 
+### `loadFile`
+
+```lua
+loadFile(filename)
+```
+
+Load and compile a Lua file through the engine file system.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `filename` | `string` | Lua file path. Supports regular files and files inside `.zip` archives. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `chunk` | `function\|nil` | Compiled Lua chunk on success, or `nil` if loading failed. |
+| `error` | `string` | Error message when loading failed. |
+
 ### `loadGameOption`
 
 ```lua
