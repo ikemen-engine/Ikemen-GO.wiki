@@ -1490,7 +1490,7 @@ Sets the specified custom shader to the character.
 
 **Required parameters:**  
   
->shader = *"shader_name"* (string)
+>shader = *"shader_name"* (string)  
 >Specify the name from the currently loaded custom shader.  
   
 **Optional parameters:**  
