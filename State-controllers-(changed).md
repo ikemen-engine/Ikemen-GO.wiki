@@ -866,9 +866,45 @@ Affect how the explod is drawn when `xangle` or `yangle` is not zero.
 
 If 0, disables reflection on the explod regardless of its shadow color. If 1, enables reflection on the explod regardless of its shadow color. Defaults to showing a reflection if the explod's shadow is not 0, 0, 0.
 
-### <a name="changed_explod_removeonchangestate">RemoveOnChangeState</a>
+### <a name="changed_explod_shader">Shader</a> (nightly build only)
 
-If set to 1, the Explod will be removed if the character changes state. Defaults to 0.
+>shader = *"shader_name"* (string)  
+
+Specifying the name of the currently loaded custom shader will apply that shader to Explod.
+
+### <a name="changed_explod_shadertime">ShaderTime</a> (nightly build only)
+
+>shadertime = *time* (int)  
+
+Specifying this parameter will remove the custom shader after it has been displayed for the specified number of ticks. The default value is -1.
+
+### <a name="changed_explod_shadersaram.px">ShaderParam.pX</a> (nightly build only)
+
+>shaderparam.pX = *value* (float)  
+
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
+X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
+
+### <a name="changed_explod_shadertexx.spr">ShaderTexX.spr</a> (nightly build only)
+
+>shadertexX.spr = *group, image* (int, int)  
+
+### <a name="changed_explod_shadertexx.anim">ShaderTexX.anim</a> (nightly build only)
+
+
+>shadertexX.anim = *anim_no* (int)  
+
+Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.
+You can specify 1 or 2 for X, and send up to two sprites.
+Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.
+Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
+
+### <a name="changed_explod_spriteplayerno">SpritePlayerNo</a> (nightly build only)
+
+>spriteplayerno = *playerno* (int)  
+
+This parameter lets a explod use the specified sprites from another character. Defaults to own playerno.
+
 
 ### <a name="changed_explod_syncid">syncid</a> (nightly build only)
 
@@ -1650,6 +1686,37 @@ This parameter takes four numbers (similar to the format of a Clsn box) which fo
 
 Specifies the amount of horizontal shearing to apply to the projectile. Defaults to 0.
 
+### <a name="changed_projectile_shader">Shader</a> (nightly build only)
+
+>shader = *"shader_name"* (string)  
+
+Specifying the name of the currently loaded custom shader will apply that shader to Projectile.
+
+### <a name="changed_projectile_shadertime">ShaderTime</a> (nightly build only)
+
+>shadertime = *time* (int)  
+
+Specifying this parameter will remove the custom shader after it has been displayed for the specified number of ticks. The default value is -1.
+
+### <a name="changed_projectile_shadersaram.px">ShaderParam.pX</a> (nightly build only)
+
+>shaderparam.pX = *value* (float)  
+
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
+X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
+
+### <a name="changed_projectile_shadertexx.spr">ShaderTexX.spr</a> (nightly build only)
+
+>shadertexX.spr = *group, image* (int, int)  
+
+### <a name="changed_projectile_shadertexx.anim">ShaderTexX.anim</a> (nightly build only)
+
+>shadertexX.anim = *anim_no* (int)  
+
+Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.
+You can specify 1 or 2 for X, and send up to two sprites.
+Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.
+Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
 
 ## <a name="changed_screenbound">ReversalDef parameters</a>
 
@@ -1677,7 +1744,6 @@ reversal.attr = SCA, AA
 reversal.guardflag = L
 reversal.guardflag.not = H
 ```
-
 
 ## <a name="changed_screenbound">ScreenBound parameters</a>
 
