@@ -442,7 +442,7 @@ Japan = 1
 Ansatsuken = 1
 ```
 
-This map can be recognized by a [Map](Triggers/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers/#new_mapset) and [MapAdd](State-controllers/#new_mapadd) state controllers. Note that spaces cannot be used in map names.
+This map can be recognized by a [Map](Triggers-(new)/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers-(new)/#new_mapset) and [MapAdd](State-controllers-(new)/#new_mapadd) state controllers. Note that spaces cannot be used in map names.
 
 ## <a name="def_shaders">[Shaders]</a> (nightly build only)
 
@@ -459,8 +459,8 @@ kfm_zss_disintegrate = disintegrate.frag
 Currently, the loaded custom shaders are available for use by the entire character, so need to choose a name that won't conflict with another character's.  
 For Vulkan, an spv file with the same name and the extension .spv added is required.  
   
-Custom shaders can be set or modified using [ShaderSet](State-controllers/#new_shaderset), Explod, and Projectile state controllers.  
-Custom shaders on a character can be recognized by [Shader](Triggers/#new_shader) triggers.
+Custom shaders can be set or modified using [ShaderSet](State-controllers-(new)/#new_shaderset), Explod, and Projectile state controllers.  
+Custom shaders on a character can be recognized by [Shader](Triggers-(new)/#new_shader) triggers.
 
 ## <a name="cns_remappreset">[RemapPreset X]</a>
 
