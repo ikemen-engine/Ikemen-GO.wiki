@@ -2400,6 +2400,17 @@ trigger1 = !SelfStatenoExist(200)
 ```
 
 
+## <a name="new_shader">Shader</a> (nightly build only)
+
+Returns the name of the custom shader applied to the player. If no custom shader is applied, "" is returned.
+
+**Example:**  
+```ini
+trigger1 = shader != ""
+  ;Triggers if any shader is applied to the player.
+```
+
+
 ## <a name="new_sign">Sign (Math)</a> (nightly build only)
 
 Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. if value > 0 return 1.
