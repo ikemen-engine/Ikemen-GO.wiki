@@ -444,6 +444,24 @@ Ansatsuken = 1
 
 This map can be recognized by a [Map](Triggers/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers/#new_mapset) and [MapAdd](State-controllers/#new_mapadd) state controllers. Note that spaces cannot be used in map names.
 
+## <a name="def_shaders">[Shaders]</a> (nightly build only)
+
+Custom shaders can be loaded through the character.  
+Define the shader name and specify the file path of the shader to load.
+
+```ini
+[Shaders]
+kfm_zss_distortion = distortion.frag
+kfm_zss_wobble = wobble.frag
+kfm_zss_disintegrate = disintegrate.frag
+```
+
+Currently, the loaded custom shaders are available for use by the entire character, so need to choose a name that won't conflict with another character's.  
+For Vulkan, an spv file with the same name and the extension .spv added is required.  
+  
+Custom shaders can be set or modified using [ShaderSet](State-controllers/#new_shaderset), Explod, and Projectile state controllers.  
+Custom shaders on a character can be recognized by [Shader](Triggers/#new_shader) triggers.
+
 ## <a name="cns_remappreset">[RemapPreset X]</a>
 
 Ikemen GO allows you to remap your character's sprites using the [RemapSprite](State-controllers/#new_remapsprite) state controller. You can use the *[RemapPreset X]* sections, declared in your character's CNS (referenced as `cns` in the character's DEF file), alongside other constant groups, to prepare multiple sprite remaps in advance and use them all at once. There can be multiple *[RemapPreset X]* sections in the cns file; `X` is the name of the preset.
