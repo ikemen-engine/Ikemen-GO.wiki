@@ -378,8 +378,11 @@ The `RoundState` trigger no longer returns 2 during the "Fight!" screen, before 
 
 StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers-(new)/#new_modifystagevar) state controller can change. In addition it accepts the following parameters (nightly build only):
 
->info.ikemenversion = *version* (float)  
->info.mugenversion = *version* (float)  
+>info.ikemenversion.major = *major version component* (int)  
+>info.ikemenversion.minor = *minor version component* (int)  
+>info.ikemenversion.patch = *patch version component* (int)  
+>info.mugenversion.major = *major version component* (int)  
+>info.mugenversion.minor = *minor version component* (int)  
 >stageinfo.localcoord.x = *width* (int)  
 >stageinfo.localcoord.y = *height* (int)  
 
