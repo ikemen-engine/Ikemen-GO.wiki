@@ -262,6 +262,18 @@ Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisibl
 AttachedChar = stages/myStage/stageInteraction.def
 ```
 
+### <a name="new_info_multiple_attachedchar">Multiple AttachedChars</a> (nightly build only)
+
+Up to 4 AttachedChars can be assigned to a stage.
+
+*Example:*
+
+```ini
+AttachedChar1 = stages/myStage/stageInteraction1.def
+AttachedChar2 = stages/myStage/stageInteraction2.def
+AttachedChar3 = stages/myStage/stageInteraction3.def
+AttachedChar4 = stages/myStage/stageInteraction4.def
+```
 
 ### <a name="new_info_ikemenversion">IkemenVersion</a>
 
