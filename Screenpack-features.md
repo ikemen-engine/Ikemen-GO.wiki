@@ -210,13 +210,9 @@ New game modes can be added via external modules. In [this repository](https://g
 * `players`: Max Players
 * `debugkeys`: Debug Keys
 * `debugmode`: Debug Mode
-* `helpermax`: HelperMax
-* `projectilemax`: PlayerProjectileMax
-* `explodmax`: ExplodMax
-* `afterimagemax`: AfterImageMax
-* `palettemax`: PaletteMax
-* `textmax`: TextMax
 * `portchange`: Port Change
+* `netcode`: Netcode
+* `framedelay`: Rollback Frame Delay
 * `default`: Default Values
 * `savereturn`: Save and Return
 * `return`: Return Without Saving
