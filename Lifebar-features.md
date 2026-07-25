@@ -28,9 +28,9 @@ Hint: When it comes to lifebars the main use case of palfx is adjusting palette 
 p1.front90.palfx.mul = 250,224,120
 ```
 
-### <a name="existing_all_palfx">PalFX for texts </a>(nightly build only)
+### <a name="existing_all_palfx">PalFX for texts </a>
 
-Starting from the latest nightly, text elements that use sprite fonts (sff or fnt) also support PalFX
+Starting from 1.0 RC1, text elements that use sprite fonts (sff or fnt) also support PalFX
 
 *Example:*
 
@@ -39,7 +39,7 @@ round.default.palfx.mul = 256, 64, 64
 ```
 
 
-### <a name="existing_all_prefix_opperators">Prefix operators</a> (nightly build only)
+### <a name="existing_all_prefix_opperators">Prefix operators</a> 
 
 Parameters starting with "pX" or "teamX" can now use `*` and `|` operators, allowing the same parameter to be used by multiple players.  
 The `*` (any) operator will apply the parameter to all players/teams, while the `|` (or) operator will do it for the specified ones only. See examples.
@@ -59,7 +59,7 @@ team*.text.layerno = 2
 ```
 
 
-### <a name="existing_all_text_angle">Text angle</a> (nightly build only)
+### <a name="existing_all_text_angle">Text angle</a> 
 
 Text elements now also support angle parameters.
 
@@ -78,7 +78,7 @@ All sections that have access to background elements rendering (`bg`, `bg0` etc.
 
 Additional layout settings can be used with display element types such as spr, anim, and text. The `window` setting specifies a rectangular box with (x1, y1) and (x2, y2) at opposite corners, with the upper left corner of the screen as (0, 0). Only the part of the display element type that comes within this box (the "window") will be drawn. If you do not need the windowing effect, you can omit this line.
 
-### <a name="xshear">xshear</a> (nightly build only)
+### <a name="xshear">xshear</a>
 
 Specifies the amount of horizontal shearing to apply to the element, text elements that use sprite fonts (sff or fnt) also support xshear. Defaults to 0.
 
@@ -88,7 +88,7 @@ p1.front.xshear = -.4
 
 ## <a name="existing_combo">[Combo]</a>
 
-### <a name="combo_autoalign">Autoalign</a> (nightly build only)
+### <a name="combo_autoalign">Autoalign</a> 
 * `teamX.autoalign`: When set to 0, it disables automatic spacing adjustment. Defaults to 1
 
 ### <a name="existing_combo_value">Damage and percentage value</a>
@@ -103,7 +103,7 @@ The combo percentage value can be formatted using the following new parameters:
 * `format.decimal.separator`: what symbol should be used to separate the decimal points of the value
 
 
-### <a name="existing_combo_shake_counter">Counter.shake</a> (nightly build only)
+### <a name="existing_combo_shake_counter">Counter.shake</a> 
 
 The shaking effect of the combo counter number is now configurable. The parameters are similar to the `EnvShake` state controller.  
 
@@ -129,7 +129,7 @@ team*.counter.shake.decay = 2
 ```
 
 
-### <a name="existing_combo_shake_text">Text.shake</a> (nightly build only)
+### <a name="existing_combo_shake_text">Text.shake</a>
 
 The combo display text group also supports the same parameters as `counter.shake`.  
 
@@ -150,7 +150,7 @@ team*.text.shake.decay = 1.5
 * `teamX.showspeed`: text showing up speed (1 = instant; default = 8)
 * `teamX.hidespeed`: text hiding speed (the larger value, the faster speed; default = 4)
 
-### <a name="existing_combo_fonts">Multiple fonts</a> (nightly build only)
+### <a name="existing_combo_fonts">Multiple fonts</a> 
 
 *counter.font* and *text.font* elements can store additional value in its name, using following format:
 
@@ -173,7 +173,7 @@ font assigned like this replaces default *counter.font* or *text.font* element, 
 Works just like turns mode pX.teammate.ko, with an overlay rendered on top of the defeated party member.
 
 
-### <a name="existing_face_leaderontop">leaderOnTop</a> (nightly build only)
+### <a name="existing_face_leaderontop">leaderOnTop</a> 
 
 Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
 
@@ -198,7 +198,7 @@ Enabling this parameter inverts the drawing order of the members of the team, th
 ## <a name="existing_info">[Info]</a>
 
 
-### <a name="existing_info_name">author</a> (nightly build only)
+### <a name="existing_info_name">author</a> 
 
 Lifebars now accept an author name parameter like characters and stages. It allows characters to identify them with the `FightScreenVar` trigger.
 
@@ -208,7 +208,7 @@ Lifebars now accept an author name parameter like characters and stages. It allo
 Some "D4" (high-resolution) lifebars made for the 2002 version of MUGEN require the Doubleres = 4 parameter in mugen.cfg. Mugen 1.0 replaced the Doubleres functionality with coordinate spaces. Setting this option to 1 replicates the Doubleres = 4 lifebar behavior (all fonts are scaled down by 50%). The default setting is 0.
 
 
-### <a name="existing_info_ikemenversion">ikemenversion</a> (nightly build only)
+### <a name="existing_info_ikemenversion">ikemenversion</a>
 
 An `ikemenversion` parameter can now be added to the section. It may affect the behavior of certain parameters.  
 At the moment, defining any `ikemenversion` will disable the hardcoded delay on KO, Double KO and Time Over screens.  
@@ -219,12 +219,12 @@ At the moment, defining any `ikemenversion` will disable the hardcoded delay on 
 `localcoord` sets the width and height of the local coordinate space, which is the same as the screenpack's localcoord by default. In MUGEN, lifebars always use the same localcoord as the screenpack. This parameter allows you to set a coordinate space for the lifebar that is independent of the screenpack.
 
 
-### <a name="existing_info_mugenversion">mugenversion</a> (nightly build only)
+### <a name="existing_info_mugenversion">mugenversion</a> 
 
 For completeness sake, a `mugenversion` entry will also be parsed.  
 
 
-### <a name="existing_info_name">name</a> (nightly build only)
+### <a name="existing_info_name">name</a> 
 
 Lifebars now accept a name parameter like characters and stages. It allows characters to identify them with the `FightScreenVar` trigger.
 
@@ -239,7 +239,7 @@ Parameters are used to shift from one sprite/animation (front and mid elements) 
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
 
 
-### <a name="existing_lifebar_leaderontop">leaderOnTop</a> (nightly build only)
+### <a name="existing_lifebar_leaderontop">leaderOnTop</a> 
 
 Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
 
@@ -268,7 +268,7 @@ p1.warn.vfacing = 1
 * `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
-### <a name="existing_lifebar_red_value">Red Life value (nightly build only)</a>
+### <a name="existing_lifebar_red_value">Red Life value</a>
 
 * `pX.red.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
 * `pX.red.value.text`: element that adjusts the displayed string, accepts following variables:
@@ -288,7 +288,7 @@ fonts added like this replaces default *red.value* element, if red life value is
 
 spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *\<life_percentage\>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
-### <a name="existing_lifebar_value">Multiple value elements (nightly build only)</a>
+### <a name="existing_lifebar_value">Multiple value elements</a>
 
 *value* element can store additional value in its name, using following format:
 
@@ -315,13 +315,13 @@ spr / anim added like this replaces default *red* element, if red life value is 
 * `mid.delay`: frames before mid element starts decreasing (default: 30)
 * `mid.mult`: moving relation between mid value and life (default: 1.0)
 * `mid.steps`: mid value decreasing steps (default: 8)
-* `pX.scalefill`: allows bars to deplete by scaling the sprite itself instead of cropping it (default: 0) (nightly build only)
-* `px.range.y`: defines a vertical range for the bar, allowing it to deplete vertically when used instead of range.x (nightly build only)
+* `pX.scalefill`: allows bars to deplete by scaling the sprite itself instead of cropping it (default: 0) 
+* `px.range.y`: defines a vertical range for the bar, allowing it to deplete vertically when used instead of range.x 
 
 
 ## <a name="existing_name">[Name] *(all variants)*</a>
 
-### <a name="existing_name_leaderontop">leaderOnTop</a> (nightly build only)
+### <a name="existing_name_leaderontop">leaderOnTop</a> 
 
 Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
 
@@ -336,7 +336,7 @@ In mugen `counter` element is used for printing current powerbar level. Ikemen G
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with power level)
 
 
-### <a name="existing_powerbar_leaderontop">leaderOnTop</a> (nightly build only)
+### <a name="existing_powerbar_leaderontop">leaderOnTop</a> 
 
 Enabling this parameter inverts the drawing order of the members of the team, thus drawing players 1 and 2 on top of their partners.
 
@@ -380,7 +380,7 @@ Changes the rounding of `p#.value.text`.
 
 * `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)~
 
-### <a name="existing_powerbar_count">Multiple fonts</a> (nightly build only)
+### <a name="existing_powerbar_count">Multiple fonts</a> 
 
 *counter.font* element can store additional value in its name, using following format:
 
@@ -388,7 +388,7 @@ Changes the rounding of `p#.value.text`.
 
 font assigned like this replaces default *counter.font* element, if power value is higher or equals the *\<power_value\>*. For example *pX.counter3000.font* means that powerbar will use this font if player's power reaches level 3 (3000), otherwise default *pX.counter.font* is used. There can be multiple font assignments with extra value (no hard limits).
 
-### <a name="existing_powerbar_front">Max Params for elements </a> (nightly build only)
+### <a name="existing_powerbar_front">Max Params for elements </a>
 
 `<elem>Max.`
 
@@ -404,7 +404,7 @@ Elements assigned like this replaces default element, if power value is at the *
 In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
 
 
-### <a name="existing_round_dko_showdraw">DKO.showdraw</a> (nightly build only)
+### <a name="existing_round_dko_showdraw">DKO.showdraw</a>
 
 Enabling this parameter will also display the draw game announcement for a double KO.  
 
@@ -416,7 +416,7 @@ Enabling this parameter will also display the draw game announcement for a doubl
 * `fadein.snd`: Sound that should play at the beginning of the fadein.
 * `fadeout.snd`: Sound that should play at the beginning of the fadeout.
 
-### <a name="existing_round_single">Single round elements</a> (nightly build only)
+### <a name="existing_round_single">Single round elements</a>
 
 If it exists, the `round.single.` group will be used when the match consists of only 1 round.
 
@@ -522,12 +522,12 @@ In mugen time between `round` element is triggered and the `fight` is called is 
 * `callfight.time`: time to wait before starting fight (default: 60)
 
 
-### <a name="existing_round_forcewintime">Unhardcoded win pose safety timeout</a> (nightly build only)
+### <a name="existing_round_forcewintime">Unhardcoded win pose safety timeout</a> 
 
 When a round ends, Mugen has a hidden timer of 900 frames after which players will be forcibly sent to their win/lose states even if they are somehow frozen. In Ikemen this timer can be adjusted with the `over.forcewintime` parameter.
 
 
-### <a name="existing_round_dko_time">Unique timing for Time Over and Double KO</a> (nightly build only)
+### <a name="existing_round_dko_time">Unique timing for Time Over and Double KO</a> 
 
 These announcements no longer necessarily share `KO.time` and `KO.sndtime`. Unique timing can be specified with `DKO.time`, `DKO.sndtime`, `TO.time` and `TO.sndtime`.
 
@@ -560,10 +560,11 @@ Following win type events are supported:
 * `suicide`: win by suicide
 * `teammate`: being defeated by your own teammate
 * `perfect`: perfect round
-* `clutch`: clutch round (nightly build only)
+* `clutch`: clutch round
 
 `perfect` win type always happens upon round won without taking any damage. Remaining win types are mutually exclusive.  
-`clutch` win type always happens upon round won with health below the ``clutch.threshold``. If the parameter isn't defined, the default is under 10% (nightly build only)
+`clutch` win type always happens upon round won with health below the ``clutch.threshold``. If the parameter isn't defined, the default is under 10% 
+
 
 Use p1 or p2 prefix, depending on winning team, followed by win type event name, followed by usual parameters:
 * `pos`
@@ -589,7 +590,7 @@ p1.perfect.snd = 1,0
 p1.perfect.sndtime = 100
 ```
 
-### <a name="new_clutch_threshold">Clutch Win Type Threshold</a> (nightly build only)
+### <a name="new_clutch_threshold">Clutch Win Type Threshold</a> 
 
 The threshold required to trigger the clutch win type can be changed using the ``clutch.threshold`` parameter. If the parameter isn't defined, the default is 10%.
 
@@ -599,7 +600,7 @@ The threshold required to trigger the clutch win type can be changed using the `
 clutch.threshold = 5 ;Threshold at 5% health
 ```
 
-### <a name="ai.win">AI win elements</a> (nightly build only)
+### <a name="ai.win">AI win elements</a> 
 
 If it exists, the `ai.single` group will be used when match is won by a AI controlled opponent.
 
@@ -615,7 +616,7 @@ ai.win.displaytime = 540
 ai.win.snd = 3, 1
 ```
 
-### <a name="ai.lose">AI lose elements</a> (nightly build only)
+### <a name="ai.lose">AI lose elements</a> 
 
 If it exists, the `ai.lose` group will be used when match is won by a Player against a AI controlled opponent.
 
@@ -659,7 +660,7 @@ font assigned like this replaces default *counter.font* element, if round time i
 * `pX.teammate.ko.hide`: if set to 1, hide the portrait of a defeated teammate. Defaults to 0.
 
 
-### <a name="existing_turnsface_palshare">Teammates palette share</a> (nightly build only)
+### <a name="existing_turnsface_palshare">Teammates palette share</a> 
 
 `pX.teammate.face.palshare`: Enables displaying the teammate portraits with their respective selected colors. Defaults to 1.
 
@@ -672,7 +673,7 @@ Additional parameters for displaying turns mode teammates names. Defeated teamma
 
 * `pX.teammate.pos`
 * `pX.teammate.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
-* `pX.teammate.ko.hide`: if set to 1, hide the name of a defeated teammate. Defaults to 0. (nightly build only)
+* `pX.teammate.ko.hide`: if set to 1, hide the name of a defeated teammate. Defaults to 0. 
 * `pX.teammate.name`: followed by usual suffixes to control font and text layout settings (offset, facing, layerno, scale, window)
 * `pX.teammate.spacing`: x, y spacing between teammate names
 
@@ -684,7 +685,7 @@ In mugen `counter` element is used for printing how many matches have been won (
 
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with win count)
 
-### <a name="new_winicon_clutch">Clutch Win Icon</a> (nightly build only)
+### <a name="new_winicon_clutch">Clutch Win Icon</a> 
 
 This group defines an overlay icon for the clutch win type
 
@@ -705,7 +706,7 @@ Definition parameters for displaying text/sprites/anims messages called by [Life
 
 Supported parameters: (in all cases *teamX* refers to team side - *team1* / *team2*)
 * `teamX.pos`: coords to show
-* `teamX.max`: maximum number of simultaneous messages **(nightly build only)**
+* `teamX.max`: maximum number of simultaneous messages 
 * `teamX.spacing`: x, y spacing between messages
 * `teamX.start.x`: starting x-coords
 * `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
@@ -739,7 +740,7 @@ Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed
 
 Controls guard bar rendering if `Guard Break` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`. In addition it supports the following parameter:  
 
-* `pX.invertfill`: a value of 1 will reverse how the bar works, making it empty when the player's points are full, and full when the points are 0. (nightly build only)  
+* `pX.invertfill`: a value of 1 will reverse how the bar works, making it empty when the player's points are full, and full when the points are 0. 
 
 *Example:*
 
@@ -868,7 +869,7 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 
 Controls stun (dizzy) bar rendering if `Dizzy` is enabled in the ingame options. The supported parameters are mostly the same as `[Lifebar]`. In addition it supports the following parameters:  
 
-* `pX.invertfill`: a value of 1 will reverse how the bar works, making it empty when the player's points are full, and full when the points are 0. (nightly build only)  
+* `pX.invertfill`: a value of 1 will reverse how the bar works, making it empty when the player's points are full, and full when the points are 0. 
 
 Note: Up until Ikemen GO 0.99 the equivalent of `pX.invertfill = 1` was hardcoded.  
 
