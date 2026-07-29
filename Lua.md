@@ -2040,7 +2040,7 @@ Check whether the current run used a continue.
 endMatch()
 ```
 
-Signal that the current match should end (using menu fade-out settings).
+Signal that the current match should end (using fight screen fade-out settings).
 
 ### `enterNetPlay`
 
