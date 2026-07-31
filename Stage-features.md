@@ -96,12 +96,12 @@ Defaults to 1.
 Determines how closely the shadow will follow the player's movement in the y-axis. A `ydelta` value of 1 will make no change, a value of 0 will make the shadow not move in the y-axis, and other values scale linearly.  
 Defaults to 1.  
 
-### <a name="changed_y_tilespacing from WinMugen</a>
+### Changed Y Tilespacing from WinMugen</a>
 
 >tilespacing = *tilespacing_x*, *tilespacing_y* (float, float)  
 >Specifies the spacing between tiles in every axis.  
 
-Tilespacing in WinMugen can be declared as a single parameter instead of two. If your WinMugen stage looks bad, it's probably this. Just repeat the tilespacing for both axis.  
+Tilespacing in WinMugen can be declared as a single parameter instead of two. If your WinMugen stage looks bad, it's probably this. Just repeat the tilespacing for both axis to fix it.
 
 # <a name="new">New Stage Parameters</a>
 
