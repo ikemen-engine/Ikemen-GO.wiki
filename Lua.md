@@ -5720,6 +5720,7 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `matchOver`
 - `memberNo`
 - `motifState`
+- `motifIsInherited`
 - `motifVar`
 - `moveContact`
 - `moveCountered`
