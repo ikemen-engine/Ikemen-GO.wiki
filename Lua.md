@@ -3445,6 +3445,26 @@ mapSet(name, value, mapType)
 | 2 | `value` | `float32` | Map value to set. |
 | 3 | `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
 
+### `motifIsInherited`
+
+```lua
+motifIsInherited(key)
+```
+
+Returns whether a motif value was inherited from another motif parameter.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `key` | `string` | Motif key path. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+|  | `boolean` |  |
+
 ### `storyboardCanceled`
 
 ```lua
@@ -5720,7 +5740,6 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `matchOver`
 - `memberNo`
 - `motifState`
-- `motifIsInherited`
 - `motifVar`
 - `moveContact`
 - `moveCountered`
