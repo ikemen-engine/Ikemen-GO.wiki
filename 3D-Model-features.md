@@ -1,6 +1,3 @@
-> [!IMPORTANT]  
-> As of this writing, everything here pertains only to the [nightly](https://github.com/ikemen-engine/Ikemen-GO/releases/tag/nightly) versions of Ikemen GO.
-
 # Overview
 Ikemen GO uses the [glTF](https://www.khronos.org/Gltf) format (in either .glb or .gltf extensions) for loading and displaying 3D assets. This format can be exported to using modelling programs such as [Blender](https://www.blender.org/). Ikemen GO can display 3D models defined in stage and screenpack.
 
