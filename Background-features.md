@@ -11,7 +11,7 @@ Some background parameters are carried over from MUGEN, but with their functiona
 
 The second item of `zoomdelta` is not read in MUGEN 1.1, but here it is processed as **Y direction** zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
 
-### <a name="changed_bg_layerno">layerno</a> (nightly build only)
+### <a name="changed_bg_layerno">layerno</a>
 
 >layerno = *layer_number* (int)  
 >Specifies the stage layer on which the element will be drawn  
@@ -42,7 +42,7 @@ Below are new parameters exclusive to Ikemen GO.
 Defaults to **1** if `mugenversion` is below **1.0** and `ikemenversion` is **0** (older stages). Otherwise defaults to **1**.  
 This parameter can also be used in an individual background element (`[BG]` block).
 
-### <a name="new_bgdef_model">Model</a> (nightly build only)
+### <a name="new_bgdef_model">Model</a>
 
 >Model = *model_file* (string)  
 >Filename of a 3D model file. Supported: **gltf**, **glb**.
@@ -50,56 +50,56 @@ This parameter can also be used in an individual background element (`[BG]` bloc
 It is recommended to use PNG/JPEG/embedded image formats for textures. **Compressed DDS** textures are **not** supported.  
 Make sure the world origin of the model is at the camera starting point.
 
-### <a name="new_bgdef_scenenumber">SceneNumber</a> (nightly build only)
+### <a name="new_bgdef_scenenumber">SceneNumber</a>
 
 >SceneNumber = *scene_number* (int)  
 >Scene to use from a 3D model file. 
 
 Defaults to 0. Requires `Model` to be defined.
 
-### <a name="new_bgdef_fov">FOV</a> (nightly build only)
+### <a name="new_bgdef_fov">FOV</a>
 
 >FOV = *field_of_view* (float)  
 >Field of view used for a 3D model.
 
 Defaults to 0. Requires `Model` to be defined.
 
-### <a name="new_bgdef_near">Near</a> (nightly build only)
+### <a name="new_bgdef_near">Near</a>
 
 >Near = *near_distance* (float)  
 >The near plane of the view frustum when the 3D model is rendered.
 
 Defaults to 0. It is recommended to set this to a low but non-zero value, such as `0.1`. Requires `Model` to be defined.
 
-### <a name="new_bgdef_near">Far</a> (nightly build only)
+### <a name="new_bgdef_near">Far</a>
 
 >Far = *far_distance* (float)  
 >The far plane of the view frustum when the 3D model is rendered.
 
 Defaults to 0. It is recommended to set this to a high value, such as `1000`. Requires `Model` to be defined.
 
-### <a name="new_bgdef_modeloffset">ModelOffset</a> (nightly build only)
+### <a name="new_bgdef_modeloffset">ModelOffset</a>
 
 >ModelOffset = *offset_x*, *offset_y*, *offset_z* (float, float, float)  
 >Positional offset of a 3D model
 
 Defaults to 0, 0, 0. Translates the model in 3D space, with (0, 0, 0) being the world origin of the model. Requires `Model` to be defined.
 
-### <a name="new_bgdef_modelrotate">ModelRotate</a> (nightly build only)
+### <a name="new_bgdef_modelrotate">ModelRotate</a>
 
 >ModelRotate = *rotate_x*, *rotate_y*, *rotate_z* (float, float, float)  
 >Rotational offset of a 3D model
 
 Defaults to 0, 0, 0. Rotates the model in 3D space around the world origin of the model. Requires `Model` to be defined.
 
-### <a name="new_bgdef_modelscale">ModelScale</a> (nightly build only)
+### <a name="new_bgdef_modelscale">ModelScale</a>
 
 >ModelScale = *scale_x*, *scale_y*, *scale_z* (float, float, float)  
 >Scale factor of a 3D model
 
 Defaults to 1, 1, 1. Scales the model around the world origin of the model. Requires `Model` to be defined.
 
-## <a name="new_bgvideo">[BG] (type = video)</a> (nightly build only)
+## <a name="new_bgvideo">[BG] (type = video)</a>
 
 Ikemen GO adds a **video** background type that plays media as a BG element. It uses the usual `[BG ...]` block and participates in draw order like other BG types.
 
@@ -144,17 +144,17 @@ The following work with video the same as for normal/anim elements unless noted:
 
 ## <a name="new_bg">[BG] (shared parameters)</a>
 
-### <a name="new_bg_angle">Angle</a> (nightly build only)
+### <a name="new_bg_angle">Angle</a>
 
 >Angle = *angle* (int)  
 >Specifies the rotation angle of the BG element. Defaults to 0.
 
-### <a name="new_bg_xangle">XAngle</a> (nightly build only)
+### <a name="new_bg_xangle">XAngle</a>
 
 >XAngle = *xangle* (int)  
 >Specifies the X-axis rotation of the BG element. Defaults to 0.
 
-### <a name="new_bg_yangle">YAngle</a> (nightly build only)
+### <a name="new_bg_yangle">YAngle</a>
 
 >YAngle = *yangle* (int)  
 >Specifies the Y-axis rotation of the BG element. Defaults to 0.
@@ -173,7 +173,7 @@ Specifies whether to automatically adjust the size of `parallax` elements when z
 
 Countermeasure for stages using `parallax` where the X scale on the bottom surface becomes abnormally small / freezes at severe zoom-out (by design). Works **only if** [`AutoResizeParallax`](#new_bg_autoresizeparallax) is set to **1**.
 
-### <a name="new_bg_projection">projection</a> (nightly build only)
+### <a name="new_bg_projection">projection</a>
 
 >Projection = *projection* (string)  
 >`perspective`: distortion relative to the **center of the screen**  
@@ -181,12 +181,12 @@ Countermeasure for stages using `parallax` where the X scale on the bottom surfa
 >`orthographic`: no distortion  
 Defaults to `orthographic`.
 
-### <a name="new_bg_focallength">FocalLength</a> (nightly build only)
+### <a name="new_bg_focallength">FocalLength</a>
 
 >FocalLength = *focallength* (float)  
 >Focal length for perspective projections. Has no effect unless `projection` is `perspective` or `perspective2`.
 
-### <a name="new_bg_xshear">XShear</a> (nightly build only)
+### <a name="new_bg_xshear">XShear</a>
 
 >XShear = *xshear* (float)  
 >Specifies horizontal shearing to apply to the BG element. Defaults to 0.
