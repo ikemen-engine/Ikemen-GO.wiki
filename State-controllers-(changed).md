@@ -1498,6 +1498,10 @@ Modifies the `animelemtime` parameter of an existing Explod.
 
 Modifies the `ignorehitpause` parameter of an existing Explod. Requires `ikemenversion`.
 
+### <a name="changed_modifyexplod_index">index</a>
+
+The index of the explod to be affected. Defaults to -1 (all).  
+
 
 ### <a name="changed_modifyexplod_space">space</a>
 
@@ -1717,6 +1721,12 @@ Specifies the texture to send to the custom shader. The sprites specified here c
 You can specify 1 or 2 for X, and send up to two sprites.
 Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.
 Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
+
+## <a name="changed_removeexplod">RemoveExplod parameters</a>
+
+### <a name="changed_removeexplod_index">index</a>
+
+The index of the explod to be affected. Defaults to -1 (all).  
 
 ## <a name="changed_screenbound">ReversalDef parameters</a>
 
