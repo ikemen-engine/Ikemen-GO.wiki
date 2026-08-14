@@ -55,7 +55,7 @@ TODO: list of sctrls that can't be redirected.
 # <a name="new">New state controllers</a>  
 
 
-## <a name="new_assertanalogvector">AssertAnalogVector</a> (nightly build only)
+## <a name="new_assertanalogvector">AssertAnalogVector</a>
 
 This controller allows (de)activating the player's analog vectors without input from a joystick. Values will be clamped to `[-1,1]` with the exception of analog triggers which are normalized to `[0,1]`.
 
@@ -92,7 +92,7 @@ righttrigger = 0
 ```
 
 
-## <a name="new_assertcommand">AssertCommand</a> (nightly build only)
+## <a name="new_assertcommand">AssertCommand</a>
 
 This controller allows (de)activating the player's commands without any button presses. If the player has multiple commands with the same name, the controller will affect all of them.
 
@@ -141,25 +141,25 @@ This controller allows you to assert up to three input flags simultaneously via 
 >flag3 = *flag_name* (string)  
 >Another optional flag to assert.  
   
->flag4 = *flag_name* (string)  (nightly build only)  
+>flag4 = *flag_name* (string)   
 >Another optional flag to assert.  
  
->flag5 = *flag_name* (string)  (nightly build only)  
+>flag5 = *flag_name* (string)   
 >Another optional flag to assert.  
  
->flag6 = *flag_name* (string)  (nightly build only)  
+>flag6 = *flag_name* (string)   
 >Another optional flag to assert.  
  
->flag7 = *flag_name* (string)  (nightly build only)  
+>flag7 = *flag_name* (string)   
 >Another optional flag to assert.  
  
->flag8 = *flag_name* (string)  (nightly build only)  
+>flag8 = *flag_name* (string)   
 >Another optional flag to assert.  
  
 **Details:**  
 The flag name can be one of the following input keys (case sensitive):  
 U, D, L, R, a, b, c, x, y, z, s, d, w, m  
-B, F  (nightly build only)  
+B, F   
 
 
 ## <a name="new_camera">Camera</a> [EXPERIMENTAL]
@@ -182,7 +182,7 @@ Changes the camera position and the way players interact with screen and stage e
 **Details:**  
 >When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
 
-## <a name="new_changemovelist">ChangeMovelist</a> (nightly build only)
+## <a name="new_changemovelist">ChangeMovelist</a>
 
 Selects which movelist assigned in the character's DEF file should be displayed in the Pause menu command list.
 
@@ -205,7 +205,7 @@ trigger1 = PalNo > 6
 value = 1
 ```
 
-## <a name="new_depth">Depth</a> (nightly build only)
+## <a name="new_depth">Depth</a>
 
 Temporarily changes the depth size of the player's for 1 frame. Similar to Width in function. 
 
@@ -338,7 +338,7 @@ Sets the amount of dizzy points that the player has.
 >*set_amt* is the new value to set the player's dizzy points to.  
 
 
-## <a name="new_grthitvarset">GetHitVarSet</a> (nightly build only)
+## <a name="new_grthitvarset">GetHitVarSet</a>
 
 Changes a player's `GetHitVar` directly, without requiring a hit.  
   
@@ -354,7 +354,7 @@ fall.recovertime= 0
 ```
 
 
-## <a name="new_groundleveloffset">GroundLevelOffset</a> (nightly build only)
+## <a name="new_groundleveloffset">GroundLevelOffset</a>
 
 Applies a temporary offset to the player's ground level, which is otherwise 0. This makes the player treat a different position as `pos y = 0`, and therefore allows coding features such as platforms.
 
@@ -402,7 +402,7 @@ Sets the amount of guard points that the player has.
 >*set_amt* is the new value to set the player's guard points to.  
 
 
-## <a name="new_height">Height</a> (nightly build only)
+## <a name="new_height">Height</a>
 
 Temporarily changes the vertical size of the player's "push box" for 1 frame. Similar to Width in function: the values are added to the height, as defined in the player's constants file—they do not override them. A positive value will make the box larger, and a negative one will make it smaller.
 
@@ -486,10 +486,10 @@ Specifies the path of the file to be read (relative to the character folder). An
 
 **Optional parameters:**  
   
-**maps = *map_1*, *map_2*, *map_3*... (string)** (nightly build only)  
+**maps = *map_1*, *map_2*, *map_3*... (string)**  
 A list of maps to load. Defaults to empty.  
   
-**maps.include = *filter* (string)** (nightly build only)  
+**maps.include = *filter* (string)**  
 All maps containing this string in their names will be loaded. Defaults to empty.  
   
 **Example:**
@@ -515,7 +515,7 @@ Adds value to player's map.
 >*expr* is the value to add to the map.  
 
 
-## <a name="new_mapreset">MapReset</a> (nightly build only)
+## <a name="new_mapreset">MapReset</a>
 
 Clears all of the player's maps, except those containing the specified strings.  
 Maps that are defined in the character's DEF file will be reset to the value specified there.  
@@ -571,15 +571,15 @@ Reset the round or match and resume. By default (when no optional parameters are
 >This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)   
 >Note: Reloading files does not work during netplay due to synchronization limitations.
   
->resetmatch = "*flag*" (int) (nightly build only)  
+>resetmatch = "*flag*" (int)  
 >If set to 1, the match will restart from Round 1 instead of the current round. Unlike standard reloading, this allows restarting the match without reloading assets (reload=0), making it compatible with netplay. Defaults to 0.  
 >Note: This parameter will be ignored in Turns mode if the active characters have already switched and reload is not enabled, as the original characters are no longer in memory.
   
->preservevars = *p1, p2, p3, p4, p5, p6, p7, p8* (int) (nightly build only)  
+>preservevars = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
 >This parameter specifies whether to preserve variables (var, fvar, map) for a particular character after the restart. Defaults to 0.  
 >Note: In the first round, the default common state will have all var and fvar reset by the varRangeSet in StateDef 5900. If you want to carry over variables to the first round, you will need to overwrite the StateDef 5900.
   
->pXpalette = *pal_no* (int) (nightly build only)  
+>pXpalette = *pal_no* (int)  
 >Specifies the palette number (1-12) to be used for player X (replace X with player number) upon restarting. If not specified, the character retains the currently selected palette.
   
 **Example:**
@@ -629,7 +629,7 @@ sctrlID = 1
 value = 0
 ```
 
-## <a name="new_modifybgctrl">ModifyBGCtrl3D</a> (nightly build only)
+## <a name="new_modifybgctrl">ModifyBGCtrl3D</a>
 
 Modifies the parameters of an existing [3D stage background controller](../Stage-features-(3d)/).
 
@@ -660,7 +660,7 @@ value = 1
 ```
 
 
-## <a name="new_modifybgm">ModifyBgm</a> (nightly build only)
+## <a name="new_modifybgm">ModifyBgm</a>
 
 Modifies currently playing music.
 
@@ -688,7 +688,7 @@ Modifies currently playing music.
 >loopcount = *loop_count* (int)  
 >Changes the number of times this BGM should loop.  
 
-## <a name="new_modifyhitdef">ModifyHitDef</a> (nightly build only)
+## <a name="new_modifyhitdef">ModifyHitDef</a>
 
 Using this state controller will update the specified parameters of the player's currently active `HitDef`. Has no effect if no `HitDef` is active.
 
@@ -710,7 +710,7 @@ damage = 100, 25
 ```
 
 
-## <a name="new_modifyplayer">ModifyPlayer</a> (nightly build only)
+## <a name="new_modifyplayer">ModifyPlayer</a>
 
 Allows changing some player parameters that are otherwise out of reach, or don't justify having their own dedicated state controllers. Some parameters should be used with care.  
   
@@ -797,7 +797,7 @@ teamside = 2
 ```
 
 
-## <a name="new_modifyprojectile">ModifyProjectile</a> (nightly build only)
+## <a name="new_modifyprojectile">ModifyProjectile</a>
 
 Using this state controller will update the specified parameters for the projectiles with the specified `ID`. Syntax is essentially the same as for `Projectile`.
 
@@ -825,7 +825,7 @@ teamside = 2
 ```
 
 
-## <a name="new_modifyReflection">ModifyReflection</a> (nightly build only)
+## <a name="new_modifyReflection">ModifyReflection</a>
 
 This state controller allows modifying parameters of a char's Reflection
 
@@ -849,7 +849,7 @@ This state controller allows modifying parameters of a char's Reflection
 >focallength = focallength (float)   
 
 
-## <a name="new_modifyreversaldef">ModifyReversalDef</a> (nightly build only)
+## <a name="new_modifyreversaldef">ModifyReversalDef</a>
 
 Using this state controller will update the specified parameters of the player's currently active `ReversalDef`. Has no effect if no `ReversalDef` is active.
 
@@ -871,7 +871,7 @@ fall = 0
 ```
 
 
-## <a name="new_modifyShadow">ModifyShadow</a> (nightly build only)
+## <a name="new_modifyShadow">ModifyShadow</a>
 
 This state controller allows modifying parameters of a char's Shadow
 
@@ -895,7 +895,7 @@ This state controller allows modifying parameters of a char's Shadow
 >focallength = focallength (float)   
 
 
-## <a name="new_modifysnd">ModifySnd</a> (nightly build only)
+## <a name="new_modifysnd">ModifySnd</a>
 
 Modifies the following sound parameters on-the-fly. This cannot modify the `lowpriority` parameter. If you need your sound to be low priority, call PlaySnd with the respective parameter set.
 
@@ -953,7 +953,7 @@ freqmul = 1 + cos(pi*fightTime/256)
 ```
 
 
-## <a name="new_modifystagebg">ModifyStageBG</a> (nightly build only)
+## <a name="new_modifystagebg">ModifyStageBG</a>
 
 This state controller allows modifying the stage's BG elements. Refer to stage documentation for more information.  
 
@@ -1064,44 +1064,44 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >camera.startzoom = *start_zoom* (float)  
 >camera.zoomout = *zoom_in* (float)  
 >camera.zoomin = *zoom_out* (float)  
->camera.zoomindelay = *zoom_in_delay* (float) (nightly build only)  
->camera.zoominspeed = *zoom_in_speed* (float) (nightly build only)  
->camera.zoomoutspeed = *zoom_out_speed* (float) (nightly build only)  
->camera.tensionvel = *tension_vel* (float) (nightly build only)  
->camera.cuthigh = *cut_high* (float) (nightly build only)  
->camera.cutlow = *cut_low* (float) (nightly build only)  
->camera.yscrollspeed = *y_scroll_speed* (float) (nightly build only)  
->camera.ytension.enable = *enable_flag* (bool) (nightly build only)  
->camera.autocenter = *enable_flag* (bool) (nightly build only)  
+>camera.zoomindelay = *zoom_in_delay* (float)  
+>camera.zoominspeed = *zoom_in_speed* (float)  
+>camera.zoomoutspeed = *zoom_out_speed* (float)  
+>camera.tensionvel = *tension_vel* (float)  
+>camera.cuthigh = *cut_high* (float)  
+>camera.cutlow = *cut_low* (float)  
+>camera.yscrollspeed = *y_scroll_speed* (float)  
+>camera.ytension.enable = *enable_flag* (bool)  
+>camera.autocenter = *enable_flag* (bool)  
 >playerinfo.leftbound = *left_bound* (float)  
 >playerinfo.rightbound = *right_bound* (float)  
->playerinfo.topbound = *top_bound* (float) (nightly build only)  
->playerinfo.botbound = *bot_bound* (float) (nightly build only)  
->playerinfo.p1startx = *p1startx_pos* (int) (nightly build only)  
->playerinfo.p2startx = *p2startx_pos* (int) (nightly build only)  
->playerinfo.p1starty = *p1starty_pos* (int) (nightly build only)  
->playerinfo.p2starty = *p2starty_pos* (int) (nightly build only)  
->playerinfo.p1startz = *p1startz_pos* (int) (nightly build only)  
->playerinfo.p2startz = *p2startz_pos* (int) (nightly build only)  
->playerinfo.p1facing = *p1_facing* (int) (nightly build only)  
->playerinfo.p2facing = *p2_facing* (int) (nightly build only)  
+>playerinfo.topbound = *top_bound* (float)  
+>playerinfo.botbound = *bot_bound* (float)  
+>playerinfo.p1startx = *p1startx_pos* (int)  
+>playerinfo.p2startx = *p2startx_pos* (int)  
+>playerinfo.p1starty = *p1starty_pos* (int)  
+>playerinfo.p2starty = *p2starty_pos* (int)  
+>playerinfo.p1startz = *p1startz_pos* (int)  
+>playerinfo.p2startz = *p2startz_pos* (int)  
+>playerinfo.p1facing = *p1_facing* (int)  
+>playerinfo.p2facing = *p2_facing* (int)  
 >scaling.topscale = *top_scale* (float) (<mugen 1.0)  
 >bound.screenleft = *screen_left* (int)  
 >bound.screenright = *screen_right* (int)  
->stageinfo.autoturn = *autoturn* (bool) (nightly build only)  
->stageinfo.resetbg = *resetbg* (bool) (nightly build only)  
->stageinfo.xscale = *xscale* (float) (nightly build only)  
+>stageinfo.autoturn = *autoturn* (bool)  
+>stageinfo.resetbg = *resetbg* (bool)  
+>stageinfo.xscale = *xscale* (float)  
 >stageinfo.yscale = *yscale* (float)  
 >stageinfo.zoffset = *zoffset* (int)  
 >stageinfo.zoffsetlink = *zoffset_link* (int)  
 >shadow.angle = *angle* (int)  
 >shadow.color = *r*, *g*, *b* (int, int, int)
 >shadow.fade.range = *end*, *begin* (int, int)  
->shadow.focallength = *focallength* (float) (nightly build only)  
+>shadow.focallength = *focallength* (float)  
 >shadow.intensity = *intensity* (int)  
->shadow.offset = *xoff*, *yoff* (float, float) (nightly build only)  
->shadow.projection = *projection* (string) (nightly build only)  
->shadow.window = *x1*, *y1*, *x2*, *y2* (float, float, float, float) (nightly build only)  
+>shadow.offset = *xoff*, *yoff* (float, float)  
+>shadow.projection = *projection* (string)  
+>shadow.window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
 >shadow.xangle = *xangle* (int)  
 >shadow.xscale = *scale* (float)  
 >shadow.xshear = *xshear* (float)  
@@ -1110,21 +1110,21 @@ This SCTRL lets a character modify basic stage parameters or "stage vars", as de
 >shadow.yscale = *scale* (float)  
 >reflection.angle = *angle* (int)  
 >reflection.fade.range = *end*, *begin* (int, int)  
->reflection.focallength = *focallength* (float) (nightly build only)  
+>reflection.focallength = *focallength* (float)  
 >reflection.intensity = *intensity* (int)  
->reflection.offset = *xoff*, *yoff* (float, float) (nightly build only)  
->reflection.projection = *projection* (string) (nightly build only)  
->reflection.window = *x1*, *y1*, *x2*, *y2* (float, float, float, float) (nightly build only)  
+>reflection.offset = *xoff*, *yoff* (float, float)  
+>reflection.projection = *projection* (string)  
+>reflection.window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)  
 >reflection.xangle = *xangle* (int)  
->reflection.xscale = *scale* (float) (nightly build only)  
+>reflection.xscale = *scale* (float)  
 >reflection.yangle = *yangle* (int)  
->reflection.ydelta = *delta* (float) (nightly build only)  
->reflection.yscale = *scale* (float) (nightly build only)  
+>reflection.ydelta = *delta* (float)  
+>reflection.yscale = *scale* (float)  
   
 **Details:**  
 >camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
 
-## <a name="new_modifytext">ModifyText</a> (nighty build only)
+## <a name="new_modifytext">ModifyText</a>
 
 Using this state controller will update the specified parameters for the texts with the specified ID. Syntax is essentially the same as for Text sctrl.
 
@@ -1151,7 +1151,7 @@ scale = 4, 4
 params = animElemNo(0) ;Update params
 ```
 
-## <a name="new_overrideclsn">OverrideClsn</a> (nightly build only)
+## <a name="new_overrideclsn">OverrideClsn</a>
 
 This state controller allows you to directly modify a player’s collision boxes without changing their animation.
 
@@ -1342,7 +1342,7 @@ preset = "MyTransformation"
 reset = 1
 ```
 
-## <a name="new_removetext">RemoveText (nightly build only)</a>  
+## <a name="new_removetext">RemoveText</a>  
 
 Removes all of a player's texts, or just the texts with a specified ID number.
 
@@ -1469,10 +1469,10 @@ Put specified data together and save it as binary. It uses gob, which is a seria
 
 **Optional parameters:**  
   
->maps = *map_1*, *map_2*, *map_3*... (string) (nightly build only)  
+>maps = *map_1*, *map_2*, *map_3*... (string)  
 >A list of maps to load. Defaults to empty.  
   
->maps.include = *filter* (string) (nightly build only)  
+>maps.include = *filter* (string)  
 >All maps containing this string in their names will be saved. Defaults to empty.  
   
 **Example:**
@@ -1484,7 +1484,7 @@ savedata = var
 path = "kfm.gob"
 ```
 
-## <a name="new_shaderset">ShaderSet</a> (nightly build only)
+## <a name="new_shaderset">ShaderSet</a>
 
 Sets the specified custom shader to the character. 
 
@@ -1539,7 +1539,7 @@ Shadertex textures are defined within custom shaders, for example
 	layout(binding = 6) uniform sampler2D tex2;
 ```
 
-## <a name="new_shiftinput">ShiftInput</a> (nightly build only)
+## <a name="new_shiftinput">ShiftInput</a>
 
 Allows temporarily changing the function of the player's keys. Resets every frame.  
 
@@ -1625,7 +1625,7 @@ Makes the P1 and/or the specified partner exit `Standby` state. If no parameters
 >Sets the *partner_no* control flag.  
   
 >memberno = *player_memberno* (int)  
->Changes the player's position in the team. (nightly build only)  
+>Changes the player's position in the team.  
 
 **Example:**
 ```ini
@@ -1665,7 +1665,7 @@ The main purpose of the `Standby` flag is to put a player away so it won't inter
 >The number of the state to change *partner_no* to.  
   
 >memberno = *player_memberno* (int)  
->Changes the player's position in the team. (nightly build only)  
+>Changes the player's position in the team.  
 
 **Example:**
 ```ini
@@ -1676,7 +1676,7 @@ memberNo = 3
 ```
 
 
-## <a name="new_targetadd">TargetAdd</a> (nightly build only)
+## <a name="new_targetadd">TargetAdd</a>
 
 Adds the player with the specified ID to the original player's target list.  
 Do not confuse this player ID with a target ID. Target ID can be assigned with `chainID` parameter of [GetHitVarSet](State-controllers-(new)/#new_gethitvarset).  
@@ -1796,7 +1796,7 @@ Text controller is used for displaying text on screen.
 >Sets custom localcoord. If omitted, lifebar font defaults to the lifebar localcoord, character font and debug font defaults to the screen localcoord.  
   
 >text = *"format_string"* (string)  
->Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines (nightly build only). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.  
+>Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines. To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.  
   
 >params = *exp_1, exp_2, (...)*  
 >Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier.
@@ -1810,7 +1810,7 @@ Text controller is used for displaying text on screen.
 >align = *alignment* (int)  
 >*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.  
   
->angle = *angle* (int) (nightly build only)  
+>angle = *angle* (int)  
 >Specify the rotation, rotation point is based on the text's alignment. Defaults to 0.  
   
 >pos = *off_x, off_y* (int, int)  
@@ -1820,38 +1820,38 @@ Text controller is used for displaying text on screen.
 >Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.  
   
 >color = *r, g, b, a* (int, int, int, int)  
->Color adjustment values for the font. Defaults to 256,256,256,256 (no color adjustment). Alpha is nightly only.  
+>Color adjustment values for the font. Defaults to 256,256,256,256 (no color adjustment).  
   
->id = *id_no* (int) (nightly build only)  
+>id = *id_no* (int)  
 >Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
   
->textspacing = *x_spacing, y_spacing*` (float, float) (nightly build only)  
+>textspacing = *x_spacing, y_spacing*` (float, float)  
 >Specifies extra spacing between letters (*x_spacing*) and extra spacing between lines when `\n` is used to break lines (*y_spacing*). These values are added on top of the font’s DEF Spacing values.  
   
->textdelay = *time* (float) (nightly build only)  
+>textdelay = *time* (float)  
 >Adjusts the text typing time, the longer the time the longer the delay between each letter typed.  
   
->velocity = *vel_x, vel_y* (float, float) (nightly build only)  
+>velocity = *vel_x, vel_y* (float, float)  
 >Applies speed to text on the defined axis.  
   
->accel = *accel_x, accel_y* (float, float) (nightly build only)  
+>accel = *accel_x, accel_y* (float, float)  
 >Applies acceleration to text on the defined axis.  
   
->friction = *friction_x, friction_y* (float, float) (nightly build only)  
+>friction = *friction_x, friction_y* (float, float)  
 >Applies friction to text on the defined axis (Friction value example: 0.95).   
   
->xshear = *xshear* (float) (nightly build only)  
+>xshear = *xshear* (float)  
 >Specifies the amount of horizontal shearing to apply to the text (only for sprite fonts). Defaults to 0.  
   
->maxdist = *maxdist* (float) (nightly build only)  
+>maxdist = *maxdist* (float)  
 >Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).  
   
->palfx.key = the text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) (only for sprite fonts) (nightly build only)  
+>palfx.key = the text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) (only for sprite fonts)  
   
->hidewithbars = *bvalue* (bool) (nightly build only)  
+>hidewithbars = *bvalue* (bool)  
 >Enabling this parameter hides the text automatically when the fight screen is hidden.  
 
-## <a name="new_transformclsn">TransformClsn</a> (nightly build only)
+## <a name="new_transformclsn">TransformClsn</a>
 
 Changes the geometry or certain properties of the player's collision boxes.  
 
@@ -1868,7 +1868,7 @@ Changes the geometry or certain properties of the player's collision boxes.
 >Changes the angle of the boxes. In degrees  
 
 
-## <a name="new_transformsprite">TransformSprite</a> (nightly build only)
+## <a name="new_transformsprite">TransformSprite</a>
 
 Apply certain deformations to the char's sprite.  
 
