@@ -6,7 +6,7 @@ Some stage parameters are carried over from MUGEN, but with their functionality 
 
 ### <a name="changed_camera_boundhigh">Skipped zoomout processing of boundhigh</a>
 
-:warning: **Removed in nigthly.** Nigthly build matches MUGEN 1.1 behavior and the _<q>Skipped zoomout processing of boundhigh</q>_ described in this section below no longer applies. Use the new [`BoundHighZoomDelta`](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_camera_boundhighzoomdelta) nightly camera parameter to bring back this behaviour in a parametrized manner.
+:warning: **Removed in nigthly.** Nigthly build matches MUGEN 1.1 behavior and the _<q>Skipped zoomout processing of boundhigh</q>_ described in this section below no longer applies. Use the new [`BoundHighZoomDelta`](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_camera_boundhighzoomdelta) camera parameter to bring back this behaviour in a parametrized manner.
 
 Ikemen `v0.99.0` and below: the lack of boundhigh zoomout correction is the intended behavior. Reasoning:
 in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected varies per stage, so it can't be done automatically due to the varying zoomdelta of the background layer that determines the boundhigh of the stage. For boundright and boundleft, there is almost always a background layer with a reference zoomdelta of 1, so the value that is shifted due to zoomout is constant. For boundhigh, the zoomdelta of the layer is set to 0.2 or 1. Furthermore, it cannot be determined just by reading the def which layer determines the boundhigh. In MUGEN 1.1, there is a bug that the stage does not reach the display limit unless it is in the maximum zoomout state, and in some cases, boundhigh is set according to this. Also, some creators set boundhigh ignoring the zoomout bug of 1.1. 
@@ -14,11 +14,11 @@ in MUGEN 1.1, boundhigh changes with zoomout, but the value to be corrected vari
 
 ## <a name="changed_reflection">[Reflection]</a>
 
-### <a name="changed_reflection_matching_params">Same parameters as `[Shadow]` group</a> (nightly build only)
+### <a name="changed_reflection_matching_params">Same parameters as `[Shadow]` group</a>
 
 In addition to new parameters, reflections now support all of the same parameters as the original `[Shadow]` group (`color`, `yscale`, and `fade.range`).
 
-### <a name="changed_reflection_layerno">layerno</a> (nightly build only)
+### <a name="changed_reflection_layerno">layerno</a>
 
 >layerno = *layer_number* (int)  
 >Specifies the stage layer on which the reflection will be drawn  
@@ -42,7 +42,7 @@ The `offset` parameter will offset the player's reflection by `offset_x`,`offset
 The `window` parameter forms a rectangle relative to the stage, outside of which reflections will not be drawn.
 
 
-### <a name="changed_reflection_xscale">XScale</a> (nightly build only)
+### <a name="changed_reflection_xscale">XScale</a>
 
 >xscale= *scale* (float)  
 
@@ -50,7 +50,7 @@ Determines the horizontal scale of the reflection.
 Defaults to 1.  
 
 
-### <a name="changed_reflection_ydelta">YDelta</a> (nightly build only)
+### <a name="changed_reflection_ydelta">YDelta</a>
 
 >ydelta = *delta* (float)  
 
@@ -81,7 +81,7 @@ The `offset` parameter will offset the player's shadow by `offset_x`,`offset_y` 
 The `window` parameter forms a rectangle relative to the stage, outside of which shadows will not be drawn.
 
 
-### <a name="changed_shadow_xscale">XScale</a> (nightly build only)
+### <a name="changed_shadow_xscale">XScale</a>
 
 >xscale= *scale* (float)  
 
@@ -89,7 +89,7 @@ Determines the horizontal scale of the shadow.
 Defaults to 1.  
 
 
-### <a name="changed_shadow_ydelta">YDelta</a> (nightly build only)
+### <a name="changed_shadow_ydelta">YDelta</a>
 
 >ydelta = *delta* (float)  
 
@@ -109,7 +109,7 @@ Below are new parameters exclusive to Ikemen GO.
 
 ## <a name="new_camera">[Camera]</a>
 
-### <a name="new_camera_autozoom">AutoZoom</a> (nightly build only)
+### <a name="new_camera_autozoom">AutoZoom</a>
 
 An automatic zoomout is applied and the behavior of the stage changes.
 
@@ -123,11 +123,11 @@ An automatic zoomout is applied and the behavior of the stage changes.
 
 This function is a replicate the zoom behavior of the legacy IKEMEN engine.
 
-### <a name="new_camera_autocenter">AutoCenter</a> (nightly build only)
+### <a name="new_camera_autocenter">AutoCenter</a>
 
 Always try to keep the camera centered between the characters. When this parameter is enabled, the `Tension` value is only used to calculate the camera zoom.  
 
-### <a name="new_camera_boundhighzoomdelta">BoundHighZoomDelta</a> (nightly build only)
+### <a name="new_camera_boundhighzoomdelta">BoundHighZoomDelta</a>
 
 >BoundHighZoomDelta = _bg_y_delta_ (float)<br/>
 >Set to a value `>0` to extend the `BoundHigh` when the camera zooms in. Defaults to 0.
@@ -160,7 +160,7 @@ For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (
   - `ZoomDelta = 0.7`, `Delta=?, 0.7` => `BoundHighZoomDelta = 1.375`.
 
 
-### <a name="new_camera_verticalfollowzoomdelta">VerticalFollowZoomDelta</a> (nightly build only)
+### <a name="new_camera_verticalfollowzoomdelta">VerticalFollowZoomDelta</a>
 
 >VerticalFollowZoomDelta = _vf_zoom_delta_ (float)<br/>
 >Set to a value above 0 to increase the `VerticalFollow` when the camera zooms in. Defaults to 0.
@@ -168,25 +168,25 @@ For backgrounds using either only `ZoomDelta` or both `ZoomDelta` and vertical (
 Automatically increases `VerticalFollow` when the current camera zoom is not at minimum (`ZoomOut`). Default value is 0 (constant `VerticalFollow`). For values above 0, the value of `VerticalFollow` is increased by the amount of _`current_zoom_in`_ multiplied by _`vf_zoom_delta`_, where _`current_zoom_in`_ is the difference between the _current_ camera zoom value and the _minimum_ camera zoom (as set by `ZoomOut`).
 
 
-### <a name="new_camera_far">Far</a> (nightly build only)
+### <a name="new_camera_far">Far</a>
 
 Define the far plane of the view frustum when the 3D model is rendered
 
 
-### <a name="new_camera_fov">fov</a> (nightly build only)
+### <a name="new_camera_fov">fov</a>
 
 >fov= *fov* (float)  
 
 Field of view of the camera when the 3d model is rendered.
 
 
-### <a name="new_camera_lowestcap">LowestCap</a> (nightly build only)
+### <a name="new_camera_lowestcap">LowestCap</a>
 
 Enabling this parameter allows the camera to also zoom out when players are close to each other but reach the vertical end of the stage.  
 Defaults to 0. Before Ikemen GO 1.0, the camera was hardcoded to act as if `lowestcap = 1`.  
 
 
-### <a name="new_camera_near">Near</a> (nightly build only)
+### <a name="new_camera_near">Near</a>
 
 Define the near plane of the view frustum when the 3D model is rendered
 
@@ -198,12 +198,12 @@ Sets default `tension` correction speed, or how fast the camera will track the p
 This parameter also affects how fast the stage camera will zoom.
 
 
-### <a name="new_camera_yshift">YShift</a> (nightly build only)
+### <a name="new_camera_yshift">YShift</a>
 
 Define the y shift value of the camera when 3D model is rendered
 
 
-### <a name="new_camera_yscrollspeed">YScrollSpeed</a> (nightly build only)
+### <a name="new_camera_yscrollspeed">YScrollSpeed</a>
 
 >YScrollSpeed = _speed_factor_ (float)<br/>
 >Set to a value between 0 and 1 to slow down the speed at which the camera scrolls vertically. Defaults to 1.
@@ -218,12 +218,12 @@ This can be applied e.g. to slow down vertical scrolling when the camera is in t
 This parameter brings back previous zoom out behavior from Ikemen GO 0.98.2. When the `ZoomAnchor` paramater is set to `bottom`, an "anchor" is placed in the bottom side of the screen, preventing the zoom to go beyond that. Any other parameter will default to `center` (Mugen 1.1 behavior).
 
 
-### <a name="new_camera_zoomindelay">ZoomInDelay</a> (nightly build only)
+### <a name="new_camera_zoomindelay">ZoomInDelay</a>
 
 Makes the camera wait the specified number of frames before zooming in.  
 
 
-### <a name="new_camera_zoominspeed">ZoomInSpeed</a> (nightly build only)
+### <a name="new_camera_zoominspeed">ZoomInSpeed</a>
 
 >ZoomInSpeed = _speed_factor_ (float)<br/>
 >Set to a value between 0 and 1 to slow down the speed at which the camera zooms in. Defaults to 1.
@@ -231,7 +231,7 @@ Makes the camera wait the specified number of frames before zooming in.
 This parameter can be used to unconditionally slow down the speed at which the camera zooms in. The rate of change of zoom is simply multiplied by the set _`speed_factor`_ at each frame. The default value is 1, which is the fastest zoom speed, matching MUGEN 1.1.
 
 
-### <a name="new_camera_zoomoutspeed">ZoomOutSpeed</a> (nightly build only)
+### <a name="new_camera_zoomoutspeed">ZoomOutSpeed</a>
 
 >ZoomOutSpeed = _speed_factor_ (float)<br/>
 >Set to a value between 0 and 1 to slow down the speed at which the camera zooms out. Defaults to 1.
@@ -268,7 +268,7 @@ Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisibl
 AttachedChar = stages/myStage/stageInteraction.def
 ```
 
-### <a name="new_info_multiple_attachedchar">Multiple AttachedChars</a> (nightly build only)
+### <a name="new_info_multiple_attachedchar">Multiple AttachedChars</a>
 
 Up to 4 AttachedChars can be assigned to a stage.
 
@@ -307,27 +307,27 @@ round3def = stages/kfm_night.def
 If set to 1, main stage, as well as stages loaded via [RoundXDef](Stage-features/#info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
 
 
-## <a name="model">[Model]</a> (nightly build only)
+## <a name="model">[Model]</a>
 
-### <a name="model_environment">Environment</a> (nightly build only)
+### <a name="model_environment">Environment</a>
 
 >Environment= *hdr_file* (string)  
 
 Filename of a hdr file. Controls the image based lighting of the 3d model.
 
-### <a name="model_environmentintensity">EnvironmentIntensity</a> (nightly build only)
+### <a name="model_environmentintensity">EnvironmentIntensity</a>
 
 >EnvironmentIntensity= *environmentintensity* (float)  
 
 Controls the contribution of image based lighting to the render result of the 3d model
 
-### <a name="model_offset">Offset</a> (nightly build only)
+### <a name="model_offset">Offset</a>
 
 >Offset= *offset_x*, *offset_y*, *offset_z* (float, float, float)  
 
 X, Y, and Z coordinates of the 3d model
 
-### <a name="model_scale">Scale</a> (nightly build only)
+### <a name="model_scale">Scale</a>
 
 >Offset= *offset_x*, *offset_y*, *offset_z* (float, float, float)  
 
@@ -395,35 +395,35 @@ Optional adjustments:
 
 ## <a name="new_playerinfo">[PlayerInfo]</a>
 
-### <a name="new_playerinfo_partnerspacing">PartnerSpacing</a> (nightly build only)
+### <a name="new_playerinfo_partnerspacing">PartnerSpacing</a>
 
 * Specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
 
 ```ini
 partnerspacing = 15
 ```
-### <a name="new_playerinfo_startx">Startx (P5-P8) </a> (nightly build only)
+### <a name="new_playerinfo_startx">Startx (P5-P8) </a>
 
 * Sets the starting x-position, now supporting values for up to 8 players.
 
 ```ini
 p6startx = 100
 ```
-### <a name="new_playerinfo_starty">Starty (P5-P8) </a> (nightly build only)
+### <a name="new_playerinfo_starty">Starty (P5-P8) </a>
 
 * Sets the starting y-position, now supporting values for up to 8 players.
 
 ```ini
 p7starty = 20
 ```
-### <a name="new_playerinfo_startz">Startz</a> (nightly build only)
+### <a name="new_playerinfo_startz">Startz</a>
 
 * Sets the starting z-position (used with z-axis), now supporting values for up to 8 players.
 
 ```ini
 p1startz = -20
 ```
-### <a name="new_playerinfo_facing">Facing (P5-P8) </a> (nightly build only)
+### <a name="new_playerinfo_facing">Facing (P5-P8) </a>
 
 * Controls which way Players faces at the start, now supporting values for up to 8 players. Set to 1 to face right, or -1 to face left.
 
@@ -434,7 +434,7 @@ p8facing = -1
 
 ## <a name="new_scaling">[Scaling]</a>
 
-### <a name="new_scaling_depthtoscreen">DepthToScreen</a> (nightly build only)
+### <a name="new_scaling_depthtoscreen">DepthToScreen</a>
 
 Determines how a player's Z position affects their Y offset on screen, enabling finer control of perspective. Defaults to 1, which means 1 pixel in Z space equates to 1 pixel in vertical screen space.  
   
@@ -462,7 +462,7 @@ portraitscale = 4
 Similarly to how characters can have a portrait, stages can have a portrait displayed on the select screen. Stage portraits are stored in the SFF file of the stage in question, using the index `9000, 1` and a default resolution of 240x100. The index used can be changed in `system.def` if desired.  
 
 
-## <a name="new_zaxis">Z Axis</a> (nightly build only)
+## <a name="new_zaxis">Z Axis</a>
 
 Returning all the way back from the beta versions of DOS Mugen, characters can move in the Z axis if a stage allows it. That means the following stage parameters are once again operational:
 
@@ -477,7 +477,7 @@ botz     = 50      ;Bottom z-coordinate for scaling
 topscale = 1       ;Scale to use at top
 botscale = 1.2     ;Scale to use at bottom
 ```
-# <a name="zip">Loading Stages from ZIP Archives</a> (nightly build only)
+# <a name="zip">Loading Stages from ZIP Archives</a>
 Similar to how Ikemen GO can load characters from ZIP archives, this functionality has been extended to stages.
 To load a stage from a ZIP archive, simply add the path to the .zip file under the [ExtraStages] section in your select.def file.
 
