@@ -6,7 +6,7 @@ Character files have the following new features.
 The character's animations file (referenced to as `anim` in the character's DEF file) has the following new features.  
 
 
-## <a name="air_copyaction">Copy Action</a> (nightly build only)
+## <a name="air_copyaction">Copy Action</a>
 
 Animations can be duplicated by using `Copy Action`. This prevents having to manually copy the contents of one `[Begin Action]` into another.
 
@@ -17,7 +17,7 @@ Example
 Copy Action 20
 ```
 
-## <a name="air_transparency">Transparency</a> (nightly build only)
+## <a name="air_transparency">Transparency</a>
 
 ### <a name="air_transparency_sub">Sub</a>
 
@@ -52,7 +52,7 @@ Ikemen's input parser fixes several longstanding issues Mugen's had, such as pro
 The command syntax also supports things that looked like they should've worked in Mugen but didn't, such as `~x+~y` triggering when both buttons are released at the same time.  
 In addition, the Command file (referenced to as `cmd` in the character's DEF file) has the following new features.  
 
-## <a name="cmd_defaultparameters">Default Parameters</a> (nightly build only)
+## <a name="cmd_defaultparameters">Default Parameters</a>
 
 New command parameters also have their own default values that can be set in the `[Defaults]` group, similarly to `command.time` and `command.buffer.time`.  The following are now supported:
 
@@ -63,7 +63,7 @@ New command parameters also have their own default values that can be set in the
 * `command.buffer.shared`: Default value for `buffer.shared`. Defaults to 1 if omitted.
 
 
-## <a name="cmd_parameters">Parameters</a> (nightly build only)
+## <a name="cmd_parameters">Parameters</a>
 
 
 ### <a name="cmd_parameters_autogreater">autogreater (bool)</a>
@@ -108,7 +108,7 @@ steptime = 10 ; 10 frames to enter next input in the sequence
 ```
 
 
-## <a name="cmd_symbols">Symbols</a> (nightly build only)
+## <a name="cmd_symbols">Symbols</a>
 
 
 Command definition syntax is more flexible in Ikemen GO. Each command step can now accept multiple symbols correctly, as well as individual symbols for each key in the same step.  
@@ -218,56 +218,56 @@ The default channel for hitsounds. Defaults to `-1`, meaning the sound will play
 The [Size] constants group accepts the following new constants.  
 
 
-### <a name="cns_size_air_sizebox">air.sizebox</a> (nightly build only)
+### <a name="cns_size_air_sizebox">air.sizebox</a>
 
 Defines the character's width and height while jumping. See `stand.sizebox`.
 
 
-### <a name="cns_size_attack_dist_width">attack.dist.width</a> (nightly build only)
+### <a name="cns_size_attack_dist_width">attack.dist.width</a>
 
 Sets the default attack distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: `front` and `back`.  
 The back distance allow a player to attack from behind the enemy and still trigger proximity guard.  
 
-### <a name="cns_size_attack_dist_height">attack.dist.height</a> (nightly build only)
+### <a name="cns_size_attack_dist_height">attack.dist.height</a>
 
 Sets the default attack distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: `top` and `bottom`.  
 
-### <a name="cns_size_attack_dist_depth">attack.dist.depth</a> (nightly build only)
+### <a name="cns_size_attack_dist_depth">attack.dist.depth</a>
 
 Sets the default attack distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: `top` and `bottom`.  
 
 
-### <a name="cns_size_crouch_sizebox">crouch.sizebox</a> (nightly build only)
+### <a name="cns_size_crouch_sizebox">crouch.sizebox</a>
 
 Defines the character's width and height while crouching. See `stand.sizebox`.
 
 
-### <a name="cns_size_down_sizebox">down.sizebox</a> (nightly build only)
+### <a name="cns_size_down_sizebox">down.sizebox</a>
 
 Defines the character's width and height while lying down. See `stand.sizebox`.
 
 
-### <a name="cns_size_proj_attack_dist_width">proj.attack.dist.width</a> (nightly build only)
+### <a name="cns_size_proj_attack_dist_width">proj.attack.dist.width</a>
 
 Sets the default projectile distance that can trigger an enemy's proximity guard in the x-axis. Takes two parameters: `front` and `back`.  
 The back distance allow a player's projectile to be behind the enemy and still allow them to enter proximity guard.
 
 
-### <a name="cns_size_proj_attack_dist_height">proj.attack.dist.height</a> (nightly build only)
+### <a name="cns_size_proj_attack_dist_height">proj.attack.dist.height</a>
 
 Sets the default projectile distance that can trigger an enemy's proximity guard in the y-axis. Takes two parameters: `top`and `bottom`.  
 
-### <a name="cns_size_proj_attack_dist_depth">proj.attack.dist.depth</a> (nightly build only)
+### <a name="cns_size_proj_attack_dist_depth">proj.attack.dist.depth</a>
 
 Sets the default projectile distance that can trigger an enemy's proximity guard in the z-axis. Takes two parameters: `top`and `bottom`.  
 
 
-### <a name="cns_size_pushfactor">pushfactor</a> (nightly build only)
+### <a name="cns_size_pushfactor">pushfactor</a>
 
 The push factor constant determines how smoothly a player size box overlap is resolved. Lower values will make players push "out of" each other more gradually. Defaults to `1.0`.
 
 
-### <a name="cns_size_stand_sizebox">stand.sizebox</a> (nightly build only)
+### <a name="cns_size_stand_sizebox">stand.sizebox</a>
 
 Defines the character's width and height while standing. Uses the same rectangle format as Clsn boxes. Overrides legacy size constants like `ground.front` or `height`.
 
@@ -280,19 +280,19 @@ stand.sizebox = -15, -60, 16, 0
 ```
 
 
-### <a name="cns_size_weight">weight</a> (nightly build only)
+### <a name="cns_size_weight">weight</a>
 
 The weight constant is factored into how much characters can push each other. If two players push each other with the same velocity, the player with the higher weight constant will win the struggle proportionally. Defaults to `100`.
 
 
-### <a name="cns_size_depth">depth</a> (nightly build only)
+### <a name="cns_size_depth">depth</a>
 
 Defines the player width in the Z axis. Accepts two values, for `top`and `bottom` size respectively.  
 This constant was named `z.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
 Similar to `ground.front` and `ground.back` in the X axis.  
 
 
-### <a name="cns_size_attackdepth">attack.depth</a> (nightly build only)
+### <a name="cns_size_attackdepth">attack.depth</a>
 
 The default Z width for every attack. In other words, the default `attack.depth` when a character uses a `Hitdef`. Accepts two values: `top`and `bottom`.  
 This constant was named `attack.width` in early Mugen beta versions. Ikemen GO reintroduces Z axis functionality, so this constant is brought back.  
@@ -342,7 +342,7 @@ font1 = font/num1.fnt
 font2 = mssansserif-tt36.def
 font2.height = 36
 ```
-### <a name="def_files_fx">FX</a> (nightly build only)
+### <a name="def_files_fx">FX</a>
 
 Can load [CommonFX](Miscellaneous-info#common-files-air-cmd-const-fx-states) files directly from a character's .def file. This is useful for character-specific FightFX that you don't want to load globally.
 In character's .def file, under the [Files] section, add the fx key. You can specify one or more .def files, separated by commas.
@@ -401,7 +401,7 @@ portraitscale = 4
 ```
 
 
-### <a name="def_info_Fightfx.Prefix">Fightfx.Prefix</a> (nightly build only)
+### <a name="def_info_Fightfx.Prefix">Fightfx.Prefix</a>
 Can override the default fightfx (the one typically used with the F prefix in SCTRLs like Explod or PlaySnd) for a specific character.
 In character's .def file, under the [Info] section, add the fightfx.prefix key. The value should be the prefix of a [CommonFX](Miscellaneous-info#common-files-air-cmd-const-fx-states) that has been loaded either globally (in config.ini) or through the character's own fx definition.
 
@@ -444,7 +444,7 @@ Ansatsuken = 1
 
 This map can be recognized by a [Map](Triggers-(new)/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers-(new)/#new_mapset) and [MapAdd](State-controllers-(new)/#new_mapadd) state controllers. Note that spaces cannot be used in map names.
 
-## <a name="def_shaders">[Shaders]</a> (nightly build only)
+## <a name="def_shaders">[Shaders]</a>
 
 Custom shaders can be loaded through the character.  
 Define the shader name and specify the file path of the shader to load.
@@ -504,7 +504,7 @@ type = S
 ```
 
 
-## <a name="st_variables">Variables</a> (nightly build only)
+## <a name="st_variables">Variables</a>
 
 The Mugen limit of 60 `var`, 40 `fvar`, 5 `sysvar` and 5 `sysfvar` has been lifted. The index will now accept any positive `int32` number.  
 For performance reasons, `VarRangeSet` has been capped at setting 2500 variables per use.  
