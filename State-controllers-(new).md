@@ -1586,6 +1586,23 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
+## <a name="new_storyboard">Storyboard</a>  
+
+Plays the specified storyboard during a match.
+
+**Required parameters:**  
+  
+>path = *storyboard_path* (string)  
+>Specifies the path to the storyboard file.  
+
+**Example:**
+```ini
+[State 0, Storyboard]
+type = Storyboard
+trigger1 = Time = 0
+path = "path/to/storyboard.def"
+```
+
 
 ## <a name="new_tagin">TagIn</a>  
 
