@@ -11,17 +11,12 @@ Refer to the sidebar for quicker navigation.
 Redirects the trigger to the helper entity by index.
 
 Each helper is assigned an index according to their position among the total number of helpers a player has. These indexes begin at 1, with index 0 being a special case that represents the `root` player. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.  
+
+It takes redirections into account, allowing the return of a helper's helpers.  
   
 **Example:**  
 ```ini
 trigger1 = NumHelper >= 2
-trigger1 = HelperIndex(2), MoveType = A
-```
-Nightly build:
-
-In the nightly build, the trigger has been refactored, now it takes redirections into account, allowing the return of a helper's helpers. The old usage still works if the trigger is called from the **Root**. If you need the same result but the call comes from a helper, use: **Root, HelperIndex(1)**.
-```ini
-trigger1 = HelperIndexExist(2)
 trigger1 = HelperIndex(2), MoveType = A
 ```
 
@@ -56,7 +51,7 @@ trigger2 = Player(TeamLeader), MoveType = A
 ```
 
 
-## <a name="redirection_playerindex">PlayerIndex(n)</a> (nightly build only)
+## <a name="redirection_playerindex">PlayerIndex(n)</a>
 
 Each player is assigned a specific index in the internal player list. `PlayerIndex` will redirect a trigger to the player (helpers included) with the specified index. The first index is 0. If there are 20 players on screen, valid indexes will be 0 through 19.  
   
@@ -119,7 +114,7 @@ Returns the number of (conventional) air jumps the P1 has performed.
 **Return type:**  
 >int  
 
-## <a name="new_alpha">Alpha</a> (nightly build only)
+## <a name="new_alpha">Alpha</a>
 
 Returns the value of the player's source/dest alpha applied with Trans sctrl.
 
@@ -137,7 +132,7 @@ Returns the value of the player's source/dest alpha applied with Trans sctrl.
 trigger1 = Alpha source >= 128 && Alpha dest >= 128
 ```
 
-## <a name="new_analog">Analog</a> (nightly build only)
+## <a name="new_analog">Analog</a>
 
 Returns the value of the player's respective analog axis. Values are normalized from [-1,1] with the exception of analog triggers (`RightTrigger` and `LeftTrigger`) which are normalized to [0.0,1.0].
 
@@ -158,7 +153,7 @@ trigger1 = Analog(LeftX) >= 0.5 && Analog(RightTrigger) > 0.75
 ```
 
 
-## <a name="new_angle">Angle</a> (nightly build only)
+## <a name="new_angle">Angle</a>
 
 Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
 
@@ -176,7 +171,7 @@ Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd
 trigger1 = Angle >= 90
 ```
 
-## <a name="new_xangle">XAngle</a> (nightly build only)
+## <a name="new_xangle">XAngle</a>
 
 Returns the value of the player's Xangle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
 
@@ -194,7 +189,7 @@ Returns the value of the player's Xangle applied with AngleDraw/AngleSet/AngleAd
 trigger1 = XAngle >= 90
 ```
 
-## <a name="new_yangle">YAngle</a> (nightly build only)
+## <a name="new_yangle">YAngle</a>
 
 Returns the value of the player's yangle applied with AngleDraw/AngleSet/AngleAdd/AngleMul sctrl.
 
@@ -213,7 +208,7 @@ trigger1 = YAngle >= 90
 ```
 
 
-## <a name="new_animelemvar">AnimElemVar</a> (nightly build only)
+## <a name="new_animelemvar">AnimElemVar</a>
 
 Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
 Note: This trigger was also called `AnimFrame` at one point during development.  
@@ -233,7 +228,7 @@ trigger1 = AnimElemVar(NumClsn1) > 0
 ```
 
 
-## <a name="new_animplayerno">AnimPlayerNo</a> (nightly build only)
+## <a name="new_animplayerno">AnimPlayerNo</a>
 
 Returns the player number of the owner of the player's current animation.  
 Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that animation.  
@@ -290,7 +285,7 @@ Returns P1 current attack value.
 trigger1 = Attack = 100
 ```
 
-## <a name="new_attackmul">AttackMul (nightly build only)</a>  
+## <a name="new_attackmul">AttackMul</a>  
 
 Returns the player's current attackmul value.
 
@@ -308,7 +303,7 @@ Returns the player's current attackmul value.
 trigger1 = AttackMul > 1.0
 ```
 
-## <a name="new_atan2">Atan2 (Math)</a> (nightly build only)
+## <a name="new_atan2">Atan2 (Math)</a>
 
 Takes two arguments, and returns the arc tangent of the two specified arguments.
 
@@ -330,7 +325,7 @@ Takes two arguments, and returns the arc tangent of the two specified arguments.
 fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 ```
 
-## <a name="new_bgmvar">BgmVar</a> (nightly build only)
+## <a name="new_bgmvar">BgmVar</a>
 
 Allows checking the filename, freqmul, length, loop, loopcount, loopend, loopstart, position, startposition, and volume of the currently playing BGM.
 
@@ -359,12 +354,12 @@ trigger7 = BGMVar(length) = 65536
 ```
 
 
-## <a name="new_botboundbodydist">BotBoundBodyDist</a> (nightly build only)
+## <a name="new_botboundbodydist">BotBoundBodyDist</a>
 
 Like `BotBoundDist`, except this trigger accounts for the player's bottom `edge` parameter, as defined by the `Depth` state controller.
 
 
-## <a name="new_botbounddist">BotBoundDist</a> (nightly build only)
+## <a name="new_botbounddist">BotBoundDist</a>
 
 BotBoundDist gives the distance between the player's z-axis and the `botbound` limit of the stage.
 
@@ -383,7 +378,7 @@ trigger1 = BotBoundDist < 40
 ```
 
 
-## <a name="new_clamp">Clamp (Math)</a> (nightly build only)
+## <a name="new_clamp">Clamp (Math)</a>
 
 Takes three arguments, returns a value clamped to an inclusive range of two specified arguments.
 **Format:**  
@@ -407,7 +402,7 @@ Takes three arguments, returns a value clamped to an inclusive range of two spec
 fvar(10) = Clamp(fvar(10),10 100)
 ```
 
-## <a name="new_clsnoverlap">ClsnOverlap</a> (nightly build only)
+## <a name="new_clsnoverlap">ClsnOverlap</a>
 
 Returns true if the player's specified collision box type is overlapping another player's collision boxes.  
 This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
@@ -434,7 +429,7 @@ trigger1 = ClsnOverlap(clsn1, p2,ID, clsn2)
 ```
 
 
-## <a name="new_clsnvar">ClsnVar</a> (nightly build only)
+## <a name="new_clsnvar">ClsnVar</a>
 
 Returns the specified CLSN coordinate from the specified CLSN index. Back always returns the back coordinate, and front always returns the front coordinate, even if they are reversed in the .AIR file. All coordinates are in the same coordinate space as .AIR.
 **Format:**  
@@ -494,7 +489,7 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
-## <a name="new_const1080p">Const1080p</a> (nightly build only)
+## <a name="new_const1080p">Const1080p</a>
 
 Converts a value from the 1080p coordinate space to the player's coordinate space. The conversion ratio between coordinate spaces is the ratio of their widths.
 
@@ -518,7 +513,7 @@ value = Const1080p(12)
 ```
 
 
-## <a name="new_debugmode">DebugMode</a> (nightly build only)
+## <a name="new_debugmode">DebugMode</a>
 
 Returns information related to the debug mode.
 
@@ -537,7 +532,7 @@ trigger1 = DebugMode(clsndisplay)
 ```
 
 
-## <a name="new_decisiveround">DecisiveRound</a> (nightly build only)
+## <a name="new_decisiveround">DecisiveRound</a>
 
 Returns 1 if the match will conclude if the player's team wins.
 
@@ -555,7 +550,7 @@ Returns 1 if the match will conclude if the player's team wins.
 trigger1 = DecisiveRound
 ```
 
-## <a name="new_deg">Deg (Math)</a> (nightly build only)
+## <a name="new_deg">Deg (Math)</a>
 
 Converts an argument value from radians to degrees.
 
@@ -592,7 +587,7 @@ Returns the player's current defence value. This value accounts for all defence 
 trigger1 = Defence = 100
 ```
 
-## <a name="new_defencemul">DefenceMul (nightly build only)</a>  
+## <a name="new_defencemul">DefenceMul</a>  
 
 Returns the player's current defencemul value.
 
@@ -610,7 +605,7 @@ Returns the player's current defencemul value.
 trigger1 = DefenceMul > 1.0
 ```
 
-## <a name="new_displayname">DisplayName</a> (nightly build only)
+## <a name="new_displayname">DisplayName</a>
 
 Returns the player's displayed name. Note that the lifebar name is not necessarily the same.
 
@@ -687,7 +682,7 @@ trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
 
 
-## <a name="new_drawpal">DrawPal</a> (nightly build only)
+## <a name="new_drawpal">DrawPal</a>
 
 returns the value of the group and index of the palette being used to draw the sprites at the moment, unlike PalNo, which returns the palette selected in the character select screen. 
 
@@ -730,7 +725,7 @@ trigger3 = EnvShakeVar(ampl) = -4
 ```
 
 
-## <a name="new_explodvar">ExplodVar</a> (nightly build only)
+## <a name="new_explodvar">ExplodVar</a>
 
 Returns the specified explod parameter. Use -1 for ID to iterate over all explods.
 
@@ -751,7 +746,7 @@ Returns the specified explod parameter. Use -1 for ID to iterate over all explod
 >int or float  
 
 
-## <a name="new_fightscreenstate">FightScreenState</a> (nightly build only)
+## <a name="new_fightscreenstate">FightScreenState</a>
 
 Allows checking if the fight screen is displaying specific screens.  
 
@@ -775,7 +770,7 @@ trigger2 = FightScreenState(fightdisplay) = 1
 ```
 
 
-## <a name="new_fightscreenvar">FightScreenVar</a> (nightly build only)
+## <a name="new_fightscreenvar">FightScreenVar</a>
 
 Returns information about the fight screen (commonly referred to as "lifebars").
 
@@ -898,7 +893,7 @@ The following game modes are detectable by default:
 The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
 
 
-## <a name="new_gameoption">GameOption</a> (nightly build only)
+## <a name="new_gameoption">GameOption</a>
 
 Allows checking the various game options as defined in config.ini (TBD)
 Keep in mind that until string support is added to the engine, only numeric values are useful to return.
@@ -919,7 +914,7 @@ trigger1 = GameOption(sound.wavchannels) = 32
 ```
 
 
-## <a name="new_gamevar">GameVar</a> (nightly build only)
+## <a name="new_gamevar">GameVar</a>
 
 Allows checking some system variables that generally don't justify having their own dedicated triggers.  
 
@@ -967,7 +962,7 @@ trigger1 = GroundAngle != 0
 ```
 
 
-## <a name="new_groundlevel">GroundLevel</a> (nightly build only)
+## <a name="new_groundlevel">GroundLevel</a>
 
 Returns the character's ground level, which is normally 0 but can be changed via [GroundLevelOffset](State-controllers-(new)/#new_groundleveloffset).  
   
@@ -1054,7 +1049,7 @@ trigger1 = GuardPoints < GuardPointsMax / 2
 ```
 
 
-## <a name="new_helperindexexist">HelperIndexExist(n)</a> (nightly build only)
+## <a name="new_helperindexexist">HelperIndexExist(n)</a>
 
 Returns 1 if a player's helper with the specified index number exists, or 0 otherwise.
   
@@ -1088,7 +1083,7 @@ trigger1 = HelperName = "Fireball"
 ```
 
 
-## <a name="new_helpervar">HelperVar</a> (nightly build only)
+## <a name="new_helpervar">HelperVar</a>
 
 Returns a helper's unique properties. If called from a root player, the return is always invalid.  
 
@@ -1117,7 +1112,7 @@ trigger1 = Helper(1000), HelperVar(keyctrl)
 ```
 
 
-## <a name="new_hitbyattr">HitByAttr</a> (nightly build only)
+## <a name="new_hitbyattr">HitByAttr</a>
 
 Checks if the player can be hit by an attack with the specified attribute.  
 See also documentation for the `attr` parameter in `HitDef` as well as `HitDefAttr`.  
@@ -1143,7 +1138,7 @@ trigger1 = HitByAttr(S, NT); Returns true if the player can be hit by standing t
 ```
 
 
-## <a name="new_hitdefvar">HitDefVar</a> (nightly build only)
+## <a name="new_hitdefvar">HitDefVar</a>
 
 Returns information about the player's currently active HitDef or ReversalDef. The parameter format is the same as in the `HitDef` state controller.  
 Note: When the player has no active HitDef or ReversalDef, this trigger will return the default values of each parameter. It is generally advised to check if a HitDef or ReversalDef is active first with `HitDefAttr` or `ReversalDefAttr`.  
@@ -1244,7 +1239,7 @@ trigger1 = HitOverridden
 ```
 
 
-## <a name="new_ikemenversion">IkemenVersion</a> (nightly build only)
+## <a name="new_ikemenversion">IkemenVersion</a>
 
 Returns one component of the character's Ikemen version as an integer.
 
@@ -1265,7 +1260,7 @@ trigger1 = IkemenVersion(major) = 0 && IkemenVersion(minor) = 98 && IkemenVersio
 ````
 
 
-## <a name="new_incustomanim">InCustomAnim</a> (nightly build only)
+## <a name="new_incustomanim">InCustomAnim</a>
 
 Returns 1 if the character is in a custom animation, such as when `ChangeAnim2` is used in a custom state.  
 
@@ -1303,7 +1298,7 @@ trigger1 = InCustomState
 ```
 
 
-## <a name="new_index">Index</a> (nightly build only)
+## <a name="new_index">Index</a>
 
 Returns the player's index as an integer. See [PlayerIndex](Triggers-(new)/#redirection_playerindex).
 
@@ -1327,7 +1322,7 @@ trigger1 = InDialogue
 ```
 
 
-## <a name="new_inputtime">InputTime</a> (nightly build only)
+## <a name="new_inputtime">InputTime</a>
 
 Returns number of frames since a given button was pressed or released. A positive number means the button is being held, while a negative number means it has been released. For players without `keyctrl`, it returns 0.  
 
@@ -1352,7 +1347,7 @@ trigger5 = InputTime(c) = -40; c was released 40 frames ago
 ```
 
 
-## <a name="new_IntroState">IntroState</a> (nightly build only)
+## <a name="new_IntroState">IntroState</a>
 
 Returns the current intro state number:  
 0: Not applicable, or players have gained ctrl after "fight!"  
@@ -1394,7 +1389,7 @@ Returns 1 if the character has specified AssertSpecial state controller flag ass
 trigger1 = IsAsserted(noBG)
 ```
 
-## <a name="new_isclsnproxy">IsClsnProxy</a> (nightly build only)
+## <a name="new_isclsnproxy">IsClsnProxy</a>
 
 Returns if the helper is a [Clsn Proxy](./State-controllers-(changed)#clsnproxy).
 
@@ -1431,7 +1426,7 @@ trigger1 = IsHost
 ```
 
 
-## <a name="new_jugglepoints">JugglePoints</a> (nightly build only)
+## <a name="new_jugglepoints">JugglePoints</a>
 
 Returns the remaining juggle points between the player and another player with the specified ID. If the specified ID is not yet a target of the first player, the trigger will simply return the maximum juggle points.
 
@@ -1451,7 +1446,7 @@ trigger1 = JugglePoints(EnemyNear, ID) < 10
 ```
 
 
-## <a name="new_lastplayerid">LastPlayerID</a> (nightly build only)
+## <a name="new_lastplayerid">LastPlayerID</a>
 
 Returns the ID number of the last spawned player or helper.
 
@@ -1470,7 +1465,7 @@ trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
 ```
 
 
-## <a name="new_layerno">LayerNo</a> (nightly build only)
+## <a name="new_layerno">LayerNo</a>
 
 Returns the layer number on which the character is currently being drawn on.
 
@@ -1489,7 +1484,7 @@ trigger1 = LayerNo = -1
 ```
 
 
-## <a name="new_lerp">Lerp (Math)</a> (nightly build only)
+## <a name="new_lerp">Lerp (Math)</a>
 
 Linear interpolation. Takes three arguments, and returns a number between two specified arguments at a specific increment. 
 
@@ -1515,7 +1510,7 @@ trigger1 = Lerp(0, 100, 0.5) = 50
 ```
 
 
-## <a name="new_localcoord">LocalCoord</a> (nightly build only)
+## <a name="new_localcoord">LocalCoord</a>
 
 Returns the character's `localcoord` as a float. This trigger returns a constant value even when the player is in a custom state.
 
@@ -1615,7 +1610,7 @@ Takes two arguments, and returns the lowest-valued number.
 trigger1 = Min(var(3), 10)
 ```
 
-## <a name="new_motifstate">MotifState</a> (nightly build only)
+## <a name="new_motifstate">MotifState</a>
 
 Allows retrieval of whether the specified post-round sequence is active.  
 
@@ -1631,7 +1626,7 @@ Allows retrieval of whether the specified post-round sequence is active.
 >boolean int (1 or 0)  
 
 
-## <a name="new_motifvar">MotifVar</a> (nightly build only)
+## <a name="new_motifvar">MotifVar</a>
 
 Allows checking the various screenpack options as defined in system.def (TBD)
 Keep in mind that until string support is added to the engine, only numeric values are useful to return.
@@ -1673,7 +1668,7 @@ trigger1 = MoveCountered = 1
 ```
 
 
-## <a name="new_movehitvar">MoveHitVar</a> (nightly build only)
+## <a name="new_movehitvar">MoveHitVar</a>
 
 Similarly to `GetHitVar`, this trigger allows retrieving information about the last hit the player inflicted.  
 This trigger works even if that hit acquired no `target`.  
@@ -1714,7 +1709,7 @@ pos = MoveHitVar(SparkX), MoveHitVar(SparkY)
 ```
 
 
-## <a name="new_mugenversion">MugenVersion</a> (nightly build only)
+## <a name="new_mugenversion">MugenVersion</a>
 
 Returns one component of the character's Mugen version as an integer.
 
@@ -1737,7 +1732,7 @@ trigger1 = MugenVersion(major) = 1 && MugenVersion(minor) = 1
 ````
 
 
-## <a name="new_numplayer">NumPlayer</a> (nightly build only)
+## <a name="new_numplayer">NumPlayer</a>
 
 Returns total number of players (including helpers, attached chars, etc) existing ingame.
   
@@ -1747,7 +1742,7 @@ trigger1 = NumPlayer > 5
 ```
 
 
-## <a name="new_numstagebg">NumStageBG</a> (nightly build only)
+## <a name="new_numstagebg">NumStageBG</a>
 
 Returns the number of BG elements in the stage that have the specified ID. If the ID argument is not used, or if ID is -1, it returns the total.  
 
@@ -1777,7 +1772,7 @@ if numStageBG > 0 {
 ```
 
 
-## <a name="new_numtext">NumText</a> (nightly build only)
+## <a name="new_numtext">NumText</a>
 
 This trigger takes an ID number as an optional argument. If the ID number is omitted, NumText returns the number of texts owned by the player. If the ID number is included, then NumText returns the number of texts with that ID number that are owned by the player. The ID number must be greater than -1. An ID number of -1 or less will give the same behavior as if the ID number is omitted.
 
@@ -1799,7 +1794,7 @@ trigger1 = NumText(1234) >= 2
 ```
 
 
-## <a name="new_offset">Offset</a> (nightly build only)
+## <a name="new_offset">Offset</a>
 
 
 Returns the value of the player's x,y offset applied with OffSet sctrl.
@@ -1818,7 +1813,7 @@ Returns the value of the player's x,y offset applied with OffSet sctrl.
 trigger1 = OffSet x > 100 && OffSet y > 50
 ```
 
-## <a name="new_OutroState">OutroState</a> (nightly build only)
+## <a name="new_OutroState">OutroState</a>
 
 Returns the current outro state number:  
 0: Not applicable  
@@ -1826,7 +1821,7 @@ Returns the current outro state number:
 2: Players still have control, but the match outcome can no longer be changed  
 3: Players lose control, but the round has not yet entered win states  
 4: Player win states  
-5: Round over (starting from the last frame of the RoundState sequence and continuing through the entire post-round sequence, individually detactable with [MotifState](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#motifstate-nightly-build-only) trigger)  
+5: Round over (starting from the last frame of the RoundState sequence and continuing through the entire post-round sequence, individually detactable with [MotifState](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#motifstate) trigger)  
 
 **Format:**  
 >OutroState  
@@ -1865,7 +1860,7 @@ trigger1 = P5Name = "Kumquat"
 ```
 
 
-## <a name="new_palfxvar">PalFXVar</a> (nightly build only)
+## <a name="new_palfxvar">PalFXVar</a>
 
 [TODO] Returns information about the player, background or global ("all") PalFX. Accepted parameters:
 
@@ -1889,7 +1884,7 @@ trigger1 = PalFXVar(add.r) != 0
 ```
 
 
-## <a name="new_parentexist">ParentExist</a> (nightly build only)
+## <a name="new_parentexist">ParentExist</a>
 
 Returns true if the helper's parent is still present in the game.
   
@@ -1945,7 +1940,7 @@ trigger1 = Physics != A
 ```
 
 
-## <a name="new_playerindexexist">PlayerIndexExist(n)</a> (nightly build only)
+## <a name="new_playerindexexist">PlayerIndexExist(n)</a>
 
 Returns 1 if a player with the specified index number exists, 0 otherwise. See [PlayerIndex](Triggers-(new)/#redirection_playerindex).
   
@@ -1974,7 +1969,7 @@ trigger1 = PlayerNo < 3
 ```
 
 
-## <a name="new_playernoexist">PlayerNoExist</a> (nightly build only)
+## <a name="new_playernoexist">PlayerNoExist</a>
 
 Evaluates if the specified player number is currently in use.  
 
@@ -2039,7 +2034,7 @@ Example:
 trigger1 = PrevMoveType = H
 ```
 
-## <a name="new_prevstatetype">PrevStateType</a> (nightly build only)
+## <a name="new_prevstatetype">PrevStateType</a>
 
 Returns the StateType that the player was last in.
 
@@ -2063,7 +2058,7 @@ Example:
 trigger1 = PrevStateType = C
 ```
 
-## <a name="new_projclsnoverlap">ProjClsnOverlap</a> (nightly build only)
+## <a name="new_projclsnoverlap">ProjClsnOverlap</a>
 
 Returns true if the projectile's collision box (either clsn1 or clsn2) overlaps with another player's collision boxes.  
 This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
@@ -2091,7 +2086,7 @@ If you want to specify a projectile with a specific projID, create a loop proces
 trigger1 = ProjClsnOverlap(var(3), p2,ID, clsn2)
 ```
 
-## <a name="new_projvar">ProjVar</a> (nightly build only)
+## <a name="new_projvar">ProjVar</a>
 
 Returns the specified projectile parameter. Use -1 for ID to iterate over all projectiles.
 
@@ -2121,7 +2116,7 @@ trigger2 = ProjVar(2000, 0, attr) = SCA, HP
 trigger3 = ProjVar(3000, 0, guardflag) = L
 ```
 
-## <a name="new_rad">Rad (Math)</a> (nightly build only)
+## <a name="new_rad">Rad (Math)</a>
 
 Converts an argument value from degree to radians.
 
@@ -2290,14 +2285,14 @@ trigger1 = Round(1.0055, 3) ; returns 1.006
 ```
 
 
-## <a name="new_round">RoundsWon</a> (nightly build only)
+## <a name="new_round">RoundsWon</a>
 
 Returns how many total rounds the teamside has won during the current match. Resets between matches.
 
 [TODO]
 
 
-## <a name="new_roundtime">RoundTime</a> (nightly build only)
+## <a name="new_roundtime">RoundTime</a>
 
 Returns the tick count since the start of the round.
 
@@ -2315,12 +2310,12 @@ Returns the tick count since the start of the round.
 trigger1 = RoundTime > 600
 ```
 
-## <a name="new_runorder">RunOrder</a> (nightly build only)
+## <a name="new_runorder">RunOrder</a>
 
 At the start of each frame, players are sorted into a list for code processing based on their current actions (see [character processing order](Miscellaneous-info#character-processing-order)). `RunOrder` returns their position in this list as an integer.
 
 
-## <a name="new_scale">Scale</a> (nightly build only)
+## <a name="new_scale">Scale</a>
 
 Returns the value of the player's drawing scale. `Scale X` and `Scale Y` refer to the scale applied by `AngleDraw`. `Scale Z` refers to the rescaling that affects the player when moving in the Z space.  
 
@@ -2376,7 +2371,7 @@ trigger1 = ScoreTotal > 1000000
 ```
 
 
-## <a name="new_selfcommand">SelfCommand</a> (nightly build only)
+## <a name="new_selfcommand">SelfCommand</a>
 
 [TODO]
 
@@ -2401,7 +2396,7 @@ trigger1 = !SelfStatenoExist(200)
 ```
 
 
-## <a name="new_shader">Shader</a> (nightly build only)
+## <a name="new_shader">Shader</a>
 
 Returns the name of the custom shader applied to the player. If no custom shader is applied, "" is returned.
 
@@ -2412,7 +2407,7 @@ trigger1 = shader != ""
 ```
 
 
-## <a name="new_sign">Sign (Math)</a> (nightly build only)
+## <a name="new_sign">Sign (Math)</a>
 
 Returns the sign of a real number. If value < 0 return -1. If value 0 return 0. if value > 0 return 1.
 
@@ -2432,7 +2427,7 @@ var(0) = var(0)*Sign(vel x)
 ```
 
 
-## <a name="new_soundvar">SoundVar</a> (nightly build only)
+## <a name="new_soundvar">SoundVar</a>
 
 Returns the specified sound channel parameter. Use -1 for channelNo to find the first sound available.
 
@@ -2458,7 +2453,7 @@ fvar(1) = SoundVar(1, VolumeScale)
 ```
 
 
-## <a name="new_spriteplayerno">SpritePlayerNo</a> (nightly build only)
+## <a name="new_spriteplayerno">SpritePlayerNo</a>
 
 Returns the player number of the owner of the player's current sprite.  
 Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that sprite.  
@@ -2478,7 +2473,7 @@ trigger1 = Player(SpritePlayerNo), SelfAnimExist(1234)
 ```
 
 
-## <a name="new_spritevar">SpriteVar</a> (nightly build only)
+## <a name="new_spritevar">SpriteVar</a>
 
 Returns information about the player's current sprite.  
 
@@ -2536,7 +2531,7 @@ trigger1 = StageBackEdgeDist < 100
 ```
 
 
-## <a name="new_stagebgvar">StageBGVar</a> (nightly build only)
+## <a name="new_stagebgvar">StageBGVar</a>
 
 Returns information about the stage's BG elements.  
 
@@ -2747,12 +2742,12 @@ trigger1 = TimeTotal > 5940
 ```
 
 
-## <a name="new_topboundbodydist">TopBoundBodyDist</a> (nightly build only)
+## <a name="new_topboundbodydist">TopBoundBodyDist</a>
 
 Like `TopBoundDist`, except this trigger accounts for the player's top `edge` parameter, as defined by the `Depth` state controller.
 
 
-## <a name="new_topbounddist">TopBoundDist</a> (nightly build only)
+## <a name="new_topbounddist">TopBoundDist</a>
 
 TopBoundDist gives the distance between the player's z-axis and the `topbound` limit of the stage.
 
@@ -2819,7 +2814,7 @@ Returns true if the player (or the player's team, in team mode) has won the roun
 trigger1 = !WinSpecial
 ```
 
-## <a name="new_xshear">Xshear</a> (nightly build only)
+## <a name="new_xshear">Xshear</a>
 
 Returns the value of the player's xshear applied with TransformSprite sctrl.
 
@@ -2837,7 +2832,7 @@ Returns the value of the player's xshear applied with TransformSprite sctrl.
 trigger1 = xshear > 40
 ```
 
-## <a name="new_zoomvar">ZoomVar</a> (nightly build only)
+## <a name="new_zoomvar">ZoomVar</a>
 
 Allows checking the scale, pos x, pos y, lag, and remaining time of the currently Zoom sctrl.
 
