@@ -419,7 +419,7 @@ while $i < 10 {
 }
 ```
 
-For safety and performance reasons, loops will be automatically broken after 2500 iterations. (nightly build only)
+For safety and performance reasons, loops will be automatically broken after 2500 iterations.
 
 
 ## Functions
