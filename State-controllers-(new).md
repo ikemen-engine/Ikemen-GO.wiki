@@ -1593,14 +1593,14 @@ Plays the specified storyboard during a match.
 **Required parameters:**  
   
 >path = *storyboard_path* (string)  
->Specifies the path to the storyboard file.  
+>Specifies the path to the storyboard file, relative to the Ikemen top-level directory.  
 
 **Example:**
 ```ini
 [State 0, Storyboard]
 type = Storyboard
 trigger1 = Time = 0
-path = "path/to/storyboard.def"
+path = "data/ikemen1/logo.def"
 ```
 
 
