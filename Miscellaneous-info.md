@@ -136,7 +136,7 @@ snd = mk.snd
 ```
 
 
-# <a name="dizzy">Corner Push</a> (nightly build only)
+# <a name="dizzy">Corner Push</a>
 
 Ikemen's corner push slightly differs from Mugen's. Instead of only being checked at the moment a hit connects, the velocity offset is now saved and will only be applied when the target reaches the corner. This means hitting an opponent that's a bit away from the corner can still inflict corner push on the player, unlike Mugen. This change should in theory not break any Mugen characters, so it skips backward compatibility checks.  
 
@@ -256,7 +256,7 @@ StateGuardBreakRecover = 6565401
 ```
 
 
-# <a name="inputoptions">Input Options</a> (nightly build only)
+# <a name="inputoptions">Input Options</a>
 
 The `config.ini` file allows setting some extra input options.
 
@@ -445,7 +445,7 @@ If another stuck axis appears later (e.g. `i=5`), append it:
 Repeat until the stuck-axis messages stop.
 
 
-# <a name="jugglesystem">Juggle system</a> (nightly build only)
+# <a name="jugglesystem">Juggle system</a>
 
 The native juggle system used by characters behaves slightly differently from Mugen if the character has `ikemenversion`. It will generally behave in a more predictable way. The following changes are present:
 
@@ -577,7 +577,7 @@ Below is a list of all the glyphs included with Ikemen GO by default:
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097030-7af3a900-166c-11eb-80d2-7ed42184f666.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
 </table>
 
-# <a name="mugencompatibilityindicator">Mugen Compatibility Indicator</a> (nightly build only)
+# <a name="mugencompatibilityindicator">Mugen Compatibility Indicator</a>
 
 When a Mugen character is loaded, the clipboard will print a message indicating which compatibility mode the character is using (WinMugen, 1.0 or 1.1). This is important because the behavior of some state controllers may change according to it.
 
@@ -686,12 +686,12 @@ Ikemen GO does not support on the fly compilation of SPIR-V shader from glsl fil
 
 For more information on writing OpenGL shaders, please read the [official Khronos documentation](https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language) for the OpenGL shading language. Specifically, the [Core Language Specification](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) may be of particular interest.
 
-Shader passes are implemented as of the nightly release. Select the shaders in the options menu (or add them in config.ini) in the order you want them processed.
+Select the shaders in the options menu (or add them in config.ini) in the order you want them processed.
 
-## <a name="shaders_custom">Custom Sprite Shaders (nightly build only)</a>
+## <a name="shaders_custom">Custom Sprite Shaders</a>
 
 IKEMEN GO allows users to replace the default sprite rendering shader [src/shaders/sprite.frag.glsl](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/src/shaders/sprite.frag.glsl) with custom fragment shaders. This enables advanced visual effects like spatial distortion, dynamic glows, and normal mapping on a per character or per effect basis.
-[Characters can load their own custom shaders via their .def files.](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#shaders-nightly-build-only)
+[Characters can load their own custom shaders via their .def files.](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#shaders)
 
 In addition to the standard variables provided by the default shader, custom shaders have access to several unique variables:
 
