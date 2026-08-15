@@ -14,6 +14,8 @@ Extract downloaded characters into the `chars` directory and stages into the `st
 
 Refer to the default `select.def` file distributed with the engine for more detailed information on how to add characters and stages.
 
+***NOTE***: if using Android, ***DO NOT*** edit `data/select.def` directly! Place a copy of the `select.def` in the subfolder of your chosen motif e.g. if your motif folder with your `system.def` is the default `ikemen1` motif, then place a copy of `select.def` in `data/ikemen1/select.def` and edit that file. Android will overwrite `data/select.def` by default if any changes are detected due to the automatic update logic that is normally used by the application to extract assets for first-time installs and nightly upgrade logic.
+
 ## <a name="installing_motifs">Using motifs</a>
 
 A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via `-r` [command line argument](Miscellaneous-Info/#cmd).
