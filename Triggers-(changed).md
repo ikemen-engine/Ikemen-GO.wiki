@@ -387,11 +387,9 @@ StageVar now accepts all stage parameters that [ModifyStageVar](State-controller
 >stageinfo.localcoord.y = *height* (int)  
 
 
-## <a name="changed_teammode">TeamMode = Tag</a>
+## <a name="changed_teammode">TeamMode</a>
 
-Now TeamMode can also return "Tag".
-
-Note that TeamMode returns "Turns" during Ratio mode.
+TeamMode can now also return `Tag` when that mode is selected.
 
 ```ini
 trigger1 = TeamMode = Tag
