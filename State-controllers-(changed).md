@@ -388,7 +388,7 @@ Works the same as Value.
 
 ### <a name="changed_attackdist_height">Height</a>
 
-Changes the value of the guard.dist.height parameter for the player's current HitDef.
+Changes the value of the attack.dist.height parameter for the player's current HitDef.
 
 Example:
 ```ini
@@ -400,7 +400,7 @@ height = 160, 0
 
 ### <a name="changed_attackdist_depth">Depth</a>
 
-Changes the value of the guard.dist.depth parameter for the player's current HitDef.
+Changes the value of the attack.dist.depth parameter for the player's current HitDef.
 
 Example:
 ```ini
