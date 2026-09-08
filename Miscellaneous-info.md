@@ -483,6 +483,7 @@ _!Izuna No Hiji Otoshi			_(^P
 Houzantou				_D_DB_B_+^P
 ```
 Which, with default screenpack and art resources distributed with the engine, is automatically converted to look like this in-game:
+
 ![movelist](https://user-images.githubusercontent.com/8928195/97225259-b8724680-17d2-11eb-833d-0111c3bdce42.png)
 
 A `movelist.dat` file is a normal text file in which text can be mixed with image references (known as *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match the font height. Enclosing a portion of text between `<#hex_rgba></>` (where `hex_rgba` is an HTML-style RGBA hex color, such as `#ffffffff`) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than that, the file's text is rendered exactly as-is.
