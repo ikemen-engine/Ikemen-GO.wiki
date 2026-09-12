@@ -372,6 +372,24 @@ value = -60
 ```
 
 
+## <a name="new_guard">Guard (nightly build only)</a>  
+
+Sets the player to be guarding in the specified directions, regardless of their current condition.
+
+**Required parameters:**  
+  
+>guardflag = *hit_flags* (string)  
+The directions to guard, generally H, L, M, and/or A.
+
+**Example:**
+```ini
+[State Test]
+type = Guard
+trigger1 = Command = "holdz"
+guardflag = MA
+```
+
+
 ## <a name="new_guardbreakset">GuardBreakSet</a>  
 
 Sets the player's Guard Break flag.
