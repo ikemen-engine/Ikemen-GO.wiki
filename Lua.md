@@ -262,6 +262,8 @@ There are three ways to load external modules. Modules are loaded after default 
 2. Lua file paths can be added through `Common.Modules` in the config.
 3. A screenpack can load its own Lua file from `[Files]` using `module = path_to_lua_file`.
 
+Lua files with the `-` prefix are skipped during the automatic loading process. For example, `-module.lua` will not be loaded at engine boot. This can be used to keep a Lua file in `external/mods` without loading it automatically when the file is intended to be loaded through another method.
+
 A module directory can also contain a `+system.def` file. If present, it is appended to the main `system.def`, making it possible to add screenpack definitions from the module itself.
 
 Use `+system.def` only for official motif parameters recognized by the engine. For new custom parameters, prefer a dedicated `.def` or `.json` file and load it with embedded Lua helper functions. This helps modules stay self-contained and reusable.
@@ -839,8 +841,9 @@ List of characters to assign to p1 team side. Character names or paths should be
 * default arcade path: characters chosen on the select screen
 * default story mode: previously assigned characters
 
-**p1pal** = int
-Forces a particular palette for p1.
+**p1pal** = int or table  
+* If it's an int, it forces a particular palette for the whole teamside 1. 
+* If it's a table, it forces a palette for each member in order, i.e. {1, 4, 5, 2}.
 
 **p1numchars** = int
 Forces p1 team size.
@@ -884,8 +887,9 @@ List of characters to assign to p2 team side. Character names or paths should be
 * default arcade path: random characters with the selected `order`, up to the team size chosen on the select screen
 * default story mode: one random character with the selected `order`
 
-**p2pal** = int
-Forces a particular palette for p2.
+**p2pal** = int or table  
+* If it's an int, it forces a particular palette for the whole teamside 2. 
+* If it's a table, it forces a palette for each member in order, i.e. {1, 4, 5, 2}.
 
 **p2numchars** = int
 Forces p2 team size.
