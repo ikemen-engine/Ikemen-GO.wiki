@@ -212,6 +212,11 @@ While asserted, player won't be affected by HitDef damage *guard_damage*.
 While asserted, player won't be affected by HitDef guardpoints.
 
 
+#### <a name="changed_assertspecial_flag_noguardstate">NoGuardState</a>
+
+Disables the hard-coded state transitions to States 120, 140, 150, 152, and 154.
+
+
 #### <a name="changed_assertspecial_flag_nohardcodedkeys">NoHardcodedKeys</a>
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoStandGuard`, `NoCrouchGuard`, `NoAirGuard`).
