@@ -31,10 +31,10 @@ A poison effect that reduces life, applied without touching the opponent:
 ```ini
 [State -2, Poison]
 type = LifeAdd
-trigger1 = <Is the enemy posioned? trigger  
+trigger1 = <Is the enemy poisoned?> trigger  
 value = -1
 kill = 0
-RedirectID = <Enemy id here  
+RedirectID = <Enemy id here>  
 ```
 
 Increasing a team leader's map, regardless of who is running it, if leader's map is < 10.
