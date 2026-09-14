@@ -354,6 +354,11 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 `levelX.snd` parameter from now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player by assigning dummy sound entry).
 
 
+### <a name="existing_powerbar_bg0">Multiple bg0 elements</a>
+
+[TODO]
+
+
 ### <a name="existing_powerbar_front">Multiple front elements</a>
 
 *front* element can store additional value in its name, using following format:
