@@ -346,9 +346,12 @@ Up to 256 can be set. Used primarily for passing disposable variables in the sta
 ### Local Variable declaration
 
 **Format:**  
-`let < variable name > = value;`  
-Put a `;` at the end.
-
+`let name = value;`  
+Notice the `;` at the end.  
+  
+Multiple variables can be declared in the same line:  
+`let a, b, c = 1, 2, 3;`  
+  
 **Example:**
 
 ```js
@@ -360,8 +363,8 @@ Remember that all the descriptions for putting values into local variables are i
 
 ### Referencing local variables
 
-Use: `$ Variable name`  
-To refer to the variable declared in the above example.
+Use: `$name`  
+To refer to the variable declared in the above example.  
 
 ```go
 $randomValue100
