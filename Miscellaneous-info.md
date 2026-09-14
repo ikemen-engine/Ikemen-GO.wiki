@@ -91,7 +91,8 @@ General/Debug Options:
 * `-stresstest <frameskip>`: Stability test (AI matches at speed increased by *\<frameskip\>*)
 * `-speedtest`: Speed test (match speed x100)
 * `-windowed`: Disables fullscreen
-* `-setport`: Overrides port number
+* `-setport`: Overrides host TCP port number
+* `-setrollbackport`: Overrides rollback UDP port number
 
 
 # <a name="common">Common files (air, cmd, const, fx, states)</a>
