@@ -210,7 +210,8 @@ New game modes can be added via external modules. In [this repository](https://g
 * `players`: Max Players
 * `debugkeys`: Debug Keys
 * `debugmode`: Debug Mode
-* `portchange`: Port Change
+* `portchange`: Host Port (TCP)
+* `rollbackport`: Rollback Port (UDP) [***nightly build only***]
 * `netcode`: Netcode
 * `framedelay`: Rollback Frame Delay
 * `default`: Default Values
