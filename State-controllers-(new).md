@@ -1164,7 +1164,7 @@ None.
 
 - **group** = *group* (int)  
 The type of collision box to override.  
-Valid values: `All`, `None`, `Clsn1`, `Clsn2`, `Size` and `Dummy`.  
+Valid values: `All` (nightly build only), `None`, `Clsn1`, `Clsn2`, `Size` and `Dummy` (nightly build only).  
 Using `None` removes all active Clsn overrides.  
 Defaults to `None`.  
 
@@ -1862,7 +1862,7 @@ None.
 
 **Optional parameters**  
 
-- **group** = *group* (int)  
+- **group** = *group* (int)  (nightly build only)  
 The type of collision box to transform.  
 Valid values: `All`, `None`, `Clsn1`, `Clsn2`, `Size` and `Dummy`.  
 Using `None` removes all active modifiers.  
