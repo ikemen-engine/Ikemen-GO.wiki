@@ -51,7 +51,7 @@ Defaults to 0 if omitted. If 1 it inverts blending on chars "layer".
 
 >pivot = *pivot_x, pivot_y* (float, float)  
 
-Shifts the sprite's rotation center.
+Shifts the sprite's rotation center by the specified x and y offsets.
 
 
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
