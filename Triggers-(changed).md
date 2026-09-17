@@ -289,6 +289,16 @@ Returns last HitDef `redlife` value. (int)
 Returns last HitDef `score` value. (float)
 
 
+### <a name="changed_gethitvar_sparkx">sparkx</a> (nightly build only)
+
+Returns the x-offset of the spark from the last received hit. (float)
+
+
+### <a name="changed_gethitvar_sparky">sparky</a> (nightly build only)
+
+Returns the y-offset of the spark from the last received hit. (float)
+
+
 ### <a name="changed_gethitvar_teamside">teamside</a>
 
 Returns the `teamside` of the last HitDef that hit the player. (int)
