@@ -4784,7 +4784,7 @@ Load a SND file.
 ### `sndPlay`
 
 ```lua
-sndPlay(snd, group, number, volumescale, pan, loopstart, loopend, startposition)
+sndPlay(snd, group, number, volumescale, pan, loopstart, loopend, startposition, keepOnMatchEnd)
 ```
 
 Play a sound from a SND object.
@@ -4801,6 +4801,7 @@ Play a sound from a SND object.
 | 6 | `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
 | 7 | `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
 | 8 | `startposition`* | `int` | Optional. Default: `0`. Start position. |
+| 9 | `keepOnMatchEnd`* | `boolean` | Optional. Default: `false`. Let this playback finish across the next match-exit cleanup. Explicit sound stops still apply. |
 
 ### `sndPlaying`
 
