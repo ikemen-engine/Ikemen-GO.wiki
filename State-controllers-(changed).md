@@ -45,6 +45,15 @@ Defaults to 0 if omitted. If 1 it inverts blending on chars "layer".
 >xangle = *yangle* (int)  
 
 
+## <a name="changed_angledraw">AngleDraw parameters</a>
+
+### <a name="changed_angledraw_pivot">pivot</a> (nightly build only)
+
+>pivot = *pivot_x, pivot_y* (float, float)  
+
+Shifts the sprite's rotation center.
+
+
 ## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
