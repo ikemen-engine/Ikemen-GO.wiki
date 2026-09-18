@@ -362,7 +362,7 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 `levelX.snd` parameter from now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player by assigning dummy sound entry).
 
 
-### <a name="existing_powerbar_bg0">Multiple bg elements</a>
+### <a name="existing_powerbar_bg0">Multiple bg0 elements</a>
 *bg0* element can store additional value in its name, using following format:
 
 `bg0<power_value>`
@@ -370,12 +370,7 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 spr / anim added like this replaces default *bg0* element, if power value is higher or equals the *\<power_value\>*. For example *pX.bg03000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.bg0* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 ### <a name="existing_powerbar_bgX">Multiple bg1 / bg2 elements **(nightly build only)** </a>
-*bg1* and *bg2* element can store additional value in its name, using following format:
-
-`bg1<power_value>`
-`bg2<power_value>`
-
-spr / anim added like this replaces default *bg1* or *bg2* element, if power value is higher or equals the *\<power_value\>*. For example *pX.bg23000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.bg2* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+See [Multiple bg0 elements](https://github.com/ikemen-engine/Ikemen-GO/wiki/Lifebar-features#multiple-bg0-elements)
 
 ### <a name="existing_powerbar_front">Multiple front elements</a>
 
