@@ -280,6 +280,14 @@ p1.warn.vfacing = 1
 
 fonts added like this replaces default *red.value* element, if red life value is higher or equals the *\<redlife_value\>*. For example *pX.red.value100.font* means that red life will use the font assigned by this element if player's red life reaches 100, otherwise default *pX.red.value* element is used. There can be multiple fonts/texts assignments with extra value (no hard limits).
 
+### <a name="existing_lifebar_bgX">Multiple bgX elements (nightly build only)</a>
+
+*bg0*, *bg1*, and *bg2* element can store additional value in its name, using following format:
+
+`bgX<life_percentage>`
+
+spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *\<life_percentage\>*. For example *pX.bg090.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.bg0* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
 ### <a name="existing_lifebar_front">Multiple front elements</a>
 
 *front* element can store additional value in its name, using following format:
@@ -354,10 +362,20 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 `levelX.snd` parameter from now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player by assigning dummy sound entry).
 
 
-### <a name="existing_powerbar_bg0">Multiple bg0 elements</a>
+### <a name="existing_powerbar_bg0">Multiple bg elements</a>
+*bg0* element can store additional value in its name, using following format:
 
-[TODO]
+`bg0<power_value>`
 
+spr / anim added like this replaces default *bg0* element, if power value is higher or equals the *\<power_value\>*. For example *pX.bg03000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.bg0* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+### <a name="existing_powerbar_bgX">Multiple bg1 / bg2 elements **(nightly build only)** </a>
+*bg1* and **bg2** element can store additional value in its name, using following format:
+
+`bg1<power_value>`
+`bg2<power_value>`
+
+spr / anim added like this replaces default *bg1* or *bg2* element, if power value is higher or equals the *\<power_value\>*. For example *pX.bg23000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.bg2* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 ### <a name="existing_powerbar_front">Multiple front elements</a>
 
