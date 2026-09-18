@@ -3635,7 +3635,7 @@ Reset player input buffers and disable hardcoded keys.
 ### `playSnd`
 
 ```lua
-playSnd
+playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loop, pan, priority, loopstart, loopend, startposition, loopcount, stopOnGetHit, stopOnChangeState)
 ```
 
 [redirectable] Play the character's sound.
@@ -3659,7 +3659,7 @@ playSnd
 | 13 | `startposition`* | `int` | Optional. Default: `0`. Initial playback position. |
 | 14 | `loopcount`* | `int32` | Optional. Default: `0`. Loop count: `0` uses `loop` flag, positive = exact loops, negative = infinite. |
 | 15 | `stopOnGetHit`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character is hit. |
-| 16 | `stopOnChangeState`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character changes state. function playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loop, pan, priority, loopstart, loopend, startposition, loopcount, stopOnGetHit, stopOnChangeState) end |
+| 16 | `stopOnChangeState`* | `boolean` | Optional. Default: `false`. If `true`, stop this sound when the character changes state. |
 
 ### `postMatch`
 
@@ -5395,7 +5395,7 @@ Toggle display of collision boxes.
 ### `toggleDebugDisplay`
 
 ```lua
-toggleDebugDisplay(dummy)
+toggleDebugDisplay(mode)
 ```
 
 Toggle or cycle debug display.
@@ -5564,7 +5564,7 @@ Get the engine version string.
 ### `waveNew`
 
 ```lua
-waveNew(path, group, sound, maxLoops)
+waveNew(path, group, sound, max)
 ```
 
 Load a sound from an SND file using a group/sound pair.
