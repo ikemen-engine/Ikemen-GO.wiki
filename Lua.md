@@ -5641,6 +5641,7 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `animElemVar`
 - `animExist`
 - `animLength`
+- `animLoopCount`
 - `animPlayerNo`
 - `animTime`
 - `attack`
