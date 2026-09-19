@@ -1119,6 +1119,15 @@ Using this parameter limits vulnerability to a specific player ID.
 
 ## <a name="changed_hitdef">HitDef parameters</a>
 
+### <a name="changed_hitdef_air_cornerpush_velmul">air.cornerpush.velmul (changed)</a> (nightly build only)
+
+See `ground.cornerpush.velmul`.
+
+
+### <a name="changed_hitdef_airguard_cornerpush_velmul">airguard.cornerpush.velmul (changed)</a> (nightly build only)
+
+See `ground.cornerpush.velmul`.
+
 
 ### <a name="changed_hitdef_airjuggle">air.juggle (changed)</a>
 
@@ -1151,6 +1160,11 @@ Specifies the range of the attack in the Z plane. An attack with more depth reac
 >dizzypoints = *hit_value* (int)  
 
 Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+
+
+### <a name="changed_hitdef_down_cornerpush_velmul">down.cornerpush.velmul (changed)</a> (nightly build only)
+
+See `ground.cornerpush.velmul`.
 
 
 ### <a name="changed_hitdef_downrecover">down.recover</a>
@@ -1214,6 +1228,17 @@ This is the z-velocity that P2 gets when bouncing off the ground in the "fall" s
 >forcecrouch = *bvalue* (boolean int)
 
 Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults to 0.
+
+
+### <a name="changed_hitdef_ground_cornerpush_velmul">ground.cornerpush.velmul (changed)</a> (nightly build only)
+
+Determines friction to apply to cornerpush. Setting to `-1` makes friction depend on the target's statetype.  
+Defaults to -1 for Ikemen characters and 0.7 for Mugen characters.  
+
+
+### <a name="changed_hitdef_guard_cornerpush_velmul">guard.cornerpush.velmul (changed)</a> (nightly build only)
+
+See `ground.cornerpush.velmul`.
 
 
 ### <a name="changed_hitdef_guard_hittime">guard.hittime</a>
@@ -1352,7 +1377,7 @@ In Mugen, the default value for this parameter was not intuitive and often becam
 
 >p2clsncheck= *clsn_type* (string)  
 
-This parameter makes a hit be checked against a specific type of collision box. Valid parameters are `Clsn1`, `Clsn2`, `Size` and `None`.  
+This parameter makes a hit be checked against a specific type of collision box. Valid parameters are `None`, `Clsn1`, `Clsn2`, `Size` and `Dummy` (nightly build only).  
 Traditionally, fighting games check throws with the `Size` box.  
 
 
