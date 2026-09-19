@@ -2576,8 +2576,8 @@ Returns information about the stage's BG elements.
 
 Details:
 * `actionno`: Returns the animation number for `type = anim` elements (int)
-* `animloopcount`: Returns the number of times the animation has looped (int)
-* `animtime`: Returns time until animation ends (int)
+* `animloopcount`: Returns the number of times the animation has looped (int) (nightly build only)
+* `animtime`: Returns time until animation ends (int) (nightly build only)
 * `delta.x`: Returns the X delta (float)
 * `delta.y`: Returns the Y delta (float)
 * `id`: Returns the ID (int)
