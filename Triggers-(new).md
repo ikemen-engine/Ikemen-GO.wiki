@@ -152,6 +152,28 @@ Note: internally, 256 distinct analog steps exist per axis with the exception of
 trigger1 = Analog(LeftX) >= 0.5 && Analog(RightTrigger) > 0.75
 ```
 
+  
+## <a name="new_animloopcount">AnimLoopCount</a> (nightly build only)
+
+Returns the number of times the current animation has looped. It can increment either by reaching the end on the animation normally, or by returning to a `LoopStart` point.  
+  
+**Format:**  
+AnimLoopCount  
+  
+**Arguments:**  
+none  
+  
+**Return type:**  
+int  
+  
+**Error conditions:**  
+none  
+  
+**Example:**  
+```
+trigger1 = AnimLoopCount > 3
+```
+
 
 ## <a name="new_angle">Angle</a>
 
@@ -2554,6 +2576,8 @@ Returns information about the stage's BG elements.
 
 Details:
 * `actionno`: Returns the animation number for `type = anim` elements (int)
+* `animloopcount`: Returns the number of times the animation has looped (int)
+* `animtime`: Returns time until animation ends (int)
 * `delta.x`: Returns the X delta (float)
 * `delta.y`: Returns the Y delta (float)
 * `id`: Returns the ID (int)
