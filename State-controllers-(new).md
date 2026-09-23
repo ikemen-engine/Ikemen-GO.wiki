@@ -164,6 +164,7 @@ assertInput{
     flag: U;
     flag2: D;
     flag3: L;
+    flag4: R;
 }
 
 ```
@@ -521,7 +522,6 @@ lifebarAction{
     font.color: 256, 256, 256, 256;
     refreshtype: 2;
 }
-
 ```
 
 ## <a name="new_loadfile">LoadFile</a>
@@ -567,11 +567,7 @@ Specifies a name of the map that we add value to.
 
 **Example:**
 ```go
-mapAdd{
-    map: "example";
-    value: 1;
-}
-
+mapAdd{map: "example"; value: 1}
 ```
 
 ## <a name="new_mapreset">MapReset</a>
@@ -598,7 +594,6 @@ mapReset{
     exclude2: "experience_";
     exclude3: "score_";
 }
-
 ```
 
 ## <a name="new_mapset">MapSet</a>
@@ -615,11 +610,7 @@ Specifies a name of the map that we assign value to.
 
 **Example:**
 ```go
-mapSet{
-    map: "example";
-    value: 1;
-}
-
+mapSet{map: "example"; value: 1}
 ```
 
 ## <a name="new_matchrestart">MatchRestart</a>
@@ -776,7 +767,6 @@ modifyBgm{
     freqmul: 1.0;
     loopcount: 0;
 }
-
 ```
 
 ## <a name="new_modifyhitdef">ModifyHitDef</a>
@@ -952,7 +942,6 @@ modifyReflection{
     yscale: 1.0;
     focallength: 1.0;
 }
-
 ```
 
 ## <a name="new_modifyreversaldef">ModifyReversalDef</a>
@@ -1016,7 +1005,6 @@ modifyShadow{
     yscale: 1.0;
     focallength: 1.0;
 }
-
 ```
 
 ## <a name="new_modifysnd">ModifySnd</a>
@@ -1255,7 +1243,6 @@ modifyStageVar{
     shadow.offset: 0, 0;
     reflection.offset: 0, 0;
 }
-
 ```
 
 ## <a name="new_modifytext">ModifyText</a>
@@ -1332,7 +1319,6 @@ overrideClsn{
     index: -1;
     rect: 0, 0, 0, 0;
 }
-
 ```
 
 ## <a name="new_parentmapadd">ParentMapAdd</a>
@@ -1353,7 +1339,6 @@ parentMapAdd{
     map: "example";
     value: 1;
 }
-
 ```
 
 ## <a name="new_parentmapset">ParentMapSet</a>
@@ -1374,7 +1359,6 @@ parentMapSet{
     map: "example";
     value: 1;
 }
-
 ```
 
 ## <a name="new_playbgm">PlayBgm</a>
@@ -1423,7 +1407,6 @@ playBgm{
     freqmul: 1.0;
     loopcount: 0;
 }
-
 ```
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
@@ -1475,11 +1458,7 @@ If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense m
 
 **Example:**
 ```go
-redLifeAdd{
-    value: 10;
-    absolute: 1;
-}
-
+redLifeAdd{value: 10; absolute: 1}
 ```
 
 ## <a name="new_redlifeset">RedLifeSet</a>
@@ -1562,11 +1541,7 @@ Specifies a name of the map that we add value to.
 
 **Example:**
 ```go
-rootMapAdd{
-    map: "example";
-    value: 1;
-}
-
+rootMapAdd{map: "example"; value: 1}
 ```
 
 ## <a name="new_rootmapset">RootMapSet</a>
@@ -1583,11 +1558,7 @@ Specifies a name of the map that we assign value to.
 
 **Example:**
 ```go
-rootMapSet{
-    map: "example";
-    value: 1;
-}
-
+rootMapSet{map: "example"; value: 1}
 ```
 
 ## <a name="new_rootvaradd">RootVarAdd</a>
@@ -1614,11 +1585,7 @@ Required parameters (float version):
 
 **Example:**
 ```go
-rootVarAdd{
-    v: 0;
-    value: 1;
-}
-
+rootVarAdd{v: 0; value: 1}
 ```
 
 ## <a name="new_rootvarset">RootVarSet</a>
@@ -1645,11 +1612,7 @@ Required parameters (float version):
 
 **Example:**
 ```go
-rootVarSet{
-    v: 0;
-    value: 1;
-}
-
+rootVarSet{v: 0; value: 1}
 ```
 
 ## <a name="new_roundtimeadd">RoundTimeAdd</a>
@@ -1728,7 +1691,7 @@ Specifying -1 will prevent it from being removed until ShaderSet is applied agai
 Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.  
 X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.  
 
-The shaderparam variable is defined within the custom shader, for example  
+The shaderparam variable is defined within the custom shader, for example:  
 
 **OpenGL:**
 ```
@@ -1738,11 +1701,11 @@ The shaderparam variable is defined within the custom shader, for example
 
 **Vulkan:**
 ```
-	layout(push_constant, std430) uniform u {
-		vec4 palUV;
-		float p0, p1, p2, p3, p4, p5, p6, p7;
-		float p8, p9, p10, p11, p12, p13, p14, p15;
-	};
+layout(push_constant, std430) uniform u {
+	vec4 palUV;
+	float p0, p1, p2, p3, p4, p5, p6, p7;
+	float p8, p9, p10, p11, p12, p13, p14, p15;
+};
 ```
 
 **shadertexX.spr = *group, image* (int, int)**  
@@ -1799,32 +1762,13 @@ Setting `input` and `output` both to `none` resets all buttons to normal state i
 **Example:**
 ```
 # Invert all directions
-shiftInput{
-    input: U;
-    output: D;
-}
+shiftInput{input: U; output: D}
+shiftInput{input: D; output: U}
+shiftInput{input: L; output: R}
+shiftInput{input: R; output: L}
 
-shiftInput{
-    input: D;
-    output: U;
-}
-
-shiftInput{
-    input: L;
-    output: R;
-}
-
-shiftInput{
-    input: R;
-    output: L;
-}
-
-
-# Disable a button
-shiftInput{
-    input: a;
-    output: none;
-}
+# Disable button a
+shiftInput{input: a; output: none}
 
 ```
 
@@ -1944,7 +1888,7 @@ ID of player to be added.
 
 **Example:**
 ```go
-targetAdd{PlayerID: 1}
+targetAdd{playerID: 60}
 ```
 
 ## <a name="new_targetdizzypointsadd">TargetDizzyPointsAdd</a>
@@ -1963,11 +1907,7 @@ Specifies the desired target ID to affect. Only targets with this target ID will
 
 **Example:**
 ```go
-targetDizzyPointsAdd{
-    value: 10;
-    ID: -1;
-}
-
+targetDizzyPointsAdd{value: 10; ID: -1}
 ```
 
 ## <a name="new_targetguardpointsadd">TargetGuardPointsAdd</a>
@@ -1986,11 +1926,7 @@ Specifies the desired target ID to affect. Only targets with this target ID will
 
 **Example:**
 ```go
-targetGuardPointsAdd{
-    value: 10;
-    ID: -1;
-}
-
+targetGuardPointsAdd{value: 10; ID: -1}
 ```
 
 ## <a name="new_targetredlifeadd">TargetRedLifeAdd</a>
@@ -2012,12 +1948,7 @@ If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense m
 
 **Example:**
 ```go
-targetRedLifeAdd{
-    value: 10;
-    ID: -1;
-    absolute: 1;
-}
-
+targetRedLifeAdd{value: 10; ID: -1; absolute: 1}
 ```
 
 ## <a name="new_targetscoreadd">TargetScoreAdd</a>
@@ -2036,11 +1967,7 @@ Specifies the desired target ID to affect. Only targets with this target ID will
 
 **Example:**
 ```go
-targetScoreAdd{
-    value: 100;
-    ID: -1;
-}
-
+targetScoreAdd{value: 100; ID: -1}
 ```
 
 ## <a name="new_teammapadd">TeamMapAdd</a>
@@ -2057,11 +1984,7 @@ Specifies a name of the map that we add value to.
 
 **Example:**
 ```go
-teamMapAdd{
-    map: "example";
-    value: 1;
-}
-
+teamMapAdd{map: "example"; value: 1}
 ```
 
 ## <a name="new_teammapset">TeamMapSet</a>
@@ -2078,10 +2001,7 @@ Specifies a name of the map that we assign value to.
 
 **Example:**
 ```go
-teamMapSet{
-    map: "example";
-    value: 1;
-}
+teamMapSet{map: "example"; value: 2}
 
 ```
 
