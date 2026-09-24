@@ -1374,46 +1374,15 @@ none
 **Optional parameters:**  
 
 **source = "*music_source*" (string)**  
-Loads the BGM and its associated parameters from existing music definitions. This includes the BGM path, loop setting, volume, loop points, start position, frequency multiplier and loop count. Any of these values can still be overridden by specifying the corresponding PlayBgm parameter.  
-
-The parameter uses the following syntax:  
-
-`source = "origin.prefix"`
-
-The *prefix* part is optional. Valid *origin* values are:
-
-* `match`: music assigned to the current match. This is the final music list after stage, character, stage selection and launch parameters have been merged according to their priorities.
-* `stagedef`: music declared in the current stage DEF file `[Music]` section.
+Loads the BGM and its associated parameters from an existing music definition. Valid music sources are:
+* `match`: music assigned to the current match. This is the final music list after stage, character, stage selection and launch parameters have been merged according to their priorities. This is normally the appropriate source when restoring the match's stage music after temporarily playing another BGM.
+* `stagedef`: music declared in the current stage DEF file.
 * `charparams`: music assigned through the character's select.def parameters.
 * `stageparams`: music assigned through the stage's select.def parameters.
 * `launchparams`: music assigned through launch parameters.
 * `motif`: music declared by the current motif / screenpack.
 
-If no *prefix* is specified, the default music entry is used. A prefix can be used to access other music entries such as `round1`, `life`, `victory`, `title`, etc.
-
-When multiple BGMs are assigned to the requested music entry, one is selected randomly.
-
-For example, the effective stage/match BGM can be played with:
-
-```ini
-source = "match"
-```
-
-Music declared directly in the current stage DEF file can be played with:
-
-```ini
-source = "stagedef"
-```
-
-A specific music entry can be requested by appending its prefix:
-
-```ini
-source = "match.round1"
-```
-
-```ini
-source = "motif.title"
-```
+A music prefix can optionally be appended to the source after a dot, for example `match.round1` or `motif.title`. The prefix selects the corresponding music entry from that source. If omitted, the default music entry is used. Values loaded from *source*, such as volume, looping, loop points, start position, frequency multiplier and loop count, can be overridden by specifying the corresponding PlayBgm parameters.  
 
 **bgm = "*bgm_path*" (string)**  
 Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup checks paths relative to the character's directory, current stage directory, top Ikemen directory and *data* directory, with *sound* directory lookup also supported.  
