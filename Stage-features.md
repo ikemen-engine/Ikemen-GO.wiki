@@ -443,6 +443,7 @@ Movement limits using stage local coordinates. `TopBound` is the back limit. Set
 
 Movement limits using stage local coordinates. `BotBound` is the front limit. Set `TopBound` below `BotBound` to enable Z-axis movement.
 
+
 ## <a name="new_scaling">[Scaling]</a>
 
 ### <a name="new_scaling_topz">TopZ</a>
