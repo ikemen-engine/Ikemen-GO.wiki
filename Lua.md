@@ -5834,6 +5834,7 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `shader`
 - `sign`
 - `soundVar`
+- `spritePlayerNo`
 - `spriteVar`
 - `sprPriority`
 - `stageBackEdgeDist`
