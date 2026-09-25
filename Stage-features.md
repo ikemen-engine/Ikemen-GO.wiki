@@ -397,42 +397,93 @@ Optional adjustments:
 
 ### <a name="new_playerinfo_partnerspacing">PartnerSpacing</a>
 
-* Specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
+Specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
 
 ```ini
 partnerspacing = 15
 ```
 ### <a name="new_playerinfo_startx">Startx (P5-P8) </a>
 
-* Sets the starting x-position, now supporting values for up to 8 players.
+Sets the starting x-position, now supporting values for up to 8 players.
 
 ```ini
 p6startx = 100
 ```
 ### <a name="new_playerinfo_starty">Starty (P5-P8) </a>
 
-* Sets the starting y-position, now supporting values for up to 8 players.
+Sets the starting y-position, now supporting values for up to 8 players.
 
 ```ini
 p7starty = 20
 ```
 ### <a name="new_playerinfo_startz">Startz</a>
 
-* Sets the starting z-position (used with z-axis), now supporting values for up to 8 players.
+Sets the starting z-position (used with z-axis), now supporting values for up to 8 players.
 
 ```ini
 p1startz = -20
 ```
 ### <a name="new_playerinfo_facing">Facing (P5-P8) </a>
 
-* Controls which way Players faces at the start, now supporting values for up to 8 players. Set to 1 to face right, or -1 to face left.
+Controls which way Players faces at the start, now supporting values for up to 8 players. Set to 1 to face right, or -1 to face left.
 
 ```ini
 p8facing = -1
 ```
 
+### <a name="new_playerinfo_topbound">TopBound</a>
+
+> topbound = *z_position* (float)
+
+Movement limits using stage local coordinates. `TopBound` is the back limit. Set `TopBound` below `BotBound` to enable Z-axis movement.
+
+### <a name="new_playerinfo_botbound">BotBound</a>
+
+> botbound = *z_position* (float)
+
+Movement limits using stage local coordinates. `BotBound` is the front limit. Set `TopBound` below `BotBound` to enable Z-axis movement.
 
 ## <a name="new_scaling">[Scaling]</a>
+
+### <a name="new_scaling_topz">TopZ</a>
+
+> topz = *z_position* (float)
+
+Reference Z positions for `TopScale`. Defaults to 0; equal value to `BotZ` disables depth scaling.
+
+### <a name="new_scaling_botz">BotZ</a>
+
+> botz = *z_position* (float)
+
+Reference Z positions for `BotScale`. Defaults to 0; equal value to `TopZ` disables depth scaling.
+
+### <a name="new_scaling_topscale">TopScale</a>
+
+> topscale = *scale* (float)
+
+Scale multiplier at `TopZ`. Defaults to 1 (normal size); 0.5 means half size.
+
+Scaling is linear, including beyond the reference positions, with a minimum of 0. It affects sprite size and rendered horizontal distance from the camera center.
+
+Example:
+
+```ini
+[PlayerInfo]
+topbound = -50     ; Back movement limit
+botbound = 50      ; Front movement limit
+
+[Scaling]
+topz = -50        ; Back scaling reference
+botz = 50         ; Front scaling reference
+topscale = 0.8    ; 80% size at the back
+botscale = 1.2    ; 120% size at the front
+```
+
+### <a name="new_scaling_botscale">BotScale</a>
+
+> botscale = *scale* (float)
+
+Scale multiplier at `BotZ`. Defaults to 1 (normal size); 0.5 means half size.
 
 ### <a name="new_scaling_depthtoscreen">DepthToScreen</a>
 
@@ -462,21 +513,6 @@ portraitscale = 4
 Similarly to how characters can have a portrait, stages can have a portrait displayed on the select screen. Stage portraits are stored in the SFF file of the stage in question, using the index `9000, 1` and a default resolution of 240x100. The index used can be changed in `system.def` if desired.  
 
 
-## <a name="new_zaxis">Z Axis</a>
-
-Returning all the way back from the beta versions of DOS Mugen, characters can move in the Z axis if a stage allows it. That means the following stage parameters are once again operational:
-
-```ini
-[PlayerInfo]
-topbound  =  -50    ;Top bound (z-movement)
-botbound  =  50     ;Bottom bound
-
-[Scaling]
-topz     = 0       ;Top z-coordinate for scaling
-botz     = 50      ;Bottom z-coordinate for scaling
-topscale = 1       ;Scale to use at top
-botscale = 1.2     ;Scale to use at bottom
-```
 # <a name="zip">Loading Stages from ZIP Archives</a>
 Similar to how Ikemen GO can load characters from ZIP archives, this functionality has been extended to stages.
 To load a stage from a ZIP archive, simply add the path to the .zip file under the [ExtraStages] section in your select.def file.
