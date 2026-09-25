@@ -446,6 +446,8 @@ Movement limits using stage local coordinates. `BotBound` is the front limit. Se
 
 ## <a name="new_scaling">[Scaling]</a>
 
+Stages can enable Z-axis movement and scale characters based on their depth. Originally available in beta versions of DOS MUGEN, these stage parameters are supported again in Ikemen GO.
+
 ### <a name="new_scaling_topz">TopZ</a>
 
 > topz = *z_position* (float)
