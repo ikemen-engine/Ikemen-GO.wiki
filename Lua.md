@@ -3652,7 +3652,7 @@ playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loo
 | 6 | `lowpriority`* | `boolean` | Optional. Default: `false`. If `true`, sound can be overridden by higher-priority sounds. |
 | 7 | `freqmul`* | `float32` | Optional. Default: `1.0`. Frequency multiplier (pitch). |
 | 8 | `loop`* | `boolean` | Optional. Default: `false`. If `true`, sound loops (ignored if `loopcount` is non-zero). |
-| 9 | `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range, usually -1.0 to 1.0). |
+| 9 | `pan`* | `float32` | Optional. Default: `0.0`. Offset from the character; negative is backward, positive is forward. |
 | 10 | `priority`* | `int32` | Optional. Default: `0`. Priority level (higher plays over lower). |
 | 11 | `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
 | 12 | `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
@@ -4797,7 +4797,7 @@ Play a sound from a SND object.
 | 2 | `group` | `int32` | Sound group number. |
 | 3 | `number` | `int32` | Sound number within the group. |
 | 4 | `volumescale`* | `int32` | Optional. Default: `100`. Volume scale (percent). |
-| 5 | `pan`* | `float32` | Optional. Default: `0.0`. Stereo panning (engine-specific range). |
+| 5 | `pan`* | `float32` | Optional. Default: `0.0`. Offset from screen center; negative is left, positive is right. |
 | 6 | `loopstart`* | `int` | Optional. Default: `0`. Loop start position. |
 | 7 | `loopend`* | `int` | Optional. Default: `0`. Loop end position. |
 | 8 | `startposition`* | `int` | Optional. Default: `0`. Start position. |
