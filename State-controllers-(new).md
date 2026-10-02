@@ -252,7 +252,7 @@ player = 40, 0
 edge = 0, 0
 ```
 
-## <a name="new_depthbound">DepthBound</a>
+## <a name="new_depthbound">DepthBound</a> (nightly build only)
 
 Lets a character bypass topbound and botbound from stage.
 
