@@ -362,6 +362,14 @@ trigger6 = BGMVar(filename) = "sound/test.mp3"
 trigger7 = BGMVar(length) = 65536
 ```
 
+### <a name="new_bgmvar_string">String return</a> (nightly build only)
+
+`filename` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The filename is %s"; params: bgmVar(filename)}
+```
+
 ## <a name="new_botboundbodydist">BotBoundBodyDist</a>
 
 Like `BotBoundDist`, except this trigger accounts for the player's bottom `edge` parameter, as defined by the `Depth` state controller.
@@ -630,6 +638,14 @@ boolean int (1 or 0)
 trigger1 = EnemyNear, DisplayName = "Gopher"
 ```
 
+### <a name="new_displayname_string">String return</a> (nightly build only)
+
+`DisplayName` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The displayed name is %s"; params: displayName}
+```
+
 ## <a name="new_dizzy">Dizzy</a>
 
 Returns 1 if character is under [dizzy effect](Miscellaneous-Info/#dizzy) (assigned by [DizzySet](State-controllers-(new)/#new_dizzyset) sctrl).
@@ -790,6 +806,14 @@ trigger1 = FightScreenVar(Info.LocalCoord.X) = 1280
 trigger1 = Time > FightScreenVar(Round.Ctrl.Time)
 ```
 
+### <a name="new_fightscreenvar_string">String return</a> (nightly build only)
+
+`info.name` and `info.author` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The lifebar name is %s"; params: fightScreenVar(info.name)}
+```
+
 ## <a name="new_fighttime">FightTime</a>
 
 Returns the amount of ticks since the start of the actual fight.
@@ -888,6 +912,14 @@ The following game modes are detectable by default:
 - watch
 
 The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
+
+### <a name="new_gamemode_string">String return</a> (nightly build only)
+
+`GameMode` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The game mode is %s"; params: gameMode}
+```
 
 ## <a name="new_gameoption">GameOption</a>
 
@@ -1072,6 +1104,14 @@ boolean int (1 or 0)
 trigger1 = HelperName = "Fireball"
 ```
 
+### <a name="new_helpername_string">String return</a> (nightly build only)
+
+`HelperName` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The helper name is %s"; params: helperName}
+```
+
 ## <a name="new_helpervar">HelperVar</a>
 
 Returns a helper's unique properties. If called from a root player, the return is always invalid.  
@@ -1204,6 +1244,14 @@ Varies. See details
 trigger1 = HitDefVar(hitdamage) >= 100
 trigger2 = P2, HitDefVar(guardflag) = L; attack can be blocked crouching
 trigger3 = P2, HitDefVar(guardflag) != H; attack cannot be blocked standing
+```
+
+### <a name="new_hitdefvar_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `guardflag` and `hitflag` return a flag string in the form `"HAD-"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The guardflag is %s"; params: hitDefVar(guardflag)}
 ```
 
 ## <a name="new_hitoverridden">HitOverridden</a>
@@ -1823,6 +1871,14 @@ boolean int (1 or 0)
 trigger1 = P5Name = "Kumquat"
 ```
 
+### <a name="new_pxname_string">String return</a> (nightly build only)
+
+`P5Name` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The team member's name is %s"; params: p5Name}
+```
+
 ## <a name="new_palfxvar">PalFXVar</a>
 
 [TODO] Returns information about the player, background or global ("all") PalFX. Accepted parameters:
@@ -1898,6 +1954,14 @@ boolean int (1 or 0)
 **Example:**  
 ```ini
 trigger1 = Physics != A
+```
+
+### <a name="new_physics_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `Physics` returns a physics type string in the form `"S"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The physics type is %s"; params: physics}
 ```
 
 ## <a name="new_playerindexexist">PlayerIndexExist(n)</a>
@@ -1991,6 +2055,14 @@ boolean int (1 or 0)
 trigger1 = PrevMoveType = H
 ```
 
+### <a name="new_prevmovetype_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `PrevMoveType` returns a move type string in the form `"A"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The previous move type is %s"; params: prevMoveType}
+```
+
 ## <a name="new_prevstatetype">PrevStateType</a>
 
 Returns the StateType that the player was last in.
@@ -2013,6 +2085,14 @@ boolean int (1 or 0)
 **Example:**  
 ```ini
 trigger1 = PrevStateType = C
+```
+
+### <a name="new_prevstatetype_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `PrevStateType` returns a state type string in the form `"S"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The previous state type is %s"; params: prevStateType}
 ```
 
 ## <a name="new_projclsnoverlap">ProjClsnOverlap</a>
@@ -2071,6 +2151,14 @@ Note:
 trigger1 = ProjVar(1000, 0, vel Y) > 0
 trigger2 = ProjVar(2000, 0, attr) = SCA, HP
 trigger3 = ProjVar(3000, 0, guardflag) = L
+```
+
+### <a name="new_projvar_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `attr` returns an attr string in the form `"SCA, NA"`, while `guardflag` and `hitflag` return a flag string in the form `"HAD-"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The attr is %s"; params: projVar(1000, 0, attr)}
 ```
 
 ## <a name="new_rad">Rad (Math)</a>
@@ -2214,6 +2302,14 @@ trigger1 = ReversalDefAttr = SC, NA, SA
     2. player will reverse both normal and special attacks
 ```
 
+### <a name="new_reversaldefattr_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `ReversalDefAttr` returns an attr string in the form `"SCA, NA"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The reversal attr is %s"; params: reversalDefAttr}
+```
+
 ## <a name="new_round_math">Round (math)</a>
 
 Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
@@ -2354,6 +2450,14 @@ Returns the name of the custom shader applied to the player. If no custom shader
 ```ini
 trigger1 = shader != ""
   ;Triggers if any shader is applied to the player.
+```
+
+### <a name="new_shader_string">String return</a> (nightly build only)
+
+`Shader` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The shader is %s"; params: shader}
 ```
 
 ## <a name="new_sign">Sign (Math)</a>
