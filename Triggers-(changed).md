@@ -28,6 +28,14 @@ trigger1 = Target(-1, 1), Alive; The second target with any ID
 
 # <a name="changed_trigger">Changed triggers</a>
 
+## <a name="changed_authorname">AuthorName</a> (nightly build only)
+
+`AuthorName` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The author is %s"; params: AuthorName}
+```
+
 ## <a name="changed_command">Command</a>
 
 If a character has `ikemenversion`, when the `Command` trigger is redirected to another player, the engine will first check if the other player is performing its own command with the same name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like Mugen.  
@@ -140,6 +148,13 @@ Returns the last HitDef `attr` assignment. Requires a comparison to known flags.
 trigger1 = getHitVar(attr) = SCA, HA
 ```
 
+**Nightly build only:**  
+A comparison is no longer mandatory. When used bare, `GetHitVar(attr)` now returns an attr string directly in the form `"SCA, NA"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The attr is %s"; params: GetHitVar(attr)}
+```
+
 ### <a name="changed_gethitvar_dizzypoints">dizzypoints</a>
 
 Returns last HitDef `dizzypoints` value. (int)
@@ -192,6 +207,13 @@ Returns the `guardflag` parameter of the last HitDef that hit the player. Requir
 trigger1 = getHitVar(guardflag) = L
 ```
 
+**Nightly build only:**  
+A comparison is no longer mandatory. When used bare, `GetHitVar(guardflag)` now returns a guardflag string directly in the form `"HAD-"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The guardflag is %s"; params: GetHitVar(guardflag)}
+```
+
 ### <a name="changed_gethitvar_guardko">guardko</a>
 
 Returns 1 if the player was KO'd by guard damage. (bool)
@@ -206,6 +228,13 @@ Returns the `hitflag` parameter of the last HitDef that hit the player. Requires
 
 ```ini
 trigger1 = getHitVar(hitflag) = MA
+```
+
+**Nightly build only:**  
+A comparison is no longer mandatory. When used bare, `GetHitVar(hitflag)` now returns a hitflag string directly in the form `"HAD-"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The hitflag is %s"; params: GetHitVar(hitflag)}
 ```
 
 ### <a name="changed_gethitvar_hitpower">hitpower</a>
@@ -291,6 +320,16 @@ Returns the fixed z-velocity imparted by hit. (float)
 
 "Snap" z offset when hit.
 
+## <a name="changed_hitdefattr">HitDefAttr</a>
+
+### <a name="changed_hitdefattr_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `HitDefAttr` now returns an attr string in the form `"SCA, NA"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The attr is %s"; params: HitDefAttr}
+```
+
 ## <a name="changed_ishelper">IsHelper</a>
 
 The `IsHelper` trigger now also accepts an optional index argument, through the new format `IsHelper(ID, index)`. Defaults to -1 (any index).  
@@ -299,6 +338,68 @@ The old formats still work exactly the same.
 **Example:**
 ```ini
 trigger1 = IsHelper(123, 2); Is the third helper with ID 123
+```
+
+## <a name="changed_movetype">MoveType</a>
+
+### <a name="changed_movetype_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `MoveType` now returns a move type string in the form `"A"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The move type is %s"; params: MoveType}
+```
+
+## <a name="changed_name">Name</a> (nightly build only)
+
+`Name` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The name is %s"; params: Name}
+```
+
+## <a name="changed_p2movetype">P2MoveType</a>
+
+### <a name="changed_p2movetype_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `P2MoveType` now returns a move type string in the form `"A"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The opponent's move type is %s"; params: P2MoveType}
+```
+
+## <a name="changed_p2name">P2Name</a> (nightly build only)
+
+`P2Name` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The opponent's name is %s"; params: P2Name}
+```
+
+## <a name="changed_p2statetype">P2StateType</a>
+
+### <a name="changed_p2statetype_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `P2StateType` now returns a state type string in the form `"S"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The opponent's state type is %s"; params: P2StateType}
+```
+
+## <a name="changed_p3name">P3Name</a> (nightly build only)
+
+`P3Name` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The teammate's name is %s"; params: P3Name}
+```
+
+## <a name="changed_p4name">P4Name</a> (nightly build only)
+
+`P4Name` can now return a string directly instead of requiring a comparison.  
+
+```go
+displayToClipboard{text: "The opponent's name is %s"; params: P4Name}
 ```
 
 ## <a name="changed_p2bodydist">P2BodyDist</a>
@@ -328,7 +429,19 @@ The `RootDist` trigger now also accepts a `Z` argument. Returns the distance bet
 The `RoundState` trigger no longer returns 2 during the "Fight!" screen, before players have control, returning 1 instead.  
 `RoundState = 2` is generally understood and documented as the main part of the fight, so this oddity only caused trouble in Mugen.  
 
+## <a name="changed_statetype">StateType</a>
+
+### <a name="changed_statetype_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `StateType` now returns a state type string in the form `"S"`. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The state type is %s"; params: StateType}
+```
+
 ## <a name="changed_stagevar">StageVar</a>
+
+### <a name="changed_stagevar_params">Parameters</a>
 
 StageVar now accepts all stage parameters that [ModifyStageVar](State-controllers-(new)/#new_modifystagevar) state controller can change. In addition it accepts the following parameters:
 
@@ -340,10 +453,28 @@ info.mugenversion.minor = *minor version component* (int)
 stageinfo.localcoord.x = *width* (int)  
 stageinfo.localcoord.y = *height* (int)  
 
+### <a name="changed_stagevar_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `StageVar` returns the stage's name, display name or author name as a string, so it can be compared against another string instead of only a literal. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The stage name is %s"; params: StageVar(info.name)}
+```
+
 ## <a name="changed_teammode">TeamMode</a>
+
+### <a name="changed_teammode_tag">Tag</a>
 
 TeamMode can now also return `Tag` when that mode is selected.
 
 ```ini
 trigger1 = TeamMode = Tag
+```
+
+### <a name="changed_teammode_string">String return</a> (nightly build only)
+
+A comparison is no longer mandatory. When used bare, `TeamMode` returns the current mode as a string directly, which can be read by another trigger or displayed. The old syntax is still supported.  
+
+```go
+displayToClipboard{text: "The current mode is %s"; params: TeamMode}
 ```
