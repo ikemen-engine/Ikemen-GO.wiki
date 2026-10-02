@@ -252,6 +252,28 @@ player = 40, 0
 edge = 0, 0
 ```
 
+## <a name="new_depthbound">DepthBound</a>
+
+Lets a character bypass topbound and botbound from stage.
+
+**Required parameters:**  
+
+none  
+
+**Optional parameters:**  
+
+value = bound_flag (boolean)  
+If bound_flag is 0, the player will be allowed to move off the z boundaries. If 1, the player is constrained within the zboundaries. 
+Defaults to 0 if omitted.
+
+**Example:**
+```ini
+[State Test]
+type = DepthBound
+trigger1 = StateType = H
+value = 1
+```
+
 ## <a name="new_dialogue">Dialogue</a>
 
 Assigns dialogue data to be displayed either right before the lifebar calls the fight during first round (last frame of  RoundState = 1) or at the last active frame of the final round (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
