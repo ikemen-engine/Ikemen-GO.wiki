@@ -232,6 +232,35 @@ This parameter can be used to unconditionally slow down the speed at which the c
 
 As opposed to [`TensionVel`](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_camera_tensionvel), this will forcibly keep the zoom out slow, so setting it too low can cause fast moving characters to be blocked by the screen edge before the camera fully zooms out.
 
+### <a name="new_ztension">Ztension</a> (nightly build only)
+
+>Ztension = *ztension* (int)  
+>Specifies the Z distance player is from the screen edge before camera starts to move
+up or down. 
+
+### <a name="new_ztensionvel">ZtensionVel</a> (nightly build only)
+
+>ZtensionVel = *ztensionvel* (float)  
+>Sets default ztension correction speed, or how fast the camera will track the players the z-axis. Differences can be noticed when a character teleports from one side of the screen to another in the z-axis. Defaults to 1.
+
+This parameter also affects how fast the stage camera will zoom when moving in the z-axis. 
+
+### <a name="new_zboundtop">ZBoundTop</a> (nightly build only)
+
+>Zboundtop = *zboundtop* (int)  
+>Top bound of Z camera, Top is a negative number. Make it more negative if you want the
+camera to be able to move further in the negative Z direction.  
+
+### <a name="new_zboundbot">ZBoundBot</a> (nightly build only)
+
+>Zboundbot = *zboundbot* (int)  
+>Bot is usually a positive number. Increase it to let the camera
+move further in the positive Z direction.  
+
+### <a name="new_zautocenter">ZAutocenter</a> (nightly build only)
+
+>ZAutocenter = *ZAutocenter* (bool)  
+>Always try to keep the camera centered between the characters. When this parameter is enabled, the ztension value is only used to calculate the camera zoom.  
 
 ## <a name="new_constants">[Constants]</a>
 
