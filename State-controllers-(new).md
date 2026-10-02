@@ -2095,7 +2095,7 @@ Color adjustment values for the font. Defaults to 256,256,256,256 (no color adju
 **id = *id_no* (int)**  
 Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
 
-**textspacing = *x_spacing, y_spacing*` (float, float)**  
+**textspacing = *x_spacing, y_spacing* (float, float)**  
 Specifies extra spacing between letters (*x_spacing*) and extra spacing between lines when `\n` is used to break lines (*y_spacing*). These values are added on top of the font’s DEF Spacing values.  
 
 **textdelay = *time* (float)**  
@@ -2116,7 +2116,8 @@ Specifies the amount of horizontal shearing to apply to the text. Defaults to 0.
 **maxdist = *maxdist* (float)**  
 Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).  
 
-palfx.key = the text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx)
+**palfx.key**
+The text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx)
 
 **hidewithbars = *bvalue* (bool)**  
 Enabling this parameter hides the text automatically when the fight screen is hidden.  
