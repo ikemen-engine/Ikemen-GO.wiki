@@ -401,6 +401,8 @@ GuardPoints = 0.00
 
 BGPalFX now also accepts `ID` and `index` parameters. This allows it to apply PalFX to specific BG elements of the stage.  
 
+**Note: This feature was moved to `ModifyStageBG` in the nightly builds. It is now deprecated.**  
+
 ### <a name="changed_bgpalfx_id">ID</a>
 
 The ID of the stage BG element to affect. Defaults to -1 (any).  
