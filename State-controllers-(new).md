@@ -1103,6 +1103,9 @@ Changes the Y delta.
 **layerno = *layer* (int)**  
 Changes the layer number.  
 
+**palfx.time = *time* (int)** (nightly build only)  
+Changes the BG's PalFX time. All PalFX parameters can be modified this way.  
+
 **pos.x = *position* (float)**  
 Changes the X position in relation to the starting position.  
 
