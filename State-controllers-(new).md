@@ -2116,8 +2116,8 @@ Specifies the amount of horizontal shearing to apply to the text. Defaults to 0.
 **maxdist = *maxdist* (float)**  
 Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).  
 
-**palfx.key**
-The text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx)
+**palfx.key**  
+The text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx)  
 
 **hidewithbars = *bvalue* (bool)**  
 Enabling this parameter hides the text automatically when the fight screen is hidden.  
