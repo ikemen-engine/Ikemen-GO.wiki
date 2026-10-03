@@ -1878,30 +1878,30 @@ Specifies the path to the storyboard file. Relative paths are searched first fro
 
 **Optional parameters:**  
 
-**id = *storyboard_id* (int)**  
+**id = *storyboard_id* (int)** (nightly build only)  
 Assigns an ID used by ModifyStoryboard and RemoveStoryboard. Defaults to 0. IDs are local to the character or helper that owns the instance; another player's storyboard with the same ID is unaffected.  
 
-**space = *coordinate_space* (string)**  
+**space = *coordinate_space* (string)** (nightly build only)  
 Specifies the coordinate space in which the storyboard is to be created. Valid values for `space` are:  
 * screen  
 This coordinate space maps to the screen. The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Storyboards created in screen space are not affected by camera movement or zoom. Screen-space storyboards cannot be bound to a player.  
 * stage  
 This coordinate space maps to the stage space in which players reside. 0,0 is the center of the stage at ground level. Storyboards created in screen space are affected by camera movement and zoom. This is the default.  
 
-**pos = *off_x, off_y* (float, float)**  
+**pos = *off_x, off_y* (float, float)** (nightly build only) 
 If the storyboard is not bound, `off_x` and `off_y` specify the position at which to create the storyboard. If the storyboard is bound, `off_x` and `off_y` specify the offset from the object to which the storyboard is bound to.  
 
-**facing = *facing* (int)**  
+**scale = *x_scale, y_scale* (float, float)** (nightly build only) 
+`x_scale` and `y_scale` specify the scaling factors to apply to the storyboard in the horizontal and vertical directions. Both default to 1 (no scaling) if omitted.  
+
+**facing = *facing* (int)** (nightly build only) 
 Set facing to 1 to have the storyboard face in the same direction as the positive `off_x`, and -1 to have the storyboard face in the opposite direction. Defaults to 1.  
 
-**bindID = *bind_id* (int)**  
+**bindID = *bind_id* (int)** (nightly build only) 
 ID number of a player or helper to bind to. The position of a bound storyboard is relative to the object that it is bound to. Special values are -1 (bind to any single player) and -2 (do not bind). Defaults to -2. The bindtime parameter is required if `bindID` is not -2. Screen space storyboards cannot be bound.  
 
-**bindtime = *bind_time* (int)**  
+**bindtime = *bind_time* (int)** (nightly build only) 
 Specifies the number of game ticks to keep the storyboard bound. After the bindtime has expired, the storyboard will no longer be bound to the bind point, and will maintain its position. If `bind_time` is -1, then the storyboard will be bound until the storyboard is removed or another controller affects the bindtime.  
-
-**scale = *x_scale, y_scale* (float, float)**  
-`x_scale` and `y_scale` specify the scaling factors to apply to the storyboard in the horizontal and vertical directions. Both default to 1 (no scaling) if omitted.
 
 **Examples:**
 * Attach an effect to the player for its lifetime:  
