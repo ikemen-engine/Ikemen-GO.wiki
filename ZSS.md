@@ -352,6 +352,9 @@ Notice the `;` at the end.
 Multiple variables can be declared in the same line:  
 `let a, b, c = 1, 2, 3;`  
   
+**Type:**  
+Local variables are auto-typed. They become an integer, float or string (nightly build only) according to their last assignment.  
+  
 **Example:**
 
 ```js
