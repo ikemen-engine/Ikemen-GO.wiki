@@ -1782,6 +1782,31 @@ set_ticks specifies the number of ticks that should be set as a current round ti
 roundTimeSet{value: 60}
 ```
 
+
+## <a name="new_runstate">RunState</a> (nightly build only)
+
+Allows executing a state's code without changing the player's current state. Works with negative states.  
+
+**Required parameters:**
+
+**value = *state_number* (int)**
+
+The state number to run.
+
+**Optional parameters:**
+
+**playerno = *player_number* (int)**
+
+Whose player's states to use. Defaults to own player number.
+
+**Examples:**
+```ini
+if ctrl && prevMoveType = H {
+	runState{value: -1}
+}
+```
+
+
 ## <a name="new_savefile">SaveFile</a>
 
 Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format. All characters specified by the character or helper who executed the function are stored at that time.
@@ -2024,6 +2049,7 @@ pos = Pos X + CameraPos X, Pos Y
 facing = Facing
 ```
 
+
 ## <a name="new_tagin">TagIn</a>
 
 Makes the P1 and/or the specified partner exit `Standby` state. If no parameters are given it affects the player that called it. (Also affects helpers)
@@ -2055,6 +2081,7 @@ trigger1 = Time = 0
 leader = PlayerNo
 stateno = 5600
 ```
+
 
 ## <a name="new_tagout">TagOut</a>
 
@@ -2094,6 +2121,7 @@ trigger1 = Time = 0
 memberNo = 3
 ```
 
+
 ## <a name="new_targetadd">TargetAdd</a>
 
 Adds the player with the specified ID to the original player's target list.  
@@ -2108,6 +2136,7 @@ ID of player to be added.
 ```go
 targetAdd{playerID: 60}
 ```
+
 
 ## <a name="new_targetdizzypointsadd">TargetDizzyPointsAdd</a>
 
@@ -2128,6 +2157,7 @@ Specifies the desired target ID to affect. Only targets with this target ID will
 targetDizzyPointsAdd{value: 10; ID: -1}
 ```
 
+
 ## <a name="new_targetguardpointsadd">TargetGuardPointsAdd</a>
 
 Adds the specified amount to all targets' guard points.
@@ -2146,6 +2176,7 @@ Specifies the desired target ID to affect. Only targets with this target ID will
 ```go
 targetGuardPointsAdd{value: 10; ID: -1}
 ```
+
 
 ## <a name="new_targetredlifeadd">TargetRedLifeAdd</a>
 
@@ -2188,6 +2219,7 @@ Specifies the desired target ID to affect. Only targets with this target ID will
 targetScoreAdd{value: 100; ID: -1}
 ```
 
+
 ## <a name="new_teammapadd">TeamMapAdd</a>
 
 Adds value to all team members maps.
@@ -2220,7 +2252,6 @@ Specifies a name of the map that we assign value to.
 **Example:**
 ```go
 teamMapSet{map: "example"; value: 2}
-
 ```
 
 ## <a name="new_textrender">Text</a>
@@ -2325,8 +2356,8 @@ text{
     maxdist: 0;
     hidewithbars: true;
 }
-
 ```
+
 
 ## <a name="new_transformclsn">TransformClsn</a>
 
@@ -2369,7 +2400,6 @@ transformClsn{
     angle: 15;
     pivot: 0, -50;
 }
-
 ```
 
 ## <a name="new_transformsprite">TransformSprite</a>
