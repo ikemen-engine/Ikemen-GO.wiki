@@ -1863,12 +1863,12 @@ value = 100
 
 Plays the specified storyboard during a match. Each execution creates a separate instance, allowing several storyboards to play at once. Starting a storyboard with an ID that is already in use does not replace the existing instance. Placement applies to 2D backgrounds, videos, animation layers, and text. The current transform does not place 3D model backgrounds in stage space. Video playback is not rewound by loading a saved state. Do not rely on video frames remaining synchronized with a rollback-restored scene timer.
 
-For a cinematic effect controlled entirely by character states, the following storyboard settings preserve the match music and disable keyboard skipping and cancellation:
+The following [storyboard settings](https://github.com/ikemen-engine/Ikemen-GO/wiki/Storyboard-features#scenedef) preserve the match music and disable keyboard skipping and cancellation:
 ```ini
 [SceneDef]
 stopmusic = 0
-disablecancel = 1
-key.skip =
+key.skip = 
+key.cancel = 
 ```
 
 **Required parameters:**  
