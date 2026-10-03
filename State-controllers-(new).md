@@ -1275,6 +1275,53 @@ modifyStageVar{
 }
 ```
 
+## <a name="new_modifystoryboard">ModifyStoryboard</a> (nightly build only)
+
+Using this state controller will update the specified parameters of currently active `Storyboard` instances with the specified `ID`. Syntax is essentially the same as for `Storyboard`.
+
+**Required parameters:**  
+
+none  
+
+**Optional parameters:**  
+
+**ID = storyboard_ID (int)**  
+The ID of the storyboards to modify. Defaults to -1 (all the player's active storyboards).  
+
+**space = stage | screen (string)**  
+Changes the coordinate space used by the storyboard.  
+
+**pos = x, y (float, float)**  
+Changes the storyboard's position offset.  
+
+**scale = xscale, yscale (float, float)**  
+Changes the storyboard's horizontal and vertical scale.  
+
+**facing = facing (int)**  
+Changes the storyboard's horizontal facing. Negative values make it face left; zero or positive values make it face right.  
+
+**bindid = bind_ID (int)**  
+Changes the player ID the storyboard is bound to. A value of -1 binds it to the player executing the state controller.  
+
+**bindtime = bind_time (int)**  
+Changes how long the storyboard remains bound to the player specified by `bindid`. A value of -1 binds it indefinitely.  
+
+**Notes:**  
+This state controller modifies the runtime parameters of an active `Storyboard`. It does not modify values stored in the storyboard DEF file.  
+
+**Example:**
+```ini
+[State Test]
+type = ModifyStoryboard
+trigger1 = Time = 30
+ID = 100
+pos = 20, -10
+scale = 0.75, 0.75
+facing = -1
+bindID = -1
+bindTime = -1
+```
+
 ## <a name="new_modifytext">ModifyText</a>
 
 Using this state controller will update the specified parameters for the texts with the specified ID. Syntax is essentially the same as for Text sctrl.
@@ -1576,6 +1623,27 @@ preset = "MyTransformation"
 reset = 1
 ```
 
+## <a name="new_removestoryboard">RemoveStoryboard</a> (nightly build only)
+
+Removes all of a player's storyboards, or just the storyboards with a specified ID number.
+
+**Required parameters:**  
+
+none  
+
+**Optional parameters:**  
+
+**ID = remove_id (int)**  
+remove_id is the ID number of the storyboard to remove. If omitted, removes all storyboards owned by the player.
+
+**Example:**
+```ini
+[State Test]
+type = RemoveStoryboard
+trigger1 = time = 30
+ID = 10
+```
+
 ## <a name="new_removetext">RemoveText</a>
 
 Removes all of a player's texts, or just the texts with a specified ID number.
@@ -1861,15 +1929,7 @@ value = 100
 
 ## <a name="new_storyboard">Storyboard</a>
 
-Plays the specified storyboard during a match. Each execution creates a separate instance, allowing several storyboards to play at once. Starting a storyboard with an ID that is already in use does not replace the existing instance. Placement applies to 2D backgrounds, videos, animation layers, and text. The current transform does not place 3D model backgrounds in stage space. Video playback is not rewound by loading a saved state. Do not rely on video frames remaining synchronized with a rollback-restored scene timer.
-
-The following [storyboard settings](https://github.com/ikemen-engine/Ikemen-GO/wiki/Storyboard-features#scenedef) preserve the match music and disable keyboard skipping and cancellation:
-```ini
-[SceneDef]
-stopmusic = 0
-key.skip = 
-key.cancel = 
-```
+Plays the specified storyboard during a match. Each execution creates a separate instance, allowing several storyboards to play at once.
 
 **Required parameters:**  
 
@@ -1883,9 +1943,9 @@ Assigns an ID used by ModifyStoryboard and RemoveStoryboard. Defaults to 0. IDs 
 
 **space = *coordinate_space* (string)** (nightly build only)  
 Specifies the coordinate space in which the storyboard is to be created. Valid values for `space` are:  
-* screen  
+* *screen*  
 This coordinate space maps to the screen. The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Storyboards created in screen space are not affected by camera movement or zoom. Screen-space storyboards cannot be bound to a player.  
-* stage  
+* *stage*  
 This coordinate space maps to the stage space in which players reside. 0,0 is the center of the stage at ground level. Storyboards created in screen space are affected by camera movement and zoom. This is the default.  
 
 **pos = *off_x, off_y* (float, float)** (nightly build only)  
@@ -1902,6 +1962,18 @@ ID number of a player or helper to bind to. The position of a bound storyboard i
 
 **bindtime = *bind_time* (int)** (nightly build only)  
 Specifies the number of game ticks to keep the storyboard bound. After the bindtime has expired, the storyboard will no longer be bound to the bind point, and will maintain its position. If `bind_time` is -1, then the storyboard will be bound until the storyboard is removed or another controller affects the bindtime.  
+
+**Notes:**  
+* Starting a storyboard with an ID that is already in use does not replace the existing instance.
+* Placement applies to 2D backgrounds, videos, animation layers, and text. The current transform does not place 3D model backgrounds in stage space.
+* Video playback is not rewound by loading a saved state. Do not rely on video frames remaining synchronized with a rollback-restored scene timer.
+* The following [storyboard settings](https://github.com/ikemen-engine/Ikemen-GO/wiki/Storyboard-features#scenedef) preserve the match music and disable keyboard skipping and cancellation:
+```ini
+[SceneDef]
+stopmusic = 0
+key.skip = 
+key.cancel = 
+```
 
 **Examples:**
 * Attach an effect to the player for its lifetime:  
