@@ -1983,7 +1983,7 @@ key.cancel =
 ```ini
 type = Storyboard
 trigger1 = Time = 0
-path = "data/ikemen1/ik_logo.def"
+path = "data/ikemen1/logo.def"
 space = none
 ```
 
@@ -1992,7 +1992,7 @@ space = none
 [State 1000, Cinematic effect]
 type = Storyboard
 trigger1 = Time = 0
-path = "data/ikemen1/ik_logo.def"
+path = "data/ikemen1/logo.def"
 ID = 10
 space = stage
 pos = 0, -60
@@ -2006,7 +2006,7 @@ bindtime = -1
 [State 1000, Screen overlay]
 type = Storyboard
 trigger1 = Time = 0
-path = "data/ikemen1/ik_logo.def"
+path = "data/ikemen1/logo.def"
 ID = 20
 space = screen
 pos = 0, 0
@@ -2017,7 +2017,7 @@ pos = 0, 0
 [State 1000, Stationary effect]
 type = Storyboard
 trigger1 = Time = 0
-path = "data/ikemen1/ik_logo.def"
+path = "data/ikemen1/logo.def"
 ID = 30
 space = stage
 pos = Pos X + CameraPos X, Pos Y
