@@ -1328,9 +1328,11 @@ boolean int (1 or 0)
 trigger1 = InCustomState
 ```
 
+
 ## <a name="new_index">Index</a>
 
 Returns the player's index as an integer. See [PlayerIndex](Triggers-(new)/#redirection_playerindex).
+
 
 ## <a name="new_indialogue">InDialogue</a>
 
@@ -1349,6 +1351,7 @@ boolean int (1 or 0)
 ```ini
 trigger1 = InDialogue
 ```
+
 
 ## <a name="new_inputtime">InputTime</a>
 
@@ -1373,6 +1376,28 @@ trigger3 = InputTime(a) = 1; a was just pressed
 trigger4 = InputTime(b) = 30; b has been held for 30 frames
 trigger5 = InputTime(c) = -40; c was released 40 frames ago
 ```
+
+
+## <a name="new_inrunstate">InRunState</a> (nightly build only)
+
+Returns 1 if the current state is being executed by the `RunState` state controller. 
+
+**Format:**  
+InRunState
+
+**Arguments:**  
+none  
+
+**Return type:**  
+boolean int (1 or 0)  
+
+**Example:**  
+```ini
+if !inRunState{
+    playSnd{...}
+}
+```
+
 
 ## <a name="new_IntroState">IntroState</a>
 
