@@ -1288,8 +1288,8 @@ none
 **ID = storyboard_ID (int)**  
 The ID of the storyboards to modify. Defaults to -1 (all the player's active storyboards).  
 
-**space = stage | screen (string)**  
-Changes the coordinate space used by the storyboard.  
+**space = none | stage | screen (string)**  
+Changes the coordinate space used by the storyboard. `none` uses the storyboard's normal rendering and coordinate system without applying match placement or camera transforms.  
 
 **pos = x, y (float, float)**  
 Changes the storyboard's position offset.  
@@ -1307,7 +1307,8 @@ Changes the player ID the storyboard is bound to. A value of -1 binds it to the 
 Changes how long the storyboard remains bound to the player specified by `bindid`. A value of -1 binds it indefinitely.  
 
 **Notes:**  
-This state controller modifies the runtime parameters of an active `Storyboard`. It does not modify values stored in the storyboard DEF file.  
+* This state controller modifies the runtime parameters of an active `Storyboard`. It does not modify values stored in the storyboard DEF file.  
+* When `space` is set to `none`, the `pos`, `scale`, `facing`, `bindid`, and `bindtime` placement parameters do not affect rendering. Their values are retained and take effect if the storyboard is later changed to `stage` or `screen` space where applicable.  
 
 **Example:**
 ```ini
@@ -1943,22 +1944,24 @@ Assigns an ID used by ModifyStoryboard and RemoveStoryboard. Defaults to 0. IDs 
 
 **space = *coordinate_space* (string)** (nightly build only)  
 Specifies the coordinate space in which the storyboard is to be created. Valid values for `space` are:  
+* *none*  
+Uses the storyboard's normal rendering and coordinate system, without applying match placement or camera transforms. The `pos`, `scale`, `facing`, `bindID`, and `bindtime` parameters do not affect rendering in this space.  
 * *screen*  
 This coordinate space maps to the screen. The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Storyboards created in screen space are not affected by camera movement or zoom. Screen-space storyboards cannot be bound to a player.  
 * *stage*  
-This coordinate space maps to the stage space in which players reside. 0,0 is the center of the stage at ground level. Storyboards created in screen space are affected by camera movement and zoom. This is the default.  
+This coordinate space maps to the stage space in which players reside. 0,0 is the center of the stage at ground level. Storyboards created in stage space are affected by camera movement and zoom. This is the default.  
 
 **pos = *off_x, off_y* (float, float)** (nightly build only)  
-If the storyboard is not bound, `off_x` and `off_y` specify the position at which to create the storyboard. If the storyboard is bound, `off_x` and `off_y` specify the offset from the object to which the storyboard is bound to.  
+If the storyboard is not bound, `off_x` and `off_y` specify the position at which to create the storyboard. If the storyboard is bound, `off_x` and `off_y` specify the offset from the object to which the storyboard is bound to. Has no effect in `none` space.  
 
 **scale = *x_scale, y_scale* (float, float)** (nightly build only)  
-`x_scale` and `y_scale` specify the scaling factors to apply to the storyboard in the horizontal and vertical directions. Both default to 1 (no scaling) if omitted.  
+`x_scale` and `y_scale` specify the scaling factors to apply to the storyboard in the horizontal and vertical directions. Both default to 1 (no scaling) if omitted. Has no effect in `none` space.  
 
 **facing = *facing* (int)** (nightly build only)  
-Set facing to 1 to have the storyboard face in the same direction as the positive `off_x`, and -1 to have the storyboard face in the opposite direction. Defaults to 1.  
+Set facing to 1 to have the storyboard face in the same direction as the positive `off_x`, and -1 to have the storyboard face in the opposite direction. Defaults to 1. Has no effect in `none` space.  
 
 **bindID = *bind_id* (int)** (nightly build only)  
-ID number of a player or helper to bind to. The position of a bound storyboard is relative to the object that it is bound to. Special values are -1 (bind to any single player) and -2 (do not bind). Defaults to -2. The bindtime parameter is required if `bindID` is not -2. Screen space storyboards cannot be bound.  
+ID number of a player or helper to bind to. The position of a bound storyboard is relative to the object that it is bound to. Special values are -1 (bind to the player executing the state controller) and -2 (do not bind). Defaults to -2. The bindtime parameter is required if `bindID` is not -2. Only stage-space storyboards can be bound.  
 
 **bindtime = *bind_time* (int)** (nightly build only)  
 Specifies the number of game ticks to keep the storyboard bound. After the bindtime has expired, the storyboard will no longer be bound to the bind point, and will maintain its position. If `bind_time` is -1, then the storyboard will be bound until the storyboard is removed or another controller affects the bindtime.  
@@ -1976,12 +1979,20 @@ key.cancel =
 ```
 
 **Examples:**
+* Rendering in storyboard coordinate space:
+```ini
+type = Storyboard
+trigger1 = Time = 0
+path = "data/ikemen1/ik_logo.def"
+space = none
+```
+
 * Attach an effect to the player for its lifetime:  
 ```ini
 [State 1000, Cinematic effect]
 type = Storyboard
 trigger1 = Time = 0
-path = "data/ikemen1/logo.def"
+path = "data/ikemen1/ik_logo.def"
 ID = 10
 space = stage
 pos = 0, -60
@@ -1995,7 +2006,7 @@ bindtime = -1
 [State 1000, Screen overlay]
 type = Storyboard
 trigger1 = Time = 0
-path = "chars/mychar/storyboards/overlay.def"
+path = "data/ikemen1/ik_logo.def"
 ID = 20
 space = screen
 pos = 0, 0
@@ -2006,7 +2017,7 @@ pos = 0, 0
 [State 1000, Stationary effect]
 type = Storyboard
 trigger1 = Time = 0
-path = "chars/mychar/storyboards/effect.def"
+path = "data/ikemen1/ik_logo.def"
 ID = 30
 space = stage
 pos = Pos X + CameraPos X, Pos Y
