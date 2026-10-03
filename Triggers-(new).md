@@ -346,7 +346,7 @@ BGMVar
 **Arguments:**  
 param_name  
 The name of the variable to check. Valid values are:  
-filename, freqmul, length, loop, loopcount, loopend, loopstart, position, startposition, volume.  
+filename, freqmul, length, loop, loopcount, loopend, loopstart, position, samplerate (nightly build only), startposition, volume.  
 
 **Return type:**  
 variable
@@ -2493,7 +2493,7 @@ channelNo
 Expression  
 
 param  
-Valid values are group, number, freqmul, isplaying, length, loopcount, loopstart, loopend, pan, position, priority, startposition, volumescale  
+Valid values are group, number, freqmul, isplaying, length, loopcount, loopstart, loopend, pan, position, priority, samplerate (nightly build only), startposition, volumescale  
 
 **Return type:**  
 int or float  
