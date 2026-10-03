@@ -262,9 +262,13 @@ none
 
 **Optional parameters:**  
 
-value = bound_flag (boolean)  
-If bound_flag is 0, the player will be allowed to move off the z boundaries. If 1, the player is constrained within the zboundaries. 
+**value = *bound_flag* (boolean)**  
+If bound_flag is 0, the player will be allowed to move off the z boundaries. If 1, the player is constrained within the zboundaries.  
 Defaults to 0 if omitted.
+
+**movecamera = *move_z_flag* (boolean)**  
+If 1, specifies that camera should pan to follow the player in the z direction.  
+Defaults to 0 if omitted.  
 
 **Example:**
 ```ini
@@ -272,6 +276,7 @@ Defaults to 0 if omitted.
 type = DepthBound
 trigger1 = StateType = H
 value = 1
+movecamera = 0
 ```
 
 ## <a name="new_dialogue">Dialogue</a>
