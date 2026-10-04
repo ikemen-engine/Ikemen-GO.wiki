@@ -6,15 +6,20 @@ Use the sidebar for quick navigation.
 
 Both new and old state controllers can now take advantage of some global new features.
 
+
 ## <a name="changed_all_fightfx">fightfx actions</a>
 
 All the remaining CNS parameters used to assign character actions that didn't support the `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from `fightfx.air`. The implementation is the same as in the *Explod* anim parameter.  
+
+Nightly build only:  
+In addition, prefixes can now take string expressions. For instance `anim = ifelse(random < 500, "F", ""), 40` is now accepted.  
 
 **Example:**
 ```ini
 [Statedef 1000]
 anim = F 300
 ```
+
 
 ## <a name="changed_all_redirectid">RedirectID</a>
 
