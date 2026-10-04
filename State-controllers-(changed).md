@@ -4,7 +4,17 @@ Use the sidebar for quick navigation.
 
 # <a name="changed">Changed state controller features</a>
 
+
 ## <a name="changed_afterimage">AfterImage parameters</a>
+
+### <a name="changed_afterimage_framegap">framegap</a>
+
+Not a direct parameter adjustment, but if the character has `ikemenVersion` it receives some bug fixes that make afterimages work as expected.
+
+For instance, for parameter values of `framegap = 5` and `length = 20`:
+- A Mugen character will show afterimages for the 0th, 4th, 9th and 14th recorded frames.
+- An Ikemen character will show afterimages for the 5th, 10th, 15th and 20th recorded frames.
+
 
 ### <a name="changed_afterimage_invertblend">palinvertblend </a>
 
