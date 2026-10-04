@@ -632,7 +632,7 @@ Sets value to player's map. This state controller can be used to change a number
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we assign value to.  
 
-**value = *expr* (int or float)**  
+**value = *expr* (int or float) (or string in nightly build)**  
 *expr* is the value to assign to the map.  
 
 **Example:**
@@ -1433,7 +1433,7 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we assign value to.  
 
-**value = *expr* (int or float)**  
+**value = *expr* (int or float) (or string in nightly build)**  
 *expr* is the value to assign to the map.  
 
 **Example:**
@@ -1697,7 +1697,7 @@ If the player is a helper, sets value root's map. If the player is not a helper,
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we assign value to.  
 
-**value = *expr* (int or float)**  
+**value = *expr* (int or float) (or string in nightly build)**  
 *expr* is the value to assign to the map.  
 
 **Example:**
@@ -2251,7 +2251,7 @@ Sets value to all team members maps.
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we assign value to.  
 
-**value = *expr* (int or float)**  
+**value = *expr* (int or float) (or string in nightly build)**  
 *expr* is the value to assign to the map.  
 
 **Example:**
