@@ -3446,7 +3446,7 @@ mapSet(name, value, mapType)
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `name` | `string` | Map name to modify. |
-| 2 | `value` | `float32` | Map value to set. |
+| 2 | `value` | `number\|string` | Map value to set. |
 | 3 | `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
 
 ### `motifIsInherited`
