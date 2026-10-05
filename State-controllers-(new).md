@@ -1855,6 +1855,9 @@ Sets the specified custom shader to the character.
 **shader = *"shader_name"* (string)**  
 Specify the name from the currently loaded custom shader.  
 
+Note: In the nightly build the syntax was changed to `name`.
+
+
 **Optional parameters:**  
 
 **time = *time* (int)**  
@@ -1882,6 +1885,22 @@ layout(push_constant, std430) uniform u {
 };
 ```
 
+Note: In the nightly build the syntax was changed to `paramX`. Additionally, shader language uses an array instead:
+
+**OpenGL:**
+```
+	uniform float param[16];
+```
+
+**Vulkan:**
+```
+layout(push_constant, std430) uniform u {
+	vec4 palUV;
+	float param[16];
+};
+```
+
+
 **shadertexX.spr = *group, image* (int, int)**  
 **shadertexX.anim = *anim_no* (int)**  
 Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.  
@@ -1890,6 +1909,8 @@ Each tex can be assigned either a sprite number (spr) or an anim number. It is n
 Note that since textures are loaded as raw data, images with palettes may not display correctly as is.  
 
 Shadertex textures are defined within custom shaders, for example  
+
+Note: In the nightly build the syntax was changed to `texX.spr` and `texX.anim`.
 
 **OpenGL:**
 ```
@@ -1913,8 +1934,27 @@ shaderSet{
     shadertex1.spr: 0, 0;
     shadertex2.anim: 0;
 }
-
 ```
+
+**Nightly build:**
+```go
+shaderSet{
+    name: "myShader";
+    time: -1;
+    param0: 1.0;
+    param1: 0.5;
+    tex1.spr: 0, 0;
+    tex2.anim: 0;
+}
+```
+
+
+### <a name="new_shader_playerno">playerno</a> (nightly build only)
+
+**playerno = *player_number* (int)**  
+
+Specifies the player number who owns the shader to be used. Defaults to own player number.
+
 
 ## <a name="new_shiftinput">ShiftInput</a>
 
