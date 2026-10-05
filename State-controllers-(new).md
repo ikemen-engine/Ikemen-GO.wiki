@@ -1846,6 +1846,7 @@ savedata = var
 path = "kfm.gob"
 ```
 
+
 ## <a name="new_shaderset">ShaderSet</a>
 
 Sets the specified custom shader to the character.
