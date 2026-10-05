@@ -95,17 +95,25 @@ General/Debug Options:
 * `-udpport`: Overrides rollback UDP port number [***nightly build only***]
 
 
-# <a name="common">Common files (air, cmd, const, fx, states)</a>
+# <a name="common">Common files (air, cmd, const, fx, states, shaders)</a>
 
-Common files can be defined in dedicated *save/config.json* arrays. Files path lookup priority: character def directory, screenpack directory, lifebar directory, main ikemen directory, data directory.
+Common files can be defined in dedicated *save/config.ini* arrays. Files path lookup priority: character def directory, screenpack directory, lifebar directory, main ikemen directory, data directory.
 
-* <a name="CommonAir">`CommonAir`</a>: Common animations using character's local sprites. Appended to the character's AIR data.
+## <a name="common_air">Air</a>
 
-* <a name="CommonCmd">`CommonCmd`</a>: Common commands. Appended to the character's CMD data.
+Common animations using character's local sprites. Appended to the character's AIR data.
 
-* <a name="CommonConst">`CommonConst`</a>: Common constants. Appended to the character's CNS data. Can be overridden in the character's own [Constants] group.
+## <a name="common_cmd">Cmd</a>
 
-* <a name="CommonFX">`CommonFX`</a>: CommonFx are packs of graphic and/or sound effects defined in a .def file that can be called during the match by using a specific prefix before animation and sound numbers, much like 'F' for the lifebar's fightfx. They can be used in all places where lifebar's FightFx can be used. Sample CommonFx .def file:
+Common commands. Appended to the character's CMD data.
+
+## <a name="common_const">Const</a>
+
+Common constants. Appended to the character's CNS data. Can be overridden in the character's own [Constants] group.
+
+## <a name="common_fx">FX</a>
+
+Common FX are packs of graphic and/or sound effects defined in a .def file that can be called during the match by using a specific prefix before animation and sound numbers, much like 'F' for the lifebar's fightfx. They can be used in all places where lifebar's FightFx can be used. Sample CommonFx .def file:
 
 ```ini
 [Info]
@@ -122,18 +130,24 @@ snd = mk.snd
 > [!NOTE]
 > The letters "F" and "S" are currently reserved and should not be used for your own prefixes.  
 
-* <a name="CommonStates">`CommonStates`</a>: Common states. These are similar to `common1.cns`, except they will be loaded regardless of the character's `DEF` file.  
+## <a name="common_states">States</a>
+
+Common states. These are similar to `common1.cns`, except they will be loaded regardless of the character's `DEF` file.  
   
 ```ini
-  "CommonStates": [
-    "data/functions.zss",
-    "data/action.zss",
-    "data/dizzy.zss",
-    "data/guardbreak.zss",
-    "data/score.zss",
-    "data/tag.zss",
-    "data/training.zss"
-  ],
+States = data/functions.zss, data/action.zss, data/system.zss
+States1 = data/mystates.zss
+```
+
+## <a name="common_shaders">Shaders</a> (nightly build only)
+
+Common shaders can be loaded from files containing shader definitions. The shaders are loaded by every character and can be overridden by each one's own shaders.  
+Sample file:
+
+```ini
+[Shaders]
+burn = data\burn.frag
+freeze = data\freeze.frag
 ```
 
 
