@@ -36,9 +36,22 @@ trigger1 = Target(-1, 1), Alive; The second target with any ID
 displayToClipboard{text: "The author is %s"; params: AuthorName}
 ```
 
+
 ## <a name="changed_command">Command</a>
 
+### <a name="changed_command_ikemenversion">ikemenversion</a>
+
 If a character has `ikemenversion`, when the `Command` trigger is redirected to another player, the engine will first check if the other player is performing its own command with the same name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like Mugen.  
+
+
+### <a name="changed_command_strings">String expressions</a> (nightly build only)
+
+The trigger can now use any string expression, not only string literals.
+
+```go
+if command = ifElse{random < 500, "a", "b) || command = map(some_command) {...}
+```
+
 
 ## <a name="changed_const">Const</a>
 
