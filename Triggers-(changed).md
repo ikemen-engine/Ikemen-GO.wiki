@@ -49,7 +49,7 @@ If a character has `ikemenversion`, when the `Command` trigger is redirected to 
 The trigger can now use any string expression, not only string literals.
 
 ```go
-if command = ifElse(random < 500, "a", "b) || command = map(some_command) {...}
+if command = ifElse(random < 500, "a", "b") || command = map(some_command) {...}
 ```
 
 
