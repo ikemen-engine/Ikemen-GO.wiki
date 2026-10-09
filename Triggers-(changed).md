@@ -49,17 +49,17 @@ If a character has `ikemenversion`, when the `Command` trigger is redirected to 
 The trigger can now use any string expression, not only string literals.
 
 ```go
-if command = ifElse{random < 500, "a", "b) || command = map(some_command) {...}
+if command = ifElse(random < 500, "a", "b) || command = map(some_command) {...}
 ```
 
 
 ## <a name="changed_const">Const</a>
 
-The Const trigger can now also read Ikemen GO's [new constants](../Character-features/#cns_constants).
+The `Const` trigger can now also read Ikemen GO's [new constants](../Character-features/#cns_constants).
 
 ### <a name="changed_const_constants">Const(constants)</a>
 
-Returns the value of one of the player's constants from the [[Constants]](Character-features/#cns_constants) section.
+Returns the value of one of the player's custom constants from the [[Constants]](Character-features/#cns_constants) section.
 
 ```ini
 [Constants]
