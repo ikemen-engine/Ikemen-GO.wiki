@@ -266,7 +266,7 @@ move further in the positive Z direction.
 
 Stages in Ikemen GO can have float type constant variables set under stage's DEF *[Constants]* section. In-game these constant variables are detectable by all characters via [StageConst](Triggers/#new_stageconst) trigger. Constant variable names should not have spaces and brackets.
 
-**Note:**  
+**Nightly build only:**  
 In the nightly build, stage constants are auto-typed. They can carry ints, floats or strings.
 
 ```ini
