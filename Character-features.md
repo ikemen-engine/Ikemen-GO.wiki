@@ -128,11 +128,18 @@ Example: `x | y | z` means "press x or y or z".
 Note: `|` and `+` cannot be used in the same command step.  
 
 
-### <a name="cmd_symbols_dollar">$</a>
+### <a name="cmd_symbols_star">*</a> (nightly build only)
 
-Dollar sign was adjusted so that the buffer timer is shared between all variations of a "dollar" direction. For instance, inputting `DB, D, DF` only satisfies `$D` once rather than three times.
-  
-UPDATE: This change is currently disabled.  
+The `*` symbol accepts any directional inputs that include the cardinal direction specified. For instance, `*F` allows `F`, `DF` or `UF`.  
+It is similar to the `$` symbol, except it uses the cardinal direction's input buffer directly. For instance, inputting `DB, D, DF` only registers as `*D` once, but registers as `$D` three times.
+
+Example
+```ini
+[Command]
+name = "high_jump"
+command = *D, U
+time = 15
+```
 
 
 ### <a name="cmd_symbols_slash">/</a>
