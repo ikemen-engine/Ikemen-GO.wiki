@@ -185,20 +185,18 @@ The character's Constants file (referenced to as `cns` in the character's DEF fi
 Defining a `[Constants]` group in the character's `cns` file allows you to set an unlimited amount of your own custom float type constants. These can be returned by the [Const](Triggers/#changed_const) trigger like any other constant.  
 A character's constants will overwrite the default constants assigned via the `data/common.const` file.  
 Constant names should not contain spaces or brackets.  
+  
+**Note:**  
+The `data/common.const` file uses these constants to change specific engine hardcoded behaviors.  
 
 **Nightly build only:**  
 In the nightly build, custom constants are auto-typed. They can carry ints, floats or strings.
 
 ```ini
 [Constants]
-Default.Attack.LifeToPowerMul = 0.7
-Default.GetHit.LifeToPowerMul = 0.6
-Super.TargetDefenceMul = 1.5
-Default.LifeToGuardPointsMul = -1.5
-Default.LifeToDizzyPointsMul = 0
-Default.LifeToRedLifeMul = 0.25
-Default.IgnoreDefeatedEnemies = 1
-Input.PauseOnHitPause = 1
+age = 20
+height = 1.75
+nationality = "japan"; nightly build only
 ```
 
 
