@@ -186,7 +186,7 @@ Defining a `[Constants]` group in the character's `cns` file allows you to set a
 A character's constants will overwrite the default constants assigned via the `data/common.const` file.  
 Constant names should not contain spaces or brackets.  
 
-**Note:**
+**Nightly build only:**  
 In the nightly build, custom constants are auto-typed. They can carry ints, floats or strings.
 
 ```ini
