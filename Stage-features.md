@@ -522,6 +522,20 @@ Example:
 depthtoscreen = 0.5; For every 2 pixels in Z space, player is offset 1 pixel in vertical screen space
 ```
 
+## <a name="new_stageshaders">[Shaders]</a> (nightly build only)
+
+Custom shaders can be loaded through the stage and set to a bg with BGCtrl [ShaderSet](https://github.com/ikemen-engine/Ikemen-GO/wiki/Background-features#shaderset-nightly-build-only).  
+Define the shader name and specify the file path of the shader to load.
+
+```ini
+[Shaders]
+temple_distortion = distortion.frag
+temple_wobble = wobble.frag
+temple_disintegrate = disintegrate.frag
+```
+
+For Vulkan, an spv file with the same name and the extension .spv added is required.  
+Custom stage bg shaders can be modified using [ModifyStageBGCtrl](https://github.com/ikemen-engine/Ikemen-GO/wiki/State-controllers-(new)#modifybgctrl)  
 
 ## <a name="new_stageinfo">[StageInfo]</a>
 
