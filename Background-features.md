@@ -236,3 +236,18 @@ dest = 2,5
 >Specifies an ID number to refer to this background controller block by.
 
 Used so a character’s [`ModifyBGCtrl`](State-controllers-(new)#modifybgctrl) can target specific stage background controllers. Different controllers may share the same ID if necessary.
+
+### <a name="new_bgctrl_shaderset">ShaderSet</a> (nightly build only)
+
+Works like character `ShaderSet`, but for **background elements**. The effect lasts while the controller is active.
+
+*Example syntax:*
+
+```ini
+[BGCtrl Shader]
+type = ShaderSet
+time = 0, 300
+name = distortion
+param0 = 0.1
+param1 = 0.001
+```
