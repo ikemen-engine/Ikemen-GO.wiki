@@ -1256,6 +1256,12 @@ none
 **shadow.yangle = *yangle* (int)**  
 **shadow.ydelta = *delta* (float)**  
 **shadow.yscale = *scale* (float)**  
+**shadow.shader.name = *shader_name* (string)** (nightly build only)  
+**shadow.shader.paramX = *value* (float)** (nightly build only)  
+**shadow.shader.tex1 = *group, image* (int, int)** (nightly build only)  
+**shadow.shader.anim1 = *anim_no* (int)** (nightly build only)  
+**shadow.shader.tex2 = *group, image* (int, int)** (nightly build only)  
+**shadow.shader.anim2 = *anim_no* (int)** (nightly build only)  
 **reflection.angle = *angle* (int)**  
 **reflection.fade.range = *end*, *begin* (int, int)**  
 **reflection.focallength = *focallength* (float)**  
@@ -1268,6 +1274,12 @@ none
 **reflection.yangle = *yangle* (int)**  
 **reflection.ydelta = *delta* (float)**  
 **reflection.yscale = *scale* (float)**  
+**reflection.shader.name = *shader_name* (string)** (nightly build only)  
+**reflection.shader.paramX = *value* (float)** (nightly build only)  
+**reflection.shader.tex1 = *group, image* (int, int)** (nightly build only)  
+**reflection.shader.anim1 = *anim_no* (int)** (nightly build only)  
+**reflection.shader.tex2 = *group, image* (int, int)** (nightly build only)  
+**reflection.shader.anim2 = *anim_no* (int)** (nightly build only)  
 
 **Details:**  
 camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
