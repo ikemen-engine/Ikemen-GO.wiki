@@ -30,6 +30,32 @@ For PalFx it accepts 4 values:
 
 If character MugenVersion is 1.1 and invertall = 1 and if invertblend param is omitted, it inverts blend by default. For all other MugenVersion invertblend is 0 if omitted.
 
+### <a name="new_afterimage_shader">Shader.name</a> (nightly build only)
+
+**shader.name = *"shader_name"* (string)**  
+
+Specifying the name of the currently loaded custom shader will apply that shader to the Afterimage.
+
+### <a name="changed_afterimage_shader_param">shader.paramX</a> (nightly build only)
+
+**shader.paramX = *value* (float)**  
+
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
+X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
+
+### <a name="changed_afterimage_texx.spr">TexX.spr</a> (nightly build only)
+
+**shadertexX.spr = *group, image* (int, int)**  
+
+### <a name="changed_afterimage_texx.anim">TexX.anim</a> (nightly build only)
+
+**shadertexX.anim = *anim_no* (int)**  
+
+### <a name="changed_afterimage_shader_playerno">shader.playerno</a> (nightly build only)
+
+**shader.playerno = *player_number* (int)**  
+
+Specifies the player number who owns the shader to be used. Defaults to own player number.
 
 ## <a name="changed_allpalfx">AllPalFx parameters</a>
 
@@ -852,6 +878,27 @@ Note: In the nightly build the syntax changed to `shader.texX.anim`.
 **shader.playerno = *player_number* (int)**  
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
+
+
+### <a name="changed_explod_shader_shadow">shader.shadow</a> (nightly build only)
+
+**shader.shadow = *shadow_flag* (boolean)**  
+
+Specifies if the explod shadow is affected by the shader. Defaults to 1.
+
+
+### <a name="changed_explod_shader_reflection">shader.reflection</a> (nightly build only)
+
+**shader.reflection = *reflection_flag* (boolean)**  
+
+Specifies if the explod reflection is affected by the shader. Defaults to 1.
+
+
+### <a name="changed_explod_shader_afterimage">shader.afterimage</a> (nightly build only)
+
+**shader.afterimage = *afterimage_flag* (boolean)**  
+
+Specifies if the explod afterimage is affected by the shader. Defaults to 1.
 
 
 ### <a name="changed_explod_spriteplayerno_2">SpritePlayerNo</a>
@@ -1678,6 +1725,27 @@ Note: In the nightly build the syntax changed to `shader.texX.anim`.
 **shader.playerno = *player_number* (int)**  
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
+
+
+### <a name="changed_projectile_shader_shadow">shader.shadow</a> (nightly build only)
+
+**shader.shadow = *shadow_flag* (boolean)**  
+
+Specifies if the projectile shadow is affected by the shader. Defaults to 1.
+
+
+### <a name="changed_projectile_shader_reflection">shader.reflection</a> (nightly build only)
+
+**shader.reflection = *reflection_flag* (boolean)**  
+
+Specifies if the projectile reflection is affected by the shader. Defaults to 1.
+
+
+### <a name="changed_projectile_shader_afterimage">shader.afterimage</a> (nightly build only)
+
+**shader.afterimage = *afterimage_flag* (boolean)**  
+
+Specifies if the projectile afterimage is affected by the shader. Defaults to 1.
 
 
 ## <a name="changed_removeexplod">RemoveExplod parameters</a>
