@@ -1937,6 +1937,11 @@ Note: In the nightly build the syntax was changed to `texX.spr` and `texX.anim`.
 	layout(binding = 6) uniform sampler2D tex2;
 ```
 
+**shadow = *shadow_flag* (boolean)**  
+**reflection = *reflection_flag* (boolean)**  
+**afterimage = *afterimage_flag* (boolean)**  
+Specifies if the shader affects each of these elements. Defaults to 1 if omitted.  
+
 **Example:**
 ```go
 shaderSet{
