@@ -957,6 +957,11 @@ none
 **yscale = yscale (float)**  
 **projection = projection (string)**  
 **focallength = focallength (float)**  
+**shader.name = "shader_name" (string)** (nightly build only)  
+**shader.paramX = value (float)** (nightly build only)  
+**shader.texX = group, image (int)** (nightly build only)  
+**shader.animX = anim_no (int)** (nightly build only)  
+**shader.playerno = player_number (int)** (nightly build only)  
 
 **Example:**
 ```go
@@ -1020,6 +1025,11 @@ none
 **yscale = yscale (float)**  
 **projection = projection (string)**  
 **focallength = focallength (float)**  
+**shader.name = "shader_name" (string)** (nightly build only)  
+**shader.paramX = value (float)** (nightly build only)  
+**shader.texX = group, image (int)** (nightly build only)  
+**shader.animX = anim_no (int)** (nightly build only)  
+**shader.playerno = player_number (int)** (nightly build only)  
 
 **Example:**
 ```go
@@ -1937,11 +1947,6 @@ Note: In the nightly build the syntax was changed to `texX.spr` and `texX.anim`.
 	layout(binding = 6) uniform sampler2D tex2;
 ```
 
-**shadow = *shadow_flag* (boolean)**  
-**reflection = *reflection_flag* (boolean)**  
-**afterimage = *afterimage_flag* (boolean)**  
-Specifies if the shader affects each of these elements. Defaults to 1 if omitted.  
-
 **Example:**
 ```go
 shaderSet{
@@ -1973,6 +1978,21 @@ shaderSet{
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
 
+### <a name="new_shader_shadow">shadow</a> (nightly build only)
+
+**shadow = *shadow_flag* (boolean)**  
+
+Specifies if the shader also affects char shadow. Defaults to 1.
+
+### <a name="new_shader_reflection">reflection</a> (nightly build only)
+**reflection = *reflection_flag* (boolean)**  
+
+Specifies if the shader also affects char reflection. Defaults to 1.  
+
+### <a name="new_shader_afterimage">afteriamge</a> (nightly build only)
+**afterimage = *afterimage_flag* (boolean)**  
+
+Specifies if the shader also affects char afterimage. Defaults to 1.
 
 ## <a name="new_shiftinput">ShiftInput</a>
 
