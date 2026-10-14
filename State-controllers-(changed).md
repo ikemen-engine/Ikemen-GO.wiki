@@ -43,13 +43,13 @@ Specifying the name of the currently loaded custom shader will apply that shader
 Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
 X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
-### <a name="changed_afterimage_texx.spr">TexX.spr</a> (nightly build only)
+### <a name="changed_afterimage_texx.spr">Shader.texX.spr</a> (nightly build only)
 
-**shadertexX.spr = *group, image* (int, int)**  
+**shader.texX.spr = *group, image* (int, int)**  
 
-### <a name="changed_afterimage_texx.anim">TexX.anim</a> (nightly build only)
+### <a name="changed_afterimage_texx.anim">shader.texX.anim</a> (nightly build only)
 
-**shadertexX.anim = *anim_no* (int)**  
+**shader.texX.anim = *anim_no* (int)**  
 
 ### <a name="changed_afterimage_shader_playerno">shader.playerno</a> (nightly build only)
 
