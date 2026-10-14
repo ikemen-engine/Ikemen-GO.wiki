@@ -1184,6 +1184,18 @@ Changes the focallength parameter.
 **projection = *projection* (string)**  
 Changes the projection parameter.  
 
+**shader.name = *shader* (string)** (nightly build only)  
+Changes the shader.name parameter.  
+
+**shader.paramX = *value* (float)** (nightly build only)  
+Changes the shader.paramX parameters.  
+
+**shader.texX.spr = *group, image* (int)** (nightly build only)  
+Changes the shader.tex.sprX parameter.  
+
+**shader.texX.anim = *anim_no* (int)** (nightly build only)  
+Changes the shader.texX.anim parameter.  
+
 **Example:**
 ```ini
 [State Test]
