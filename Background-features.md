@@ -99,6 +99,28 @@ Defaults to 0, 0, 0. Rotates the model in 3D space around the world origin of th
 
 Defaults to 1, 1, 1. Scales the model around the world origin of the model. Requires `Model` to be defined.
 
+### <a name="new_bgdef_shader_name">Shader.name</a>
+
+>Shader.name = *shader_name* (string)  
+
+Specifying the name of the currently loaded custom shader will apply that shader to the BG.
+
+### <a name="new_bgdef_shader_paramX">Shader.paramX</a>
+
+>Shader.paramX = *value* (float)  
+
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader. X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
+
+### <a name="new_bgdef_shader_tex_spr">Shader.texX.spr</a>
+
+>Shader.texX.spr = *group, image* (int)  
+
+### <a name="new_bgdef_shader_tex_anim">Shader.texX.anim</a>
+
+>Shader.texX.anim = *anim_no* (int)  
+
+Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader. You can specify 1 or 2 for X, and send up to two sprites. Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously. Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
+
 ## <a name="new_bgvideo">[BG] (type = video)</a>
 
 Ikemen GO adds a **video** background type that plays media as a BG element. It uses the usual `[BG ...]` block and participates in draw order like other BG types.
