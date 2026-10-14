@@ -1174,7 +1174,8 @@ Specifies the range of the attack in the Z plane. An attack with more depth reac
 
 ### <a name="changed_hitdef_attr">attr</a> (nightly build only)
 
-This parameter now accepts string expressions. The result is read like a regular attr value.
+This parameter now accepts string expressions. The result is read like a regular `attr` value.  
+This also applies to the `attr` parameters of other state controllers.  
 
 Example:  
 `attr = ifelse(random < 500, "S, NA", "A, SP")`
@@ -1336,7 +1337,8 @@ Specifies which of the player's sound channels the guardsound should play on. If
 
 ### <a name="changed_hitdef_hitflag">hitflag</a> (nightly build only)
 
-This parameter now accepts string expressions. The result is read like a regular hitflag value.
+This parameter now accepts string expressions. The result is read like a regular `hitflag` value.  
+This also applies to the `hitflag`/`guardflag` parameters of other state controllers.  
 
 Example:  
 `hitflag = ifelse(random < 500, "M", "A")`
