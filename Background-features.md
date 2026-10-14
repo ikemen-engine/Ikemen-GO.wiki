@@ -99,23 +99,23 @@ Defaults to 0, 0, 0. Rotates the model in 3D space around the world origin of th
 
 Defaults to 1, 1, 1. Scales the model around the world origin of the model. Requires `Model` to be defined.
 
-### <a name="new_bgdef_shader_name">Shader.name</a>
+### <a name="new_bgdef_shader_name">Shader.name</a> (nightly build only)
 
 >Shader.name = *shader_name* (string)  
 
 Specifying the name of the currently loaded custom shader will apply that shader to the BG.
 
-### <a name="new_bgdef_shader_paramX">Shader.paramX</a>
+### <a name="new_bgdef_shader_paramX">Shader.paramX</a> (nightly build only)
 
 >Shader.paramX = *value* (float)  
 
 Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader. X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
-### <a name="new_bgdef_shader_tex_spr">Shader.texX.spr</a>
+### <a name="new_bgdef_shader_tex_spr">Shader.texX.spr</a> (nightly build only)
 
 >Shader.texX.spr = *group, image* (int)  
 
-### <a name="new_bgdef_shader_tex_anim">Shader.texX.anim</a>
+### <a name="new_bgdef_shader_tex_anim">Shader.texX.anim</a> (nightly build only)
 
 >Shader.texX.anim = *anim_no* (int)  
 
