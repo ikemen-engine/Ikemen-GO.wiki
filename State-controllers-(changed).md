@@ -30,7 +30,7 @@ For PalFx it accepts 4 values:
 
 If character MugenVersion is 1.1 and invertall = 1 and if invertblend param is omitted, it inverts blend by default. For all other MugenVersion invertblend is 0 if omitted.
 
-### <a name="new_afterimage_shader">Shader.name</a> (nightly build only)
+### <a name="new_afterimage_shader">shader.name</a> (nightly build only)
 
 **shader.name = *"shader_name"* (string)**  
 
@@ -43,7 +43,7 @@ Specifying the name of the currently loaded custom shader will apply that shader
 Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
 X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
-### <a name="changed_afterimage_texx.spr">Shader.texX.spr</a> (nightly build only)
+### <a name="changed_afterimage_texx.spr">shader.texX.spr</a> (nightly build only)
 
 **shader.texX.spr = *group, image* (int, int)**  
 
