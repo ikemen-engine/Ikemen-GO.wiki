@@ -189,29 +189,28 @@ StateDizzyBirdsHelper = 6565310
 
 By default Ikemen GO supports following game modes:
 
-* **Arcade Mode** (`arcade`) fight against AI-controlled opponents in a customizable arcade ladder
-* **Team Arcade** (`teamarcade`) team of fighters fights against AI-controlled opponents in a customizable arcade ladder
-* **Team Cooperative** (`teamcoop`) team up with other player(s) against AI-controlled opponents in a customizable arcade ladder
-* **Versus Mode** (`versus`) choose a fighter to defeat a player controlled opponent
-* **Team Versus** (`teamversus`) choose a team of fighters to defeat team of player controlled opponents
-* **Versus Cooperative** (`versuscoop`) team up with other player(s) to defeat co-op team of player controlled opponents
-* **Quick Match** (`freebattle`) practice your skills against AI controlled CPU character(s) of your choice
-* **Story Mode** (`storymode`) follow story mode arcs designed for this mugen game (for this mode to show up in main menu at least 1 arc needs to be assigned under [StoryMode] group in select.def)
-* **Online Versus** (`netplayversus`) choose fighter(s) to defeat online player controlled opponent(s)
-* **Online Cooperative** (`netplayteamcoop`) team up with online player against AI-controlled opponents in a customizable arcade ladder
-* **Online Survival** (`netplaysurvivalcoop`) defeat as many opponents as you can in a row with an online player controlled teammate
-* **Training Mode** (`training`) practice special attacks and combos with a customizable AI-controlled opponent
-* **Time Attack** (`timeattack`) fight against AI-controlled opponents in a customizable arcade ladder, beating previous time records
-* **Survival** (`survival`) defeat as many opponents as you can on a single Health Meter
-* **Survival Cooperative** (`survivalcoop`) defeat as many opponents as you can with a player controlled teammate, on a single Health Meter
-* **Boss Rush** (`bossrush`) defeat all bosses in a row (for this mode to show up in main menu at least 1 character needs `boss = 1` parameter set in select.def)
-* **Bonus Games** (`bonusgames`) - defeat selected bonus character (for this mode to show up in main menu at least 1 character needs `bonus = 1` parameter set in select.def)
-* **Watch Mode** (`watch`) watch CPU controlled match of your choice
-* **Randomtest** (`randomtest`) watch endless CPU controlled matches (unlike demo that triggers in main menu, this mode is not completely random, matches results are saved to *save/autolevel.save* file, which grades characters AI based on how they performed against each other)
-* **Replay** (`replay`) watch saved replays of your online matches
-* **Options** (`options`) adjust game settings
+* **Arcade Mode** (`arcade`) Fight a series of CPU opponents.
+* **Team Arcade** (`teamarcade`) Fight CPU opponents in team matches.
+* **Team Cooperative** (`teamcoop`) Team up with other players against the CPU.
+* **Versus Mode** (`versus`) Fight a second player.
+* **Team Versus** (`teamversus`) Fight a second player in team matches.
+* **Versus Cooperative** (`versuscoop`) Team up with other players against another team of players.
+* **Quick Match** (`freebattle`) Quick match against the CPU.
+* **Story Mode** (`storymode`) Play through story arcs. (for this mode to show up in main menu at least 1 arc needs to be assigned under [StoryMode] group in select.def)
+* **Online Versus** (`netplayversus`) Online versus against the connected player.
+* **Online Cooperative** (`netplayteamcoop`) Online arcade co-op with the connected player.
+* **Online Survival** (`netplaysurvivalcoop`) Online survival co-op with the connected player.
+* **Training Mode** (`training`) Practice freely against a dummy opponent.
+* **Time Attack** (`timeattack`) Clear the mode as fast as you can.
+* **Survival** (`survival`) Survive endless CPU opponents until you lose.
+* **Survival Cooperative** (`survivalcoop`) Team up with other players against endless CPU opponents.
+* **Bonus Games** (`bonusgames`) - Play the available bonus challenges. (for this mode to show up in main menu at least 1 character needs `bonus = 1` parameter set in select.def)
+* **Watch Mode** (`watch`) Watch the CPU fight itself.
+* **Randomtest** (`randomtest`) Watch endless randomized matches.
+* **Replay** (`replay`) Watch a saved match replay.
+* **Options** (`options`) Adjust game settings.
 
-Which modes are selectable in-game and how they are orginized is [adjustable](Screenpack-features/#menus) via screenpack.
+Which modes are selectable in-game and how they are organized is [adjustable](Screenpack-features/#menus) via screenpack.
 
 
 
