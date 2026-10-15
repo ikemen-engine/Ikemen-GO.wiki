@@ -204,7 +204,7 @@ By default Ikemen GO supports following game modes:
 * **Time Attack** (`timeattack`) Clear the mode as fast as you can.
 * **Survival** (`survival`) Survive endless CPU opponents until you lose.
 * **Survival Cooperative** (`survivalcoop`) Team up with other players against endless CPU opponents.
-* **Bonus Games** (`bonusgames`) - Play the available bonus challenges. (for this mode to show up in main menu at least 1 character needs `bonus = 1` parameter set in select.def)
+* **Bonus Games** (`bonusgames`) Play the available bonus challenges. (for this mode to show up in main menu at least 1 character needs `bonus = 1` parameter set in select.def)
 * **Watch Mode** (`watch`) Watch the CPU fight itself.
 * **Randomtest** (`randomtest`) Watch endless randomized matches.
 * **Replay** (`replay`) Watch a saved match replay.
