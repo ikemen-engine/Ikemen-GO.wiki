@@ -1847,6 +1847,29 @@ value = 5
 layerno = -1
 ```
 
+
+## <a name="changed_statetypeset">StateTypeSet</a> (nightly build only)
+
+### <a name="changed_statetypeset_movetype">MoveType</a>
+
+Type `U` can now also be used. Same functionality as in StateDef: keeps `moveType` unchanged.  
+This change is mostly for the sake of source code consistency.
+
+
+### <a name="changed_statetypeset_statetype">StateType</a>
+
+Type `U` can now also be used. Same functionality as in StateDef: keeps `stateType` unchanged.  
+This change is mostly for the sake of source code consistency.
+
+
+### <a name="changed_statetypeset_strings">String expressions</a>
+
+All parameters now accept string expressions.  
+
+Example:  
+`statetype = ifelse(random < 500, "S", "C")`
+
+
 ## <a name="changed_stopsnd">StopSnd parameters</a>
 
 ### <a name="changed_stopsnd_channel">Channel</a>
