@@ -1622,6 +1622,7 @@ int, float or string (nightly build)
 **Example:**  
 ```ini
 trigger1 = Map(age) >= 18
+trigger1 = Map(ifelse(random < 500, "foo", "bar")) := 5; nightly build only
 ```
 
 ## <a name="new_max">Max (math)</a>
