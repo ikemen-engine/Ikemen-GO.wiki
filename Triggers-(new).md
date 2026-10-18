@@ -144,6 +144,7 @@ float
 trigger1 = Analog(LeftX) >= 0.5 && Analog(RightTrigger) > 0.75
 ```
 
+
 ## <a name="new_animloopcount">AnimLoopCount</a> (nightly build only)
 
 Returns the number of times the current animation has looped. It can increment either by reaching the end on the animation normally, or by returning to a `LoopStart` point.  
@@ -164,6 +165,31 @@ none
 ```
 trigger1 = AnimLoopCount > 3
 ```
+
+
+## <a name="new_animprefix">AnimPrefix</a> (nightly build only)
+
+Returns the prefix used to retrieve the current animation, e.g. `F` for lifebar common FX.  
+Returns `S` if no common FX is being used.  
+
+**Format:**  
+AnimPrefix  
+
+**Arguments:**  
+none  
+
+**Return type:**  
+string  
+
+**Error conditions:**  
+none  
+
+**Example:**  
+```
+# Any common FX animation
+if animPrefix != "S" {
+```
+
 
 ## <a name="new_angle">Angle</a>
 
@@ -757,7 +783,7 @@ index
 Expression 2  
 
 param  
-Valid values are accel x, accel y, anim, animelem, animelemtime, animloopcount (nightly build only), angle, angle x, angle y, bindid, bindtime, facing, drawpal.group, drawpal.index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, shader, sprpriority, time, vel x, vel y  
+Valid values are accel x, accel y, angle, angle x, angle y, anim, animelem, animelemtime, animloopcount (nightly build only), animprefix (nightly build only), bindid, bindtime, facing, drawpal.group, drawpal.index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, shader, sprpriority, time, vel x, vel y  
 
 **Return type:**  
 int or float  
@@ -2166,7 +2192,7 @@ index
 Expression 2  
 
 param  
-Valid values are accel x, accel y, anim, animelem, angle, angle x, angle y, attr, drawpal.group, drawpal.index, guardflag, highbound, hitflag, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shader, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
+Valid values are accel x, accel y, angle, angle x, angle y, anim, animelem, animprefix (nightly build only), attr, drawpal.group, drawpal.index, guardflag, highbound, hitflag, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shader, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
 
 **Return type:**  
 int or float  
