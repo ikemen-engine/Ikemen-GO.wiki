@@ -1817,7 +1817,11 @@ reversal.guardflag.not = H
 
 ### <a name="changed_screenbound_stagebound">StageBound</a>
 
-Lets a character bypass leftbound and rightbound from stage.
+Lets a character bypass leftbound and rightbound from stage.  
+
+**Note:**
+This parameter is deprecated in the nightly build. Its behavior was integrated with the `value` parameter.  
+Using the parameter is a no-op, but removing it is encouraged for ZSS code.  
 
 
 ## <a name="changed_selfstate">SelfState parameters</a>
