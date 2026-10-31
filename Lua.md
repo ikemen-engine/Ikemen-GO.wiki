@@ -1136,7 +1136,7 @@ Copy velocity parameters from one animation to another.
 animCopy(anim)
 ```
 
-Create a copy of an animation.
+Create a copy with independent animation state, palette mapping and PalFX. Image textures and palette colors remain shared; use `animPaletteCopy` to make palette colors independent as well.
 
 **Parameters**
 
@@ -1304,6 +1304,26 @@ Create a new animation from a sprite file and action definition.
 | Name | Type | Description |
 | --- | --- | --- |
 | `anim` | `Anim` | Newly created animation userdata. |
+
+### `animPaletteCopy`
+
+```lua
+animPaletteCopy(anim)
+```
+
+Make an animation's palette data independent from other instances.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. Image textures remain shared. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anim` | `Anim\|nil` | The same userdata, or `nil` if no valid animation exists. Copies palette colors, mappings and caches without changing playback or PalFX. Subsequent `animPaletteSet` calls affect only this instance's palette data. |
 
 ### `animPaletteGet`
 
