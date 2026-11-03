@@ -1365,7 +1365,7 @@ Set colors in an animation palette.
 ### `animPrepare`
 
 ```lua
-animPrepare(anim, charRef)
+animPrepare(anim)
 ```
 
 Prepare an animation so that each character can apply its own palette.
@@ -1375,7 +1375,6 @@ Prepare an animation so that each character can apply its own palette.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `anim` | `Anim` | Source animation userdata. |
-| 2 | `charRef` | `int32` | 0-based character index in the select list. |
 
 **Returns**
 
