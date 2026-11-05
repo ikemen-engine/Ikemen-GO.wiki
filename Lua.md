@@ -1419,15 +1419,15 @@ Set gravity/acceleration applied to an animation.
 animSetAlpha(anim, src, dst)
 ```
 
-Set alpha blending for an animation.
+Set alpha blending for an animation. A source factor of 0 or more uses additive blending; -1 restores the animation's own blending.
 
 **Parameters**
 
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `anim` | `Anim` | Animation userdata. |
-| 2 | `src` | `int16` | Source alpha factor (0–256, engine-specific). |
-| 3 | `dst` | `int16` | Destination alpha factor (0–256, engine-specific). |
+| 2 | `src` | `int16` | Source alpha factor (0–256), or -1 to use the animation's blending. |
+| 3 | `dst` | `int16` | Destination alpha factor (0–256), ignored when src is -1. |
 
 ### `animSetAngle`
 
@@ -1667,6 +1667,23 @@ Configure tiling for an animation.
 | 3 | `tileY` | `boolean` | If `true`, tile vertically. |
 | 4 | `spacingX`* | `int32` | Optional. Horizontal tile spacing in pixels. |
 | 5 | `spacingY`* | `int32` | Optional. Vertical tile spacing in pixels (defaults to `spacingX` if omitted). |
+
+### `animSetTrans`
+
+```lua
+animSetTrans(anim, trans, src, dst)
+```
+
+Set blending for an animation, as with trans and alpha in stage backgrounds.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `anim` | `Anim` | Animation userdata. |
+| 2 | `trans` | `string` | `default`, `none`, `add`, `add1`, `addalpha`, `sub` or `subadd`. |
+| 3 | `src`* | `int32` | Optional. Source alpha factor (0–255). Omit to use the trans default. |
+| 4 | `dst`* | `int32` | Optional. Destination alpha factor (0–255). |
 
 ### `animSetVelocity`
 
@@ -3451,6 +3468,27 @@ Load a text file and return its contents.
 | Name | Type | Description |
 | --- | --- | --- |
 | `content` | `string\|nil` | File contents on success, or `nil` if the file cannot be read. |
+
+### `localRandom`
+
+```lua
+localRandom(min, max)
+```
+
+Return a random number that only this game instance sees, like `math.random`. It isn't synchronized in netplay or replays, so use it only for looks.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `min`* | `number` | Optional. Lowest value, or the highest when it's the only argument. |
+| 2 | `max`* | `number` | Optional. Highest value. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `number` | A number in [0, 1) without arguments, else an integer in [1, min] or [min, max]. |
 
 ### `mapSet`
 
@@ -5303,6 +5341,23 @@ Enable or disable word wrapping for a text sprite.
 | --- | --- | --- | --- |
 | 1 | `ts` | `TextSprite` | Text sprite userdata. |
 | 2 | `wrap` | `boolean` | If `true`, enables text wrapping. |
+
+### `textImgSetTrans`
+
+```lua
+textImgSetTrans(ts, trans, src, dst)
+```
+
+Set blending for a text sprite, as with trans and alpha in stage backgrounds. `default` keeps the alpha of the font color.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `ts` | `TextSprite` | Text sprite userdata. |
+| 2 | `trans` | `string` | `default`, `none`, `add`, `add1`, `addalpha`, `sub` or `subadd`. |
+| 3 | `src`* | `int32` | Optional. Source alpha factor (0–255). Omit to use the trans default. |
+| 4 | `dst`* | `int32` | Optional. Destination alpha factor (0–255). |
 
 ### `textImgSetVelocity`
 
