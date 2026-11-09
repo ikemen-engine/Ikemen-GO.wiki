@@ -3974,6 +3974,23 @@ Set the rectangle's local coordinate system.
 | 2 | `x` | `float32` | Local coordinate width. |
 | 3 | `y` | `float32` | Local coordinate height. |
 
+### `rectSetTrans`
+
+```lua
+rectSetTrans(rect, trans, src, dst)
+```
+
+Set blending for a rectangle, as with trans and alpha in stage backgrounds. `default` keeps the regular alpha blending.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `rect` | `Rect` | Rectangle userdata. |
+| 2 | `trans` | `string` | `default`, `none`, `add`, `add1`, `addalpha`, `sub` or `subadd`. |
+| 3 | `src`* | `int32` | Optional. Source alpha factor (0–255). Omit to keep the current alpha. |
+| 4 | `dst`* | `int32` | Optional. Destination alpha factor (0–255). |
+
 ### `rectSetWindow`
 
 ```lua
@@ -5333,14 +5350,14 @@ Set text spacing for a text sprite.
 textImgSetTextWrap(ts, wrap)
 ```
 
-Enable or disable word wrapping for a text sprite.
+Set text wrapping for a text sprite.
 
 **Parameters**
 
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `ts` | `TextSprite` | Text sprite userdata. |
-| 2 | `wrap` | `boolean` | If `true`, enables text wrapping. |
+| 2 | `wrap` | `boolean\|string\|number` | `true`/`false`, or a textwrap value such as `w`, `c` or `n`. |
 
 ### `textImgSetTrans`
 
