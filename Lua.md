@@ -3707,6 +3707,26 @@ Reset player input buffers and disable hardcoded keys.
 | --- | --- | --- | --- |
 | 1 | `playerNo`* | `int` | Optional. Player index (1-based). If omitted, resets all players. |
 
+### `playerVariables`
+
+```lua
+playerVariables(playerID)
+```
+
+Return the variables currently stored by a character.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerID` | `int32` | ID of an existing player or helper (as returned by `id()`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `variables` | `table\|nil` | Table containing `cnsvar`, `cnsfvar`, `sysvar`, `sysfvar`, and `map`. Each field is an array of `{key = ..., value = ...}` records. Numeric variable keys are integers; map keys are strings. Returns `nil` for an invalid or nonexistent player ID. |
+
 ### `playSnd`
 
 ```lua
@@ -4238,6 +4258,28 @@ Run the high-score screen for one frame.
 | Name | Type | Description |
 | --- | --- | --- |
 | `active` | `boolean` | `true` while the hiscore screen is active. |
+
+### `runStateController`
+
+```lua
+runStateController(playerID, source)
+```
+
+Compile and immediately execute ZSS state controllers for a character.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `playerID` | `int32` | ID of an existing player or helper (as returned by `id()`). |
+| 2 | `source` | `string` | ZSS state controller source (for example, `PosSet{x: 100; y: 0}`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `success` | `boolean` | `true` when compilation and execution completed, `false` if the player ID is invalid or compilation fails. |
+| `err` | `string\|nil` | Error message on failure, or `nil` on success. |
 
 ### `runStoryboard`
 
