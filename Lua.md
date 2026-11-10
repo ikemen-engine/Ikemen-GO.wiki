@@ -402,6 +402,24 @@ hook.add("launchFight", "my_common_lua", function(common)
 end)
 ```
 
+### `launchFight.data`
+
+> Format: `hook.add("launchFight.data", name, func)`
+> Callback arguments:
+> `data` = table original argument table passed to `launchFight()`.
+
+Called at the start of `launchFight()`, before any of its arguments are read. It is not called on rematch (`continued()`), because the previous match settings are restored instead.
+
+This hook can modify `data` in place, for example to set arguments that the calling script left out.
+
+```lua
+hook.add("launchFight.data", "my_team_size", function(data)
+    if data.p2numchars == nil and #(data.p2char or {}) == 0 then
+        data.p2numchars = math.random(1, 3)
+    end
+end)
+```
+
 ### `loop`
 
 > Format: `hook.add("loop", name, func)`  
