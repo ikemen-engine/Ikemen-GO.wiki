@@ -2063,6 +2063,7 @@ Compute and store ranking data for a mode, returning whether it was cleared.
 | --- | --- | --- |
 | `cleared` | `boolean` | `true` if the run cleared the mode's requirements. |
 | `place` | `int32` | Ranking position (1-based), or `0` if unranked / skipped / not visible. |
+| `nameEntry` | `boolean` | `true` if the hiscore screen should ask for a name. In netplay this is also `true` when only the other player placed, so both players see the same screen. |
 
 ### `connected`
 
@@ -3790,7 +3791,7 @@ Check whether resources are currently being preloaded.
 preloadListChar(id, number)
 ```
 
-Mark a character sprite or animation for preloading.
+Mark a character sprite or animation for preloading. Call it at the top level of a module. Later calls don't affect already loaded characters.
 
 **Parameters**
 
@@ -3805,7 +3806,7 @@ Mark a character sprite or animation for preloading.
 preloadListStage(id, number)
 ```
 
-Mark a stage sprite or animation for preloading.
+Mark a stage sprite or animation for preloading. Call it at the top level of a module. Later calls don't affect already loaded stages.
 
 **Parameters**
 
@@ -4206,6 +4207,46 @@ resetTokenGuard()
 
 Reset the UI input token guard.
 
+### `resolveCharDef`
+
+```lua
+resolveCharDef(defpath)
+```
+
+Resolve a character declaration to its `.def` path without adding the character.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defpath` | `string` | Declaration as used in select.def or on the command line (folder name, path with or without `.def`, or `.zip`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string\|nil` | Resolved `.def` path, or `nil` if not found. |
+
+### `resolveStageDef`
+
+```lua
+resolveStageDef(defpath)
+```
+
+Resolve a stage declaration to its `.def` path without adding the stage.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defpath` | `string` | Declaration as used in select.def or on the command line (folder name, path with or without `.def`, or `.zip`). |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `path` | `string\|nil` | Resolved `.def` path, or `nil` if not found. |
+
 ### `roundOver`
 
 ```lua
@@ -4247,7 +4288,7 @@ Run the high-score screen for one frame.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `mode`* | `string` | Optional. Optional hiscore mode identifier. |
-| 2 | `place`* | `int32` | Optional. Optional ranking position to highlight. |
+| 2 | `place`* | `int32` | Optional. Optional ranking position to highlight. In netplay, `0` runs name entry without a row, for a player who didn't place while the other one did. |
 | 3 | `endtime`* | `int32` | Optional. Optional override for the hiscore screen duration. |
 | 4 | `nofade`* | `boolean` | Optional. Default: `false`. If `true`, disable fade-in and fade-out effects. |
 | 5 | `nobgs`* | `boolean` | Optional. Default: `false`. If `true`, disable background rendering. |
@@ -4975,6 +5016,14 @@ Stop a sound from a SND object.
 | 2 | `group` | `int32` | Sound group number. |
 | 3 | `number` | `int32` | Sound number within the group. |
 
+### `startPreloads`
+
+```lua
+startPreloads()
+```
+
+Start preloading. Called by main.lua once modules are loaded.
+
 ### `stopAllCharSounds`
 
 ```lua
@@ -5108,7 +5157,7 @@ Measure the width of a text string for a font.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `width` | `int32` | Width of the rendered text in pixels. |
+| `width` | `number` | Width of the rendered text in pixels. |
 
 ### `textImgNew`
 
