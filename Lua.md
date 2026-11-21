@@ -5852,6 +5852,7 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `backEdgeBodyDist`
 - `backEdgeDist`
 - `bgmVar`
+- `bindID`
 - `botBoundBodyDist`
 - `botBoundDist`
 - `bottomEdge`
