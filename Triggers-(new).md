@@ -396,6 +396,21 @@ trigger7 = BGMVar(length) = 65536
 displayToClipboard{text: "The filename is %s"; params: bgmVar(filename)}
 ```
 
+
+### <a name="new_bindid">BindID</a> (nightly build only)
+
+Returns the ID of the player that the current player is bound to. Returns -1 if it's not bound.  
+
+**Format:**  
+BindID  
+
+**Arguments:**  
+none  
+
+**Return type:**  
+int
+
+
 ## <a name="new_botboundbodydist">BotBoundBodyDist</a>
 
 Like `BotBoundDist`, except this trigger accounts for the player's bottom `edge` parameter, as defined by the `Depth` state controller.
