@@ -4,6 +4,11 @@ Refer to the sidebar for quicker navigation.
 
 # <a name="redirection">Changed trigger redirections</a>
 
+## <a name="redirection_enemynear">EnemyNear</a> (nighly build only)
+
+When sorting enemies by distance, height differences now count as well. They only count past the player's own standing height constant, so a far away enemy high above or below no longer beats one standing right next to the player.  
+
+
 ## <a name="redirection_helper">Helper</a>
 
 The `Helper` redirection now also accepts an optional index argument, through the new format `Helper(ID, index)`. Defaults to 0 (first one).  
