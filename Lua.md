@@ -4107,7 +4107,7 @@ removeDizzy()
 replayRecord(path)
 ```
 
-Start recording rollback/netplay input to a file.
+Start recording rollback/netplay input at the next synchronization.
 
 **Parameters**
 
