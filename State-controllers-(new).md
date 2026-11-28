@@ -158,6 +158,10 @@ Another optional flag to assert.
 **flag8 = *flag_name* (string)**  
 Another optional flag to assert.  
 
+**enabled = *bool* (int)** (nightly build only)  
+Setting this parameter to 0 will disable the specified flags instead. Defaults to 1.  
+Note: `enabled = 0` disables input flags. Not raw inputs.  
+
 **Details:**  
 The flag name can be one of the following input keys (case sensitive):  
 U, D, L, R, a, b, c, x, y, z, s, d, w, m  
