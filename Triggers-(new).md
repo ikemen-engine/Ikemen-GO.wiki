@@ -1964,15 +1964,17 @@ displayToClipboard{text: "The team member's name is %s"; params: p5Name}
 time  
 add.r, add.g, add.b  
 mul.r, mul.g, mul.b  
-color, hue, invertall, invertblend  
+color, hue, scroll, invertall, invertblend  
 bg.time  
 bg.add.r, bg.add.g, bg.add.b  
 bg.mul.r, bg.mul.g, bg.mul.b  
-bg.color, bg.hue, bg.invertall  
+bg.color, bg.hue, bg.scroll, bg.invertall  
 all.time  
 all.add.r, all.add.g, all.add.b  
 all.mul.r, all.mul.g, all.mul.b  
-all.color, all.hue, all.invertall, all.invertblend  
+all.color, all.hue, all.scroll, all.invertall, all.invertblend  
+
+`scroll`, `bg.scroll` and `all.scroll` are nightly build only.  
 
 **Example:**  
 ```ini
