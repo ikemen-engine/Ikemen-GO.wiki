@@ -765,6 +765,10 @@ Specifies the target red, green, and blue addition values. If palfx.add is omitt
 
 Specifies the target hue value. If palfx.hue is omitted, defaults to 0.
 
+**interpolation.palfx.scroll = value (float)** (nightly build only)
+
+Specifies the target scroll value. If palfx.scroll is omitted, defaults to 0.
+
 **interpolation.palfx.color = value (int)**
 
 Specifies the target color value. If palfx.color is omitted, defaults to 256.
@@ -1173,6 +1177,15 @@ This parameter now takes a third value, It specifies the z velocity.
 **airguard.velocity = *x_vel, y_vel, z_vel* (float, float, float)**
 
 
+### <a name="changed_hitdef_animtype">animtype</a> (nightly build only)
+
+This parameter now accepts string expressions. The result must be a full type name, such as `light` or `hard`.  
+This also applies to the `air.animtype` and `fall.animtype` parameters, and to other state controllers that use them.  
+
+Example:  
+`animtype = ifelse(random < 500, "light", "hard")`
+
+
 ### <a name="changed_hitdef_attackdepth">attack.depth</a>
 
 **attack.depth = *z_dist_front, z_dist_back* (int, int)**
@@ -1276,6 +1289,15 @@ Specifies the amount of guard points to give P2 if this HitDef is guarded. If om
 ### <a name="changed_hitdef_guardflag">guardflag</a>
 
 See `hitflag`.
+
+
+### <a name="changed_hitdef_ground_type">ground.type</a> (nightly build only)
+
+This parameter now accepts string expressions. The result must be a full type name, such as `high` or `low`.  
+This also applies to the `air.type` parameter, and to other state controllers that use them.  
+
+Example:  
+`ground.type = ifelse(random < 500, "high", "low")`
 
 
 ### <a name="changed_hitdef_ground_velocity">ground.velocity (changed)</a>
@@ -1578,19 +1600,46 @@ This affects the hue level of the palette. Avaiable range is -256 to 256.
 
 **sinmul = *ampl_r*, *ampl_g*, *ampl_b*, *period* (int)**  
 
-Similliar to "sinadd" parameter but instead it creates effect related to "mul" parameter.
+Similar to "sinadd" parameter but instead it creates effect related to "mul" parameter.
 
 ### <a name="changed_palfx_sincolor">sincolor</a>
 
 **sincolor= *ampl*, *period* (int)**  
 
-Similliar to "sinadd" parameter but instead it creates effect related to "color" parameter.
+Similar to "sinadd" parameter but instead it creates effect related to "color" parameter.
 
 ### <a name="changed_palfx_sinhue">sinhue</a>
 
 **sinhue= *ampl*, *period* (int)**  
 
-Similliar to "sinadd" parameter but instead it creates effect related to "hue" parameter.
+Similar to "sinadd" parameter but instead it creates effect related to "hue" parameter.
+
+### <a name="changed_palfx_scroll">scroll</a> (nightly build only)
+
+**scroll = *value* (float)**  
+
+Shifts the brightness of the colors and wraps around from bright back to dark, while keeping their saturation.
+`256` is one full turn, which gives back the original colors.  
+Emulates retro palette cycling effects.
+
+### <a name="changed_palfx_sinscroll">sinscroll</a> (nightly build only)
+
+**sinscroll = *ampl*, *period* (int)**  
+
+Similar to "sinadd" parameter but instead it creates an effect related to "scroll" parameter.
+
+### <a name="changed_palfx_waveform">waveform</a> (nightly build only)
+
+**waveform = *wave_shape* (string)**  
+
+Sets the wave shape of all the "sin" parameters. Choose from:
+- `sine`: smooth wave. This is the default.
+- `saw`: rises at a steady rate, then drops back at once.
+- `triangle`: rises and falls at a steady rate.
+- `square`: jumps between the high and low values.
+
+Also accepts string expressions. Every shape uses the same range as `sine`.  
+`saw` is useful for looping effects: with an amplitude of half a turn (`sinhue = 256, period` or `sinscroll = 128, period`), the colors go through a full turn at a steady rate and loop without a visible jump.
 
 
 ## <a name="changed_playerpush">PlayerPush parameters</a>
