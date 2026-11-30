@@ -459,7 +459,7 @@ Characters can set their own victory screen music in a `[Music]` group in their 
 
 ```ini
 [Music]
-victory.bgm = sound/victory.ogg
+victory.bgm = kfmvictory.ogg
 ```
 
 The winning character's victory music replaces the motif's `victory.bgm`. It doesn't play if victory music from the stage or select.def is already playing.
