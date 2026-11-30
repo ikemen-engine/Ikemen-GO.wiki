@@ -280,6 +280,85 @@ trigger1 = PalNo > 6
 value = 1
 ```
 
+## <a name="new_customboundset">CustomBoundSet</a> (nightly build only)
+
+Sets custom horizontal boundaries for the player, replacing the normal stage boundaries without affecting the camera itself. The boundaries can be set independently for each player.
+
+Custom boundaries affect movement restrictions, edge related triggers, corner push.
+
+**Required parameters:**  
+
+none  
+
+**Optional parameters:**  
+
+**left = *left_bound* (float)**  
+
+Specifies the left boundary.  
+If omitted, the current custom left boundary is retained, or the default stage left boundary is used if no custom boundary is active.
+
+**right = *right_bound* (float)**  
+
+Specifies the right boundary.  
+If omitted, the current custom right boundary is retained, or the default stage right boundary is used if no custom boundary is active.
+
+**time = *time* (int)**  
+
+Number of ticks the custom boundaries remain active. Set to -1 to make them last indefinitely, or 0 to immediately restore the normal boundaries.  Defaults to 1.
+
+**camerabound = *bound_flag* (bool)**  
+
+If set to 1, both the camera boundaries and the custom boundaries are enforced. If set to 0, only the custom boundaries are enforced, allowing the player to move outside the visible screen.  
+Defaults to 1.
+
+**postype = *position_type* (string)**  
+
+Specifies the reference position for `left` and `right`.
+
+- `None`: Absolute stage coordinates.
+- `Stage`: Offsets relative to the original left and right stage boundaries, respectively.
+
+Defaults to `None`.
+
+**Details:**  
+
+The `left` and `right` parameters use world coordinates and are not scaled by the player's localcoord or affected by facing.
+
+Helpers inherit their parent's custom boundaries when created.
+
+The `CustomBoundLeft` and `CustomBoundRight` triggers can be used to retrieve the current boundary positions.
+
+**Examples:**  
+
+Restrict the player to a specific area for 120 ticks:
+```ini
+    [State Test]
+    type = CustomBoundSet
+    trigger1 = Time = 0
+    left = -200
+    right = 200
+    time = 120
+```
+
+Allow the player to move outside the camera boundaries while remaining within the normal stage boundaries:
+```ini
+    [State Test]
+    type = CustomBoundSet
+    trigger1 = 1
+    postype = Stage
+    left = 0
+    right = 0
+    camerabound = 0
+```
+
+Restore the normal boundaries:
+```ini
+    [State Test]
+    type = CustomBoundSet
+    trigger1 = Time = 120
+    time = 0
+```
+
 ## <a name="new_depth">Depth</a>
 
 Temporarily changes the depth size of the player's for 1 frame. Similar to Width in function.
