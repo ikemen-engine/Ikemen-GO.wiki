@@ -452,6 +452,19 @@ Ansatsuken = 1
 
 This map can be recognized by a [Map](Triggers-(new)/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers-(new)/#new_mapset) and [MapAdd](State-controllers-(new)/#new_mapadd) state controllers. Note that spaces cannot be used in map names.
 
+
+## <a name="def_music">[Music]</a> (nightly build only)
+
+Characters can set their own victory screen music in a `[Music]` group in their def file. It uses the same parameters and defaults as stage and motif `[Music]` groups, including random track lists. Only `victory` tracks are used for now.
+
+```ini
+[Music]
+victory.bgm = sound/victory.ogg
+```
+
+The winning character's victory music replaces the motif's `victory.bgm`. It doesn't play if victory music from the stage or select.def is already playing.
+
+
 ## <a name="def_shaders">[Shaders]</a>
 
 Custom shaders can be loaded through the character.  
