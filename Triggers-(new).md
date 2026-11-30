@@ -566,6 +566,44 @@ value = Const1080p(12)
 ; Sets value 12 if the player has a coordinate space of 1920x1080 (1080p).
 ```
 
+## <a name="new_customboundleft">CustomBoundLeft</a> (nightly build only)
+
+Returns the X coordinate of the player's custom left boundary set by CustomBoundSet. If no custom boundary is active, returns the default left stage boundary.
+
+The returned value uses world coordinates and is unaffected by localcoord, facing or the `camerabound` parameter of CustomBoundSet.
+
+**Format:**  
+CustomBoundLeft
+
+**Arguments:**  
+none
+
+**Return type:**  
+float
+
+**Example:**  
+
+    trigger1 = CustomBoundLeft < -200
+
+## <a name="new_customboundright">CustomBoundRight</a> (nightly build only)
+
+Returns the X coordinate of the player's custom right boundary set by CustomBoundSet. If no custom boundary is active, returns the default right stage boundary.
+
+The returned value uses world coordinates and is unaffected by localcoord, facing or the `camerabound` parameter of CustomBoundSet.
+
+**Format:**  
+CustomBoundRight
+
+**Arguments:**  
+none
+
+**Return type:**  
+float
+
+**Example:**  
+
+    trigger1 = CustomBoundRight > 200
+
 ## <a name="new_debugmode">DebugMode</a>
 
 Returns information related to the debug mode.
