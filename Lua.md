@@ -5872,6 +5872,8 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `const480p`
 - `const720p`
 - `ctrl`
+- `customBoundLeft`
+- `customBoundRight`
 - `debugMode`
 - `decisiveRound`
 - `defence`
