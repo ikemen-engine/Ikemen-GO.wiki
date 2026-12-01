@@ -13,7 +13,7 @@ Details about the standard glTF features supported by Ikemen GO:
 # Supported glTF Extensions
 The following glTF extensions are supported:
 * [KHR_animation_pointer](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_animation_pointer/README.md)
-* [KHR_lights_punctual](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_lights_punctual/README.md)
+* [KHR_lights_punctual](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_lights_punctual/README.md)  
 (Up to 4 light sources are supported)
 * [KHR_materials_unlit](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_unlit/README.md)
 * [KHR_texture_transform](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_transform/README.md)
@@ -28,20 +28,20 @@ In addition to the extensions mentioned above, Ikemen GO can further tweak the r
 Renders the object with the specified blending mode.
 
 ## id
->Values: integer
+>Values: integer  
 >Default: N/A
 
-ID number used to identify a node. For use with the BGCtrl3D state controller.
+ID number used to identify a node. For use with the BGCtrl3D state controller.  
 This property can be applied to both nodes and animations inside a GLTF file.
 
 ## loopCount
->Values: integer
+>Values: integer  
 >Default: -1
 
 Applies to animations. Controls the number of times an animation will loop. -1 is treated as infinity. Note the capital C (case-sensitive)
 
 ## enabled
->Values: string
+>Values: string  
 >Default: "1"
 
 Applies to animations. Controls whether the animation plays. Set this to "0" or "false" to disable.

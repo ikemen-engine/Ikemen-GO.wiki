@@ -307,7 +307,7 @@ More hook entry points may be added in the future. If a module needs access to a
 > `list` = string hook list name.  
 > `name` = string unique entry name within this list.  
 > `func` = function to register.  
-> Return: none  
+> Return: none
 
 Adds a function to a hook list.
 
@@ -325,7 +325,7 @@ end)
 > Required arguments:  
 > `list` = string hook list name.  
 > `...` = extra arguments forwarded to every function in the list.  
-> Return: none  
+> Return: none
 
 Runs all functions registered in a hook list.
 
@@ -349,7 +349,7 @@ When the `main.f_default` hook is executed, both functions are called.
 > Required arguments:  
 > `list` = string hook list name.  
 > `...` = extra arguments forwarded to functions in the list.  
-> Return: first non-`nil` value, or `nil` if nothing handled the call.  
+> Return: first non-`nil` value, or `nil` if nothing handled the call.
 
 Runs functions from a hook list until one returns a non-`nil` value.
 
@@ -371,7 +371,7 @@ If this function returns a path, later hooks in the same list are not called.
 > Required arguments:  
 > `list` = string hook list name.  
 > `name` = registered hook name.  
-> Return: none  
+> Return: none
 
 Removes a hook from a list.
 
@@ -389,7 +389,7 @@ Below is the list of hook entry points currently exposed by default scripts.
 > Callback arguments:  
 > `common` = table temporary Common lists for this match.  
 > `t` = table resolved `launchFight()` data.  
-> `data` = table original argument table passed to `launchFight()`.  
+> `data` = table original argument table passed to `launchFight()`.
 
 Called right before `start.f_selectLoading()` / `loadStart()`.
 
@@ -404,8 +404,8 @@ end)
 
 ### `launchFight.data`
 
-> Format: `hook.add("launchFight.data", name, func)`
-> Callback arguments:
+> Format: `hook.add("launchFight.data", name, func)`  
+> Callback arguments:  
 > `data` = table original argument table passed to `launchFight()`.
 
 Called at the start of `launchFight()`, before any of its arguments are read. It is not called on rematch (`continued()`), because the previous match settings are restored instead.
@@ -423,14 +423,14 @@ end)
 ### `loop`
 
 > Format: `hook.add("loop", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called at the start of `global.lua` `loop()`.
 
 ### `loop#[gamemode]`
 
 > Format: `hook.add("loop#[gamemode]", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called at the start of `global.lua` `loop()`, but limited to the current game mode.
 
@@ -453,7 +453,7 @@ end)
 > `t_teamMode` = table team mode values for both sides.  
 > `t_numChars` = table team sizes for both sides.  
 > `t_matchWins` = table match win settings.  
-> `t_params` = table extra `loadStart()` params that will be appended later.  
+> `t_params` = table extra `loadStart()` params that will be appended later.
 
 Called during command line quick-vs setup, before loading starts.
 
@@ -464,7 +464,7 @@ Called during command line quick-vs setup, before loading starts.
 > `entry` = table current parsed player entry.  
 > `flags` = table raw command line flags.  
 > `num` = int player number from `-pN`.  
-> `player` = int team side, `1` or `2`.  
+> `player` = int team side, `1` or `2`.
 
 Called once for every parsed `-pN` quick-vs entry.
 
@@ -473,7 +473,7 @@ Useful for custom command line parameters.
 ### `main.f_default`
 
 > Format: `hook.add("main.f_default", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called after base mode defaults are initialized.
 
@@ -482,7 +482,7 @@ Called after base mode defaults are initialized.
 > Format: `hook.add("main.t_itemname", name, func)`  
 > Callback arguments:  
 > `t` = table current menu table.  
-> `item` = int selected item index.  
+> `item` = int selected item index.
 
 Called from mode handlers after default mode setup.
 
@@ -491,28 +491,28 @@ Useful for enabling or disabling extra mode-specific behavior from an external m
 ### `main.menu.loop`
 
 > Format: `hook.add("main.menu.loop", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called at the start of the shared main menu loop.
 
 ### `menu.menu.loop`
 
 > Format: `hook.add("menu.menu.loop", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called at the start of submenu loops in `menu.lua`.
 
 ### `options.menu.loop`
 
 > Format: `hook.add("options.menu.loop", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called at the start of submenu loops in `options.lua`.
 
 ### `options.default`
 
 > Format: `hook.add("options.default", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called after restoring default option values.
 
@@ -522,7 +522,7 @@ Useful for resetting module-owned config values.
 
 > Format: `hook.add("options.save", name, func)`  
 > Callback arguments:  
-> `reload` = bool whether saving this options change will reload the engine.  
+> `reload` = bool whether saving this options change will reload the engine.
 
 Called from `options.f_saveCfg()` after the main config file is saved and before any reload is triggered.
 
@@ -534,7 +534,7 @@ Useful for modules that keep their own config files and should save them only wh
 
 > Format: `hook.add("main.f_addChar.files", name, func)`  
 > Callback arguments:  
-> `char` = table character data table being appended to `main.t_selChars`.  
+> `char` = table character data table being appended to `main.t_selChars`.
 
 Called after default file path resolution for a newly added playable character.
 
@@ -545,7 +545,7 @@ Useful for resolving custom file fields.
 > Format: `hook.add("main.selectDef.options", name, func)`  
 > Callback arguments:  
 > `t_selOptions` = table parsed select.def options table.  
-> `lineCase` = string lowercased version of the parsed line.  
+> `lineCase` = string lowercased version of the parsed line.
 
 Called for each `[Options]` line in `select.def`.
 
@@ -555,7 +555,7 @@ Useful for parsing custom module parameters.
 
 > Format: `hook.add("main.selectDef.defaults", name, func)`  
 > Callback arguments:  
-> `t_selOptions` = table parsed select.def options table.  
+> `t_selOptions` = table parsed select.def options table.
 
 Called after default select.def option values are assigned.
 
@@ -566,21 +566,21 @@ Useful for injecting fallback values when custom options are missing.
 ### `start.f_selectScreen`
 
 > Format: `hook.add("start.f_selectScreen", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called during the select screen loop.
 
 ### `start.f_selectVersus`
 
 > Format: `hook.add("start.f_selectVersus", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called during the versus screen loop.
 
 ### `start.f_selectReset`
 
 > Format: `hook.add("start.f_selectReset", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called near the end of `start.f_selectReset()`.
 
@@ -591,7 +591,7 @@ Called near the end of `start.f_selectReset()`.
 > `side` = int team side, `1` or `2`.  
 > `hardReset` = bool whether this is a full reset.  
 > `preserveProgress` = bool whether mode progress is preserved.  
-> `state` = table `start.p[side]` table for this side.  
+> `state` = table `start.p[side]` table for this side.
 
 Called once for each side during `start.f_selectReset()`.
 
@@ -603,7 +603,7 @@ Use this to reset module-owned side state.
 > Callback arguments:  
 > `resume` = table resume snapshot that will be restored.  
 > `winnerSide` = int winning side from challenger match.  
-> `challengerState` = table challenger select state snapshot.  
+> `challengerState` = table challenger select state snapshot.
 
 Lets modules preserve additional winner-side state when a challenger interrupts arcade flow and control returns to the resumed run.
 
@@ -612,7 +612,7 @@ Lets modules preserve additional winner-side state when a challenger interrupts 
 > Format: `hook.add("start.f_selectMode.luaPath", name, func)`  
 > Callback arguments:  
 > `path` = string current Lua path.  
-> Return: string or `nil`  
+> Return: string or `nil`
 
 Called through `hook.runFirst()`.
 
@@ -625,7 +625,7 @@ Return a non-`nil` string to override the mode Lua path.
 > `side` = int team side, `1` or `2`.  
 > `list` = table team menu items for this side.  
 > `params` = table resolved team menu item names.  
-> `itemname_order` = table resolved item render order.  
+> `itemname_order` = table resolved item render order.
 
 Called while building the team menu.
 
@@ -638,7 +638,7 @@ Use this to append custom team mode entries.
 > `side` = int team side, `1` or `2`.  
 > `t` = table team menu items.  
 > `t_cmd` = table command owners for this menu.  
-> Return: any non-`nil` value if input was handled.  
+> Return: any non-`nil` value if input was handled.
 
 Called through `hook.runFirst()`.
 
@@ -654,7 +654,7 @@ Use it for custom left/right value handling on new team menu items.
 > `x` = number item draw X offset.  
 > `y` = number item draw Y offset.  
 > `valueCfg` = table team menu value config.  
-> Return: any non-`nil` value if drawing was handled.  
+> Return: any non-`nil` value if drawing was handled.
 
 Called through `hook.runFirst()`.
 
@@ -667,7 +667,7 @@ Use it to draw icons or custom values for module-defined team menu entries.
 > `side` = int team side, `1` or `2`.  
 > `t` = table team menu items.  
 > `t_cmd` = table command owners for this menu.  
-> Return: table or `nil`.  
+> Return: table or `nil`.
 
 Called through `hook.runFirst()`.
 
@@ -699,7 +699,7 @@ end)
 > `member` = int team member slot.  
 > `entry` = table newly selected member entry.  
 > `state` = table `start.p[side]`.  
-> `player` = int controlling player number.  
+> `player` = int controlling player number.
 
 Called after a character is confirmed on the select screen.
 
@@ -711,7 +711,7 @@ Called after a character is confirmed on the select screen.
 > `member` = int team member slot.  
 > `entry` = table newly inserted member entry.  
 > `state` = table `start.p[side]`.  
-> `t` = table resolved `launchFight()` data.  
+> `t` = table resolved `launchFight()` data.
 
 Called after a character is inserted directly through `launchFight()`.
 
@@ -719,7 +719,7 @@ Called after a character is inserted directly through `launchFight()`.
 
 > Format: `hook.add("start.f_selectLoading.member", name, func)`  
 > Callback arguments:  
-> `v` = table per-member loading table.  
+> `v` = table per-member loading table.
 
 Called for every selected fighter before `loadStart()` params are built.
 
@@ -741,7 +741,7 @@ This produces `loadStart()` params like `p1.1.map.myflag=1`.
 > Callback arguments:  
 > `lifeMax` = number fighter max life.  
 > `fighter` = table fighter stats/state table from match results.  
-> Return: number or `nil`.  
+> Return: number or `nil`.
 
 Called through `hook.runFirst()`.
 
@@ -752,70 +752,70 @@ Return a value to override the default between-match life recovery formula. Retu
 ### `game.result_init`
 
 > Format: `hook.add("game.result_init", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called on the first frame of the win / results screen.
 
 ### `game.result`
 
 > Format: `hook.add("game.result", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called from the second frame onward on the win / results screen.
 
 ### `game.victory_init`
 
 > Format: `hook.add("game.victory_init", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called on the first frame of the victory screen.
 
 ### `game.victory`
 
 > Format: `hook.add("game.victory", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called from the second frame onward on the victory screen.
 
 ### `game.continue_init`
 
 > Format: `hook.add("game.continue_init", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called on the first frame of the continue screen.
 
 ### `game.continue`
 
 > Format: `hook.add("game.continue", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called from the second frame onward on the continue screen.
 
 ### `game.hiscore_init`
 
 > Format: `hook.add("game.hiscore_init", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called on the first frame of the hiscore screen.
 
 ### `game.hiscore`
 
 > Format: `hook.add("game.hiscore", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called from the second frame onward on the hiscore screen.
 
 ### `game.challenger_init`
 
 > Format: `hook.add("game.challenger_init", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called on the first frame of the challenger screen.
 
 ### `game.challenger`
 
 > Format: `hook.add("game.challenger", name, func)`  
-> Callback arguments: none  
+> Callback arguments: none
 
 Called from the second frame onward on the challenger screen.
 
@@ -831,45 +831,45 @@ These pre-made helpers are intended for Arcade Paths and Story Mode arcs.
 
 > Format: `launchFight{args}`  
 > Required arguments: none  
-> Return: bool. Returns `false` if further Lua script execution should stop, based on the function parameters and match result. Otherwise returns `true`.  
+> Return: bool. Returns `false` if further Lua script execution should stop, based on the function parameters and match result. Otherwise returns `true`.
 
 Optional arguments:
 
-**continue** = bool
+**continue** = bool  
 Decides whether the character can continue and rematch after a lost or drawn fight. If `false`, the continue screen is skipped and Lua script execution continues. This can be useful for branching storylines on defeat.
 
 * default arcade path: `true`
 * default story mode: `true`
 
-**quickcontinue** = bool
+**quickcontinue** = bool  
 Decides whether the player can select a new character after the continue screen. If `false`, the rematch uses the same character.
 
 * default arcade path: inherited from options
 * default story mode: `true`, regardless of options, because the select screen is disabled in Story Mode
 
-**order** = int
+**order** = int  
 Limits random opponent selection to characters with this order.
 
 * default arcade path: `1`
 * default story mode: `1`
 
-**p1char** = table
+**p1char** = table  
 List of characters to assign to p1 team side. Character names or paths should be strings.
 
 * default arcade path: characters chosen on the select screen
 * default story mode: previously assigned characters
 
-**p1pal** = int or table  
-* If it's an int, it forces a particular palette for the whole teamside 1. 
+**p1pal** = int or table
+* If it's an int, it forces a particular palette for the whole teamside 1.
 * If it's a table, it forces a palette for each member in order, i.e. {1, 4, 5, 2}.
 
-**p1numchars** = int
+**p1numchars** = int  
 Forces p1 team size.
 
 * default arcade path: team size chosen on the select screen, but not less than `p1char` count
 * default story mode: at least `1`, but not less than `p1char` count
 
-**p1numratio** = table
+**p1numratio** = table  
 List of ratio settings, from 1 to 4, to assign to p1 team side characters when turns team mode is selected.
 
 Example for three players:
@@ -881,71 +881,71 @@ p1numratio = {1, 1, 2}
 * default arcade path: same as the ratio chosen on the select screen, not assigned otherwise
 * default story mode: not assigned
 
-**p1teammode** = string
+**p1teammode** = string  
 Assigns p1 team mode: `single`, `simul`, `tag` or `turns`.
 
 * default arcade path: team mode chosen on the select screen
 * default story mode: `single`
 
-**p1rounds** = int
+**p1rounds** = int  
 Number of rounds p1 has to lose to be considered defeated.
 
 * default arcade path: inherited from options
 * default story mode: inherited from options
 
-**p1orderselect** = bool
-Decides whether p1 can switch [team order](Miscellaneous-Info#orderselect).
+**p1orderselect** = bool  
+Decides whether p1 can switch [team order](Miscellaneous-info#orderselect).
 
 * default arcade path: `true`
 * default story mode: `false`
 
-**p2char** = table
+**p2char** = table  
 List of characters to assign to p2 team side. Character names or paths should be strings.
 
 * default arcade path: random characters with the selected `order`, up to the team size chosen on the select screen
 * default story mode: one random character with the selected `order`
 
-**p2pal** = int or table  
-* If it's an int, it forces a particular palette for the whole teamside 2. 
+**p2pal** = int or table
+* If it's an int, it forces a particular palette for the whole teamside 2.
 * If it's a table, it forces a palette for each member in order, i.e. {1, 4, 5, 2}.
 
-**p2numchars** = int
+**p2numchars** = int  
 Forces p2 team size.
 
 * default arcade path: team size chosen on the select screen, but not less than `p2char` count
 * default story mode: at least `1`, but not less than `p2char` count
 
-**p2numratio** = table
+**p2numratio** = table  
 List of ratio settings, from 1 to 4, to assign to p2 team side characters when turns team mode is selected.
 
 * default arcade path: follows `arcade.ratiomatches` select.def settings in arcade, if selected; not assigned otherwise
 * default story mode: not assigned
 
-**p2teammode** = string
+**p2teammode** = string  
 Assigns p2 team mode: `single`, `simul`, `tag` or `turns`.
 
 * default arcade path: team mode chosen on the select screen
 * default story mode: `single`
 
-**p2rounds** = int
+**p2rounds** = int  
 Number of rounds p2 has to lose to be considered defeated.
 
 * default arcade path: rounds assigned as select.def parameter, or inherited from options
 * default story mode: inherited from options
 
-**p2orderselect** = bool
-Decides whether p2 can switch [team order](Miscellaneous-Info#orderselect).
+**p2orderselect** = bool  
+Decides whether p2 can switch [team order](Miscellaneous-info#orderselect).
 
 * default arcade path: `true`
 * default story mode: `false`
 
-**exclude** = table
+**exclude** = table  
 List of characters to exclude from random selection for this match. Characters are still available in the next `launchFight` call. Characters already fought in the current arcade run with this character are automatically excluded.
 
 * default arcade path: empty list
 * default story mode: empty list
 
-**music** = table
+**music** = table  
 Music used at the start of the round. The path string can optionally be followed by volume, loopstart and loopend values.
 
 ```lua
@@ -955,7 +955,7 @@ music = {"sound/theme.mp3", 100, 0, 0}
 * default arcade path: music assigned as select.def parameter, or default stage music
 * default story mode: default stage music
 
-**round<roundno>.music** = table
+**round<roundno>.music** = table  
 Music used at the start of a specific round. The `<roundno>` part of the key decides the round.
 
 ```lua
@@ -965,55 +965,55 @@ Music used at the start of a specific round. The `<roundno>` part of the key dec
 * default arcade path: music assigned as select.def parameter, or default stage music
 * default story mode: default stage music
 
-**final.music** = table
+**final.music** = table  
 Music used at the start of the final round.
 
 * default arcade path: music assigned as select.def parameter, or default stage music
 * default story mode: default stage music
 
-**life.music** = table
+**life.music** = table  
 Music used when the player's controlled character has low life during a deciding round. Further adjustments are available through the stage DEF file.
 
 * default arcade path: music assigned as select.def parameter, or default stage music
 * default story mode: default stage music
 
-**victory.music** = table
+**victory.music** = table  
 Music that starts after the character scores the final round K.O. and continues through the victory screen.
 
 * default arcade path: music assigned as select.def parameter, or default stage music
 * default story mode: default stage music
 
-**stage** = string
+**stage** = string  
 Path to the stage used in this match.
 
 * default arcade path: stage assigned as select.def parameter, or randomized
 * default story mode: randomized
 
-**ai** = float
+**ai** = float  
 Forces AI level from 1 to 8, regardless of difficulty and AI ramping settings.
 
 * default arcade path: AI assigned as select.def parameter, or value following AI ramping settings
 * default story mode: inherited from options
 
-**time** = int
+**time** = int  
 Overrides round time, in seconds, for this match.
 
 * default arcade path: inherited from options, adjusted by tag team size
 * default story mode: inherited from options, adjusted by tag team size
 
-**vsscreen** = bool
+**vsscreen** = bool  
 Decides whether the versus screen is shown before the fight.
 
 * default arcade path: `true`
 * default story mode: `false`
 
-**victoryscreen** = bool
+**victoryscreen** = bool  
 Decides whether the victory screen is shown after the fight.
 
 * default arcade path: `true`
 * default story mode: `false`
 
-**lua** = string
+**lua** = string  
 Lua code executed each frame during the match. For example, this can call a custom function that stores match data gathered through Lua trigger functions.
 
 Example:
@@ -1034,7 +1034,7 @@ launchFight{
 
 > Format: `launchStoryboard(path)`  
 > Required arguments: path of the storyboard to execute.  
-> Return: bool. Returns `false` if the storyboard does not exist, otherwise `true`.  
+> Return: bool. Returns `false` if the storyboard does not exist, otherwise `true`.
 
 Example:
 
@@ -1044,8 +1044,7 @@ launchStoryboard('chars/kfm/intro.def')
 
 ## <a name="functions_embedded">Embedded functions</a>
 
-<!-- AUTOGEN:START embedded-functions -->
-Below are the documented embedded Lua functions exposed by the engine.
+Below are the embedded Lua functions exposed by the engine.
 
 `*` marks an optional parameter.
 
@@ -1888,7 +1887,8 @@ Reset a background definition to its initial state.
 changeAnim(animNo, elem, ffx)
 ```
 
-[redirectable] Change the character's current animation.
+*[Redirectable](#functions_redirection)*  
+Change the character's current animation.
 
 **Parameters**
 
@@ -1910,7 +1910,8 @@ changeAnim(animNo, elem, ffx)
 changeState(stateNo)
 ```
 
-[redirectable] Change the character's current state or disable it.
+*[Redirectable](#functions_redirection)*  
+Change the character's current state or disable it.
 
 **Parameters**
 
@@ -2171,26 +2172,6 @@ exitReplay()
 
 Exit replay mode and restore normal video settings.
 
-### `fadeNew`
-
-```lua
-fadeNew(params)
-```
-
-Instantiates a Fade userdata for use with fadeInInit and fadeOutInit.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `params`* | `table` | Optional.<br>Parameter table (keys are case-insenstive) :<br>- `time` (int, opt) Duration in ticks<br>- `color` (int[3], opt) RGB values (0–255)<br>- `anim` (*Anim, opt) Animation to play in the fade. If nil or invalid, will play no animation<br>- `sound` (int[2], opt) Sound to play in the fade. Uses motif SND. |
-
-**Returns**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `fade` | `Fade` | Fade userdata. |
-
 ### `fadeActive`
 
 ```lua
@@ -2218,6 +2199,26 @@ Initialize a `Fade` object using motif fade-in settings.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `fade` | `Fade` | Fade userdata to initialize. |
+
+### `fadeNew`
+
+```lua
+fadeNew(params)
+```
+
+Instantiates a Fade userdata for use with fadeInInit and fadeOutInit.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `params`* | `table` | Optional.<br>Parameter table (keys are case-insenstive) :<br>- `time` (int, opt) Duration in ticks<br>- `color` (int[3], opt) RGB values (0–255)<br>- `anim` (*Anim, opt) Animation to play in the fade. If nil or invalid, will play no animation<br>- `sound` (int[2], opt) Sound to play in the fade. Uses motif SND. |
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fade` | `Fade` | Fade userdata. |
 
 ### `fadeOutInit`
 
@@ -2387,7 +2388,8 @@ Check whether a match is currently running.
 getAnimElemCount()
 ```
 
-[redirectable] Get the character's number of elements in the animation.
+*[Redirectable](#functions_redirection)*  
+Get the character's number of elements in the animation.
 
 **Returns**
 
@@ -2401,7 +2403,8 @@ getAnimElemCount()
 getAnimTimeSum()
 ```
 
-[redirectable] Get the character's current accumulated time of the animation.
+*[Redirectable](#functions_redirection)*  
+Get the character's current accumulated time of the animation.
 
 **Returns**
 
@@ -2926,7 +2929,8 @@ Get the accumulated match time from completed rounds.
 getMovelist()
 ```
 
-[redirectable] Get the character's movelist text.
+*[Redirectable](#functions_redirection)*  
+Get the character's movelist text.
 
 **Returns**
 
@@ -3002,7 +3006,8 @@ Get the current runtime operating system identifier.
 getSelectNo()
 ```
 
-[redirectable] Get the character's select slot index.
+*[Redirectable](#functions_redirection)*  
+Get the character's select slot index.
 
 **Returns**
 
@@ -3104,7 +3109,8 @@ Get parsed select parameters for a stage entry.
 getStateOwnerId()
 ```
 
-[redirectable] Get the character's player ID.
+*[Redirectable](#functions_redirection)*  
+Get the character's player ID.
 
 **Returns**
 
@@ -3118,7 +3124,8 @@ getStateOwnerId()
 getStateOwnerName()
 ```
 
-[redirectable] Get the character's name of the current state owner.
+*[Redirectable](#functions_redirection)*  
+Get the character's name of the current state owner.
 
 **Returns**
 
@@ -3132,7 +3139,8 @@ getStateOwnerName()
 getStateOwnerPlayerNo()
 ```
 
-[redirectable] Get the character's player number of the current state owner.
+*[Redirectable](#functions_redirection)*  
+Get the character's player number of the current state owner.
 
 **Returns**
 
@@ -3264,6 +3272,14 @@ Load an AIR/animation definition file and return an animation table.
 | --- | --- | --- |
 | `animTable` | `table` | Table mapping action numbers (int32) to `Animation` userdata. Each value is a parsed `*Animation` (usable with `animNew` and `animSetAnimation`). |
 
+### `loadCancel`
+
+```lua
+loadCancel()
+```
+
+Cancel an in-progress background load, clean up partially loaded assets, and reset the netplay loading handshake.
+
 ### `loadDebugFont`
 
 ```lua
@@ -3306,6 +3322,20 @@ Register the Lua function used to draw debug status.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `funcName` | `string` | Global Lua function name used for debug status. |
+
+### `loadFightScreen`
+
+```lua
+loadFightScreen(defPath)
+```
+
+Load the fight screen definition.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `defPath`* | `string` | Optional. FightScreen def file path. If empty or omitted, uses default. |
 
 ### `loadFile`
 
@@ -3384,20 +3414,6 @@ Load an INI file and convert it to a nested Lua table.
 | --- | --- | --- |
 | `ini` | `table` | Table of sections; each section is a table of keys to strings. Dotted keys are converted to nested subtables. |
 
-### `loadFightScreen`
-
-```lua
-loadFightScreen(defPath)
-```
-
-Load the fight screen definition.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `defPath`* | `string` | Optional. FightScreen def file path. If empty or omitted, uses default. |
-
 ### `loadMotif`
 
 ```lua
@@ -3431,14 +3447,6 @@ Validate selection and start asynchronous loading of characters and stage.
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `params`* | `string` | Optional. Optional comma-separated parameter string (from launchFight and quickvs options) |
-
-### `loadCancel`
-
-```lua
-loadCancel()
-```
-
-Cancel an in-progress background load, clean up partially loaded assets, and reset the netplay loading handshake.
 
 ### `loadState`
 
@@ -3515,7 +3523,8 @@ Return a random number that only this game instance sees, like `math.random`. It
 mapSet(name, value, mapType)
 ```
 
-[redirectable] Set the character's map value.
+*[Redirectable](#functions_redirection)*  
+Set the character's map value.
 
 **Parameters**
 
@@ -3524,40 +3533,6 @@ mapSet(name, value, mapType)
 | 1 | `name` | `string` | Map name to modify. |
 | 2 | `value` | `number\|string` | Map value to set. |
 | 3 | `mapType`* | `string` | Optional. Map operation type. `"add"` adds to the existing value, anything else replaces it. |
-
-### `motifIsInherited`
-
-```lua
-motifIsInherited(key)
-```
-
-Returns whether a motif value was inherited from another motif parameter.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `key` | `string` | Motif key path. |
-
-**Returns**
-
-| Name | Type | Description |
-| --- | --- | --- |
-|  | `boolean` |  |
-
-### `storyboardCanceled`
-
-```lua
-storyboardCanceled()
-```
-
-Check whether the most recent storyboard was canceled by the player.
-
-**Returns**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `canceled` | `boolean` | `true` if the storyboard was canceled via Esc or cancel key. |
 
 ### `modelNew`
 
@@ -3624,19 +3599,25 @@ Modify a currently loaded storyboard using a query string path.
 | 1 | `query` | `string` | Parameter path in storyboard (for example `"scenedef.stopmusic"`). |
 | 2 | `value` | `any` | New value:<br>- `boolean`: stored as boolean<br>- `nil`: remove/clear value depending on context<br>- `table`: treated as array of strings<br>- other: converted to string |
 
-### `netPlay`
+### `motifIsInherited`
 
 ```lua
-netPlay()
+motifIsInherited(key)
 ```
 
-Check whether the current session is running in netplay mode.
+Returns whether a motif value was inherited from another motif parameter.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `key` | `string` | Motif key path. |
 
 **Returns**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `active` | `boolean` | `true` if netplay is currently active. |
+|  | `boolean` |  |
 
 ### `netLoadingReady`
 
@@ -3651,6 +3632,20 @@ Poll the non-blocking netplay loading handshake. Returns `true` when both peers 
 | Name | Type | Description |
 | --- | --- | --- |
 | `ready` | `boolean` | `true` if both sides are ready (or no net connection exists). |
+
+### `netPlay`
+
+```lua
+netPlay()
+```
+
+Check whether the current session is running in netplay mode.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `active` | `boolean` | `true` if netplay is currently active. |
 
 ### `panicError`
 
@@ -3686,7 +3681,8 @@ Check whether gameplay is currently paused.
 playBgm(params)
 ```
 
-[redirectable] Control background music playback.
+*[Redirectable](#functions_redirection)*  
+Control background music playback.
 
 **Parameters**
 
@@ -3734,7 +3730,8 @@ Return the variables currently stored by a character.
 playSnd(group, sound, volumescale, commonSnd, channel, lowpriority, freqmul, loop, pan, priority, loopstart, loopend, startposition, loopcount, stopOnGetHit, stopOnChangeState)
 ```
 
-[redirectable] Play the character's sound.
+*[Redirectable](#functions_redirection)*  
+Play the character's sound.
 
 **Parameters**
 
@@ -4099,7 +4096,8 @@ Remap logical player input to another player slot.
 removeDizzy()
 ```
 
-[redirectable] Clear the character's dizzy state.
+*[Redirectable](#functions_redirection)*  
+Clear the character's dizzy state.
 
 ### `replayRecord`
 
@@ -4131,14 +4129,6 @@ resetAILevel()
 
 Reset AI level for all players to 0 (human control).
 
-### `resetGameStats`
-
-```lua
-resetGameStats()
-```
-
-Clear all accumulated game statistics.
-
 ### `resetGameParams`
 
 ```lua
@@ -4146,6 +4136,14 @@ resetGameParams()
 ```
 
 Reset per-match game parameters to motif defaults. Called before `loadStart` when background loading feeds params incrementally via `selectChar`.
+
+### `resetGameStats`
+
+```lua
+resetGameStats()
+```
+
+Clear all accumulated game statistics.
 
 ### `resetKey`
 
@@ -4453,7 +4451,8 @@ Clear current selection and start loading the match.
 selfState(stateNo)
 ```
 
-[redirectable] Force the character into a specified state.
+*[Redirectable](#functions_redirection)*  
+Force the character into a specified state.
 
 **Parameters**
 
@@ -4481,7 +4480,8 @@ Set debug time acceleration.
 setAILevel(level)
 ```
 
-[redirectable] Set the character's AI level.
+*[Redirectable](#functions_redirection)*  
+Set the character's AI level.
 
 **Parameters**
 
@@ -4555,13 +4555,57 @@ Apply default key or joystick bindings for a player.
 setDizzyPoints(value)
 ```
 
-[redirectable] Set the character's dizzy points.
+*[Redirectable](#functions_redirection)*  
+Set the character's dizzy points.
 
 **Parameters**
 
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `value` | `int32` | Dizzy points value. |
+
+### `setFightScreenElements`
+
+```lua
+setFightScreenElements(elements)
+```
+
+Force enable/disable of fight screen elements.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `active` (boolean) enable lifebar drawing<br>- `bars` (boolean) main life bars<br>- `guardbar` (boolean) guard bar<br>- `hidebars` (boolean) hide bars during dialogue<br>- `match` (boolean) match info<br>- `mode` (boolean) mode display<br>- `p1ailevel`, `p2ailevel` (boolean) AI level displays<br>- `p1score`, `p2score` (boolean) score displays<br>- `p1wincount`, `p2wincount` (boolean) win count displays<br>- `redlifebar` (boolean) red life bar<br>- `stunbar` (boolean) stun bar<br>- `timer` (boolean) round timer |
+
+### `setFightScreenScore`
+
+```lua
+setFightScreenScore(p1Score, p2Score)
+```
+
+Set initial fight screen scores for both teams.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `p1Score` | `float32` | Starting score for team 1. |
+| 2 | `p2Score`* | `float32` | Optional. Starting score for team 2 (defaults to 0 if omitted). |
+
+### `setFightScreenTimer`
+
+```lua
+setFightScreenTimer(time)
+```
+
+Set initial round timer value displayed on the fight screen.
+
+**Parameters**
+
+| # | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1 | `time` | `int32` | Initial timer value. |
 
 ### `setGameMode`
 
@@ -4611,7 +4655,8 @@ Restore accumulated game statistics from a JSON snapshot.
 setGuardPoints(value)
 ```
 
-[redirectable] Set the character's guard points.
+*[Redirectable](#functions_redirection)*  
+Set the character's guard points.
 
 **Parameters**
 
@@ -4669,56 +4714,14 @@ Set the last UI input controller.
 setLife(life)
 ```
 
-[redirectable] Set the character's life.
+*[Redirectable](#functions_redirection)*  
+Set the character's life.
 
 **Parameters**
 
 | # | Name | Type | Description |
 | --- | --- | --- | --- |
 | 1 | `life` | `int32` | New life value (only applied if the character is alive). |
-
-### `setFightScreenElements`
-
-```lua
-setFightScreenElements(elements)
-```
-
-Force enable/disable of fight screen elements.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `elements` | `table` | Table of boolean flags (keys are case-insensitive):<br>- `active` (boolean) enable lifebar drawing<br>- `bars` (boolean) main life bars<br>- `guardbar` (boolean) guard bar<br>- `hidebars` (boolean) hide bars during dialogue<br>- `match` (boolean) match info<br>- `mode` (boolean) mode display<br>- `p1ailevel`, `p2ailevel` (boolean) AI level displays<br>- `p1score`, `p2score` (boolean) score displays<br>- `p1wincount`, `p2wincount` (boolean) win count displays<br>- `redlifebar` (boolean) red life bar<br>- `stunbar` (boolean) stun bar<br>- `timer` (boolean) round timer |
-
-### `setFightScreenScore`
-
-```lua
-setFightScreenScore(p1Score, p2Score)
-```
-
-Set initial fight screen scores for both teams.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `p1Score` | `float32` | Starting score for team 1. |
-| 2 | `p2Score`* | `float32` | Optional. Starting score for team 2 (defaults to 0 if omitted). |
-
-### `setFightScreenTimer`
-
-```lua
-setFightScreenTimer(time)
-```
-
-Set initial round timer value displayed on the fight screen.
-
-**Parameters**
-
-| # | Name | Type | Description |
-| --- | --- | --- | --- |
-| 1 | `time` | `int32` | Initial timer value. |
 
 ### `setMatchMaxDrawGames`
 
@@ -4792,7 +4795,8 @@ Resize player input configuration data to match `config.Players`.
 setPower(power)
 ```
 
-[redirectable] Set the character's power.
+*[Redirectable](#functions_redirection)*  
+Set the character's power.
 
 **Parameters**
 
@@ -4806,7 +4810,8 @@ setPower(power)
 setRedLife(value)
 ```
 
-[redirectable] Set the character's red life.
+*[Redirectable](#functions_redirection)*  
+Set the character's red life.
 
 **Parameters**
 
@@ -5046,7 +5051,22 @@ Stop background music playback.
 stopSnd()
 ```
 
-[redirectable] Stop all character's sounds.
+*[Redirectable](#functions_redirection)*  
+Stop all character's sounds.
+
+### `storyboardCanceled`
+
+```lua
+storyboardCanceled()
+```
+
+Check whether the most recent storyboard was canceled by the player.
+
+**Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `canceled` | `boolean` | `true` if the storyboard was canceled via Esc or cancel key. |
 
 ### `synchronize`
 
@@ -5799,19 +5819,24 @@ Play a sound from a `Sound` object on the shared sound channel pool.
 | 1 | `s` | `Sound` | Sound userdata. |
 | 2 | `group`* | `int32` | Optional. Default: `0`. Optional group number. |
 | 3 | `number`* | `int32` | Optional. Default: `0`. Optional sound number within the group. |
-<!-- AUTOGEN:END embedded-functions -->
 
 ## <a name="functions_triggers">Lua "triggers"</a>
 
-Trigger functions externalized by the engine into Lua are not documented in detail at this point. Below is a generated list of them in alphabetical order.
+Trigger functions externalized by the engine into Lua are not documented in detail at this point. Below is a list of them in alphabetical order.
 
 They either work similarly to CNS/ZSS trigger equivalents or are mostly self-explanatory. Triggers that return a boolean int in CNS return `true` or `false` in Lua instead of `1` or `0`. All functions are case-sensitive. They work from Lua both in-match and after match.
 
-### Trigger redirection
+### <a name="functions_redirection">Trigger redirection</a>
 
-Redirection returns `true` if it successfully finds the requested player/helper, or `false` otherwise. Lua trigger function code used after redirection is executed through the matched player/helper until another redirection is used.
+Redirection returns `true` if it successfully finds the requested player/helper, or `false` otherwise. Lua trigger function code used after redirection is executed through the matched player/helper until another redirection is used.  
+Embedded functions marked *Redirectable* work the same way: they act on the matched player/helper.
 
-<!-- AUTOGEN:START trigger-redirection -->
+```lua
+if player(2) then
+	print(name()) -- name of player 2
+end
+```
+
 - `enemy`
 - `enemyNear`
 - `helper`
@@ -5825,15 +5850,14 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `root`
 - `stateOwner`
 - `target`
-<!-- AUTOGEN:END trigger-redirection -->
 
 ### Trigger functions
 
-<!-- AUTOGEN:START trigger-functions -->
 - `aiLevel`
 - `airJumpCount`
 - `alive`
 - `alpha`
+- `analog`
 - `angle`
 - `anim`
 - `animElemNo`
@@ -5902,6 +5926,7 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `gameVar`
 - `gameWidth`
 - `getHitVar`
+- `groundAngle`
 - `groundLevel`
 - `guardBreak`
 - `guardCount`
@@ -5927,8 +5952,8 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `inCustomState`
 - `index`
 - `inGuardDist`
-- `inRunState`
 - `inputTime`
+- `inRunState`
 - `introState`
 - `isAsserted`
 - `isHelper`
@@ -6082,7 +6107,46 @@ Redirection returns `true` if it successfully finds the requested player/helper,
 - `xShear`
 - `yAngle`
 - `zoomVar`
-<!-- AUTOGEN:END trigger-functions -->
+
+### CNS triggers without a Lua function
+
+These triggers have no Lua function of the same name. Use the following instead.
+
+| Trigger | In Lua |
+|---|---|
+| `abs` | `math.abs(x)` |
+| `acos` | `math.acos(x)` |
+| `aiLevelF` | `aiLevel()`, which already returns a float |
+| `animElem` | `animElemTime(n) == 0` is true when element `n` starts |
+| `asin` | `math.asin(x)` |
+| `atan` | `math.atan(x)` |
+| `atan2` | `math.atan2(y, x)` |
+| `ceil` | `math.ceil(x)` |
+| `cond` | an `if` statement, or `a and b or c` |
+| `cos` | `math.cos(x)` |
+| `deg` | `math.deg(x)` |
+| `e` | `math.exp(1)` |
+| `exp` | `math.exp(x)` |
+| `float` | not needed: Lua numbers are already floats |
+| `floor` | `math.floor(x)` |
+| `helperName` | `name()` after redirecting with `helper(id)` |
+| `ifElse` | an `if` statement, or `a and b or c` |
+| `ln` | `math.log(x)` |
+| `log` | `math.log(x) / math.log(base)` |
+| `max` | `math.max(a, b)` |
+| `min` | `math.min(a, b)` |
+| `p1Name`, `p2Name`, `p3Name`, `p4Name`, `p5Name`, `p6Name`, `p7Name`, `p8Name` | `name(n)` |
+| `pi` | `math.pi` |
+| `projContact` | `projContactTime(id)` |
+| `projGuarded` | `projGuardedTime(id)` |
+| `projHit` | `projHitTime(id)` |
+| `rad` | `math.rad(x)` |
+| `random` | `math.random(0, 999)`, which uses the engine's synchronized random generator |
+| `randomRange` | `math.random(min, max)` |
+| `round` | `math.floor(x * 10^n + 0.5) / 10^n` for `n` digits |
+| `selfCommand` | `command(name)` after redirecting to the player |
+| `sin` | `math.sin(x)` |
+| `tan` | `math.tan(x)` |
 
 # <a name="lua_troubleshooting">Troubleshooting scripts</a>
 

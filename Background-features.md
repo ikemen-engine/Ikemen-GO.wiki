@@ -7,17 +7,17 @@ Some background parameters are carried over from MUGEN, but with their functiona
 ### <a name="changed_bg_zoomdelta">zoomdelta</a>
 
 >zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
->Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
+>Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.
 
 The second item of `zoomdelta` is not read in MUGEN 1.1, but here it is processed as **Y direction** zoomdelta. If omitted, the same value as the first item is entered and the same processing as MUGEN 1.1 is performed.
 
 ### <a name="changed_bg_layerno">layerno</a>
 
 >layerno = *layer_number* (int)  
->Specifies the stage layer on which the element will be drawn  
+>Specifies the stage layer on which the element will be drawn
 
 In addition to 0 and 1, this parameter now also accepts **-1**.  
-Elements in layer **-1** will be drawn **behind layer 0**. While this does not alter stage functionality itself, it can allow characters to be drawn between the elements in those two layers.  
+Elements in layer **-1** will be drawn **behind layer 0**. While this does not alter stage functionality itself, it can allow characters to be drawn between the elements in those two layers.
 
 *Note:* For the sake of backwards compatibility, currently this feature only works in stages with `ikemenversion`.
 
@@ -53,7 +53,7 @@ Make sure the world origin of the model is at the camera starting point.
 ### <a name="new_bgdef_scenenumber">SceneNumber</a>
 
 >SceneNumber = *scene_number* (int)  
->Scene to use from a 3D model file. 
+>Scene to use from a 3D model file.
 
 Defaults to 0. Requires `Model` to be defined.
 
@@ -71,7 +71,7 @@ Defaults to 0. Requires `Model` to be defined.
 
 Defaults to 0. It is recommended to set this to a low but non-zero value, such as `0.1`. Requires `Model` to be defined.
 
-### <a name="new_bgdef_near">Far</a>
+### <a name="new_bgdef_far">Far</a>
 
 >Far = *far_distance* (float)  
 >The far plane of the view frustum when the 3D model is rendered.
@@ -101,23 +101,23 @@ Defaults to 1, 1, 1. Scales the model around the world origin of the model. Requ
 
 ### <a name="new_bgdef_shader_name">Shader.name</a> (nightly build only)
 
->Shader.name = *shader_name* (string)  
+>Shader.name = *shader_name* (string)
 
 Specifying the name of the currently loaded custom shader will apply that shader to the BG.
 
 ### <a name="new_bgdef_shader_paramX">Shader.paramX</a> (nightly build only)
 
->Shader.paramX = *value* (float)  
+>Shader.paramX = *value* (float)
 
 Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader. X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
 ### <a name="new_bgdef_shader_tex_spr">Shader.texX.spr</a> (nightly build only)
 
->Shader.texX.spr = *group, image* (int)  
+>Shader.texX.spr = *group, image* (int)
 
 ### <a name="new_bgdef_shader_tex_anim">Shader.texX.anim</a> (nightly build only)
 
->Shader.texX.anim = *anim_no* (int)  
+>Shader.texX.anim = *anim_no* (int)
 
 Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader. You can specify 1 or 2 for X, and send up to two sprites. Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously. Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
 
@@ -126,13 +126,13 @@ Specifies the texture to send to the custom shader. The sprites specified here c
 Ikemen GO adds a **video** background type that plays media as a BG element. It uses the usual `[BG ...]` block and participates in draw order like other BG types.
 
 ### Media support
-* **Containers:** WebM (`.webm`), Matroska (`.mkv`)  
-* **Video codecs:** VP8, VP9  
-* **Audio codecs:** Opus, Vorbis  
+* **Containers:** WebM (`.webm`), Matroska (`.mkv`)
+* **Video codecs:** VP8, VP9
+* **Audio codecs:** Opus, Vorbis
 > Audio plays if present in the media.
 
 ### Coordinate system & base pivot
-* **Stages:** base pivot is the **center of the screen**.  
+* **Stages:** base pivot is the **center of the screen**.
 * **Motifs & storyboards:** base pivot is the **top-left of the screen**.
 
 ### Parameters (video-specific)

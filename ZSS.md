@@ -57,7 +57,7 @@ sprpriority = 0
 [StateDef 0; type: S; physics: S; sprPriority: 0;]
 ```
 
-To specify a value, write `:` instead of `=`.
+To specify a value, write `:` instead of `=`.  
 Separating parameters is done using `;`. All of these in the Statedef bracket always end using this.
 
 Above example can be also written like this (whitespace doesn't matter):
@@ -72,7 +72,7 @@ Write state code under Statedefs.
 
 ## State controllers
 
-**Format:**
+**Format:**  
 `State controller name {parameter name: value}`
 
 State controllers in ZSS are written in a similar format to CNS, but triggers are not part of SCTRL definition.
@@ -128,7 +128,7 @@ In the examples so far, nothing is written in the surrounding area, so that the 
 ZSS uses `if` statements instead of CNS triggers.  
 Usage is roughly the same to the "if" sentences in a typical programming language.
 
-**Format:**
+**Format:**  
 `"if" conditional statement {code to be executed}`
 
 **Example: CNS**
@@ -146,7 +146,7 @@ if time = 0 {
 }
 ```
 
-`if` uses the same conditional statement as CNS triggers.
+`if` uses the same conditional statement as CNS triggers.  
 If code is added after the conditional statement, and is enclosed in `{}`. The code within it is executed only while the `if` condition is satisfied.
 
 When you want to put more than one condition, you can write it like this:
@@ -170,7 +170,7 @@ if time = 0 {
 }
 ```
 
-You can write ifs inside another ifs to write more complex conditions.
+You can write ifs inside another ifs to write more complex conditions.  
 An `if` statement tests it's condition and executes it's `{`-part or it's `else`-part accordingly. The else-part is optional.  
 When you write nested ifs, you can also combine both `if` and `else` in the same line (the so called `else if` statement in programming languages).
 
@@ -241,7 +241,7 @@ switch stateNo {
 Use `ignoreHitPause` for ignoring hit pauses.  
 Use `persistent` for specifying the interval between execution frames.  
 Code that should be affected by IgnoreHitPause and Persistent needs to be enclosed in {} (also affects nested blocks).  
-They can be used individually, or as part of `if` statement (typed before `if`).
+They can be used individually, or as part of `if` statement (typed before `if`).  
 Unlike IgnoreHitPause from CNS, it's not a separate SCTRL parameter (except Explod, which allows setting this parameter arbitrarily).
 
 **Example: CNS**
@@ -294,7 +294,7 @@ ignoreHitPause persistent(5) if time = 0 {
 ## About Variables
 
 In ZSS, simple variable operations such as VarSet/MapSet are obsolete.  
-Instead, manipulate variables using `:=`.
+Instead, manipulate variables using `:=`.  
 It looks like an assignment expression that can be written with CNS trigger.
 
 Example: CNS
@@ -340,21 +340,21 @@ In ZSS, use `#` to comment lines of code instead of `;`.
 
 ## Local Variables
 
-A variable that can only be used within a defined state and doesn't affect other states.
+A variable that can only be used within a defined state and doesn't affect other states.  
 Up to 256 can be set. Used primarily for passing disposable variables in the state or for passing functions numerically.
 
 ### Local Variable declaration
 
 **Format:**  
 `let name = value;`  
-Notice the `;` at the end.  
-  
+Notice the `;` at the end.
+
 Multiple variables can be declared in the same line:  
-`let a, b, c = 1, 2, 3;`  
-  
+`let a, b, c = 1, 2, 3;`
+
 **Type:**  
-Local variables are auto-typed. They become an integer, float or string (nightly build only) according to their last assignment.  
-  
+Local variables are auto-typed. They become an integer, float or string (nightly build only) according to their last assignment.
+
 **Example:**
 
 ```js
@@ -367,7 +367,7 @@ Remember that all the descriptions for putting values into local variables are i
 ### Referencing local variables
 
 Use: `$name`  
-To refer to the variable declared in the above example.  
+To refer to the variable declared in the above example.
 
 ```go
 $randomValue100
@@ -427,7 +427,6 @@ while $i < 10 {
 
 For safety and performance reasons, loops will be automatically broken after 2500 iterations.
 
-
 ## Functions
 
 A function is a group of processes that allows you to call and execute the work you have written previously in a separate location.
@@ -453,19 +452,19 @@ You can also write arguments and return values if you need them.
 
 ### Calling a function
 
-Write in the format of: 
+Write in the format of:  
 `call FunctionName();`  
 Only the functions written above the calling state can be called, so pay attention to the order of calls.
 
 Example: Calling the PlayKOSound() function written above:  
 `call PlayKOSound ();`  
-You can also include arguments by using:
+You can also include arguments by using:  
 `call FunctionName(argumentName);`  
 See below for details.
 
-### Function arguments 
+### Function arguments
 A function can receive arguments and process it. This could be used to write processes that differ in input.  
-Arguments are listed within the parentheses, and are separated by commas.
+Arguments are listed within the parentheses, and are separated by commas.  
 To call the argument inside the function, use `$`.
 
 **Example:** Play a sound in the volume specified in the argument.
@@ -477,10 +476,10 @@ playSnd{
 }
 ```
 * The received argument is treated as a local variable by the function.  
-To call it we use:
+To call it we use:  
 `call PlayKOSound(200);` or `call PlayKOSound(50);`
 
-Multiple arguments could be used.
+Multiple arguments could be used.  
 **Example:** The function above but with the capacity of also setting the frequency.
 ```csharp
 [Function PlayKOSound(VoiceVolume, Frequency)]
@@ -490,10 +489,10 @@ PlaySnd{
     freqMul: $Frequency;
 }
 ```
-And to call it we use:
+And to call it we use:  
 `call PlayKOSound(200, 0.5);`
 
-### Function return value 
+### Function return value
 Functions can return values to the caller. The value can be specified by writing it after the function definition. The returned value can be assigned to a variable.
 
 A example of a Function with return argument:

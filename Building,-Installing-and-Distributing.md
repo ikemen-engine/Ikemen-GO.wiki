@@ -18,7 +18,7 @@ Refer to the default `select.def` file distributed with the engine for more deta
 
 ## <a name="installing_motifs">Using motifs</a>
 
-A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via `-r` [command line argument](Miscellaneous-Info/#cmd).
+A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via `-r` [command line argument](Miscellaneous-info#cmd).
 
 Here's what a motif covers:
 - character roster and stage list, character and stage parameters, basic modes settings (select.def)
@@ -55,7 +55,7 @@ Ikemen GO aims for full compatibility with characters, stages, storyboards, life
 
 Characters and stages can use any of the new Ikemen GO features, regardless of `mugenversion` parameter set in their DEF files.
 
-To maintain backward compatibility with Mugen content, almost all Ikemen GO specific screenpack and lifebar features are disabled by default - after installing a Mugen motif you will get pretty much the same functionality as in vanilla Mugen, with almost none of the Ikemen GO additions, such as [submenus](Screenpack-features/#submenus), new [game modes](Miscellaneous-Info/#modes), [tag](Miscellaneous-Info/#tag) and [ratio](Miscellaneous-Info/#ratio) team modes, [score](Miscellaneous-Info/#score) system, and many other features unique to Ikemen GO.
+To maintain backward compatibility with Mugen content, almost all Ikemen GO specific screenpack and lifebar features are disabled by default - after installing a Mugen motif you will get pretty much the same functionality as in vanilla Mugen, with almost none of the Ikemen GO additions, such as [submenus](Screenpack-features#submenus-grouping), new [game modes](Miscellaneous-info#modes), [tag](Miscellaneous-info#tag) and [ratio](Miscellaneous-info#modes) team modes, [score](Miscellaneous-info#score) system, and many other features unique to Ikemen GO.
 
 In order to update Mugen motifs start by testing the engine, without replacing default screenpack and lifebar, to familiarize yourself with new functionalities. Ikemen GO comes with default motif files that can be used as a base for updating Mugen screenpack and lifebars:
 - *data/select.def*: character roster and stage list with comments explaining all the new character and stage parameters, as well as basic modes settings
@@ -97,7 +97,7 @@ Linux distro compatibility as of 2024-03-26
 - Puppy - Requires GlibC/Mesa/OpenAL installed/updated
 - Batocera - [Supported](https://wiki.batocera.org/systems:ikemen)
 - Solus - ?
-- Kali - Requires GlibC/Mesa/OpenAL installed/updated  
+- Kali - Requires GlibC/Mesa/OpenAL installed/updated
 - Alpine - Requires building against MUSL
 
 Thanks to Cylia Margatroid and Gacel for testing.

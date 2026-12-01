@@ -6,7 +6,7 @@ In the meantime, you can reference parameter names (with comments describing new
 
 The default screenpack in `data/mugen1/system.def` can also be used as a showcase of many new features, and it is ready to be copied/adapted into other screenpacks.
 
-Refer to [this article](Miscellaneous-Info#installing_mugen) for information on how to update MUGEN screenpacks to use Ikemen GO features.
+Refer to [this article](Building,-Installing-and-Distributing#installing_mugen) for information on how to update MUGEN screenpacks to use Ikemen GO features.
 
 # <a name="menus">Menus</a>
 
@@ -211,7 +211,7 @@ New game modes can be added via external modules. In [this repository](https://g
 * `debugkeys`: Debug Keys
 * `debugmode`: Debug Mode
 * `portchange`: Host Port (TCP)
-* `rollbackport`: Rollback Port (UDP) [***nightly build only***]
+* `rollbackport`: Rollback Port (UDP) (nightly build only)
 * `netcode`: Netcode
 * `framedelay`: Rollback Frame Delay
 * `default`: Default Values
@@ -287,7 +287,6 @@ menu.itemname.spacer2 =
 menu.itemname.savereturn = Save and Return
 menu.itemname.return = Return Without Saving
 ```
-
 
 # <a name="select">select.def parameters and options</a>
 
