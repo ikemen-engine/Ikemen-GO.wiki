@@ -1,7 +1,8 @@
-# Welcome to the Ikemen GO Wiki!
+# Ikemen GO documentation
 
-This wiki documents functionality introduced in the Ikemen GO engine, and does not cover M.U.G.E.N's feature set.  
-For documentation of old/legacy features, please refer to the [merged Ikemen GO and M.U.G.E.N documentation](https://potsmugen.github.io/ikemen-merged-docs/).
+This folder documents what Ikemen GO adds to or changes from M.U.G.E.N. For features inherited unchanged from M.U.G.E.N, see the [merged Ikemen GO and M.U.G.E.N documentation](https://potsmugen.github.io/ikemen-merged-docs/).
+
+The same pages are published to the [wiki](https://github.com/ikemen-engine/Ikemen-GO/wiki).
 
 ## Getting started
 
@@ -34,6 +35,6 @@ For documentation of old/legacy features, please refer to the [merged Ikemen GO 
 | [Storyboard features](Storyboard-features) | New storyboard features |
 | [Lua](Lua) | Lua scripting: arcade paths, external modules, engine functions |
 
-## Editing this wiki
+## Contributing to the docs
 
-These pages are generated from the [`docs/`](https://github.com/ikemen-engine/Ikemen-GO/tree/develop/docs) folder of the engine repository. To change them, open a pull request there. See [EDITING.md](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/docs/EDITING.md).
+Documentation changes go in the same pull request as the code change. See [EDITING.md](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/docs/EDITING.md) for the page format and the checks that run on pull requests.
