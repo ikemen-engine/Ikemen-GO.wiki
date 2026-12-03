@@ -9,7 +9,8 @@ The same pages are published to the [wiki](https://github.com/ikemen-engine/Ikem
 | Page | Contents |
 |---|---|
 | [Building, Installing and Distributing](Building,-Installing-and-Distributing) | Downloads, building from source, installing M.U.G.E.N content, distributing a game |
-| [Updating to 1.0](Updating-to-1.0) | Changes that affect content made for earlier versions |
+| [Updating to 1.0](Updating-to-1.0) | Changes that affect content made for 0.99 |
+| [Updating to 1.1](Updating-to-1.1) | Changes that affect content made for 1.0 |
 | [Miscellaneous info](Miscellaneous-info) | Common files, game modes, global states, input, netplay, other systems |
 
 ## Character and state reference
