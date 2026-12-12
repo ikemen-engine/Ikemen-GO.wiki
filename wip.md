@@ -50,7 +50,7 @@ Both examples recreate the (in)famous Symphony of the Night cutscene. Click on t
 [![Ikemen GO SotN cutscene](http://img.youtube.com/vi/BbUnJT9KnnU/0.jpg)](http://www.youtube.com/watch?v=BbUnJT9KnnU "Ikemen GO SotN cutscene")
 
 **Example 1:**
-Intro dialogue. `speaker` gives the enemy their lines, which then go on the p2 side by themselves. Faces change with tokens, and each voice line plays when the text reaches its cue.
+Intro dialogue. `speaker` gives the enemy their lines. Faces change with tokens, and each voice line plays when the text reaches its cue.
 ```ini
 [State 191, Dialogue]
 type = Dialogue
